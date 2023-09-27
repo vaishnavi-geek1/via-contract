@@ -30,6 +30,7 @@ jobs:
         run: docker push 797624372972.dkr.ecr.us-west-2.amazonaws.com/contract_react:latest
 
   deploy:
+    needs: build-and-push  
     runs-on: [self-hosted, ContractsReact_Server]
     steps:
       - name: Login to AWS ECR (Deploy)
