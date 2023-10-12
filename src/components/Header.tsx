@@ -8,6 +8,7 @@ import { Button, Navbar } from "react-bootstrap";
 
 import { EnvelopeFill, Grid3x3GapFill, List } from "react-bootstrap-icons";
 import AppLauncher from "@/app/(admin)/_components/AppLauncher";
+import MobileMenu from "@/app/(admin)/_components/MobileMenu";
 
 const Header = () => {
   return (
@@ -15,16 +16,10 @@ const Header = () => {
       className={`${styles.header} ps-2 pe-4 d-flex justify-content-between`}
     >
       <div className="d-none d-sm-block">
-      <AppLauncher />
+        <AppLauncher />
       </div>
       <div className="d-block d-sm-none">
-      <div
-          role="button"
-          aria-label="app launcher"
-          className={`${styles.menu__icon} d-flex align-items-center justify-content-center`}
-        >
-          <List fill="#373737" size={27} />
-        </div>
+        <MobileMenu />
       </div>
       <div className="d-block d-sm-none">
         <OrgLogo />
