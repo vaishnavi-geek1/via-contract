@@ -45,6 +45,6 @@ jobs:
 
       - name: Run Docker Container
         run: |
-          #docker stop your-container-name || true
-          #docker rm your-container-name || true
+          docker stop contractsreactjs || true
+          docker rm contractsreactjs || true
           docker run -d --name contractsreactjs -p 8081:3000 797624372972.dkr.ecr.us-west-2.amazonaws.com/contract_react:latest
