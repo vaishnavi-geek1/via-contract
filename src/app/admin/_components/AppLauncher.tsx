@@ -1,7 +1,7 @@
 "use client";
 
 import { Button, Col, Container, Dropdown, Row } from "react-bootstrap";
-import styles from "@/app/(admin)/dashboard/styles.module.css";
+import styles from "@/app/admin/dashboard/styles.module.css";
 import Link from "next/link";
 import { AppLauncherData } from "./AppLauncherData";
 import { GearFill, Grid3x3GapFill } from "react-bootstrap-icons";

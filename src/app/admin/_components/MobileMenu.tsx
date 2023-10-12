@@ -1,6 +1,6 @@
 import { nunito } from "@/app/fonts";
 import { Button, Col, Container, Dropdown, Row, Stack } from "react-bootstrap";
-import styles from "@/app/(admin)/dashboard/styles.module.css";
+import styles from "@/app/admin/dashboard/styles.module.css";
 import Link from "next/link";
 import { SideNavData } from "./SideNavData";
 import { usePathname } from "next/navigation";
@@ -26,7 +26,7 @@ const MobileMenu = () => {
           {SideNavData.map((item) => {
             return (
               <div
-                key={item.id}
+                key={item.label}
                 className={`${
                   currentPath === item.route
                     ? `${styles.active__link}`

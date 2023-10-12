@@ -1,0 +1,53 @@
+.card1 {
+    display: flex;
+    padding: 22px 23px;
+    flex-direction: column;
+    align-items: flex-start;
+    height: 901px;
+    flex-shrink: 0;
+   
+}
+
+.innerTitle {
+    color: var(--theme-dark, #343A40);
+    font-size: 25px;
+    line-height: 30px;
+    font-weight: 700;
+
+}
+
+.innerSubtitle {
+    color: var(--theme-dark, #343A40);
+    font-family: Open Sans;
+    font-size: 16px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 19.2px;
+    letter-spacing: 0.08px;
+}
+
+.font_form {
+    color: #373737;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 120%;
+    letter-spacing: 0.21px;
+}
+
+.circular__progression {
+  width: 80px;
+}
+
+.section__title {
+  font-size: 20px;
+  color: var(--secondary-darkest);
+}
+
+.section__subtitle {
+  font-size: 14px;
+  color: #666666;
+}
+.progress_bar{
+    height: 24px !important;
+   
+}
