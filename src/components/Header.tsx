@@ -7,6 +7,7 @@ import Avatar from "../../public/Avatar.png";
 import { Button, Navbar } from "react-bootstrap";
 
 import { EnvelopeFill, Grid3x3GapFill, List } from "react-bootstrap-icons";
+import AppLauncher from "@/app/(admin)/_components/AppLauncher";
 
 const Header = () => {
   return (
@@ -14,11 +15,7 @@ const Header = () => {
       className={`${styles.header} ps-2 pe-4 d-flex justify-content-between`}
     >
       <div className="d-none d-sm-block">
-      <div
-          className={`${styles.menu__icon} d-flex align-items-center justify-content-center`}
-        >
-          <Grid3x3GapFill fill="#666666" size={21} />
-        </div>
+      <AppLauncher />
       </div>
       <div className="d-block d-sm-none">
       <div
