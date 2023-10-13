@@ -12,7 +12,7 @@ export const SideNavData = [
   {
     icon: Dashboard,
     label: "Dashboard",
-    route: "/dashboard",
+    route: "/admin/dashboard",
   },
   {
     icon: Travelers,
@@ -20,33 +20,28 @@ export const SideNavData = [
     route: "#",
   },
   {
-    id: 3,
     icon: Events,
     label: "Events",
     route: "#",
   },
   {
-    id: 4,
     icon: Programs,
     label: "Programs",
     route: "#",
   },
   {
-    id: 5,
     icon: Applications,
     label: "Applications",
     route: "#",
   },
   {
-    id: 6,
     icon: Forms,
     label: "Forms",
     route: "#",
   },
   {
-    id: 7,
     icon: Builder,
     label: "Builder",
-    route: "/form-builder",
+    route: "#",
   },
 ];
