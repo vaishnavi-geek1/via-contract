@@ -4,7 +4,7 @@ import { Button, Col, Container, Dropdown, Row } from "react-bootstrap";
 import styles from "@/app/admin/dashboard/styles.module.css";
 import Link from "next/link";
 import { AppLauncherData } from "./AppLauncherData";
-import { GearFill, Grid3x3GapFill } from "react-bootstrap-icons";
+import { GearFill } from "react-bootstrap-icons";
 
 const AppLauncher = () => {
   return (
@@ -13,7 +13,7 @@ const AppLauncher = () => {
         <div
           className={`${styles.menu__icon} d-flex align-items-center justify-content-center`}
         >
-          <Grid3x3GapFill fill="#666666" size={21} />
+          <i className="bi bi-grid-3x3-gap-fill"></i>
         </div>
       </Dropdown.Toggle>
 
@@ -38,8 +38,8 @@ const AppLauncher = () => {
           </Row>
         </Container>
         <div className="d-flex justify-content-end p-4">
-          <Button variant="link" className="d-flex text-dark">
-            <GearFill fill="#373737" size={20} />
+        <Button variant="link" className="d-flex align-items-center text-dark">
+            <i className="bi bi-gear-fill"></i>
             <span className="ps-2">Organization Settings</span>
           </Button>
         </div>

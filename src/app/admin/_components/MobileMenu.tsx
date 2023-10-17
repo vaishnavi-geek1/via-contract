@@ -4,7 +4,6 @@ import styles from "@/app/admin/dashboard/styles.module.css";
 import Link from "next/link";
 import { SideNavData } from "./SideNavData";
 import { usePathname } from "next/navigation";
-import { GearFill, List } from "react-bootstrap-icons";
 import { AppLauncherData } from "./AppLauncherData";
 
 const MobileMenu = () => {
@@ -17,7 +16,7 @@ const MobileMenu = () => {
           aria-label="app launcher"
           className={`${styles.menu__icon} d-flex align-items-center justify-content-center`}
         >
-          <List fill="#373737" size={27} />
+          <i className="bi bi-list"></i>
         </div>
       </Dropdown.Toggle>
 
@@ -39,7 +38,7 @@ const MobileMenu = () => {
                   } text-decoration-none`}
                   href={item.route}
                 >
-                  <item.icon />
+                  <i className={item.icon}></i>
                   <span className="ps-2">{item.label}</span>
                 </Link>
               </div>
@@ -68,9 +67,9 @@ const MobileMenu = () => {
         <div className="d-flex justify-content-center align-items-center bg-body py-4 border-top">
           <Button
             variant="link"
-            className="d-flex justify-content-center border border-dark rounded-3 p-2 flex-grow-1 mx-3 text-decoration-none"
+            className="d-flex justify-content-center align-items-center  border border-dark rounded-3 p-2 flex-grow-1 mx-3 text-decoration-none"
           >
-            <GearFill fill="#373737" size={20} />
+            <i className="bi bi-gear-fill"></i>
             <span className={`${nunito.className} ps-2 text-dark`}>
               Organization Settings
             </span>
