@@ -1,46 +1,36 @@
-import {
-  GridFill as Dashboard,
-  PeopleFill as Travelers,
-  CalendarEventFill as Events,
-  CalendarWeekFill as Programs,
-  FileEarmarkTextFill as Applications,
-  FileTextFill as Forms,
-  WrenchAdjustable as Builder
-} from "react-bootstrap-icons";
-
 export const SideNavData = [
   {
-    icon: Dashboard,
+    icon: "bi bi-grid-fill",
     label: "Dashboard",
     route: "/admin/dashboard",
   },
   {
-    icon: Travelers,
+    icon: "bi bi-people-fill",
     label: "Travelers",
     route: "#",
   },
   {
-    icon: Events,
+    icon: "bi bi-calendar-event-fill",
     label: "Events",
     route: "#",
   },
   {
-    icon: Programs,
+    icon: "bi bi-calendar-week-fill",
     label: "Programs",
     route: "#",
   },
   {
-    icon: Applications,
+    icon: "bi bi-file-earmark-text-fill",
     label: "Applications",
     route: "#",
   },
   {
-    icon: Forms,
+    icon: "bi bi-file-text-fill",
     label: "Forms",
     route: "#",
   },
   {
-    icon: Builder,
+    icon: "bi bi-wrench-adjustable",
     label: "Builder",
     route: "#",
   },

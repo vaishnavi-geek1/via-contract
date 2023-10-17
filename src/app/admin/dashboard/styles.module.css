@@ -4,31 +4,55 @@
 
 .header {
   background-color: var(--secondary-darkest);
-  height: 79px;
 }
 
 .menu__icon {
-  background-color: #D7D7D7;
+  background-color: #d7d7d7;
   width: 50px;
   height: 50px;
-  border-radius: 50px;
+  border-radius: 50%;
 }
 
 .mail__profile__icon {
-  background-color: #D7D7D7;
+  background-color: #d7d7d7;
   width: 112px;
   height: 44px;
-  border-radius: 50px;
+  border-radius: 25px;
+}
+
+@media (min-width: 768px) and (max-width: 1440px) {
+  .menu__icon {
+    width: 35px;
+    height: 35px;
+  }
+
+  .mail__profile__icon {
+    width: 102px;
+    height: 35px;
+  }
 }
 
 .page__title {
-  font-size: 34px;
+  font-size: var(--fs-600);
   font-weight: 600;
   color: var(--theme-dark, #343a40);
 }
 
+.org__logo {
+  position: relative;
+  width: 120px;
+  height: 120px;
+}
+
+@media (min-width: 768px) and (max-width: 1440px) {
+  .org__logo {
+    width: 95px;
+    height: 95px;
+  }
+}
+
 .uni__name {
-  font-size: 20px;
+  font-size: var(--fs-500);
   font-weight: 600;
   color: var(--secondary-darkest);
 }
@@ -40,27 +64,19 @@
 }
 
 .btn span {
-  font-size: 14px;
+  font-size: var(--fs-300);
   font-weight: 600;
   color: #fff;
 }
 
-.divider {
-  width: 273px;
-  height: 0px;
-  transform: rotate(-0.032deg);
-  flex-shrink: 0;
-  stroke-width: 1.108px;
-  stroke: var(--gray-lightest, #d7d7d7);
-}
-
-.nav__link {
-  font-size: 16px;
-  font-weight: 500;
-}
-
 .copyright__text {
   font-size: 8px;
+}
+
+@media (min-width: 768px) and (max-width: 1440px) {
+  .copyright__text {
+    font-size: 6px;
+  }
 }
 
 .app__launcher__container {
