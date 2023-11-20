@@ -1,13 +1,17 @@
+"use client";
+
 import "./globals.css";
 import "bootstrap/dist/css/bootstrap.min.css";
 import "bootstrap-icons/font/bootstrap-icons.css";
 import { open_sans } from "./fonts";
-import type { Metadata } from "next";
+import { Provider } from "react-redux";
+import store from "@/store/store";
+// import type { Metadata } from "next";
 import Header from "@/components/Header";
 
-export const metadata: Metadata = {
-  title: "Contracts",
-};
+// export const metadata: Metadata = {
+//   title: "Contracts",
+// };
 
 export default function RootLayout({
   children,
@@ -15,11 +19,13 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en">
-      <body className={open_sans.className}>
-        <Header />
-        {children}
-      </body>
-    </html>
+    <Provider store={store}>
+      <html lang="en">
+        <body className={open_sans.className}>
+          <Header />
+          {children}
+        </body>
+      </html>
+    </Provider>
   );
 }

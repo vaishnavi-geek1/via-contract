@@ -1,0 +1,30 @@
+.admin__avatar {
+  width: 300px;
+}
+
+@media (min-width: 768px) and (max-width: 1440px) {
+  .admin__avatar {
+    width: 250px;
+  }
+}
+
+.admin__avatar span {
+  font-size: var(--fs-400);
+}
+
+.admin__avatar__img {
+  position: relative;
+  width: 75px;
+  height: 75px;
+}
+
+.admin__avatar__img img {
+  border-radius: 50%;
+}
+
+@media (min-width: 768px) and (max-width: 1440px) {
+  .admin__avatar__img {
+    width: 65px;
+    height: 65px;
+  }
+}
