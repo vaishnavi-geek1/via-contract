@@ -9,8 +9,9 @@
   --secondary-darkest: #446372;
   --secondary: #6da6c2;
   --theme-dark: #343a40;
-
-  --fs-600: 24px;
+  --theme-primary:#446372;
+  --fs-900: 50px;
+  --fs-600: 25px;
   --fs-500: 20px;
   --fs-400: 16px;
   --fs-300: 14px;
@@ -19,6 +20,7 @@
 
 @media (min-width: 768px) and (max-width: 1440px) {
   :root {
+    --fs-900: 35px;
     --fs-600: 20px;
     --fs-500: 16px;
     --fs-400: 12px;
@@ -40,11 +42,6 @@
   font-size: var(--fs-500);
 }
 
-.bi-envelope-fill {
-  color: #666666;
-  font-size: var(--fs-600);
-}
-
 .bi-arrow-left-circle-fill,
 .bi-arrow-right-circle-fill {
   color: #446372;
@@ -52,13 +49,33 @@
 }
 
 .bi-grid-fill,
-.bi-people-fill,
-.bi-calendar-event-fill,
-.bi-calendar-week-fill,
-.bi-file-earmark-text-fill,
-.bi-file-text-fill,
-.bi-wrench-adjustable {
+.bi-buildings-fill,
+.bi-journal-text,
+.bi-file-earmark-fill {
   font-size: var(--fs-600);
+}
+
+.bi-gear,
+.bi-people,
+.bi-question-circle,
+.bi-box-arrow-right,
+.bi-box-arrow-up-right {
+  font-size: var(--fs-400);
+}
+
+.bi-globe2,
+.bi-car-front-fill,
+.bi-box-arrow-in-down,
+.bi-shield-fill-check,
+.bi-book-half,
+.bi-journal-check,
+.bi-file-lock2-fill {
+  color: #373737;
+  font-size: var(--fs-900);
+}
+
+.bi-dot {
+  font-size: var(--fs-900);
 }
 
 /* BOOTSTRAP CSS VARIABLES*/
@@ -174,9 +191,74 @@ p {
   height: 50px;
 }
 
+.org-logo {
+  position: relative;
+  width: 120px;
+  height: 120px;
+}
+
+.org-logo img {
+  border-radius: 50%;
+}
+
 @media (min-width: 768px) and (max-width: 1440px) {
   .avatar {
     width: 35px;
     height: 35px;
   }
+
+  .org-logo {
+    width: 95px;
+    height: 95px;
+  }
+}
+
+
+.page_infocard__eHHbr .tab-content {
+  padding: 0 15px;
+}
+
+.page_infocard__eHHbr .breadcrumb li.breadcrumb-item a {
+  color: #343A40;
+  text-decoration: none;
+}
+
+.page_infocard__eHHbr .nav-tabs .nav-item button {
+  color: #446372;
+}
+.menu__icon {
+  background-color: #d7d7d7;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+}
+
+.mail__profile__icon {
+  background-color: #d7d7d7;
+  width: 112px;
+  height: 44px;
+  border-radius: 25px;
+}
+
+@media (min-width: 768px) and (max-width: 1440px) {
+  .menu__icon {
+    width: 35px;
+    height: 35px;
+  }
+
+  .mail__profile__icon {
+    width: 102px;
+    height: 35px;
+  }
+}
+
+.admin__page__title {
+  font-size: var(--fs-600);
+  font-weight: 600;
+  color: var(--theme-dark, #343a40);
+}
+
+.mail__profile__icon .bi-envelope-fill {
+  color: #666666;
+  font-size: var(--fs-600);
 }

@@ -8,5 +8,5 @@ export const open_sans = Open_Sans({
 export const nunito = Nunito({
   subsets: ['latin'],
   display: 'swap',
-  weight: '600'
+  weight: ['600', '700'],
 })

@@ -1,0 +1,9 @@
+.app__launcher__container {
+  width: 519px;
+}
+
+@media (min-width: 768px) and (max-width: 1440px) {
+  .app__launcher__container {
+    width: 375px;
+  }
+}
