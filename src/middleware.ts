@@ -11,8 +11,7 @@ export async function middleware(request: NextRequest) {
       const parsedToken = JSON.parse(token?.value as unknown as string);
       const userId = request.cookies.get("user_id");
       const apiResponse = await fetch(
-        // `${process.env.NEXT_PUBLIC_API_BASEURL}/aas/v1/user/${userId?.value}/auth`,
-        `https://api.via-trm-staging.com/api/client/traveler_profiles/61992/get_current_user`,
+        `${process.env.NEXT_PUBLIC_API_BASEURL}/aas/v1/user/${userId?.value}/auth`,
         {
           headers: {
             "X-User-Email": parsedToken["X-User-Email"],
