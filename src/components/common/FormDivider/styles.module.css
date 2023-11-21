@@ -1,0 +1,16 @@
+.divider__container {
+  display: flex;
+  align-items: center;
+}
+
+.divider__label {
+  font-size: 14px;
+  font-weight: 600;
+  text-wrap: nowrap;
+}
+
+.divider {
+  size: 2px;
+  width: 100%;
+  color: #21252940;
+}
