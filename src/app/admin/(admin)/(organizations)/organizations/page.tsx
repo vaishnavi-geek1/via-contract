@@ -6,12 +6,18 @@ import { Button, Dropdown, Form } from "react-bootstrap";
 import AgGrid from "@/components/common/AgGrid";
 import { useMemo, useState } from "react";
 import Link from "next/link";
+import CreateOrgOffCanvas from "../_components/CreateOrgOffCanvas";
 
 const PartnerOrganization = (params: any) => {
   return <Link href="#">Organization Name</Link>;
 };
 
 const Page = () => {
+  const [show, setShow] = useState(false);
+
+  const handleClose = () => setShow(false);
+  const handleShow = () => setShow(true);
+
   const defaultColDef = useMemo(
     () => ({
       flex: 1,
@@ -181,11 +187,11 @@ const Page = () => {
       <div className="mt-5">
         <Form.Label>View</Form.Label>
         <div className="d-xl-flex d-lg-flex  justify-content-between">
-            <div className={`${styles.input__view}`}>
-              <Form.Select>
-                <option>Standard View</option>
-              </Form.Select>
-            </div>
+          <div className={`${styles.input__view}`}>
+            <Form.Select>
+              <option>Standard View</option>
+            </Form.Select>
+          </div>
           <div className="d-flex justify-content-between flex-grow-1">
             <Button variant="link">
               <span className="fw-bold">
@@ -207,11 +213,15 @@ const Page = () => {
                 </Dropdown.Toggle>
 
                 <Dropdown.Menu className="w-100">
-                  <Dropdown.Item href="#">Manually Add</Dropdown.Item>
+                  <Dropdown.Item onClick={() => handleShow()}>
+                    Manually Add
+                  </Dropdown.Item>
                   <Dropdown.Item href="#">Bulk Import</Dropdown.Item>
                 </Dropdown.Menu>
               </Dropdown>
             </div>
+
+            <CreateOrgOffCanvas show={show} handleClose={handleClose}/>
 
             <div className="mx-2">
               <Dropdown>

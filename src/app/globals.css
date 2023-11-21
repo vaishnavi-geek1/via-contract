@@ -10,6 +10,7 @@
   --secondary: #6da6c2;
   --theme-dark: #343a40;
   --theme-primary: #446372;
+  --theme-danger: #a82425;
   --info-text: #255a94;
   --fs-900: 50px;
   --fs-700: 36px;
@@ -79,6 +80,10 @@
 
 .bi-dot {
   font-size: var(--fs-900);
+}
+
+.bi-info-circle {
+  cursor: pointer;
 }
 
 /* BOOTSTRAP CSS VARIABLES*/
@@ -210,7 +215,7 @@ p {
 
 .required-field::after {
   content: " *";
-  color: red;
+  color: var(--theme-danger);
   font-weight: 600;
 }
 .linkTag {
