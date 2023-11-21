@@ -12,13 +12,13 @@ const Header = () => {
     <Navbar
       className={`${styles.header} ps-2 pe-4 d-flex justify-content-between`}
     >
-      <div className="d-none d-sm-block">
+      <div className="d-none d-md-block">
         <AppLauncher />
       </div>
-      <div className="d-block d-sm-none">
+      <div className="d-block d-md-none">
         <MobileMenu />
       </div>
-      <div className="d-block d-sm-none">
+      <div className="d-block d-md-none">
         <OrgLogo />
       </div>
 
