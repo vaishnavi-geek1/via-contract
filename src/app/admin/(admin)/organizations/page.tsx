@@ -6,14 +6,12 @@ import { Button, Dropdown, Form } from "react-bootstrap";
 import AgGrid from "@/components/common/AgGrid";
 import { useMemo, useState } from "react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
 
 const PartnerOrganization = (params: any) => {
   return <Link href="#">Organization Name</Link>;
 };
 
 const Page = () => {
-  const router = useRouter();
   const defaultColDef = useMemo(
     () => ({
       flex: 1,
