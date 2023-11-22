@@ -1,10 +1,321 @@
+"use client";
+
+import { nunito } from "@/app/fonts";
+import styles from "./styles.module.css";
+import { Button, Dropdown, Form } from "react-bootstrap";
+import AgGrid from "@/components/common/AgGrid";
+import { useMemo, useState } from "react";
+import Link from "next/link";
 import Sidebar from "@/components/Sidebar";
 
+const ContractName = (params: any) => {
+  return <Link href="#">Contract Name</Link>;
+};
+
+const OrganizationName = (params: any) => {
+  return <Link href="#">Organization Name</Link>;
+};
+
 const Page = () => {
+  const [show, setShow] = useState(false);
+
+  const handleClose = () => setShow(false);
+  const handleShow = () => setShow(true);
+
+  const defaultColDef = useMemo(
+    () => ({
+      flex: 1,
+      sortable: true,
+      filter: true,
+      minWidth: 100,
+      cellStyle: { textAlign: "center" },
+    }),
+    []
+  );
+
+  const [columnDefs, setColumnDefs] = useState([
+    {
+      field: "contractName",
+      headerName: "Contract Name",
+      cellRenderer: ContractName,
+      headerCheckboxSelection: true,
+      checkboxSelection: true,
+      cellStyle: { textAlign: "start", fontWeight: "700" },
+      headerClass: "contractHead"
+    },
+    { 
+      field: "partnerOrganization", 
+      headerName: "Partner Organization",
+      cellRenderer: OrganizationName,
+      cellStyle: { textAlign: "start", fontWeight: "700" },
+      headerClass: "contractHead"
+    },
+    { field: "contactType", headerName: "Contact Type",cellStyle: { textAlign: "start" },headerClass: "contractHead"},
+    { field: "assignedTo", headerName: "Assigned To" ,cellStyle: { textAlign: "start"},headerClass: "contractHead"},
+    { field: "status", headerName: "Status",cellStyle: { textAlign: "start" },headerClass: "contractHead"},
+  ]);
+
+  const [rowData, setRowData] = useState([
+    {
+      contactType: "Exchange",
+      primaryContact: "Full Name",
+      assignedTo: "Full Name",
+      activeCotracts: "1",
+      status:"Active"
+    },
+    {
+      contactType: "General",
+      primaryContact: "Full Name",
+      assignedTo: "Full Name",
+      activeCotracts: "1",
+      status:"Expired"
+    },
+    {
+      contactType: "Exchange",
+      primaryContact: "Full Name",
+      assignedTo: "Full Name",
+      activeCotracts: "1",
+      status:"Active"
+    },
+    {
+      contactType: "General",
+      primaryContact: "Full Name",
+      assignedTo: "Full Name",
+      activeCotracts: "1",
+      status:"Expired"
+    },
+    {
+      contactType: "Exchange",
+      primaryContact: "Full Name",
+      assignedTo: "Full Name",
+      activeCotracts: "1",
+      status:"Active"
+    },
+    {
+      contactType: "General",
+      primaryContact: "Full Name",
+      assignedTo: "Full Name",
+      activeCotracts: "1",
+      status:"Expired"
+    },
+    {
+      contactType: "General",
+      primaryContact: "Full Name",
+      assignedTo: "Full Name",
+      activeCotracts: "1",
+      status:"Active"
+    },
+    {
+      contactType: "Exchange",
+      primaryContact: "Full Name",
+      assignedTo: "Full Name",
+      activeCotracts: "1",
+      status:"Expired"
+    },
+    {
+      contactType: "General",
+      primaryContact: "Full Name",
+      assignedTo: "Full Name",
+      activeCotracts: "1",
+      status:"Active"
+    },
+    {
+      contactType: "Exchange",
+      primaryContact: "Full Name",
+      assignedTo: "Full Name",
+      activeCotracts: "1",
+      status:"Expired"
+    },
+    {
+      contactType: "General",
+      primaryContact: "Full Name",
+      assignedTo: "Full Name",
+      activeCotracts: "1",
+      status:"Active"
+    },
+    {
+      contactType: "Exchange",
+      primaryContact: "Full Name",
+      assignedTo: "Full Name",
+      activeCotracts: "1",
+      status:"Active"
+    },
+    {
+      contactType: "General",
+      primaryContact: "Full Name",
+      assignedTo: "Full Name",
+      activeCotracts: "1",
+      status:"Expired"
+    },
+    {
+      contactType: "Exchange",
+      primaryContact: "Full Name",
+      assignedTo: "Full Name",
+      activeCotracts: "1",
+      status:"Active"
+    },
+    {
+      contactType: "General",
+      primaryContact: "Full Name",
+      assignedTo: "Full Name",
+      activeCotracts: "1",
+      status:"Active"
+    },
+    {
+      contactType: "Exchange",
+      primaryContact: "Full Name",
+      assignedTo: "Full Name",
+      activeCotracts: "1",
+      status:"Expired"
+    },
+    {
+      contactType: "General",
+      primaryContact: "Full Name",
+      assignedTo: "Full Name",
+      activeCotracts: "1",
+      status:"Active"
+    },
+    {
+      contactType: "Exchange",
+      primaryContact: "Full Name",
+      assignedTo: "Full Name",
+      activeCotracts: "1",
+      status:"Expired"
+    },
+    {
+      contactType: "General",
+      primaryContact: "Full Name",
+      assignedTo: "Full Name",
+      activeCotracts: "1",
+      status:"Active"
+    },
+    {
+      contactType: "Exchange",
+      primaryContact: "Full Name",
+      assignedTo: "Full Name",
+      activeCotracts: "1",
+      status:"Expired"
+    },
+    {
+      contactType: "General",
+      primaryContact: "Full Name",
+      assignedTo: "Full Name",
+      activeCotracts: "1",
+      status:"Active"
+    },
+  ]);
+
   return (
     <div className="d-flex">
-      <Sidebar />
-      <div className="container-fluid px-4 w-100 bg-light">Contracts</div>
+      <Sidebar/>
+      <div className="container-fluid px-4">
+        <div className="d-xl-flex d-lg-flex d-sm-flex justify-content-between">
+          <div className="mt-5">
+            <h1 className={`${nunito.className} ${styles.page__title}`}>
+              Contracts
+            </h1>
+            <span className="">
+              View, filter and manage all of your contracts.
+            </span>
+            <span className="text-primary"> Learn More</span>
+          </div>
+
+          <div className="d-xl-flex d-lg-flex d-sm-flex mt-5">
+            <div className={`mx-2 ${styles.expire_contract}`}>
+              <h6 className="mb-0">Expiring Contracts<p className="mb-0">Next 90 Days</p></h6>
+              <div className="d-xl-flex d-lg-flex d-sm-flex justify-content-between align-items-center">
+                <div className="px-0">
+                  <i className="bi bi-clock-fill"></i>
+                </div>
+                <span className={`${styles.con_txt}`}>100</span>
+              </div>
+            </div>
+            <div className={`mx-2 ${styles.new_contract}`}>
+              <h6 className="mb-0">
+                New Contracts
+                <p className="mb-0">Last 30 Days</p>
+              </h6>
+              
+              <div className="d-xl-flex d-lg-flex d-sm-flex justify-content-between align-items-center">
+                <div className="px-0">
+                  <i className="bi bi-graph-up-arrow"></i>
+                </div>
+                <span className={`${styles.con_txt}`}>100</span>
+              </div>
+          
+            </div> 
+          </div>
+        </div>
+        
+        <div className="mt-5">
+          <Form.Label>View</Form.Label>
+          <div className="d-xl-flex d-lg-flex  justify-content-between">
+            <div className={`${styles.input__view}`}>
+              <Form.Select>
+                <option>Standard View</option>
+              </Form.Select>
+            </div>
+            <div className="d-flex justify-content-between flex-grow-1">
+              <Button variant="link">
+                {/* <span className="fw-bold">
+                  <i className="bi bi-plus"></i> Save View
+                </span> */}
+              </Button>
+              <Button variant="link text-decoration-none text-dark">
+                <i className="bi bi-cloud-download-fill"></i>
+              </Button>
+            </div>
+            <div className="d-xl-flex d-lg-flex d-sm-flex  align-items-center justify-content-evenly">
+              <div className="mx-2">
+                <Dropdown className="mb-2 mb-sm-0 mb-xxl-0">
+                  <Dropdown.Toggle variant="outline-primary" id="dropdown-toggle">
+                    <span className="fw-bold">
+                      <i className="bi bi-plus-circle-fill pe-1"></i>
+                      Add Contracts
+                    </span>
+                  </Dropdown.Toggle>
+
+                  <Dropdown.Menu className="w-100">
+                    <Dropdown.Item onClick={() => handleShow()}>
+                      Manually Add
+                    </Dropdown.Item>
+                    <Dropdown.Item href="#">Bulk Import</Dropdown.Item>
+                  </Dropdown.Menu>
+                </Dropdown>
+              </div>
+
+              <div className="mx-2">
+                <Dropdown>
+                  <Dropdown.Toggle variant="primary" id="dropdown-toggle">
+                    <span className="fw-bold mx-5">
+                      Actions
+                      <i className="bi bi-caret-down-fill ps-2"></i>
+                    </span>
+                  </Dropdown.Toggle>
+
+                  <Dropdown.Menu className="w-100">
+                    <Dropdown.Item href="#">
+                      <i className="bi bi-file-text pe-2"></i>Add Note
+                    </Dropdown.Item>
+                    <Dropdown.Item href="#" className="text-danger">
+                      <i className="bi bi-trash-fill pe-2"></i>Delete Organization
+                    </Dropdown.Item>
+                  </Dropdown.Menu>
+                </Dropdown>
+              </div>
+            </div>
+          </div>
+          <div>
+            <AgGrid
+              columnDefs={columnDefs}
+              defaultColDef={defaultColDef}
+              rowData={rowData}
+              enableRangeSelection={true}
+              paginationPageSize={15}
+            />
+          </div>
+        </div>
+      </div>
     </div>
   );
 };

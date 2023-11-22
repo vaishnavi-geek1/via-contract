@@ -3,6 +3,8 @@
   --secondary-color: #ffffff;
   --accent-color: #ffffff;
   --shadowColor: #ffffff;
+  --borderPrimaryColor: #BC8C3F;
+  --borderSecondaryColor: #255A94;
   --textPrimary-color: #000000;
   --textSecondary-color: #000000;
   --textAccent-color: #000000;
@@ -268,6 +270,9 @@ p {
 
 .org-logo img {
   border-radius: 50%;
+}
+.contractHead >div:nth-child(3) >div >div{
+  justify-content: start;
 }
 
 @media (min-width: 768px) and (max-width: 1440px) {
