@@ -10,6 +10,7 @@ import Link from "next/link";
 import Sidebar from "@/components/Sidebar";
 import CreateOrgOffCanvas from "../_components/CreateOrgOffCanvas";
 import ConfirmDeletion from "@/components/common/ConfirmDeletion";
+import AddNoteModal from "@/components/Notes/AddNoteModal";
 
 const PartnerOrganization = (params: any) => {
   return <Link href="#">Organization Name</Link>;
@@ -17,13 +18,16 @@ const PartnerOrganization = (params: any) => {
 
 const Page = () => {
   const [showCreateOrg, setShowCreateOrg] = useState(false);
-
   const handleCloseCreateOrg = () => setShowCreateOrg(false);
   const handleShowCreateOrg = () => setShowCreateOrg(true);
 
   const [showConfirmDeletion, setShowConfirmDeletion] = useState(false);
   const handleCloseConfirmDeletion = () => setShowConfirmDeletion(false);
   const handleShowConfirmDeletion = () => setShowConfirmDeletion(true);
+
+  const [showAddNoteModal, setShowAddNoteModal] = useState(false);
+  const handleCloseAddNoteModal = () => setShowAddNoteModal(false);
+  const handleShowAddNoteModal = () => setShowAddNoteModal(true);
 
   const defaultColDef = useMemo(
     () => ({
@@ -249,11 +253,10 @@ const Page = () => {
                   </Dropdown.Toggle>
 
                   <Dropdown.Menu className="w-100">
-                    <Dropdown.Item href="#">
+                    <Dropdown.Item onClick={handleShowAddNoteModal}>
                       <i className="bi bi-file-text pe-2"></i>Add Note
                     </Dropdown.Item>
                     <Dropdown.Item
-                      href="#"
                       className="text-danger"
                       onClick={handleShowConfirmDeletion}
                     >
@@ -274,6 +277,10 @@ const Page = () => {
               paginationPageSize={15}
             />
           </div>
+          <AddNoteModal
+            show={showAddNoteModal}
+            handleClose={handleCloseAddNoteModal}
+          />
           <ConfirmDeletion
             show={showConfirmDeletion}
             handleClose={handleCloseConfirmDeletion}
