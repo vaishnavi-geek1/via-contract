@@ -8,6 +8,10 @@ import { useMemo, useState } from "react";
 import Link from "next/link";
 
 const ContractName = (params: any) => {
+  return <Link href="#">Contract Name</Link>;
+};
+
+const OrganizationName = (params: any) => {
   return <Link href="#">Organization Name</Link>;
 };
 
@@ -36,11 +40,18 @@ const Page = () => {
       headerCheckboxSelection: true,
       checkboxSelection: true,
       cellStyle: { textAlign: "start", fontWeight: "700" },
+      headerClass: "contractHead"
     },
-    { field: "partnerOrganization", headerName: "Partner Organization" },
-    { field: "contactType", headerName: "Contact Type" },
-    { field: "assignedTo", headerName: "Assigned To" },
-    { field: "status", headerName: "Status" },
+    { 
+      field: "partnerOrganization", 
+      headerName: "Partner Organization",
+      cellRenderer: OrganizationName,
+      cellStyle: { textAlign: "start", fontWeight: "700" },
+      headerClass: "contractHead"
+    },
+    { field: "contactType", headerName: "Contact Type",cellStyle: { textAlign: "start" },headerClass: "contractHead"},
+    { field: "assignedTo", headerName: "Assigned To" ,cellStyle: { textAlign: "start"},headerClass: "contractHead"},
+    { field: "status", headerName: "Status",cellStyle: { textAlign: "start" },headerClass: "contractHead"},
   ]);
 
   const [rowData, setRowData] = useState([
@@ -49,140 +60,190 @@ const Page = () => {
       primaryContact: "Full Name",
       assignedTo: "Full Name",
       activeCotracts: "1",
+      status:"Active"
+    },
+    {
+      contactType: "General",
+      primaryContact: "Full Name",
+      assignedTo: "Full Name",
+      activeCotracts: "1",
+      status:"Expired"
     },
     {
       contactType: "Exchange",
       primaryContact: "Full Name",
       assignedTo: "Full Name",
       activeCotracts: "1",
+      status:"Active"
+    },
+    {
+      contactType: "General",
+      primaryContact: "Full Name",
+      assignedTo: "Full Name",
+      activeCotracts: "1",
+      status:"Expired"
     },
     {
       contactType: "Exchange",
       primaryContact: "Full Name",
       assignedTo: "Full Name",
       activeCotracts: "1",
+      status:"Active"
+    },
+    {
+      contactType: "General",
+      primaryContact: "Full Name",
+      assignedTo: "Full Name",
+      activeCotracts: "1",
+      status:"Expired"
+    },
+    {
+      contactType: "General",
+      primaryContact: "Full Name",
+      assignedTo: "Full Name",
+      activeCotracts: "1",
+      status:"Active"
     },
     {
       contactType: "Exchange",
       primaryContact: "Full Name",
       assignedTo: "Full Name",
       activeCotracts: "1",
+      status:"Expired"
+    },
+    {
+      contactType: "General",
+      primaryContact: "Full Name",
+      assignedTo: "Full Name",
+      activeCotracts: "1",
+      status:"Active"
     },
     {
       contactType: "Exchange",
       primaryContact: "Full Name",
       assignedTo: "Full Name",
       activeCotracts: "1",
+      status:"Expired"
+    },
+    {
+      contactType: "General",
+      primaryContact: "Full Name",
+      assignedTo: "Full Name",
+      activeCotracts: "1",
+      status:"Active"
     },
     {
       contactType: "Exchange",
       primaryContact: "Full Name",
       assignedTo: "Full Name",
       activeCotracts: "1",
+      status:"Active"
+    },
+    {
+      contactType: "General",
+      primaryContact: "Full Name",
+      assignedTo: "Full Name",
+      activeCotracts: "1",
+      status:"Expired"
     },
     {
       contactType: "Exchange",
       primaryContact: "Full Name",
       assignedTo: "Full Name",
       activeCotracts: "1",
+      status:"Active"
+    },
+    {
+      contactType: "General",
+      primaryContact: "Full Name",
+      assignedTo: "Full Name",
+      activeCotracts: "1",
+      status:"Active"
     },
     {
       contactType: "Exchange",
       primaryContact: "Full Name",
       assignedTo: "Full Name",
       activeCotracts: "1",
+      status:"Expired"
+    },
+    {
+      contactType: "General",
+      primaryContact: "Full Name",
+      assignedTo: "Full Name",
+      activeCotracts: "1",
+      status:"Active"
     },
     {
       contactType: "Exchange",
       primaryContact: "Full Name",
       assignedTo: "Full Name",
       activeCotracts: "1",
+      status:"Expired"
+    },
+    {
+      contactType: "General",
+      primaryContact: "Full Name",
+      assignedTo: "Full Name",
+      activeCotracts: "1",
+      status:"Active"
     },
     {
       contactType: "Exchange",
       primaryContact: "Full Name",
       assignedTo: "Full Name",
       activeCotracts: "1",
+      status:"Expired"
     },
     {
-      contactType: "Exchange",
+      contactType: "General",
       primaryContact: "Full Name",
       assignedTo: "Full Name",
       activeCotracts: "1",
-    },
-    {
-      contactType: "Exchange",
-      primaryContact: "Full Name",
-      assignedTo: "Full Name",
-      activeCotracts: "1",
-    },
-    {
-      contactType: "Exchange",
-      primaryContact: "Full Name",
-      assignedTo: "Full Name",
-      activeCotracts: "1",
-    },
-    {
-      contactType: "Exchange",
-      primaryContact: "Full Name",
-      assignedTo: "Full Name",
-      activeCotracts: "1",
-    },
-    {
-      contactType: "Exchange",
-      primaryContact: "Full Name",
-      assignedTo: "Full Name",
-      activeCotracts: "1",
-    },
-    {
-      contactType: "Exchange",
-      primaryContact: "Full Name",
-      assignedTo: "Full Name",
-      activeCotracts: "1",
-    },
-    {
-      contactType: "Exchange",
-      primaryContact: "Full Name",
-      assignedTo: "Full Name",
-      activeCotracts: "1",
-    },
-    {
-      contactType: "Exchange",
-      primaryContact: "Full Name",
-      assignedTo: "Full Name",
-      activeCotracts: "1",
-    },
-    {
-      contactType: "Exchange",
-      primaryContact: "Full Name",
-      assignedTo: "Full Name",
-      activeCotracts: "1",
-    },
-    {
-      contactType: "Exchange",
-      primaryContact: "Full Name",
-      assignedTo: "Full Name",
-      activeCotracts: "1",
-    },
-    {
-      contactType: "Exchange",
-      primaryContact: "Full Name",
-      assignedTo: "Full Name",
-      activeCotracts: "1",
+      status:"Active"
     },
   ]);
 
   return (
     <div className="container-fluid px-4">
-      <div className="mt-5">
-        <h1 className={`${nunito.className} ${styles.page__title}`}>
-          Contracts
-        </h1>
-        <span className="">
-          View, filter and manage all of your contracts.
-        </span>
-        <span className="text-primary"> Learn More</span>
+      <div className="d-xl-flex d-lg-flex d-sm-flex justify-content-between">
+        <div className="mt-5">
+          <h1 className={`${nunito.className} ${styles.page__title}`}>
+            Contracts
+          </h1>
+          <span className="">
+            View, filter and manage all of your contracts.
+          </span>
+          <span className="text-primary"> Learn More</span>
+        </div>
+
+        <div className="d-xl-flex d-lg-flex d-sm-flex mt-5">
+          <div className={`mx-2 ${styles.expire_contract}`}>
+            <h6 className="mb-0">Expiring Contracts<p className="mb-0">Next 90 Days</p></h6>
+            <div className="d-xl-flex d-lg-flex d-sm-flex justify-content-between align-items-center">
+              <div className="px-0">
+                <i className="bi bi-clock-fill"></i>
+              </div>
+              <span className={`${styles.con_txt}`}>100</span>
+            </div>
+          </div>
+          <div className={`mx-2 ${styles.new_contract}`}>
+            <h6 className="mb-0">
+              New Contracts
+              <p className="mb-0">Last 30 Days</p>
+            </h6>
+            
+            <div className="d-xl-flex d-lg-flex d-sm-flex justify-content-between align-items-center">
+              <div className="px-0">
+                <i className="bi bi-graph-up-arrow"></i>
+              </div>
+              <span className={`${styles.con_txt}`}>100</span>
+            </div>
+        
+          </div> 
+        </div>
       </div>
+      
       <div className="mt-5">
         <Form.Label>View</Form.Label>
         <div className="d-xl-flex d-lg-flex  justify-content-between">
@@ -193,9 +254,9 @@ const Page = () => {
           </div>
           <div className="d-flex justify-content-between flex-grow-1">
             <Button variant="link">
-              <span className="fw-bold">
+              {/* <span className="fw-bold">
                 <i className="bi bi-plus"></i> Save View
-              </span>
+              </span> */}
             </Button>
             <Button variant="link text-decoration-none text-dark">
               <i className="bi bi-cloud-download-fill"></i>
@@ -207,7 +268,7 @@ const Page = () => {
                 <Dropdown.Toggle variant="outline-primary" id="dropdown-toggle">
                   <span className="fw-bold">
                     <i className="bi bi-plus-circle-fill pe-1"></i>
-                    Create Organization
+                    Add Contracts
                   </span>
                 </Dropdown.Toggle>
 
