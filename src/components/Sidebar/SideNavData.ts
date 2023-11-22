@@ -2,21 +2,21 @@ export const SideNavData = [
   {
     icon: "bi bi-grid-fill",
     label: "Dashboard",
-    route: "/admin/dashboard",
+    route: "/dashboard",
   },
   {
     icon: "bi bi-journal-text",
     label: "Contracts",
-    route: "/admin/contracts",
+    route: "/contracts",
   },
   {
     icon: "bi bi-buildings-fill",
     label: "Organizations",
-    route: "/admin/organizations",
+    route: "/organizations",
   },
   {
     icon: "bi bi-file-earmark-fill",
     label: "Documents",
-    route: "/admin/documents",
+    route: "/documents",
   },
 ];

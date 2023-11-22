@@ -8,6 +8,7 @@ import { Provider } from "react-redux";
 import store from "@/store/store";
 // import type { Metadata } from "next";
 import Header from "@/components/Header";
+import { SidebarContextProvider } from "@/context/SidebarContext";
 
 // export const metadata: Metadata = {
 //   title: "Contracts",
@@ -23,7 +24,7 @@ export default function RootLayout({
       <html lang="en">
         <body className={open_sans.className}>
           <Header />
-          {children}
+          <SidebarContextProvider>{children}</SidebarContextProvider>
         </body>
       </html>
     </Provider>

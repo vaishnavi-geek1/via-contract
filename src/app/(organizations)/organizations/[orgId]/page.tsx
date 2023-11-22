@@ -1,6 +1,6 @@
 const Page = () => {
   return (
-    <div>Documents</div>
+    <div>Page</div>
   )
 }
 

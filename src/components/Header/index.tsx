@@ -1,6 +1,6 @@
 "use client";
 
-import styles from "@/app/admin/styles.module.css";
+import styles from "./styles.module.css";
 import { OrgLogo } from "@/components/svgs";
 import { Button, Navbar } from "react-bootstrap";
 import MobileMenu from "../MobileMenu";
