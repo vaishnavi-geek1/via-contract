@@ -169,10 +169,6 @@ const Page = () => {
     },
   ]);
 
-  const onclick = () => {
-    router.push('/admin/organisation-details');
-  }
-
   return (
     <div className="container-fluid px-4">
       <div className="mt-5">
@@ -245,7 +241,6 @@ const Page = () => {
             columnDefs={columnDefs}
             defaultColDef={defaultColDef}
             rowData={rowData}
-            onRowClicked={onclick}
             enableRangeSelection={true}
             paginationPageSize={15}
           />
