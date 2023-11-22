@@ -1,6 +1,6 @@
 import { nunito } from "@/app/fonts";
 import { Col, Container, Dropdown, Row, Stack } from "react-bootstrap";
-import styles from "@/app/admin/styles.module.css";
+// import styles from "@/app/admin/styles.module.css";
 import Link from "next/link";
 import { SideNavData } from "./Sidebar/SideNavData";
 import { usePathname } from "next/navigation";
@@ -13,7 +13,7 @@ const MobileMenu = () => {
   const featureList = ClientFeatureList();
   return (
     <Dropdown>
-      <Dropdown.Toggle variant="link" id="dropdown-toggle">
+      {/* <Dropdown.Toggle variant="link" id="dropdown-toggle">
         <div
           role="button"
           aria-label="app launcher"
@@ -78,7 +78,7 @@ const MobileMenu = () => {
             </span>
           </Link>
         </div>
-      </Dropdown.Menu>
+      </Dropdown.Menu> */}
     </Dropdown>
   );
 };

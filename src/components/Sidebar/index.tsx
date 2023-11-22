@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import OrgLogo from "/public/embry_riddle_isss.png";
-import styles from "@/app/admin/styles.module.css";
+import styles from "./styles.module.css";
 import { Button } from "react-bootstrap";
 import { nunito } from "@/app/fonts";
 import Link from "next/link";

@@ -1,0 +1,13 @@
+/* .delete__modal {
+  width: 520px;
+  height: 558px;
+} */
+
+.errorLogo{
+  color:#8B1313;
+  padding: 2px;
+}
+.errorLogo::before{
+  display: inline;
+  content: "⚠ ";
+}
