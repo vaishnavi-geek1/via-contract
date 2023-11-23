@@ -10,6 +10,7 @@ type GridType = {
   rowData: any;
   paginationPageSize?: number;
   enableRangeSelection?: boolean;
+  onSelectionChanged?: any
 };
 
 const AgGrid = (props: GridType) => {
@@ -21,6 +22,7 @@ const AgGrid = (props: GridType) => {
     rowData,
     paginationPageSize,
     enableRangeSelection,
+    onSelectionChanged
   } = props;
 
   return (
@@ -32,7 +34,8 @@ const AgGrid = (props: GridType) => {
         rowSelection="multiple"
         animateRows={true}
         defaultColDef={defaultColDef}
-        enableRangeSelection={enableRangeSelection}
+        // enableRangeSelection={enableRangeSelection}
+        onSelectionChanged={onSelectionChanged}
         pagination={true}
         paginationPageSize={paginationPageSize}
       />
