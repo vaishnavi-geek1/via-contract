@@ -9,12 +9,18 @@ import Sidebar from "@/components/Sidebar";
 import CreateOrgOffCanvas from "../_components/CreateOrgOffCanvas";
 import ConfirmDeletion from "@/components/common/ConfirmDeletion";
 import AddNoteModal from "@/components/Notes/AddNoteModal";
+import { useGetPartnerOrgsQuery } from "@/store/features/api/apiSlice";
 
 const PartnerOrganization = (params: any) => {
-  return <Link href="#">Organization Name</Link>;
+  const { orgId, orgName } = params.value;
+  return <Link href={`/organizations/${orgId}`}>{orgName}</Link>;
 };
 
 const Page = () => {
+  const { data: orgs, isError } = useGetPartnerOrgsQuery(null);
+
+  const [orgResponse, setOrgResponse] = useState();
+
   const [showCreateOrg, setShowCreateOrg] = useState(false);
   const handleCloseCreateOrg = () => setShowCreateOrg(false);
   const handleShowCreateOrg = () => setShowCreateOrg(true);
@@ -40,9 +46,13 @@ const Page = () => {
 
   const [columnDefs, setColumnDefs] = useState([
     {
-      field: "partnerOrganization",
+      field: "orgName",
       headerName: "Partner Organization",
       cellRenderer: PartnerOrganization,
+      valueGetter: (params: any) => ({
+        orgId: params.data?.guid,
+        orgName: params.data?.orgName,
+      }),
       headerCheckboxSelection: true,
       checkboxSelection: true,
       cellStyle: { textAlign: "start", fontWeight: "700" },
@@ -53,134 +63,9 @@ const Page = () => {
     { field: "activeCotracts", headerName: "Active Contracts" },
   ]);
 
-  const [rowData, setRowData] = useState([
-    {
-      contactType: "Exchange",
-      primaryContact: "Full Name",
-      assignedTo: "Full Name",
-      activeCotracts: "1",
-    },
-    {
-      contactType: "Exchange",
-      primaryContact: "Full Name",
-      assignedTo: "Full Name",
-      activeCotracts: "1",
-    },
-    {
-      contactType: "Exchange",
-      primaryContact: "Full Name",
-      assignedTo: "Full Name",
-      activeCotracts: "1",
-    },
-    {
-      contactType: "Exchange",
-      primaryContact: "Full Name",
-      assignedTo: "Full Name",
-      activeCotracts: "1",
-    },
-    {
-      contactType: "Exchange",
-      primaryContact: "Full Name",
-      assignedTo: "Full Name",
-      activeCotracts: "1",
-    },
-    {
-      contactType: "Exchange",
-      primaryContact: "Full Name",
-      assignedTo: "Full Name",
-      activeCotracts: "1",
-    },
-    {
-      contactType: "Exchange",
-      primaryContact: "Full Name",
-      assignedTo: "Full Name",
-      activeCotracts: "1",
-    },
-    {
-      contactType: "Exchange",
-      primaryContact: "Full Name",
-      assignedTo: "Full Name",
-      activeCotracts: "1",
-    },
-    {
-      contactType: "Exchange",
-      primaryContact: "Full Name",
-      assignedTo: "Full Name",
-      activeCotracts: "1",
-    },
-    {
-      contactType: "Exchange",
-      primaryContact: "Full Name",
-      assignedTo: "Full Name",
-      activeCotracts: "1",
-    },
-    {
-      contactType: "Exchange",
-      primaryContact: "Full Name",
-      assignedTo: "Full Name",
-      activeCotracts: "1",
-    },
-    {
-      contactType: "Exchange",
-      primaryContact: "Full Name",
-      assignedTo: "Full Name",
-      activeCotracts: "1",
-    },
-    {
-      contactType: "Exchange",
-      primaryContact: "Full Name",
-      assignedTo: "Full Name",
-      activeCotracts: "1",
-    },
-    {
-      contactType: "Exchange",
-      primaryContact: "Full Name",
-      assignedTo: "Full Name",
-      activeCotracts: "1",
-    },
-    {
-      contactType: "Exchange",
-      primaryContact: "Full Name",
-      assignedTo: "Full Name",
-      activeCotracts: "1",
-    },
-    {
-      contactType: "Exchange",
-      primaryContact: "Full Name",
-      assignedTo: "Full Name",
-      activeCotracts: "1",
-    },
-    {
-      contactType: "Exchange",
-      primaryContact: "Full Name",
-      assignedTo: "Full Name",
-      activeCotracts: "1",
-    },
-    {
-      contactType: "Exchange",
-      primaryContact: "Full Name",
-      assignedTo: "Full Name",
-      activeCotracts: "1",
-    },
-    {
-      contactType: "Exchange",
-      primaryContact: "Full Name",
-      assignedTo: "Full Name",
-      activeCotracts: "1",
-    },
-    {
-      contactType: "Exchange",
-      primaryContact: "Full Name",
-      assignedTo: "Full Name",
-      activeCotracts: "1",
-    },
-    {
-      contactType: "Exchange",
-      primaryContact: "Full Name",
-      assignedTo: "Full Name",
-      activeCotracts: "1",
-    },
-  ]);
+  const onSelectionChanged = (event: any) => {
+    setOrgResponse(event.api.getSelectedRows());
+  };
 
   return (
     <div className="d-flex">
@@ -262,7 +147,10 @@ const Page = () => {
                   </Dropdown.Toggle>
 
                   <Dropdown.Menu className="w-100">
-                    <Dropdown.Item onClick={handleShowAddNoteModal}>
+                    <Dropdown.Item
+                      onClick={handleShowAddNoteModal}
+                      disabled={!orgResponse}
+                    >
                       <i className="bi bi-file-text pe-2"></i>Add Note
                     </Dropdown.Item>
                     <Dropdown.Item
@@ -281,14 +169,16 @@ const Page = () => {
             <AgGrid
               columnDefs={columnDefs}
               defaultColDef={defaultColDef}
-              rowData={rowData}
+              rowData={orgs?.data}
               enableRangeSelection={true}
+              onSelectionChanged={onSelectionChanged}
               paginationPageSize={15}
             />
           </div>
           <AddNoteModal
             show={showAddNoteModal}
             handleClose={handleCloseAddNoteModal}
+            orgResponse={orgResponse}
           />
           <ConfirmDeletion
             show={showConfirmDeletion}
