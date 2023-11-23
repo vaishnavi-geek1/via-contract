@@ -25,7 +25,7 @@ const AddNoteModal = ({ show, handleClose }: PropType) => {
         </Form>
         <div className="d-flex align-items-center gap-4">
           <Button variant="outline-primary" onClick={handleClose}>
-            Cancle
+            Cancel
           </Button>
           <Button variant="primary">Create</Button>
         </div>
