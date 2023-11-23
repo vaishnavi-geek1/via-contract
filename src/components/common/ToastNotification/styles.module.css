@@ -1,0 +1,9 @@
+.toast__container {
+  position: absolute;
+  z-index: 1;
+  min-width: 70px;
+  margin-bottom: 60px;
+  margin-right: 40px;
+  bottom: 0;
+  right: 0;
+}

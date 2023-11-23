@@ -1,0 +1,9 @@
+.mobile__menu {
+  border-radius: 0px;
+  width: 100vw;
+  margin-left: -10px;
+}
+
+.active__link {
+  background-color: var(--secondary-darkest);
+}
