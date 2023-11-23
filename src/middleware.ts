@@ -9,7 +9,7 @@ export async function middleware(request: NextRequest) {
     const parsedToken = JSON.parse(token?.value as unknown as string);
     const userId = request.cookies.get("user_id");
     const apiResponse = await fetch(
-      `${process.env.NEXT_PUBLIC_API_BASEURL}/aas/v1/user/${userId}/auth`,
+      `${process.env.NEXT_PUBLIC_API_BASEURL}/aas/v1/user/61992/auth`,
       {
         headers: {
           "X-User-Email": parsedToken["X-User-Email"],
