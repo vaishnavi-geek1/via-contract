@@ -1,4 +1,4 @@
-import { Button, Modal, Form } from "react-bootstrap";
+import { Button, Form, Offcanvas } from "react-bootstrap";
 import styles from "./styles.module.css";
 
 type PropType = {
@@ -8,27 +8,29 @@ type PropType = {
 
 const AddNoteModal = ({ show, handleClose }: PropType) => {
   return (
-    <Modal show={show} onHide={handleClose} centered>
-      <Modal.Header closeButton>
-        <Modal.Title>Add Internal</Modal.Title>
-      </Modal.Header>
-      <Modal.Body className="mx-4 mb-4 mt-2">
+    <Offcanvas placement="end" show={show} onHide={handleClose}>
+      <Offcanvas.Header className="border-bottom" closeButton>
+        <Offcanvas.Title>Add Internal</Offcanvas.Title>
+      </Offcanvas.Header>
+      <Offcanvas.Body>
         <Form>
-          <Form.Group>
+          <Form.Group className="mb-4">
             <Form.Label>Internal Note</Form.Label>
-            <Form.Control as="textarea" rows={8} placeholder="Enter Internal Note" />
+            <Form.Control
+              as="textarea"
+              rows={8}
+              placeholder="Enter Internal Note"
+            />
           </Form.Group>
         </Form>
-      </Modal.Body>
-      <Modal.Footer className={`${styles.modal__footer} py-3`}>
-        <Button variant="" onClick={handleClose} className="px-4">
-          Cancle
-        </Button>
-        <Button variant="primary" onClick={handleClose} className="px-4">
-          Create
-        </Button>
-      </Modal.Footer>
-    </Modal>
+        <div className="d-flex align-items-center gap-4">
+          <Button variant="outline-primary" onClick={handleClose}>
+            Cancle
+          </Button>
+          <Button variant="primary">Create</Button>
+        </div>
+      </Offcanvas.Body>
+    </Offcanvas>
   );
 };
 
