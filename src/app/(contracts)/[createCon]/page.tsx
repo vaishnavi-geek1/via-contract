@@ -18,6 +18,10 @@ const Page = () => {
         // debugger
     }
 
+    const onChangeDate = (argue:any) => {
+
+    }
+
     const onChange = (e:any) => {
         setShowCreateOrg(true)
     }
@@ -86,7 +90,7 @@ const Page = () => {
                                             <DatePicker
                                                 // id={name}
                                                 //selected={selectedDate}
-                                                //onChange={(date: any) => setSelectedDate(date)}
+                                                onChange={(date: any) => onChangeDate(date)}
                                                 minDate={new Date()}
                                                 showYearDropdown
                                                 scrollableMonthYearDropdown
@@ -104,7 +108,7 @@ const Page = () => {
                                             <DatePicker
                                                 // id={name}
                                                 //selected={selectedDate}
-                                                //onChange={(date: any) => setSelectedDate(date)}
+                                                onChange={(date: any) => onChangeDate(date)}
                                                 minDate={new Date()}
                                                 showYearDropdown
                                                 scrollableMonthYearDropdown
