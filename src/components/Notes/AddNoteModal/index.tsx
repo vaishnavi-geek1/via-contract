@@ -10,7 +10,7 @@ import ToastNotification from "@/components/common/ToastNotification";
 type PropType = {
   show: boolean;
   handleClose: () => void;
-  orgResponse: any;
+  orgResponse?: any;
 };
 
 const NoteSchema = z.object({
