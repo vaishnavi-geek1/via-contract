@@ -4,11 +4,16 @@
   color: var(--theme-dark);
 }
 
-.input__view {
-  width: 400px;
+.search__icon {
+ cursor: pointer;
 }
 
-@media (max-width: 1200px) {
+/* 
+.input__view {
+  width: 400px;
+} */
+
+/* @media (max-width: 1200px) {
   .input__view {
     width: 280px;
   }
@@ -18,4 +23,4 @@
   .input__view {
     width: 250px;
   }
-}
+} */

@@ -16,12 +16,6 @@
   font-size: var(--fs-400);
 }
 
-.mobile__menu {
-  border-radius: 0px;
-  width: 100vw;
-  margin-left: -10px;
-}
-
 .admin__avatar span {
   font-size: var(--fs-400);
 }

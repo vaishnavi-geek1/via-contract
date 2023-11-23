@@ -1,7 +1,7 @@
 "use client";
 import { nunito } from "@/app/fonts";
 import styles from "./styles.module.css";
-import { Button, Dropdown, Form } from "react-bootstrap";
+import { Button, Dropdown, Form, InputGroup } from "react-bootstrap";
 import AgGrid from "@/components/common/AgGrid";
 import { useMemo, useState } from "react";
 import Link from "next/link";
@@ -197,24 +197,35 @@ const Page = () => {
           <span className="text-primary"> Learn More</span>
         </div>
         <div className="mt-5">
-          <Form.Label>View</Form.Label>
-          <div className="d-xl-flex d-lg-flex  justify-content-between">
-            <div className={`${styles.input__view}`}>
-              <Form.Select>
-                <option>Standard View</option>
-              </Form.Select>
+          <div className="d-xl-flex d-lg-flex align-items-end justify-content-between">
+            <div className="d-xl-flex d-lg-flex d-sm-flex align-items-center justify-content-between">
+              <Form.Group>
+                <Form.Label>Search</Form.Label>
+                <InputGroup>
+                  <Form.Control
+                    className="border-end-0"
+                    placeholder="Search Organizations"
+                  />
+                  <InputGroup.Text
+                    className={`${styles.search__icon} border-start-0 bg-body`}
+                  >
+                    <i className="bi bi-search"></i>
+                  </InputGroup.Text>
+                </InputGroup>
+              </Form.Group>
+              <Form.Group className="ms-lg-3">
+                <Form.Label>Quick Views</Form.Label>
+                <Form.Select>
+                  <option>All Partner Organizations</option>
+                </Form.Select>
+              </Form.Group>
             </div>
-            <div className="d-flex justify-content-between flex-grow-1">
-              <Button variant="link">
-                <span className="fw-bold">
-                  <i className="bi bi-plus"></i> Save View
-                </span>
-              </Button>
-              <Button variant="link text-decoration-none text-dark">
-                <i className="bi bi-cloud-download-fill"></i>
-              </Button>
-            </div>
-            <div className="d-xl-flex d-lg-flex d-sm-flex  align-items-center justify-content-evenly">
+            <div className="d-xl-flex d-lg-flex d-sm-flex align-items-center justify-content-between">
+              <div>
+                <Button variant="link text-decoration-none text-dark">
+                  <i className="bi bi-cloud-download-fill"></i>
+                </Button>
+              </div>
               <div className="mx-2">
                 <Dropdown className="mb-2 mb-sm-0 mb-xxl-0">
                   <Dropdown.Toggle

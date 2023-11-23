@@ -7,7 +7,7 @@ type PropType = {
 
 const FormDivider = (props: PropType) => {
   return (
-    <div className={`${styles.divider__container} mb-4`}>
+    <div className={`${styles.divider__container} mb-3`}>
       <hr className={styles.divider} />
       <span className={`${nunito.className} ${styles.divider__label} mx-3`}>
         {props.label}
