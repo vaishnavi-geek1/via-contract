@@ -9,24 +9,29 @@ import DatePicker from 'react-datepicker';
 import 'react-datepicker/dist/react-datepicker.css'
 import { useState } from "react";
 import CreateOrgOffCanvas from "@/app/(organizations)/_components/CreateOrgOffCanvas";
+import { useRouter } from "next/navigation";
 
 const Page = () => {
-    const [associationType, setAssociationType] = useState('')
+    const router = useRouter();
     const [showCreateOrg , setShowCreateOrg] = useState(false)
     const onNameChange = () => {
+        // debugger
+    }
+
+    const onChangeDate = (argue:any) => {
 
     }
 
     const onChange = (e:any) => {
-        // setAssociationType(e.target.value)
-        // if(associationType === '+ Create a New Organization'){
-        //     setShowCreateOrg(true)
-        // }
         setShowCreateOrg(true)
     }
 
     const handleCloseCreateOrg = () => {
         setShowCreateOrg(!showCreateOrg)
+    }
+
+    const onBackClick = () => {
+        router.push('/contracts')
     }
 
     return (
@@ -36,25 +41,37 @@ const Page = () => {
                 <div className="d-xl-flex d-lg-flex d-sm-flex justify-content-between">
                 <div className="mt-5">
                     <h1 className={`${nunito.className} ${styles.page__title}`}>
-                        New Contracts
+                        New Contract
                     </h1>
                     <span className="">
-                        Choose how you would like to add your new contracts.
+                        Enter the required information below to create a contract..
                     </span>
                 </div>
             </div>
             
             <div className="d-xl-flex d-lg-flex d-sm-flex justify-content-between">
                 <div className={`mt-5 w-100 ${styles.create_contract_con}`}>
+                    <div className="d-xl-flex d-lg-flex d-sm-flex">
+                        <div className="d-flex">
+                            <div className={`${styles.count} ${styles.activeCount}`}>1</div>
+                            <span>Contract Information </span>
+                        </div> 
+                        <div className={`${styles.stepperBar}`}>_____________________</div>
+                        <div className="d-flex">
+                            <div className={`${styles.count}`}>2</div>
+                            <span>Contract Documents </span>
+                        </div>   
+                    </div>
+                    <hr></hr>
                     <Row>
                         <Col md={2}>
-                            <Link href="/contracts" className={`${nunito.className} ${styles.back_btn}`}>
+                            <Button variant="outline-secondary" onClick={onBackClick}>
                                 <i className="bi bi-arrow-left-short"></i>Back
-                            </Link>
+                            </Button>  
                         </Col>
                         <Col md={8}>
                             <h5 className="mt-5">Contract Details</h5>
-                            <div className="mt-5">
+                            <div className="mt-4">
                                 <div>
                                     <Form.Label>Contract Name <span className={`${styles.star_Icon}`}>*</span></Form.Label>
                                     <i className={`bi bi-info-circle ${styles.info}`}></i>
@@ -69,39 +86,43 @@ const Page = () => {
                                     <Col lg={6}>
                                         <Form.Label>Contract Effective Date</Form.Label>
                                         <i className={`bi bi-info-circle ${styles.info}`}></i>
-                                        <DatePicker
-                                            // id={name}
-                                            //selected={selectedDate}
-                                            //onChange={(date: any) => setSelectedDate(date)}
-                                            minDate={new Date()}
-                                            showYearDropdown
-                                            scrollableMonthYearDropdown
-                                            placeholderText="MM/DD/YYYY"
-                                            className="border rounded"
-                                            showIcon
-                                            //ref={ref}
-                                        />
+                                        <div className={`${styles.contractDropdown}`}>
+                                            <DatePicker
+                                                // id={name}
+                                                //selected={selectedDate}
+                                                onChange={(date: any) => onChangeDate(date)}
+                                                minDate={new Date()}
+                                                showYearDropdown
+                                                scrollableMonthYearDropdown
+                                                placeholderText="MM/DD/YYYY"
+                                                className="border rounded"
+                                                showIcon
+                                                //ref={ref}
+                                            />
+                                        </div>
                                     </Col>
                                     <Col lg={6}> 
                                         <Form.Label>Contract Expiry Date</Form.Label>
                                         <i className={`bi bi-info-circle ${styles.info}`}></i>
-                                        <DatePicker
-                                            // id={name}
-                                            //selected={selectedDate}
-                                            //onChange={(date: any) => setSelectedDate(date)}
-                                            minDate={new Date()}
-                                            showYearDropdown
-                                            scrollableMonthYearDropdown
-                                            placeholderText="MM/DD/YYYY"
-                                            className="border rounded"
-                                            showIcon
-                                            //ref={ref}
-                                        />
+                                        <div className={`${styles.contractDropdown}`}>
+                                            <DatePicker
+                                                // id={name}
+                                                //selected={selectedDate}
+                                                onChange={(date: any) => onChangeDate(date)}
+                                                minDate={new Date()}
+                                                showYearDropdown
+                                                scrollableMonthYearDropdown
+                                                placeholderText="MM/DD/YYYY"
+                                                className="border rounded"
+                                                showIcon
+                                                //ref={ref}
+                                            />
+                                        </div>
                                     </Col>
                                 </Row>
 
                                 <div className="mt-4">
-                                    <Form.Label>Assigned To</Form.Label>
+                                    <Form.Label>Assigned To<span className={`${styles.star_Icon}`}>*</span></Form.Label>
                                     <i className={`bi bi-info-circle ${styles.info}`}></i>
                                     <div className={`${styles.input__view}`}>
                                         <Form.Select>
@@ -110,7 +131,7 @@ const Page = () => {
                                     </div>
                                 </div>
 
-                                <Row className="mt-4 mb-5">
+                                <Row className="mt-4 mb-4">
                                     <Col md={6}>
                                         <Form.Label>Contract Type <span className={`${styles.star_Icon}`}>*</span></Form.Label>
                                         <i className={`bi bi-info-circle ${styles.info}`}></i>
@@ -134,10 +155,10 @@ const Page = () => {
 
                                 <hr></hr>
 
-                                <h5 className="mt-4">Partner Organization Details</h5>
+                                <h5 className="mt-3">Partner Organization Details</h5>
                                 <div className="mt-4">
                                     <div>
-                                        <Form.Label>Associated Organization<span className={`${styles.star_Icon}`}>*</span></Form.Label>
+                                        <Form.Label>Associated Partner Organization<span className={`${styles.star_Icon}`}>*</span></Form.Label>
                                         <i className={`bi bi-info-circle ${styles.info}`}></i>
                                         <div className={`${styles.input__view}`}>
                                             <Form.Select onChange={(e) => onChange(e)}>
@@ -148,7 +169,7 @@ const Page = () => {
                                     </div>
 
                                     <div className="mt-4">
-                                        <Form.Label>Primary Contract Contact</Form.Label>
+                                        <Form.Label>Contract Primary Contact</Form.Label>
                                         <i className={`bi bi-info-circle ${styles.info}`}></i>
                                         <div className={`${styles.input__view}`}>
                                             <Form.Select>
