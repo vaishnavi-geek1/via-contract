@@ -25,6 +25,17 @@
 .con_txt{
     font-size: var(--fs-700);
 }
+
+.con_status{
+    width: 15px;
+    height: 15px;
+    background-color: var(--themePrimaryBg);
+    border-radius: 50%;
+    margin-right: 8px;
+}
+.con_status_text{
+    color: var(--themePrimaryBg);
+}
   
 @media (max-width: 1200px) {
     .input__view {

@@ -16,6 +16,13 @@ const OrganizationName = (params: any) => {
   return <Link href="#">Organization Name</Link>;
 };
 
+const StatusName = (params: any) => {
+  return <div className="d-xl-flex d-lg-flex d-sm-flex align-items-center">
+      <div className={`${styles.con_status}`}></div>
+      <span className={`${styles.con_status_text}`}>Active</span>
+    </div>;
+};
+
 const Page = () => {
   const [show, setShow] = useState(false);
 
@@ -52,7 +59,7 @@ const Page = () => {
     },
     { field: "contactType", headerName: "Contact Type",cellStyle: { textAlign: "start" },headerClass: "contractHead"},
     { field: "assignedTo", headerName: "Assigned To" ,cellStyle: { textAlign: "start"},headerClass: "contractHead"},
-    { field: "status", headerName: "Status",cellStyle: { textAlign: "start" },headerClass: "contractHead"},
+    { field: "status", headerName: "Status",cellStyle: { textAlign: "start" },headerClass: "contractHead",cellRenderer: StatusName},
   ]);
 
   const [rowData, setRowData] = useState([
@@ -248,13 +255,13 @@ const Page = () => {
         </div>
         
         <div className="mt-5">
-          <Form.Label>View</Form.Label>
+          {/* <Form.Label>View</Form.Label> */}
           <div className="d-xl-flex d-lg-flex  justify-content-between">
-            <div className={`${styles.input__view}`}>
+            {/* <div className={`${styles.input__view}`}>
               <Form.Select>
                 <option>Standard View</option>
               </Form.Select>
-            </div>
+            </div> */}
             <div className="d-flex justify-content-between flex-grow-1">
               <Button variant="link">
                 {/* <span className="fw-bold">
