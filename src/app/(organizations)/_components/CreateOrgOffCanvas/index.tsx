@@ -1,7 +1,5 @@
 "use client";
 
-import { nunito } from "@/app/fonts";
-import styles from "./styles.module.css";
 import { Button, Form, Offcanvas } from "react-bootstrap";
 import FormDivider from "@/components/common/FormDivider";
 import Select from "react-select";
