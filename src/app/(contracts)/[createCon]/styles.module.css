@@ -26,3 +26,31 @@
     font-family: Nunito;
     font-size: var(--fs-500);
 }
+
+.count{
+    width:20px;
+    height:20px;
+    background: #999999;
+    color: var(--white, #FFF);
+    border-radius: 50%;
+    font-size: var(--fs-300);
+    align-items: center;
+    justify-content: center;
+    display: flex;
+    margin-right: 8px;
+}
+
+.activeCount{
+    background: var(--borderSecondaryColor);
+}
+.stepperBar{
+    position: relative;
+    bottom:10px;
+    margin: 0 10px;
+    color: #999999
+}
+.contractDropdown >div, 
+.contractDropdown input
+{
+    width: 100%
+}
