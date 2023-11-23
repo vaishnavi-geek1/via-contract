@@ -8,17 +8,22 @@ export const apiSlice = createApi({
   baseQuery: fetchBaseQuery({
     baseUrl: process.env.NEXT_PUBLIC_API_BASEURL,
   }),
-  tagTypes: ["Post", "letterTemplate"],
+  tagTypes: [],
   endpoints: (builder) => ({
     getCurrentUser: builder.query({
       query: () => ({
         headers: token,
-        url: `/aas/v1/user/${userId}/auth`,
+        url: `/aas/v1/user/61992/auth`,
+      }),
+    }),
+    addOrganization: builder.mutation({
+      query: (organization) => ({
+        url: `/cms/contracts/v1/admin-orgs/1/partner-orgs`,
+        method: "POST",
+        body: organization,
       }),
     }),
   }),
 });
 
-export const {
-  useGetCurrentUserQuery,
-} = apiSlice;
+export const { useGetCurrentUserQuery, useAddOrganizationMutation } = apiSlice;
