@@ -11,12 +11,7 @@ export const SideNavData = [
   },
   {
     icon: "bi bi-buildings-fill",
-    label: "Organizations",
+    label: "Partner Organizations",
     route: "/organizations",
-  },
-  {
-    icon: "bi bi-file-earmark-fill",
-    label: "Documents",
-    route: "/documents",
   },
 ];
