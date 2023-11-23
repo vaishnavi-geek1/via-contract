@@ -2,11 +2,13 @@
 
 import { nunito } from "@/app/fonts";
 import styles from "./styles.module.css";
-import { Button, Dropdown, Form } from "react-bootstrap";
+import { Button, Dropdown, Form, InputGroup } from "react-bootstrap";
 import AgGrid from "@/components/common/AgGrid";
 import { useMemo, useState } from "react";
 import Link from "next/link";
 import Sidebar from "@/components/Sidebar";
+import { useRouter } from "next/navigation";
+import AddNoteModal from "@/components/Notes/AddNoteModal";
 
 const ContractName = (params: any) => {
   return <Link href="#">Contract Name</Link>;
@@ -24,10 +26,14 @@ const StatusName = (params: any) => {
 };
 
 const Page = () => {
+  const router = useRouter();
   const [show, setShow] = useState(false);
 
   const handleClose = () => setShow(false);
   const handleShow = () => setShow(true);
+  const [showAddNoteModal, setShowAddNoteModal] = useState(false);
+  const handleCloseAddNoteModal = () => setShowAddNoteModal(false);
+  const handleShowAddNoteModal = () => setShowAddNoteModal(true);
 
   const defaultColDef = useMemo(
     () => ({
@@ -212,10 +218,14 @@ const Page = () => {
     },
   ]);
 
+  const addContract = (params: any) => {
+    router.push('/new-contract');
+  };
+
   return (
     <div className="d-flex">
       <Sidebar/>
-      <div className="container-fluid px-4">
+      <div className="container-fluid px-5 bg-light">
         <div className="d-xl-flex d-lg-flex d-sm-flex justify-content-between">
           <div className="mt-5">
             <h1 className={`${nunito.className} ${styles.page__title}`}>
@@ -255,13 +265,21 @@ const Page = () => {
         </div>
         
         <div className="mt-5">
-          {/* <Form.Label>View</Form.Label> */}
           <div className="d-xl-flex d-lg-flex  justify-content-between">
-            {/* <div className={`${styles.input__view}`}>
-              <Form.Select>
-                <option>Standard View</option>
-              </Form.Select>
-            </div> */}
+            <Form.Group>
+                <Form.Label>Search</Form.Label>
+                <InputGroup>
+                  <Form.Control
+                    className="border-end-0"
+                    placeholder="Search Contracts"
+                  />
+                  <InputGroup.Text
+                    className={`${styles.search__icon} border-start-0 bg-body`}
+                  >
+                    <i className="bi bi-search"></i>
+                  </InputGroup.Text>
+                </InputGroup>
+              </Form.Group>
             <div className="d-flex justify-content-between flex-grow-1">
               <Button variant="link">
                 {/* <span className="fw-bold">
@@ -276,18 +294,11 @@ const Page = () => {
               <div className="mx-2">
                 <Dropdown className="mb-2 mb-sm-0 mb-xxl-0">
                   <Dropdown.Toggle variant="outline-primary" id="dropdown-toggle">
-                    <span className="fw-bold">
+                    <span className="fw-bold" onClick={addContract}>
                       <i className="bi bi-plus-circle-fill pe-1"></i>
                       Add Contracts
                     </span>
                   </Dropdown.Toggle>
-
-                  <Dropdown.Menu className="w-100">
-                    <Dropdown.Item onClick={() => handleShow()}>
-                      Manually Add
-                    </Dropdown.Item>
-                    <Dropdown.Item href="#">Bulk Import</Dropdown.Item>
-                  </Dropdown.Menu>
                 </Dropdown>
               </div>
 
@@ -301,7 +312,7 @@ const Page = () => {
                   </Dropdown.Toggle>
 
                   <Dropdown.Menu className="w-100">
-                    <Dropdown.Item href="#">
+                    <Dropdown.Item onClick={handleShowAddNoteModal}>
                       <i className="bi bi-file-text pe-2"></i>Add Note
                     </Dropdown.Item>
                     <Dropdown.Item href="#" className="text-danger">
@@ -319,6 +330,10 @@ const Page = () => {
               rowData={rowData}
               enableRangeSelection={true}
               paginationPageSize={15}
+            />
+            <AddNoteModal
+              show={showAddNoteModal}
+              handleClose={handleCloseAddNoteModal}
             />
           </div>
         </div>
