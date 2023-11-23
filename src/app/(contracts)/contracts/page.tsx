@@ -7,6 +7,7 @@ import AgGrid from "@/components/common/AgGrid";
 import { useMemo, useState } from "react";
 import Link from "next/link";
 import Sidebar from "@/components/Sidebar";
+import { useRouter } from "next/navigation";
 
 const ContractName = (params: any) => {
   return <Link href="#">Contract Name</Link>;
@@ -17,6 +18,7 @@ const OrganizationName = (params: any) => {
 };
 
 const Page = () => {
+  const router = useRouter();
   const [show, setShow] = useState(false);
 
   const handleClose = () => setShow(false);
@@ -205,10 +207,14 @@ const Page = () => {
     },
   ]);
 
+  const addContract = (params: any) => {
+    router.push('/new-contract');
+  };
+
   return (
     <div className="d-flex">
       <Sidebar/>
-      <div className="container-fluid px-4">
+      <div className="container-fluid px-5 bg-light">
         <div className="d-xl-flex d-lg-flex d-sm-flex justify-content-between">
           <div className="mt-5">
             <h1 className={`${nunito.className} ${styles.page__title}`}>
@@ -269,18 +275,11 @@ const Page = () => {
               <div className="mx-2">
                 <Dropdown className="mb-2 mb-sm-0 mb-xxl-0">
                   <Dropdown.Toggle variant="outline-primary" id="dropdown-toggle">
-                    <span className="fw-bold">
+                    <span className="fw-bold" onClick={addContract}>
                       <i className="bi bi-plus-circle-fill pe-1"></i>
                       Add Contracts
                     </span>
                   </Dropdown.Toggle>
-
-                  <Dropdown.Menu className="w-100">
-                    <Dropdown.Item onClick={() => handleShow()}>
-                      Manually Add
-                    </Dropdown.Item>
-                    <Dropdown.Item href="#">Bulk Import</Dropdown.Item>
-                  </Dropdown.Menu>
                 </Dropdown>
               </div>
 
