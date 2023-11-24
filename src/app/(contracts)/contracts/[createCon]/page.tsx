@@ -12,6 +12,8 @@ import { useRouter } from "next/navigation";
 import Image from "next/image";
 import Link from "next/link";
 import SingleChoice from "@/components/SingleChoice";
+import FilesUpload from "@/components/FilesUpload";
+import TooltipOverlay from "@/components/common/TooltipOverlay";
 
 const Page = () => {
     const router = useRouter();
@@ -66,8 +68,6 @@ const Page = () => {
         setActiveStep(activeStep+1)
     }
 
-    console.log(activeStep,'activeStep')
-
     return (
         <div className="d-flex">
             <Sidebar/>
@@ -113,8 +113,11 @@ const Page = () => {
                                     <h5 className="mt-5 mb-0">Contract Details</h5>
                                     <div className="mt-3">
                                         <div>
-                                            <Form.Label>Contract Name <span className={`${styles.star_Icon}`}>*</span></Form.Label>
-                                            <i className={`bi bi-info-circle ${styles.info}`}></i>
+                                            <Form.Label className="d-flex">Contract Name 
+                                                <span className={`${styles.star_Icon}`}>*</span>
+                                                <TooltipOverlay content="Enter the contract name" />
+                                            </Form.Label>
+                                              
                                             <input
                                                 placeholder="Enter Contract Name"
                                                 className="form-control"
@@ -124,8 +127,9 @@ const Page = () => {
                                         </div>
                                         <Row className="mt-4">
                                             <Col lg={6}>
-                                                <Form.Label>Contract Effective Date</Form.Label>
-                                                <i className={`bi bi-info-circle ${styles.info}`}></i>
+                                                <Form.Label className="d-flex">Contract Effective Date
+                                                    <TooltipOverlay content="Enter the contract effective date" />
+                                                </Form.Label>
                                                 <div className={`${styles.contractDropdown}`}>
                                                     <DatePicker
                                                         // id={name}
@@ -142,8 +146,10 @@ const Page = () => {
                                                 </div>
                                             </Col>
                                             <Col lg={6}> 
-                                                <Form.Label>Contract Expiry Date</Form.Label>
-                                                <i className={`bi bi-info-circle ${styles.info}`}></i>
+                                                <Form.Label className="d-flex">
+                                                    Contract Expiry Date
+                                                    <TooltipOverlay content="Enter the contract expiry date" />
+                                                </Form.Label>
                                                 <div className={`${styles.contractDropdown}`}>
                                                     <DatePicker
                                                         // id={name}
@@ -162,8 +168,11 @@ const Page = () => {
                                         </Row>
 
                                         <div className="mt-4">
-                                            <Form.Label>Assigned To<span className={`${styles.star_Icon}`}>*</span></Form.Label>
-                                            <i className={`bi bi-info-circle ${styles.info}`}></i>
+                                            <Form.Label className="d-flex">Assigned To
+                                                <span className={`${styles.star_Icon}`}>*</span>
+                                                <TooltipOverlay content="Enter the contract assigned to" />
+                                            </Form.Label>
+                                            
                                             <Form.Select>
                                                 <option>Select Internal Assignee</option>
                                             </Form.Select>
@@ -171,22 +180,24 @@ const Page = () => {
 
                                         <Row className="mt-4 mb-4">
                                             <Col md={6}>
-                                                <Form.Label>Contract Type <span className={`${styles.star_Icon}`}>*</span></Form.Label>
-                                                <i className={`bi bi-info-circle ${styles.info}`}></i>
+                                                <Form.Label className="d-flex">
+                                                    Contract Type <span className={`${styles.star_Icon}`}>*</span>
+                                                    <TooltipOverlay content="Enter the contract type" />
+                                                </Form.Label>
                                                 <Form.Select onChange={(e) => onChangeContractType(e)}>
                                                     <option>Select Contract Type</option>
                                                     <option>Exchanges</option>
                                                 </Form.Select>
                                             </Col>
                                             <Col md={6}> 
-                                                <Form.Label>Total Value</Form.Label>
-                                                <i className={`bi bi-info-circle ${styles.info}`}></i>
+                                                <Form.Label className="d-flex">Total Value
+                                                    <TooltipOverlay content="Enter the contract total value" />
+                                                </Form.Label>
                                                 <div className={`${styles.input__view}`}>
                                                     <input
                                                         placeholder="Enter Total Value"
                                                         className="form-control"
                                                         onChange={onNameChange}
-                                                        autoFocus
                                                     />
                                                 </div>  
                                             </Col>
@@ -268,8 +279,9 @@ const Page = () => {
                                         <h5 className="mt-3">Partner Organization Details</h5>
                                         <div className="mt-3">
                                             <div>
-                                                <Form.Label>Associated Partner Organization<span className={`${styles.star_Icon}`}>*</span></Form.Label>
-                                                <i className={`bi bi-info-circle ${styles.info}`}></i>
+                                                <Form.Label className="d-flex">Associated Partner Organization<span className={`${styles.star_Icon}`}>*</span>
+                                                <TooltipOverlay content="Enter the contract partner organization" />
+                                                </Form.Label>
                                                 <div className={`${styles.input__view}`}>
                                                     <Form.Select onChange={(e) => onChangeAssociate(e)}>
                                                         <option>Select Associated Organization</option>
@@ -279,8 +291,9 @@ const Page = () => {
                                             </div>
 
                                             <div className="mt-4">
-                                                <Form.Label>Contract Primary Contact</Form.Label>
-                                                <i className={`bi bi-info-circle ${styles.info}`}></i>
+                                                <Form.Label className="d-flex">Contract Primary Contact
+                                                <TooltipOverlay content="Enter the contract primary contact" />
+                                                </Form.Label>
                                                 <div className={`${styles.input__view}`}>
                                                     <Form.Select>
                                                         <option>Select Primary Contract Contact</option>
@@ -298,7 +311,10 @@ const Page = () => {
                             :
                                 <Col lg={8} className="mx-auto">
                                     <h5 className="mt-5 mb-0">Upload Contract Documents</h5>
-                                    <p>Select your contract documents and upload, or select ‘Next’ to skip and add later.</p>
+                                    <p>
+                                        Select your contract documents and upload, or select ‘Next’ to skip and add later.
+                                    </p>
+                                    <FilesUpload />
                                 </Col>
                             }
 
