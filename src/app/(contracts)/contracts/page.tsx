@@ -218,14 +218,14 @@ const Page = () => {
     },
   ]);
 
-  const addContract = (params: any) => {
-    router.push('/new-contract');
+  const handleAddContract = (params: any) => {
+    router.push('/contracts/new-contract');
   };
 
   return (
     <div className="d-flex">
       <Sidebar/>
-      <div className="container-fluid px-5 bg-light">
+      <div className="container-fluid px-4 bg-light">
         <div className="d-xl-flex d-lg-flex d-sm-flex justify-content-between">
           <div className="mt-5">
             <h1 className={`${nunito.className} ${styles.page__title}`}>
@@ -293,12 +293,22 @@ const Page = () => {
             <div className="d-xl-flex d-lg-flex d-sm-flex  align-items-center justify-content-evenly">
               <div className="mx-2">
                 <Dropdown className="mb-2 mb-sm-0 mb-xxl-0">
-                  <Dropdown.Toggle variant="outline-primary" id="dropdown-toggle">
-                    <span className="fw-bold" onClick={addContract}>
+                  <Dropdown.Toggle
+                    variant="outline-primary"
+                    id="dropdown-toggle"
+                  >
+                    <span className="fw-bold">
                       <i className="bi bi-plus-circle-fill pe-1"></i>
-                      Add Contracts
+                        Add Contracts
                     </span>
                   </Dropdown.Toggle>
+
+                  <Dropdown.Menu className="w-100">
+                    <Dropdown.Item onClick={() => handleAddContract()}>
+                      Manually Add
+                    </Dropdown.Item>
+                    <Dropdown.Item href="#">Bulk Import</Dropdown.Item>
+                  </Dropdown.Menu>
                 </Dropdown>
               </div>
 
