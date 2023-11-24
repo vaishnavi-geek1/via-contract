@@ -43,6 +43,14 @@
 .activeCount{
     background: var(--borderSecondaryColor);
 }
+
+.succesCount{
+    background: var(--themePrimaryBg);
+}
+
+.succesCount i{
+    font-size: 20px;
+}
 .stepperBar{
     position: relative;
     bottom:10px;
