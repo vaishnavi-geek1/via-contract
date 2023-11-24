@@ -1,7 +1,14 @@
 "use client";
 import { nunito } from "@/app/fonts";
 import styles from "./styles.module.css";
-import { Button, Dropdown, Form, InputGroup } from "react-bootstrap";
+import {
+  Button,
+  Dropdown,
+  Form,
+  InputGroup,
+  OverlayTrigger,
+  Tooltip,
+} from "react-bootstrap";
 import AgGrid from "@/components/common/AgGrid";
 import { useMemo, useState } from "react";
 import Link from "next/link";
@@ -10,6 +17,7 @@ import CreateOrgOffCanvas from "../_components/CreateOrgOffCanvas";
 import ConfirmDeletion from "@/components/common/ConfirmDeletion";
 import AddNoteModal from "@/components/Notes/AddNoteModal";
 import { useGetPartnerOrgsQuery } from "@/store/features/api/apiSlice";
+import Search from "@/components/common/Forms/Search";
 
 const PartnerOrganization = (params: any) => {
   const { orgId, orgName } = params.value;
@@ -57,7 +65,7 @@ const Page = () => {
       checkboxSelection: true,
       cellStyle: { textAlign: "start", fontWeight: "700" },
     },
-    { field: "contactType", headerName: "Contact Type" },
+    { field: "contractType" },
     { field: "primaryContact", headerName: "Primary Contact" },
     { field: "assignedTo", headerName: "Assigned To" },
     { field: "activeCotracts", headerName: "Active Contracts" },
@@ -84,20 +92,7 @@ const Page = () => {
         <div className="mt-5">
           <div className="d-xl-flex d-lg-flex align-items-end justify-content-between">
             <div className="d-xl-flex d-lg-flex d-sm-flex align-items-center justify-content-between">
-              <Form.Group>
-                <Form.Label>Search</Form.Label>
-                <InputGroup>
-                  <Form.Control
-                    className="border-end-0"
-                    placeholder="Search Organizations"
-                  />
-                  <InputGroup.Text
-                    className={`${styles.search__icon} border-start-0 bg-body`}
-                  >
-                    <i className="bi bi-search"></i>
-                  </InputGroup.Text>
-                </InputGroup>
-              </Form.Group>
+              <Search placeholder="Search Organizations"/>
               <Form.Group className="ms-lg-3">
                 <Form.Label>Quick Views</Form.Label>
                 <Form.Select>
@@ -147,12 +142,28 @@ const Page = () => {
                   </Dropdown.Toggle>
 
                   <Dropdown.Menu className="w-100">
-                    <Dropdown.Item
-                      onClick={handleShowAddNoteModal}
-                      disabled={!orgResponse}
-                    >
-                      <i className="bi bi-file-text pe-2"></i>Add Note
-                    </Dropdown.Item>
+                    {orgResponse ? (
+                      <Dropdown.Item
+                        onClick={handleShowAddNoteModal}
+                        disabled={!orgResponse}
+                      >
+                        <i className="bi bi-file-text pe-2"></i>Add Note
+                      </Dropdown.Item>
+                    ) : (
+                      <OverlayTrigger
+                        placement="left"
+                        delay={{ show: 250, hide: 400 }}
+                        overlay={
+                          <Tooltip>Select at least one organization</Tooltip>
+                        }
+                      >
+                        <div>
+                          <Dropdown.Item disabled>
+                            <i className="bi bi-file-text pe-2"></i>Add Note
+                          </Dropdown.Item>
+                        </div>
+                      </OverlayTrigger>
+                    )}
                     <Dropdown.Item
                       className="text-danger"
                       onClick={handleShowConfirmDeletion}

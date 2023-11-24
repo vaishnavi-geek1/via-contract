@@ -31,10 +31,8 @@ const AgGrid = (props: GridType) => {
         ref={gridRef}
         rowData={rowData}
         columnDefs={columnDefs}
-        rowSelection="multiple"
         animateRows={true}
         defaultColDef={defaultColDef}
-        // enableRangeSelection={enableRangeSelection}
         onSelectionChanged={onSelectionChanged}
         pagination={true}
         paginationPageSize={paginationPageSize}

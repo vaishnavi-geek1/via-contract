@@ -18,7 +18,7 @@ const Page = () => {
           </Breadcrumb.Item>
         </Breadcrumb>
         <div>
-          <h1 className={`${nunito.className} ${styles.page__title}`}>
+          <h1 className={`${nunito.className} page-title`}>
             Dashboard
           </h1>
           <p>subtext</p>
