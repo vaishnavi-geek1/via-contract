@@ -304,7 +304,7 @@ const Page = () => {
                   </Dropdown.Toggle>
 
                   <Dropdown.Menu className="w-100">
-                    <Dropdown.Item onClick={() => handleAddContract()}>
+                    <Dropdown.Item onClick={handleAddContract}>
                       Manually Add
                     </Dropdown.Item>
                     <Dropdown.Item href="#">Bulk Import</Dropdown.Item>
