@@ -4,10 +4,6 @@
   color: var(--theme-dark);
 }
 
-.search__icon {
- cursor: pointer;
-}
-
 /* 
 .input__view {
   width: 400px;

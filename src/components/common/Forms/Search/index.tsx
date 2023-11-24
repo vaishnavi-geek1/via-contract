@@ -1,0 +1,28 @@
+import React from "react";
+import { Form, InputGroup } from "react-bootstrap";
+import styles from "./styles.module.css";
+
+type PropType = {
+  placeholder: string;
+};
+
+const Search = ({ placeholder }: PropType) => {
+  return (
+    <Form.Group className={styles.search__container}>
+      <Form.Label>Search</Form.Label>
+      <InputGroup>
+        <Form.Control
+          className="border-end-0"
+          placeholder={placeholder}
+        />
+        <InputGroup.Text
+          className={`${styles.search__icon} border-start-0 bg-body`}
+        >
+          <i className="bi bi-search"></i>
+        </InputGroup.Text>
+      </InputGroup>
+    </Form.Group>
+  );
+};
+
+export default Search;

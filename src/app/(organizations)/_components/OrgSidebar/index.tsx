@@ -1,0 +1,112 @@
+"use client";
+
+import { Button, Card, Form } from "react-bootstrap";
+import styles from "./styles.module.css";
+import { nunito } from "@/app/fonts";
+import Link from "next/link";
+import Image from "next/image";
+import Avatar from "public/embry_riddle_isss.png";
+import TooltipOverlay from "@/components/common/TooltipOverlay";
+import { Controller, useForm } from "react-hook-form";
+import MultiSelect from "@/components/common/Forms/MultiSelect";
+
+const tags = [
+  { value: "Tag 1", label: "Tag 1" },
+  { value: "Tag 2", label: "Tag 2" },
+  { value: "Tag 3", label: "Tag 3" },
+];
+
+const OrgSidebar = () => {
+  const {
+    control,
+    formState: { errors, isSubmitSuccessful },
+    handleSubmit,
+    register,
+  } = useForm();
+  return (
+    <aside className={`sidebar d-none d-lg-block`}>
+      <div className="h-100">
+        <div className="p-4">
+          <Button variant="outline-primary" href="/organizations">
+            <i className="bi bi-chevron-left pe-1"></i>
+            <span className="fw-bold">Back to Organizations</span>
+          </Button>
+        </div>
+        <div className="px-3 py-4 border-top border-bottom">
+          <Card className="shadow rounded-4 border-0">
+            <Card.Body className="p-4">
+              <div className="d-flex align-items-start justify-content-between mb-3">
+                <div className={styles.org__img}>
+                  <Image src={Avatar} fill alt="avatar" />
+                </div>
+                <Button
+                  variant="outline-primary"
+                  size="sm"
+                >
+                  <i className="bi bi-pencil-fill pe-2"></i>
+                  <span>Edit Details</span>
+                </Button>
+              </div>
+              <div>
+                <div className={`${nunito.className} mb-3`}>
+                  <span>Partner Organization</span>
+                  <h4 className="mx-0 px-0">University of Bologna</h4>
+                </div>
+                <div className="d-flex flex-column mb-3">
+                  <span className={nunito.className}>Website</span>
+                  <span>
+                    <i className="bi bi-link pe-2"></i>
+                    <Link href="#">https://www.unibo.it/</Link>
+                    <i className="bi bi-box-arrow-up-right ps-2"></i>
+                  </span>
+                </div>
+                <div>
+                  <span>Organization Primary Contact</span>
+                  <div className="d-flex align-items-start">
+                    <i className="bi bi-person-circle pe-2"></i>
+                    <div className="d-flex flex-column">
+                      <Link href="#">Jessica Jones</Link>
+                      <span>Study Abroad Coordinator</span>
+                      <Link href="#">jjones@unibo.it</Link>
+                      <span className="mb-3">{`+33 (222) 101111`}</span>
+                      <Link href="#" className="fw-bold">
+                        + 3 more
+                      </Link>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </Card.Body>
+          </Card>
+        </div>
+        <div className="p-4">
+          <Form.Group className="mb-3">
+            <div className="d-flex">
+              <Form.Label>Organization Tags</Form.Label>
+              <TooltipOverlay content="Categorize the organization for internal sorting and reference." />
+            </div>
+            <Controller
+              name="tags"
+              control={control}
+              render={({ field }) => (
+                <MultiSelect options={tags} placeholder="Select Tags" />
+              )}
+            />
+            <div className="text-center border mt-2">
+              <Button variant="link">
+                <i className="bi bi-plus-circle-fill pe-2"></i>
+                <span className="fw-bold">Create New Tag</span>
+              </Button>
+            </div>
+          </Form.Group>
+          <div>
+            <span className={nunito.className}>Address</span>
+            <p>1234 N University Drive <br/> Bolder, CO 80302 <br/> United States</p>
+          </div>
+        </div>
+      </div>
+    </aside>
+  );
+};
+
+export default OrgSidebar;
