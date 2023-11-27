@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import OrgLogo from "/public/embry_riddle_isss.png";
+import OrgLogo from "/public/via-logo.png";
 import styles from "./styles.module.css";
 import { Button } from "react-bootstrap";
 import { nunito } from "@/app/fonts";
@@ -43,12 +43,12 @@ const SidebarNav = () => {
             <h6
               className={`${nunito.className} ${styles.uni__name} ps-3 pt-3 mb-2`}
             >
-              Embry-Riddle ISSS
+              Via University
             </h6>
-            <div
-              className={`${styles.btn} d-flex justify-content-center py-2 px-3 ms-3 me-5 w-50`}
-            >
-              <span>Contracts</span>
+            <div className="ps-3 w-50 pe-5">
+              <div className={`${styles.feature__label} text-center py-1`}>
+                <span>Contracts</span>
+              </div>
             </div>
           </div>
           <ul
