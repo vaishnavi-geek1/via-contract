@@ -13,7 +13,7 @@ import AgGrid from "@/components/common/AgGrid";
 import { useMemo, useState } from "react";
 import Link from "next/link";
 import Sidebar from "@/components/Sidebar";
-import CreateOrgOffCanvas from "../_components/CreateOrgOffCanvas";
+import CreateOrgOffCanvas from "../../../components/Organizations/CreateOrgOffCanvas";
 import ConfirmDeletion from "@/components/common/ConfirmDeletion";
 import AddNoteModal from "@/components/Notes/AddNoteModal";
 import { useGetPartnerOrgsQuery } from "@/store/features/api/apiSlice";
@@ -35,7 +35,7 @@ const PartnerOrganization = (params: any) => {
 
 const Page = () => {
   const { data: orgs, isError } = useGetPartnerOrgsQuery(null);
-  console.log(orgs)
+  console.log(orgs);
 
   const [orgResponse, setOrgResponse] = useState();
 
@@ -99,7 +99,7 @@ const Page = () => {
             Partner Organizations
           </h1>
           <span className="">
-          {orgs?.data.length} Total Partner Organizations
+            {orgs?.data.length} Total Partner Organizations
           </span>
         </div>
         <div className="my-3">

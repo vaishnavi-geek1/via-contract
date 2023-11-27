@@ -9,12 +9,20 @@
 
 .org__img {
   position: relative;
-  width: 80px;
-  height: 80px;
+  width: 96px;
+  height: 96px;
 }
 
 .org__img img {
   border-radius: 100px;
+}
+
+.edit__details__btn {
+  border: 1px solid #446372;
+  border-radius: 3.2px;
+  padding: 4px 8px;
+  text-decoration: none;
+
 }
 
 .edit__details__btn span {
@@ -24,5 +32,9 @@
 .label {
   color: #666666;
   font-size: 14px;
+  font-weight: 600;
+}
+
+.contact__name {
   font-weight: 600;
 }

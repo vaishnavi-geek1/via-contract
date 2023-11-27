@@ -8,7 +8,7 @@ export const apiSlice = createApi({
   baseQuery: fetchBaseQuery({
     baseUrl: process.env.NEXT_PUBLIC_API_BASEURL,
   }),
-  tagTypes: ["partnerOrgs"],
+  tagTypes: ["partnerOrgs", "OrgNotes"],
   endpoints: (builder) => ({
     getCurrentUser: builder.query({
       query: () => ({
@@ -28,12 +28,29 @@ export const apiSlice = createApi({
       }),
       invalidatesTags: ["partnerOrgs"],
     }),
+    getPartnerOrgDetails: builder.query({
+      query: (partnerOrgId) =>
+        `/cms/contracts/v1/admin-orgs/1/partner-orgs/${partnerOrgId}`,
+    }),
+    updatePartnerOrgDetails: builder.mutation({
+      query: (partnerOrg) => ({
+        url: `/cms/contracts/v1/admin-orgs/1/partner-orgs`,
+        method: "PUT",
+        body: partnerOrg,
+      }),
+    }),
+    getOrgNotes: builder.query({
+      query: (partnerOrgId) =>
+        `/cms/contracts/v1/admin-orgs/1/partner-orgs/${partnerOrgId}/user-notes`,
+      providesTags: ["OrgNotes"],
+    }),
     addNote: builder.mutation({
       query: (arg) => ({
         url: `/cms/contracts/v1/admin-orgs/1/partner-orgs/${arg.orgIds}/notes`,
         method: "POST",
         body: arg.note,
       }),
+      invalidatesTags: ["OrgNotes"],
     }),
   }),
 });
@@ -42,5 +59,8 @@ export const {
   useGetCurrentUserQuery,
   useGetPartnerOrgsQuery,
   useAddOrganizationMutation,
+  useGetPartnerOrgDetailsQuery,
+  useUpdatePartnerOrgDetailsMutation,
+  useGetOrgNotesQuery,
   useAddNoteMutation,
 } = apiSlice;

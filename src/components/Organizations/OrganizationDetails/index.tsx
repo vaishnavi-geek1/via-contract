@@ -1,0 +1,258 @@
+import React, { useEffect, useState } from "react";
+import { Button, Col, Container, Form, Row, Spinner } from "react-bootstrap";
+import { OrganizationSchema } from "@/schema/OrganizationSchema";
+import { Controller, useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { z } from "zod";
+import TooltipOverlay from "@/components/common/TooltipOverlay";
+import MultiSelect from "@/components/common/Forms/MultiSelect";
+import {
+  useGetPartnerOrgDetailsQuery,
+  useUpdatePartnerOrgDetailsMutation,
+} from "@/store/features/api/apiSlice";
+import ToastNotification from "@/components/common/ToastNotification";
+
+const tags = [
+  { value: "Tag 1", label: "Tag 1" },
+  { value: "Tag 2", label: "Tag 2" },
+  { value: "Tag 3", label: "Tag 3" },
+];
+
+const OrganizationDetails = ({ orgId }: { orgId: string }) => {
+  const { data: partnerOrg } = useGetPartnerOrgDetailsQuery(orgId);
+  const [updateOrgDetails, { isLoading, isSuccess }] =
+    useUpdatePartnerOrgDetailsMutation();
+  const {
+    control,
+    formState: { errors, isSubmitSuccessful },
+    handleSubmit,
+    register,
+    reset,
+    setFocus,
+    setValue,
+    watch,
+  } = useForm();
+
+  const [showToast, setShowToast] = useState(false);
+  const toggleShowToast = () => {
+    setShowToast(!showToast);
+  };
+
+  const onSubmit = async (data: any) => {
+    try {
+      updateOrgDetails({ orgId, data }).unwrap();
+      toggleShowToast();
+    } catch (error) {
+      console.log(error);
+    }
+  };
+
+  useEffect(() => {
+    setValue("orgName", partnerOrg?.data.orgName);
+    setValue("website", partnerOrg?.data.website);
+    setValue("address.address1", partnerOrg?.data.addressResponseDTO.address1);
+    setValue("address.address2", partnerOrg?.data.addressResponseDTO.address2);
+    setValue("address.city", partnerOrg?.data.addressResponseDTO.city);
+    setValue("address.state", partnerOrg?.data.addressResponseDTO.state);
+    setValue("address.country", partnerOrg?.data.addressResponseDTO.country);
+  });
+
+  return (
+    <div className="bg-body py-4 my-4 rounded-3 border">
+      <Form>
+        <Container>
+          <Row>
+            <Col md>
+              <Form.Group className="mb-4 mx-4">
+                <div className="d-flex">
+                  <Form.Label className="required-field">
+                    Partner Organization Name
+                  </Form.Label>
+                  <TooltipOverlay content="Enter the full legal name of the organization" />
+                </div>
+                <Form.Control
+                  className="mb-1"
+                  placeholder="Enter Organization Name"
+                  {...register("orgName")}
+                />
+                <Form.Text className="text-danger">
+                  {/* {errors.orgName?.message} */}
+                </Form.Text>
+              </Form.Group>
+            </Col>
+            <Col md>
+              <Form.Group className="mb-4 mx-4">
+                <div className="d-flex">
+                  <Form.Label>Website URL</Form.Label>
+                  <TooltipOverlay content="Provide the official website link of the organization." />
+                </div>
+                <Form.Control
+                  className="mb-1"
+                  placeholder="Enter Website URL"
+                  {...register("website")}
+                />
+                <Form.Text className="text-danger">
+                  {/* {errors.website?.message} */}
+                </Form.Text>
+              </Form.Group>
+            </Col>
+          </Row>
+          <Row>
+            <Col md>
+              <Form.Group className="mb-4 mx-4">
+                <div className="d-flex">
+                  <Form.Label>Address 1</Form.Label>
+                  <TooltipOverlay content="Input the primary street address of the organization" />
+                </div>
+                <Form.Control
+                  className="mb-1"
+                  placeholder="Enter Address 1"
+                  {...register("address.address1")}
+                />
+                <Form.Text className="text-danger">
+                  {/* {errors.address?.address1?.message} */}
+                </Form.Text>
+              </Form.Group>
+            </Col>
+            <Col md>
+              <Form.Group className="mb-4 mx-4">
+                <Form.Label>Address 2</Form.Label>
+                <Form.Control
+                  placeholder="Enter Address 2"
+                  {...register("address.address2")}
+                />
+                <Form.Text className="text-danger">
+                  {/* {errors.address?.address2?.message} */}
+                </Form.Text>
+              </Form.Group>
+            </Col>
+          </Row>
+          <Row>
+            <Col md>
+              <Form.Group className="mb-4 mx-4">
+                <div className="d-flex">
+                  <Form.Label>City</Form.Label>
+                  <TooltipOverlay content="Specify the city where the organization is located." />
+                </div>
+                <Form.Control
+                  className="mb-1"
+                  placeholder="Enter City"
+                  {...register("address.city")}
+                />
+                <Form.Text className="text-danger">
+                  {/* {errors.address?.city?.message} */}
+                </Form.Text>
+              </Form.Group>
+            </Col>
+            <Col md>
+              <Form.Group className="mb-4 mx-4">
+                <div className="d-flex">
+                  <Form.Label>State/Region</Form.Label>
+                  <TooltipOverlay content="Indicate the state or region for the organization's address." />
+                </div>
+                <Form.Control
+                  className="mb-1"
+                  placeholder="Enter State/Region"
+                  {...register("address.state")}
+                />
+                <Form.Text className="text-danger">
+                  {/* {errors.address?.state?.message} */}
+                </Form.Text>
+              </Form.Group>
+            </Col>
+          </Row>
+          <Row>
+            <Col md>
+              <Form.Group className="mb-4 mx-4">
+                <div className="d-flex">
+                  <Form.Label>Country</Form.Label>
+                  <TooltipOverlay content="Select the country where the organization is based." />
+                </div>
+                <Form.Control
+                  className="mb-1"
+                  placeholder="Enter Country"
+                  {...register("address.country")}
+                />
+                <Form.Text className="text-danger">
+                  {/* {errors.address?.country?.message} */}
+                </Form.Text>
+              </Form.Group>
+            </Col>
+            <Col md>
+              <Form.Group className="mb-4 mx-4">
+                <div className="d-flex">
+                  <Form.Label>Organization Tags</Form.Label>
+                  <TooltipOverlay content="Categorize the organization for internal sorting and reference." />
+                </div>
+                <Controller
+                  name="tags"
+                  control={control}
+                  render={({ field }) => (
+                    <MultiSelect options={tags} placeholder="Select Tags" />
+                  )}
+                />
+              </Form.Group>
+            </Col>
+          </Row>
+          <hr className="mx-3" />
+          <Row>
+            <Col md={6}>
+              <Form.Group className="mb-4 mx-4">
+                <div className="d-flex">
+                  <Form.Label className="required-field">
+                    Primary Contact
+                  </Form.Label>
+                  <TooltipOverlay content="Primary contact for this organization." />
+                </div>
+                <Form.Select className="mb-1">
+                  <option selected>
+                    {partnerOrg?.data.assignedTo.firstName}{" "}
+                    {partnerOrg?.data.assignedTo.lastName}
+                  </option>
+                </Form.Select>
+                <Form.Text className="text-danger">
+                  {/* {errors.orgName?.message} */}
+                </Form.Text>
+              </Form.Group>
+            </Col>
+          </Row>
+        </Container>
+      </Form>
+      <div className="d-flex align-items-center justify-content-between">
+        <Button variant="link-danger" className="mx-4">
+          <i className="bi bi-trash-fill pe-2"></i>
+          <span>Delete Organization</span>
+        </Button>
+        <Button
+          className="mx-4"
+          disabled={isLoading}
+          onClick={handleSubmit(onSubmit)}
+        >
+          {isLoading ? (
+            <>
+              <Spinner
+                as="span"
+                animation="border"
+                size="sm"
+                role="status"
+                aria-hidden="true"
+              />
+              <span className="ps-2">Saving...</span>
+            </>
+          ) : (
+            <span>Save</span>
+          )}
+        </Button>
+      </div>
+      <ToastNotification
+        show={showToast}
+        toggleShow={toggleShowToast}
+        title="Partner Organization"
+        message={isSuccess ? "Organization details updated" : "Error updating"}
+        type={isSuccess ? "success" : "danger"}
+      />
+    </div>
+  );
+};
+
+export default OrganizationDetails;

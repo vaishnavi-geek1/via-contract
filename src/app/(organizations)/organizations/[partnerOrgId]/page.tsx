@@ -7,22 +7,26 @@ import NotesList from "@/components/Notes/NotesList";
 import { nunito } from "@/app/fonts";
 import Link from "next/link";
 import ContractsList from "@/components/Contracts/ContractsList";
+import OrganizationDetails from "@/components/Organizations/OrganizationDetails";
+import { useGetPartnerOrgDetailsQuery } from "@/store/features/api/apiSlice";
 
 const Page = ({
   params,
   searchParams,
 }: {
-  params: { orgId: string; orgName: string };
+  params: { partnerOrgId: string; orgName: string };
   searchParams: { [key: string]: string };
 }) => {
   const selectedTab = searchParams.tab;
-  const { orgId } = params;
+  const { partnerOrgId } = params;
+
+  const { data: partnerOrg } = useGetPartnerOrgDetailsQuery(partnerOrgId);
 
   const tabs = [
     {
       label: "Contracts",
       eventKey: "contracts",
-      content: <ContractsList orgId={orgId} />,
+      content: <ContractsList orgId={partnerOrgId} />,
     },
     {
       label: "Documents",
@@ -37,7 +41,7 @@ const Page = ({
     {
       label: "Notes",
       eventKey: "notes",
-      content: <NotesList orgId={orgId} />,
+      content: <NotesList orgId={partnerOrgId} />,
     },
     {
       label: "Contacts",
@@ -47,19 +51,19 @@ const Page = ({
     {
       label: "Organization Details",
       eventKey: "org-details",
-      content: "Tab content for Organization Details",
+      content: <OrganizationDetails orgId={partnerOrgId} />,
     },
   ];
 
   return (
     <main className="d-flex">
-      <OrgSidebar />
+      <OrgSidebar partnerOrgId={partnerOrgId} />
       <div className="container-fluid px-4 w-100 bg-light">
         <Breadcrumb className="pt-3">
           <Breadcrumb.Item href="/">Home</Breadcrumb.Item>
           <Breadcrumb.Item href="/organizations">Organizations</Breadcrumb.Item>
           <Breadcrumb.Item href="#" active>
-            {"{{OrgName}}"}
+            {partnerOrg?.data.orgName}
           </Breadcrumb.Item>
         </Breadcrumb>
         <div className="mt-4">
