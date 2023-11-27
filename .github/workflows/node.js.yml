@@ -41,7 +41,9 @@ jobs:
           AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
 
       - name: Pull Docker Image from ECR
-        run: docker pull 797624372972.dkr.ecr.us-west-2.amazonaws.com/contract_react:latest
+        run: |
+          docker image prune -f
+          docker pull 797624372972.dkr.ecr.us-west-2.amazonaws.com/contract_react:latest
 
       - name: Run Docker Container
         run: |
