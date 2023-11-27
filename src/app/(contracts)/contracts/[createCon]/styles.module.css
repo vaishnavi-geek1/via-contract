@@ -4,6 +4,10 @@
     color: var(--theme-dark);
 }
 
+.title,.contract_form,.button{
+    margin: 0 4px;
+}
+
 .create_contract_con{
     border-radius: 15px;
     background: var(--white, #FFF);
@@ -53,13 +57,19 @@
 
 .succesCount i{
     font-size: 20px;
-}
-.stepperBar{
     position: relative;
-    bottom:10px;
-    margin: 0 10px;
-    color: #999999
+    top: 1px;
 }
+
+.stepperBar{
+    width: 150px;
+    position: relative;
+    margin: 0 10px;
+    bottom:10px;
+    border-bottom: 2px solid #999999;
+    border-left:none;
+}
+
 .contractDropdown >div, 
 .contractDropdown input
 {
@@ -75,7 +85,7 @@
 }
 
 .input__view{
-    margin-top: 4px;
+    margin-top: 12px;
 }
 
 .balanceImg{
@@ -84,6 +94,39 @@
     object-fit: contain;
 }
 
+.successImg{
+    height:85px !important;
+    position: relative !important;
+    object-fit: contain;
+}
+
 .contractRadio{
     font-size: var(--fs-500);
+}
+
+@media (max-width: 768px){
+    .stepperBar{
+        height: 30px;
+        position: relative;
+        top: -2px;
+        border-bottom: none;
+        border-left: 2px solid #999999;
+    }
+
+    .title,.contract_form,.button{
+        margin: 0;
+    }
+
+    .type select, .type >div:first-child input{
+        margin-bottom: 20px;
+    }
+
+    .finalBtns{
+        display: inline-block !important
+    }
+
+    .finalBtns button{
+        width: 100%;
+        margin: 10px 0;
+    }
 }
