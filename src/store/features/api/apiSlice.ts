@@ -28,6 +28,10 @@ export const apiSlice = createApi({
       }),
       invalidatesTags: ["partnerOrgs"],
     }),
+    getPartnerOrgDetails: builder.query({
+      query: (partnerOrgId) =>
+        `/cms/contracts/v1/admin-orgs/1/partner-orgs/${partnerOrgId}`,
+    }),
     getOrgNotes: builder.query({
       query: (partnerOrgId) =>
         `/cms/contracts/v1/admin-orgs/1/partner-orgs/${partnerOrgId}/user-notes`,
@@ -48,6 +52,7 @@ export const {
   useGetCurrentUserQuery,
   useGetPartnerOrgsQuery,
   useAddOrganizationMutation,
+  useGetPartnerOrgDetailsQuery,
   useGetOrgNotesQuery,
   useAddNoteMutation,
 } = apiSlice;
