@@ -20,12 +20,15 @@ const notes = [
 ];
 
 const NotesList = ({ orgId }: { orgId: string }) => {
+  const [showAddNoteModal, setShowAddNoteModal] = useState(false);
+  const handleCloseAddNoteModal = () => setShowAddNoteModal(false);
+  const handleShowAddNoteModal = () => setShowAddNoteModal(true);
   return (
     <section>
       <div className="d-flex align-items-end justify-content-between">
         <Search placeholder="Search Notes" />
         <div>
-          <Button>
+          <Button onClick={handleShowAddNoteModal}>
             <i className="bi bi-plus pe-1"></i>
             <span>Add Note</span>
           </Button>
@@ -64,6 +67,11 @@ const NotesList = ({ orgId }: { orgId: string }) => {
           );
         })}
       </div>
+      <AddNoteModal
+        show={showAddNoteModal}
+        handleClose={handleCloseAddNoteModal}
+        orgId={orgId}
+      />
     </section>
   );
 };
