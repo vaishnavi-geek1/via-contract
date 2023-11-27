@@ -17,6 +17,14 @@
   border-radius: 100px;
 }
 
+.edit__details__btn {
+  border: 1px solid #446372;
+  border-radius: 3.2px;
+  padding: 4px 8px;
+  text-decoration: none;
+
+}
+
 .edit__details__btn span {
   font-size: 14px !important;
 }

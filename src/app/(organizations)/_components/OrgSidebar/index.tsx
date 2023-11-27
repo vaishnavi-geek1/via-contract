@@ -46,14 +46,16 @@ const OrgSidebar = ({ partnerOrgId }: PropType) => {
                 <div className={styles.org__img}>
                   <Image src={PartnerOrgLogo} fill alt="avatar" />
                 </div>
-                <Button
-                  variant="outline-primary"
-                  size="sm"
+                <Link
                   className={styles.edit__details__btn}
+                  href={{
+                    pathname: `/organizations/${partnerOrgId}`,
+                    query: { tab: "org-details" },
+                  }}
                 >
                   <i className="bi bi-pencil-fill pe-2"></i>
                   <span>Edit Details</span>
-                </Button>
+                </Link>
               </div>
               <div>
                 <div className={`${nunito.className} mb-3`}>
