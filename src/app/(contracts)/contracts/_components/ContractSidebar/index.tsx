@@ -1,0 +1,107 @@
+"use client";
+
+import { Button, Card, Form } from "react-bootstrap";
+import styles from "./styles.module.css";
+import { nunito } from "@/app/fonts";
+import Link from "next/link";
+import Image from "next/image";
+import PartnerOrgLogo from "public/via-logo.png";
+import TooltipOverlay from "@/components/common/TooltipOverlay";
+import { Controller, useForm } from "react-hook-form";
+import MultiSelect from "@/components/common/Forms/MultiSelect";
+
+const tags = [
+  { value: "Tag 1", label: "Tag 1" },
+  { value: "Tag 2", label: "Tag 2" },
+  { value: "Tag 3", label: "Tag 3" },
+];
+
+const ContractSidebar = () => {
+  const {
+    control,
+    formState: { errors, isSubmitSuccessful },
+    handleSubmit,
+    register,
+  } = useForm();
+  return (
+    <aside className={`${styles.sidebar} d-none d-lg-block`}>
+      <div className="h-100">
+        <div className="p-4">
+          <Button variant="outline-primary" href="/contracts">
+            <i className="bi bi-chevron-left pe-1"></i>
+            <span className="fw-bold">Back to Organizations</span>
+          </Button>
+        </div>
+        <div className="px-3 py-4 border-top border-bottom">
+          <Card className="shadow rounded-4 border-0">
+            <Card.Body className="p-4">
+              <div className="d-flex align-items-start justify-content-between mb-3">
+                <div className={styles.org__img}>
+                  <Image src={PartnerOrgLogo} fill alt="avatar" />
+                </div>
+                <Button variant="outline-primary" size="sm" className={styles.edit__details__btn}>
+                  <i className="bi bi-pencil-fill pe-2"></i>
+                  <span>Edit Details</span>
+                </Button>
+              </div>
+              <div>
+                <div className={`${nunito.className} mb-3`}>
+                  <h4 className="mx-0 px-0">contract_name</h4>
+                </div>
+                <div className="d-flex flex-column mb-3">
+                  <span className={`${nunito.className} ${styles.label}`}>
+                    partner Organization
+                  </span>
+                  <span>
+                    <i className="bi bi-link pe-2"></i>
+                    <Link href="#">Oraganization_name/</Link>
+                    <i className="bi bi-box-arrow-up-right ps-2"></i>
+                  </span>
+                </div>
+
+                <div className="d-flex flex-column mb-3">
+                  <span className={`${nunito.className} ${styles.label}`}>
+                    Effective On - Expires On
+                  </span>
+                  <span>
+                    <i className="bi bi-link pe-2"></i>
+                    <Link href="#">11/12/2023 - 11/12/2024</Link>
+                  </span>
+                </div>
+
+                <div>
+                  <span className={`${nunito.className} ${styles.label}`}>Contract Primary Contact</span>
+                  <div className="d-flex align-items-start">
+                    <i className="bi bi-person-circle pe-2"></i>
+                    <div className="d-flex flex-column">
+                      <span>Jessica Jones</span>
+                      <Link href="#">jjones@unibo.it</Link>
+                      <span className="mb-3">{`+33 (222) 101111`}</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </Card.Body>
+          </Card>
+        </div>
+        <div className="p-4">
+          <Form.Group className="mb-3">
+            <div className="d-flex">
+              <Form.Label>Assigned To</Form.Label>
+              <TooltipOverlay content="Categorize the organization for internal sorting and reference." />
+            </div>
+          </Form.Group>
+          <div>
+            <span className={`${nunito.className} ${styles.label}`}>Address</span>
+            <p>
+              1234 N University Drive <br /> Bolder, CO 80302 <br /> United
+              States
+            </p>
+          </div>
+        </div>
+      </div>
+    </aside>
+  );
+};
+
+export default ContractSidebar;

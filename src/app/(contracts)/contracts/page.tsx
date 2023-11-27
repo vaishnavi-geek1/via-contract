@@ -2,7 +2,7 @@
 
 import { nunito } from "@/app/fonts";
 import styles from "./styles.module.css";
-import { Button, Dropdown, Form, InputGroup } from "react-bootstrap";
+import { Button, Dropdown, Form, InputGroup,Breadcrumb } from "react-bootstrap";
 import AgGrid from "@/components/common/AgGrid";
 import { useMemo, useState } from "react";
 import Link from "next/link";
@@ -10,8 +10,22 @@ import Sidebar from "@/components/Sidebar";
 import { useRouter } from "next/navigation";
 import AddNoteModal from "@/components/Notes/AddNoteModal";
 
+// const ContractName = (params: any) => {
+//   return <Link href="#">Contract Name</Link>;
+// };
+
 const ContractName = (params: any) => {
-  return <Link href="#">Contract Name</Link>;
+  console.log(params.value,'paramsparams')
+  const { orgId, orgName } = params.value;
+  return (
+    <Link
+      href={{
+        pathname: `/contracts/contractDetails`
+      }}
+    >
+      Contract Name
+    </Link>
+  );
 };
 
 const OrganizationName = (params: any) => {
@@ -51,6 +65,10 @@ const Page = () => {
       field: "contractName",
       headerName: "Contract Name",
       cellRenderer: ContractName,
+      valueGetter: (params: any) => ({
+        orgId: params.data?.guid,
+        orgName: params.data?.contractName,
+      }),
       headerCheckboxSelection: true,
       checkboxSelection: true,
       cellStyle: { textAlign: "start", fontWeight: "700" },
@@ -226,8 +244,12 @@ const Page = () => {
     <div className="d-flex">
       <Sidebar/>
       <div className="container-fluid px-4 bg-light">
+        <Breadcrumb className="pt-3">
+          <Breadcrumb.Item href="/">Home</Breadcrumb.Item>
+          <Breadcrumb.Item active>Contracts</Breadcrumb.Item>
+        </Breadcrumb>
         <div className="d-xl-flex d-lg-flex d-sm-flex justify-content-between">
-          <div className="mt-5">
+          <div>
             <h1 className={`${nunito.className} ${styles.page__title}`}>
               Contracts
             </h1>
@@ -237,7 +259,7 @@ const Page = () => {
             <span className="text-primary"> Learn More</span>
           </div>
 
-          <div className="d-xl-flex d-lg-flex d-sm-flex mt-5">
+          <div className="d-xl-flex d-lg-flex d-sm-flex">
             <div className={`mx-2 ${styles.expire_contract}`}>
               <h6 className="mb-0">Expiring Contracts<p className="mb-0">Next 90 Days</p></h6>
               <div className="d-xl-flex d-lg-flex d-sm-flex justify-content-between align-items-center">

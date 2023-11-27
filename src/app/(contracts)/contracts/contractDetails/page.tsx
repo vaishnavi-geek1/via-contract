@@ -1,0 +1,89 @@
+"use client";
+
+import { Breadcrumb, Dropdown, Tab, Tabs } from "react-bootstrap";
+import styles from "./styles.module.css";
+import { nunito } from "@/app/fonts";
+import Link from "next/link";
+import ContractSidebar from "../_components/ContractSidebar";
+import ExchangeBalance from "@/components/ExchangeBalance";
+
+const Page = ({
+  params,
+  searchParams,
+}: {
+  params: { orgId: string; orgName: string };
+  searchParams: { [key: string]: string };
+}) => {
+  const selectedTab = searchParams.tab;
+  const { orgId } = params;
+
+  const tabs = [
+    {
+      label: "Exchange Balance",
+      eventKey: "exchangebalance",
+      content: <ExchangeBalance orgId={orgId} />,
+    },
+    {
+      label: "Documents",
+      eventKey: "documents",
+      content: "Tab content for Documents",
+    },
+    {
+      label: "Activity Log",
+      eventKey: "activity-log",
+      content: "Tab content for Activity Log",
+    },
+    {
+      label: "Notes",
+      eventKey: "notes",
+      content: "Tab content for Notes",
+    },
+    {
+      label: "Contract Details",
+      eventKey: "org-details",
+      content: "Tab content for Organization Details",
+    },
+  ];
+
+
+  return (
+    <main className="d-flex">
+        <ContractSidebar />
+        <div className="container-fluid px-4 w-100 bg-light">
+            <Breadcrumb className="pt-3">
+                <Breadcrumb.Item href="/">Home</Breadcrumb.Item>
+                <Breadcrumb.Item href="/contracts">Contracts</Breadcrumb.Item>
+                <Breadcrumb.Item href="#" active>
+                    {"{{OrgName}}"}
+                </Breadcrumb.Item>
+            </Breadcrumb>
+            <div className="mt-4">
+                <h1 className={`${nunito.className} page-title`}>
+                    Contract Overview
+                </h1>
+            </div>
+            <div className={`${styles.tabs__container} d-none d-lg-block`}>
+                <Tabs activeKey={selectedTab} className="my-3">
+                    {tabs.map((tab) => {
+                    return (
+                        <Tab
+                        key={tab.eventKey}
+                        eventKey={tab.eventKey}
+                        title={
+                            <Link replace={true} href={`?tab=${tab.eventKey}`}>
+                            {tab.label}
+                            </Link>
+                        }
+                        >
+                        {tab.content}
+                        </Tab>
+                    );
+                })}
+            </Tabs>
+            </div>        
+        </div>
+    </main>
+  );
+};
+
+export default Page;
