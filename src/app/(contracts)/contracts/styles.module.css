@@ -47,5 +47,9 @@
     .input__view {
       width: 250px;
     }
+
+    .expire_contract{
+        margin-bottom: 10px;
+    }
 }
   

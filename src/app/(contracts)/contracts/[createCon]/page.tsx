@@ -69,8 +69,8 @@ const Page = () => {
 
     const renderStepOne = () => {
         return <>
-            <h5 className="mt-5 mx-4 mb-0">Contract Details</h5>
-            <div className="mt-3 mx-4">
+            <h5 className={`mt-5 mb-0 ${styles.title}`}>Contract Details</h5>
+            <div className={`mt-3 ${styles.contract_form}`}>
                 <div>
                     <Form.Label className="d-flex">Contract Name 
                         <span className={`${styles.star_Icon}`}>*</span>
@@ -84,7 +84,7 @@ const Page = () => {
                         autoFocus
                     />
                 </div>
-                <Row className="mt-4">
+                <Row className={`mt-4 ${styles.type}`}>
                     <Col lg={6}>
                         <Form.Label className="d-flex">Contract Effective Date
                             <TooltipOverlay content="Enter the contract effective date" />
@@ -137,9 +137,9 @@ const Page = () => {
                     </Form.Select>
                 </div>
 
-                <Row className="mt-4 mb-4">
+                <Row className={`mt-4 ${styles.type}`}>
                     <Col md={6}>
-                        <Form.Label className="d-flex">
+                        <Form.Label className="d-flex mb-0">
                             Contract Type <span className={`${styles.star_Icon}`}>*</span>
                             <TooltipOverlay content="Enter the contract type" />
                         </Form.Label>
@@ -288,9 +288,9 @@ const Page = () => {
                     Select what you’d like to do next.
                 </h6>
             </div>
-            <div className="mt-5 mb-5 d-flex justify-content-center gap-4">
-                <Button variant="outline-secondary">Go Back to Contracts</Button>
-                <Button onClick={() => router.push('/contracts')}>Go to Contracts <i className="bi bi-arrow-right-short"></i></Button>
+            <div className={`mt-5 mb-5 d-flex justify-content-center gap-4 ${styles.finalBtns}`}>
+                <Button onClick={() => router.push('/contracts')} variant="outline-secondary">Go Back to Contracts</Button>
+                <Button>Go to Contracts <i className="bi bi-arrow-right-short"></i></Button>
             </div>
         </Col>
     }
@@ -321,7 +321,7 @@ const Page = () => {
                             }
                             <span>Contract Information </span>
                         </div> 
-                        <div className={`${styles.stepperBar}`}>_____________________</div>
+                        <div className={`${styles.stepperBar}`}></div>
                         <div className="d-flex">
                             {(activeStep === 1 || activeStep === 2) ? 
                                 <div className={`${styles.count} ${styles.activeCount}`}>2</div>
@@ -335,7 +335,7 @@ const Page = () => {
                     
                     <Row>
                         <Col lg={10} className="mx-auto">
-                            {activeStep !== 3 &&<Button variant="outline-secondary" onClick={onBackClick} className="mt-3 mx-4">
+                            {activeStep !== 3 && <Button variant="outline-secondary" onClick={onBackClick} className={`mt-3 ${styles.button}`}>
                                 <i className="bi bi-arrow-left-short"></i>Back
                             </Button> } 
 
