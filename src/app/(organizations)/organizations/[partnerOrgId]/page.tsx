@@ -7,6 +7,8 @@ import NotesList from "@/components/Notes/NotesList";
 import { nunito } from "@/app/fonts";
 import Link from "next/link";
 import ContractsList from "@/components/Contracts/ContractsList";
+import OrganizationDetails from "@/components/Organizations/OrganizationDetails";
+import { useGetPartnerOrgDetailsQuery } from "@/store/features/api/apiSlice";
 
 const Page = ({
   params,
@@ -17,6 +19,8 @@ const Page = ({
 }) => {
   const selectedTab = searchParams.tab;
   const { partnerOrgId } = params;
+
+  const { data: partnerOrg } = useGetPartnerOrgDetailsQuery(partnerOrgId);
 
   const tabs = [
     {
@@ -47,7 +51,7 @@ const Page = ({
     {
       label: "Organization Details",
       eventKey: "org-details",
-      content: "Tab content for Organization Details",
+      content: <OrganizationDetails orgId={partnerOrgId} />,
     },
   ];
 
@@ -59,7 +63,7 @@ const Page = ({
           <Breadcrumb.Item href="/">Home</Breadcrumb.Item>
           <Breadcrumb.Item href="/organizations">Organizations</Breadcrumb.Item>
           <Breadcrumb.Item href="#" active>
-            {"{{OrgName}}"}
+            {partnerOrg?.data.orgName}
           </Breadcrumb.Item>
         </Breadcrumb>
         <div className="mt-4">

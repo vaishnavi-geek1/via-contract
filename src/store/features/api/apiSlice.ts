@@ -32,6 +32,13 @@ export const apiSlice = createApi({
       query: (partnerOrgId) =>
         `/cms/contracts/v1/admin-orgs/1/partner-orgs/${partnerOrgId}`,
     }),
+    updatePartnerOrgDetails: builder.mutation({
+      query: (partnerOrg) => ({
+        url: `/cms/contracts/v1/admin-orgs/1/partner-orgs`,
+        method: "PUT",
+        body: partnerOrg,
+      }),
+    }),
     getOrgNotes: builder.query({
       query: (partnerOrgId) =>
         `/cms/contracts/v1/admin-orgs/1/partner-orgs/${partnerOrgId}/user-notes`,
@@ -53,6 +60,7 @@ export const {
   useGetPartnerOrgsQuery,
   useAddOrganizationMutation,
   useGetPartnerOrgDetailsQuery,
+  useUpdatePartnerOrgDetailsMutation,
   useGetOrgNotesQuery,
   useAddNoteMutation,
 } = apiSlice;
