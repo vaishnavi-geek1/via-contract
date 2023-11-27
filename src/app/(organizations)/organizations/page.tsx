@@ -2,10 +2,10 @@
 import { nunito } from "@/app/fonts";
 import styles from "./styles.module.css";
 import {
+  Breadcrumb,
   Button,
   Dropdown,
   Form,
-  InputGroup,
   OverlayTrigger,
   Tooltip,
 } from "react-bootstrap";
@@ -21,11 +21,21 @@ import Search from "@/components/common/Forms/Search";
 
 const PartnerOrganization = (params: any) => {
   const { orgId, orgName } = params.value;
-  return <Link href={`/organizations/${orgId}`}>{orgName}</Link>;
+  return (
+    <Link
+      href={{
+        pathname: `/organizations/${orgId}`,
+        query: { tab: "contracts" },
+      }}
+    >
+      {orgName}
+    </Link>
+  );
 };
 
 const Page = () => {
   const { data: orgs, isError } = useGetPartnerOrgsQuery(null);
+  console.log(orgs)
 
   const [orgResponse, setOrgResponse] = useState();
 
@@ -72,27 +82,30 @@ const Page = () => {
   ]);
 
   const onSelectionChanged = (event: any) => {
-    setOrgResponse(event.api.getSelectedRows());
+    const selectedOrgs = event.api.getSelectedRows();
+    setOrgResponse(selectedOrgs);
   };
 
   return (
-    <div className="d-flex">
+    <main className="d-flex">
       <Sidebar />
       <div className="container-fluid px-4 w-100 bg-light">
-        <div className="mt-5">
-          <h1 className={`${nunito.className} ${styles.page__title}`}>
+        <Breadcrumb className="pt-3">
+          <Breadcrumb.Item href="/">Home</Breadcrumb.Item>
+          <Breadcrumb.Item active>Organizations</Breadcrumb.Item>
+        </Breadcrumb>
+        <div className="mt-4">
+          <h1 className={`${nunito.className} page-title`}>
             Partner Organizations
           </h1>
           <span className="">
-            View, filter and manage contractual relationships with
-            organizations.
+          {orgs?.data.length} Total Partner Organizations
           </span>
-          <span className="text-primary"> Learn More</span>
         </div>
-        <div className="mt-5">
+        <div className="my-3">
           <div className="d-xl-flex d-lg-flex align-items-end justify-content-between">
             <div className="d-xl-flex d-lg-flex d-sm-flex align-items-center justify-content-between">
-              <Search placeholder="Search Organizations"/>
+              <Search placeholder="Search Organizations" />
               <Form.Group className="ms-lg-3">
                 <Form.Label>Quick Views</Form.Label>
                 <Form.Select>
@@ -112,35 +125,10 @@ const Page = () => {
                     variant="outline-primary"
                     id="dropdown-toggle"
                   >
-                    <span className="fw-bold">
-                      <i className="bi bi-plus-circle-fill pe-1"></i>
-                      Create Organization
+                    <span className="fw-bold mx-4">
+                      <i className="bi bi-chevron-down pe-2"></i>Actions
                     </span>
                   </Dropdown.Toggle>
-
-                  <Dropdown.Menu className="w-100">
-                    <Dropdown.Item onClick={() => handleShowCreateOrg()}>
-                      Manually Add
-                    </Dropdown.Item>
-                    <Dropdown.Item href="#">Bulk Import</Dropdown.Item>
-                  </Dropdown.Menu>
-                </Dropdown>
-              </div>
-
-              <CreateOrgOffCanvas
-                show={showCreateOrg}
-                handleClose={handleCloseCreateOrg}
-              />
-
-              <div className="mx-2">
-                <Dropdown>
-                  <Dropdown.Toggle variant="primary" id="dropdown-toggle">
-                    <span className="fw-bold mx-5">
-                      Actions
-                      <i className="bi bi-caret-down-fill ps-2"></i>
-                    </span>
-                  </Dropdown.Toggle>
-
                   <Dropdown.Menu className="w-100">
                     {orgResponse ? (
                       <Dropdown.Item
@@ -164,13 +152,35 @@ const Page = () => {
                         </div>
                       </OverlayTrigger>
                     )}
-                    <Dropdown.Item
+                    {/* <Dropdown.Item
                       className="text-danger"
                       onClick={handleShowConfirmDeletion}
                     >
                       <i className="bi bi-trash-fill pe-2"></i>Delete
                       Organization
+                    </Dropdown.Item> */}
+                  </Dropdown.Menu>
+                </Dropdown>
+              </div>
+
+              <CreateOrgOffCanvas
+                show={showCreateOrg}
+                handleClose={handleCloseCreateOrg}
+              />
+
+              <div className="mx-2">
+                <Dropdown>
+                  <Dropdown.Toggle variant="primary" id="dropdown-toggle">
+                    <span className="fw-bold">
+                      <i className="bi bi-plus pe-2"></i>
+                      Add Organization
+                    </span>
+                  </Dropdown.Toggle>
+                  <Dropdown.Menu className="w-100">
+                    <Dropdown.Item onClick={() => handleShowCreateOrg()}>
+                      Add Organization
                     </Dropdown.Item>
+                    <Dropdown.Item href="#">Bulk Add</Dropdown.Item>
                   </Dropdown.Menu>
                 </Dropdown>
               </div>
@@ -197,7 +207,7 @@ const Page = () => {
           />
         </div>
       </div>
-    </div>
+    </main>
   );
 };
 

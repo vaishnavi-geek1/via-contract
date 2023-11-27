@@ -8,7 +8,7 @@ type PropType = {
 
 const Search = ({ placeholder }: PropType) => {
   return (
-    <Form.Group className={styles.search__container}>
+    <Form.Group className={`${styles.search__container} pe-3`}>
       <Form.Label>Search</Form.Label>
       <InputGroup>
         <Form.Control

@@ -4,13 +4,13 @@
   color: var(--secondary-darkest);
 }
 
-.btn {
+.feature__label {
   border-radius: 5px;
-  background: var(--secondary);
+  background: var(--tertiary-dark);
 }
 
-.btn span {
-  font-size: var(--fs-300);
+.feature__label span {
+  font-size: 14px;
   font-weight: 600;
   color: #fff;
 }

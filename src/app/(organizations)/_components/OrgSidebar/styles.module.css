@@ -1,3 +1,12 @@
+.sidebar {
+  min-width: 280px;
+  width: 26.5%;
+  height: 100vh;
+  top: 0;
+  position: -webkit-sticky;
+  position: sticky;
+}
+
 .org__img {
   position: relative;
   width: 80px;
@@ -6,4 +15,14 @@
 
 .org__img img {
   border-radius: 100px;
+}
+
+.edit__details__btn span {
+  font-size: 14px !important;
+}
+
+.label {
+  color: #666666;
+  font-size: 14px;
+  font-weight: 600;
 }

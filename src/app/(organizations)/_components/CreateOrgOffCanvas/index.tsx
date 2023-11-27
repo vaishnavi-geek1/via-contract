@@ -29,17 +29,24 @@ const tags = [
 const CreateOrgOffCanvas = ({ show, handleClose }: PropType) => {
   const [addOrg, { isLoading }] = useAddOrganizationMutation();
 
-  const [orgResponse, setOrgResponse] = useState();
+  const [orgResponse, setOrgResponse] = useState({
+    data: {
+      guid: "",
+      name: "",
+      message: "",
+    },
+  });
   const [showToast, setShowToast] = useState(false);
   const toggleShowToast = () => {
     setShowToast(!showToast);
-  }
+  };
 
   const {
     control,
     formState: { errors, isSubmitSuccessful },
     handleSubmit,
     register,
+    reset,
     setFocus,
     setValue,
     watch,
@@ -50,11 +57,16 @@ const CreateOrgOffCanvas = ({ show, handleClose }: PropType) => {
   const onSubmit: SubmitHandler<OrganizationSchema> = async (data) => {
     try {
       const response = await addOrg(data).unwrap();
-      setOrgResponse(response?.data.guid);
+      setOrgResponse(response?.data);
       toggleShowToast();
     } catch (error) {
       console.log("error", error);
     }
+  };
+
+  const onCancel = () => {
+    handleClose();
+    reset();
   };
 
   return (
@@ -76,7 +88,9 @@ const CreateOrgOffCanvas = ({ show, handleClose }: PropType) => {
               placeholder="Enter Organization Name"
               {...register("orgName")}
             />
-            <Form.Text className="text-danger">{errors.orgName?.message}</Form.Text>
+            <Form.Text className="text-danger">
+              {errors.orgName?.message}
+            </Form.Text>
           </Form.Group>
           <Form.Group className="mb-3">
             <div className="d-flex">
@@ -193,8 +207,11 @@ const CreateOrgOffCanvas = ({ show, handleClose }: PropType) => {
               name="tags"
               control={control}
               render={({ field }) => (
-                <MultiSelect options={tags} placeholder="Enter Custom Internal Category
-                "/>
+                <MultiSelect
+                  options={tags}
+                  placeholder="Enter Custom Internal Category
+                "
+                />
               )}
             />
           </Form.Group>
@@ -210,8 +227,10 @@ const CreateOrgOffCanvas = ({ show, handleClose }: PropType) => {
               {...register("internalNote.content")}
             />
           </Form.Group>
-          <div className="d-flex align-items-center gap-4">
-            <Button variant="outline-primary">Cancel</Button>
+          <div className="d-flex align-items-center gap-3 justify-content-end">
+            <Button variant="outline-primary" onClick={onCancel}>
+              Cancel
+            </Button>
             <Button
               variant="primary"
               disabled={isLoading}
@@ -229,7 +248,7 @@ const CreateOrgOffCanvas = ({ show, handleClose }: PropType) => {
                   <span className="ps-2">Creating...</span>
                 </>
               ) : (
-                <span>Create</span>
+                <span>Create Organization</span>
               )}
             </Button>
           </div>

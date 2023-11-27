@@ -3,27 +3,63 @@
 import { Breadcrumb, Dropdown, Tab, Tabs } from "react-bootstrap";
 import styles from "./styles.module.css";
 import OrgSidebar from "../../_components/OrgSidebar";
+import NotesList from "@/components/Notes/NotesList";
 import { nunito } from "@/app/fonts";
-import Notes from "../../_components/Notes";
-import { useSearchParams } from "next/navigation";
 import Link from "next/link";
+import ContractsList from "@/components/Contracts/ContractsList";
 
 const Page = ({
+  params,
   searchParams,
 }: {
+  params: { orgId: string; orgName: string };
   searchParams: { [key: string]: string };
 }) => {
   const selectedTab = searchParams.tab;
-  // const [key, setKey] = useState("contracts");
+  const { orgId } = params;
+
+  const tabs = [
+    {
+      label: "Contracts",
+      eventKey: "contracts",
+      content: <ContractsList orgId={orgId} />,
+    },
+    {
+      label: "Documents",
+      eventKey: "documents",
+      content: "Tab content for Documents",
+    },
+    {
+      label: "Activity Log",
+      eventKey: "activity-log",
+      content: "Tab content for Activity Log",
+    },
+    {
+      label: "Notes",
+      eventKey: "notes",
+      content: <NotesList orgId={orgId} />,
+    },
+    {
+      label: "Contacts",
+      eventKey: "contacts",
+      content: "Tab content for Contacts",
+    },
+    {
+      label: "Organization Details",
+      eventKey: "org-details",
+      content: "Tab content for Organization Details",
+    },
+  ];
+
   return (
-    <div className="d-flex">
+    <main className="d-flex">
       <OrgSidebar />
       <div className="container-fluid px-4 w-100 bg-light">
         <Breadcrumb className="pt-3">
-          <Breadcrumb.Item href="/node_modules">Home</Breadcrumb.Item>
+          <Breadcrumb.Item href="/">Home</Breadcrumb.Item>
           <Breadcrumb.Item href="/organizations">Organizations</Breadcrumb.Item>
           <Breadcrumb.Item href="#" active>
-            {"{{Org Name}}"}
+            {"{{OrgName}}"}
           </Breadcrumb.Item>
         </Breadcrumb>
         <div className="mt-4">
@@ -32,89 +68,61 @@ const Page = ({
           </h1>
         </div>
         <div className={`${styles.tabs__container} d-none d-lg-block`}>
-          <Tabs
-            id="controlled-tab-example"
-            activeKey={selectedTab}
-            defaultActiveKey={"contracts"}
-            className="my-3"
-          >
-            <Tab
-              eventKey="contracts"
-              title={
-                <Link replace={true} href={`?tab=contracts`}>
-                  Contracts
-                </Link>
-              }
-            >
-              Tab content for Contracts
-            </Tab>
-            <Tab
-              eventKey="documents"
-              title={
-                <Link replace={true} href={`?tab=documents`}>
-                  Documents
-                </Link>
-              }
-            >
-              Tab content for Documents
-            </Tab>
-            <Tab
-              eventKey="activity-log"
-              title={
-                <Link replace={true} href={`?tab=activity-log`}>
-                  Activity Log
-                </Link>
-              }
-            >
-              Tab content for Activity Log
-            </Tab>
-            <Tab
-              eventKey="notes"
-              title={
-                <Link replace={true} href={`?tab=notes`}>
-                  Notes
-                </Link>
-              }
-            >
-              <Notes />
-            </Tab>
-            <Tab
-              eventKey="contacts"
-              title={
-                <Link replace={true} href={`?tab=contacts`}>
-                  Contacts
-                </Link>
-              }
-            >
-              Tab content for Contacts
-            </Tab>
-            <Tab
-              eventKey="org-details"
-              title={
-                <Link replace={true} href={`?tab=org-details`}>
-                  Organization Details
-                </Link>
-              }
-            >
-              Tab content for Organization Details
-            </Tab>
+          <Tabs activeKey={selectedTab} className="my-3">
+            {tabs.map((tab) => {
+              return (
+                <Tab
+                  key={tab.eventKey}
+                  eventKey={tab.eventKey}
+                  title={
+                    <Link replace={true} href={`?tab=${tab.eventKey}`}>
+                      {tab.label}
+                    </Link>
+                  }
+                >
+                  {tab.content}
+                </Tab>
+              );
+            })}
           </Tabs>
         </div>
-        {/* <div className={`${styles.tabs__container} "d-flex d-sm-none"`}>
-          <Dropdown>
-            <Dropdown.Toggle variant="primary" id="dropdown-toggle">
-              {selectedTab}
+        <div className={`${styles.tabs__container} d-block d-lg-none`}>
+          <Dropdown className="d-flex justify-content-center my-4">
+            <Dropdown.Toggle
+              variant="primary"
+              id="dropdown-toggle"
+              className="w-75"
+            >
+              {selectedTab.charAt(0).toUpperCase() + selectedTab.slice(1)}
             </Dropdown.Toggle>
 
-            <Dropdown.Menu>
-              <Dropdown.Item href="#/action-1">Action</Dropdown.Item>
-              <Dropdown.Item href="#/action-2">Another action</Dropdown.Item>
-              <Dropdown.Item href="#/action-3">Something else</Dropdown.Item>
+            <Dropdown.Menu className="w-75 text-center">
+              {tabs.map((tab) => {
+                return (
+                  <Dropdown.Item key={tab.eventKey}>
+                    <Link replace={true} href={`?tab=${tab.eventKey}`}>
+                      {tab.label}
+                    </Link>
+                  </Dropdown.Item>
+                );
+              })}
             </Dropdown.Menu>
           </Dropdown>
-        </div> */}
+          {tabs.map((tab) => {
+            return (
+              <div
+                className={` ${
+                  tab.eventKey === selectedTab ? "d-block" : "d-none"
+                }`}
+                key={tab.eventKey}
+              >
+                {tab.content}
+              </div>
+            );
+          })}
+        </div>
       </div>
-    </div>
+    </main>
   );
 };
 
