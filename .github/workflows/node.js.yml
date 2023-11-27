@@ -49,4 +49,4 @@ jobs:
         run: |
           docker stop contractsreactjs || true
           docker rm contractsreactjs || true
-          docker run -d --name contractsreactjs -p 8081:3000 797624372972.dkr.ecr.us-west-2.amazonaws.com/contract_react:latest
+          docker run -d --name contractsreactjs --restart unless-stopped -p 8081:3000 797624372972.dkr.ecr.us-west-2.amazonaws.com/contract_react:latest
