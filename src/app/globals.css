@@ -3,19 +3,23 @@
   --secondary-color: #ffffff;
   --accent-color: #ffffff;
   --shadowColor: #ffffff;
-  --borderPrimaryColor: #BC8C3F;
-  --borderSecondaryColor: #255A94;
-  --themePrimaryBg: #2A8A53;
+  --borderPrimaryColor: #bc8c3f;
+  --borderSecondaryColor: #255a94;
+  --themePrimaryBg: #2a8a53;
   --themeSecondaryBg: #666666;
   --textPrimary-color: #000000;
   --textSecondary-color: #000000;
   --textAccent-color: #000000;
   --secondary-darkest: #446372;
+  --secondary-lightest: #D2E4ED;
   --secondary: #6da6c2;
   --theme-dark: #343a40;
   --theme-primary: #446372;
   --theme-danger: #a82425;
+  --tertiary-dark: #d18062;
   --info-text: #255a94;
+  --success: #2a8a53;
+  --black: #373737;
   --fs-900: 50px;
   --fs-700: 36px;
   --fs-600: 25px;
@@ -90,6 +94,14 @@
   cursor: pointer;
 }
 
+.bi-circle-fill {
+  font-size: 12px;
+}
+
+.bi-trash-fill {
+  color: var(--theme-danger);
+}
+
 /* BOOTSTRAP CSS VARIABLES*/
 
 /* BOOTSTRAP CSS VARIABLES*/
@@ -105,6 +117,7 @@
 
 .btn-primary span {
   font-size: var(--fs-400);
+  font-weight: 600;
 }
 
 .btn-outline-danger span {
@@ -119,14 +132,32 @@
 
 .btn-outline-primary span {
   font-size: var(--fs-400);
+  font-weight: 600;
 }
 
 .btn-link {
-  color: var(--secondary-darkest) !important;
+  color: var(--info-text) !important;
 }
 
 .btn-link span {
   font-size: var(--fs-400);
+}
+
+.btn-link-primary {
+  color: var(--theme-primary) !important;
+}
+
+.btn-link-danger {
+  color: var(--theme-danger) !important;
+}
+
+.btn-link-danger span {
+  font-weight: 600;
+}
+
+input[type=checkbox]{
+  border: 2px solid var(--secondary-darkest) !important;
+  background-color: var(--secondary-darkest) !important;
 }
 
 /* AG GRID CSS */
@@ -157,8 +188,8 @@
   min-height: 250px;
 }
 
-span {
-  font-size: var(--fs-400);
+a {
+  color: var(--info-text) !important;
 }
 
 p {
@@ -238,7 +269,7 @@ p {
 }
 
 .sidebar {
-  width: 23%;
+  width: 20%;
   transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
 }
 
@@ -273,7 +304,7 @@ p {
 .org-logo img {
   border-radius: 50%;
 }
-.contractHead >div:nth-child(3) >div >div{
+.contractHead > div:nth-child(3) > div > div {
   justify-content: start;
 }
 

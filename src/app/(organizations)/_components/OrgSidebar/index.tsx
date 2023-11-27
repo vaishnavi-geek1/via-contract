@@ -5,7 +5,7 @@ import styles from "./styles.module.css";
 import { nunito } from "@/app/fonts";
 import Link from "next/link";
 import Image from "next/image";
-import Avatar from "public/embry_riddle_isss.png";
+import PartnerOrgLogo from "public/via-logo.png";
 import TooltipOverlay from "@/components/common/TooltipOverlay";
 import { Controller, useForm } from "react-hook-form";
 import MultiSelect from "@/components/common/Forms/MultiSelect";
@@ -24,7 +24,7 @@ const OrgSidebar = () => {
     register,
   } = useForm();
   return (
-    <aside className={`sidebar d-none d-lg-block`}>
+    <aside className={`${styles.sidebar} d-none d-lg-block`}>
       <div className="h-100">
         <div className="p-4">
           <Button variant="outline-primary" href="/organizations">
@@ -37,23 +37,22 @@ const OrgSidebar = () => {
             <Card.Body className="p-4">
               <div className="d-flex align-items-start justify-content-between mb-3">
                 <div className={styles.org__img}>
-                  <Image src={Avatar} fill alt="avatar" />
+                  <Image src={PartnerOrgLogo} fill alt="avatar" />
                 </div>
-                <Button
-                  variant="outline-primary"
-                  size="sm"
-                >
+                <Button variant="outline-primary" size="sm" className={styles.edit__details__btn}>
                   <i className="bi bi-pencil-fill pe-2"></i>
                   <span>Edit Details</span>
                 </Button>
               </div>
               <div>
                 <div className={`${nunito.className} mb-3`}>
-                  <span>Partner Organization</span>
+                  <span className={styles.label}>Partner Organization</span>
                   <h4 className="mx-0 px-0">University of Bologna</h4>
                 </div>
                 <div className="d-flex flex-column mb-3">
-                  <span className={nunito.className}>Website</span>
+                  <span className={`${nunito.className} ${styles.label}`}>
+                    Website
+                  </span>
                   <span>
                     <i className="bi bi-link pe-2"></i>
                     <Link href="#">https://www.unibo.it/</Link>
@@ -61,7 +60,7 @@ const OrgSidebar = () => {
                   </span>
                 </div>
                 <div>
-                  <span>Organization Primary Contact</span>
+                  <span className={`${nunito.className} ${styles.label}`}>Organization Primary Contact</span>
                   <div className="d-flex align-items-start">
                     <i className="bi bi-person-circle pe-2"></i>
                     <div className="d-flex flex-column">
@@ -100,8 +99,11 @@ const OrgSidebar = () => {
             </div>
           </Form.Group>
           <div>
-            <span className={nunito.className}>Address</span>
-            <p>1234 N University Drive <br/> Bolder, CO 80302 <br/> United States</p>
+            <span className={`${nunito.className} ${styles.label}`}>Address</span>
+            <p>
+              1234 N University Drive <br /> Bolder, CO 80302 <br /> United
+              States
+            </p>
           </div>
         </div>
       </div>
