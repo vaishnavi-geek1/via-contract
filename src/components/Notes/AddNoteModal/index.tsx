@@ -4,7 +4,7 @@ import { useAddNoteMutation } from "@/store/features/api/apiSlice";
 import { z } from "zod";
 import { SubmitHandler, useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import ToastNotification from "@/components/common/ToastNotification";
 import TooltipOverlay from "@/components/common/TooltipOverlay";
 
@@ -12,7 +12,7 @@ type PropType = {
   show: boolean;
   handleClose: () => void;
   orgResponse?: any;
-  orgId?: string;
+  orgId?: any;
 };
 
 const NoteSchema = z.object({
@@ -21,10 +21,20 @@ const NoteSchema = z.object({
 
 type NoteSchema = z.infer<typeof NoteSchema>;
 
-const AddNoteModal = ({ show, handleClose, orgResponse }: PropType) => {
+const AddNoteModal = ({ show, handleClose, orgResponse, orgId }: PropType) => {
+  const [orgIds, setOrgIds] = useState();
   const orgCount = orgResponse?.length;
-  const partnerOrgId = orgResponse?.at(0)?.guid;
-  const [addNote, { isLoading }] = useAddNoteMutation();
+
+  useEffect(() => {
+    if (orgResponse) {
+      const partnerOrgId = orgResponse?.at(0)?.guid;
+      setOrgIds(partnerOrgId);
+    } else if (orgId) {
+      setOrgIds(orgId);
+    }
+  }, [orgResponse, orgId]);
+
+  const [addNote, { isLoading, isSuccess, isError }] = useAddNoteMutation();
 
   const [showToast, setShowToast] = useState(false);
   const toggleShowToast = () => {
@@ -43,12 +53,12 @@ const AddNoteModal = ({ show, handleClose, orgResponse }: PropType) => {
 
   const onSubmit: SubmitHandler<NoteSchema> = async (note) => {
     try {
-      console.log(note);
-      await addNote({ partnerOrgId, note }).unwrap();
+      await addNote({ orgIds, note }).unwrap();
       toggleShowToast();
       reset();
     } catch (error) {
       reset();
+      toggleShowToast();
       console.log("error", error);
     }
   };
@@ -117,13 +127,24 @@ const AddNoteModal = ({ show, handleClose, orgResponse }: PropType) => {
           </Button>
         </div>
       </Offcanvas.Body>
-      <ToastNotification
-        show={showToast}
-        toggleShow={toggleShowToast}
-        title="Partner Organization"
-        message="Internal Note Created"
-        type="success"
-      />
+      {isSuccess && (
+        <ToastNotification
+          show={showToast}
+          toggleShow={toggleShowToast}
+          title="Internal Note"
+          message="Created"
+          type="success"
+        />
+      )}
+      {isError && (
+        <ToastNotification
+          show={showToast}
+          toggleShow={toggleShowToast}
+          title="Internal Note"
+          message="Failed to create"
+          type="danger"
+        />
+      )}
     </Offcanvas>
   );
 };
