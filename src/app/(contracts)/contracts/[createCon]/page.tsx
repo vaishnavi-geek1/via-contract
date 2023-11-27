@@ -104,14 +104,14 @@ const Page = () => {
                     
                     <Row>
                         <Col lg={10} className="mx-auto">
-                            <Button variant="outline-secondary" onClick={onBackClick} className="mt-3">
+                            <Button variant="outline-secondary" onClick={onBackClick} className="mt-3 mx-4">
                                 <i className="bi bi-arrow-left-short"></i>Back
                             </Button>  
 
                             {activeStep === 1 ?
                                 <>
-                                    <h5 className="mt-5 mb-0">Contract Details</h5>
-                                    <div className="mt-3">
+                                    <h5 className="mt-5 mx-4 mb-0">Contract Details</h5>
+                                    <div className="mt-3 mx-4">
                                         <div>
                                             <Form.Label className="d-flex">Contract Name 
                                                 <span className={`${styles.star_Icon}`}>*</span>
@@ -309,12 +309,15 @@ const Page = () => {
                                     </div>  
                                 </>
                             :
-                                <Col lg={8} className="mx-auto">
-                                    <h5 className="mt-5 mb-0">Upload Contract Documents</h5>
-                                    <p>
+                            
+                                <Col lg={9} className="mx-auto">
+                                    <h5 className="mt-5 mb-2">Upload Contract Documents</h5>
+                                    <p className={`${nunito.className} mb-0`}>
                                         Select your contract documents and upload, or select ‘Next’ to skip and add later.
                                     </p>
-                                    <FilesUpload />
+                                    <div className="my-4">
+                                        <FilesUpload />
+                                    </div>
                                 </Col>
                             }
 
