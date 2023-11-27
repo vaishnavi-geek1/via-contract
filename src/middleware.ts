@@ -15,7 +15,7 @@ export async function middleware(request: NextRequest) {
           "X-User-Email": parsedToken["X-User-Email"],
           "X-User-Token": parsedToken["X-User-Token"],
           "Content-Type": "application/json",
-          Accept: "application/json",
+          "Accept": "application/json",
         },
       }
     );

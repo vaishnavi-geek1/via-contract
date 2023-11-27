@@ -12,17 +12,17 @@ const Page = ({
   params,
   searchParams,
 }: {
-  params: { orgId: string; orgName: string };
+  params: { partnerOrgId: string; orgName: string };
   searchParams: { [key: string]: string };
 }) => {
   const selectedTab = searchParams.tab;
-  const { orgId } = params;
+  const { partnerOrgId } = params;
 
   const tabs = [
     {
       label: "Contracts",
       eventKey: "contracts",
-      content: <ContractsList orgId={orgId} />,
+      content: <ContractsList orgId={partnerOrgId} />,
     },
     {
       label: "Documents",
@@ -37,7 +37,7 @@ const Page = ({
     {
       label: "Notes",
       eventKey: "notes",
-      content: <NotesList orgId={orgId} />,
+      content: <NotesList orgId={partnerOrgId} />,
     },
     {
       label: "Contacts",
@@ -53,7 +53,7 @@ const Page = ({
 
   return (
     <main className="d-flex">
-      <OrgSidebar />
+      <OrgSidebar partnerOrgId={partnerOrgId} />
       <div className="container-fluid px-4 w-100 bg-light">
         <Breadcrumb className="pt-3">
           <Breadcrumb.Item href="/">Home</Breadcrumb.Item>

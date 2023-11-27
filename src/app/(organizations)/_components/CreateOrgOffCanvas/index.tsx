@@ -2,7 +2,6 @@
 
 import { Button, Form, Offcanvas, Spinner } from "react-bootstrap";
 import FormDivider from "@/components/common/Forms/FormDivider";
-import Select from "react-select";
 import TooltipOverlay from "@/components/common/TooltipOverlay";
 import { useAddOrganizationMutation } from "@/store/features/api/apiSlice";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -120,9 +119,13 @@ const CreateOrgOffCanvas = ({ show, handleClose }: PropType) => {
               <TooltipOverlay content="Input the primary street address of the organization" />
             </div>
             <Form.Control
+              className="mb-1"
               placeholder="Enter Address 1"
               {...register("addressDTO.address1")}
             />
+            <Form.Text className="text-danger">
+              {errors.addressDTO?.address1?.message}
+            </Form.Text>
           </Form.Group>
           <Form.Group className="mb-3">
             <Form.Label>Address 2</Form.Label>
@@ -130,6 +133,9 @@ const CreateOrgOffCanvas = ({ show, handleClose }: PropType) => {
               placeholder="Enter Address 2"
               {...register("addressDTO.address2")}
             />
+            <Form.Text className="text-danger">
+              {errors.addressDTO?.address2?.message}
+            </Form.Text>
           </Form.Group>
           <Form.Group className="mb-3">
             <div className="d-flex">
@@ -137,9 +143,13 @@ const CreateOrgOffCanvas = ({ show, handleClose }: PropType) => {
               <TooltipOverlay content="Specify the city where the organization is located." />
             </div>
             <Form.Control
+              className="mb-1"
               placeholder="Enter City"
               {...register("addressDTO.city")}
             />
+            <Form.Text className="text-danger">
+              {errors.addressDTO?.city?.message}
+            </Form.Text>
           </Form.Group>
           <Form.Group className="mb-3">
             <div className="d-flex">
@@ -147,9 +157,13 @@ const CreateOrgOffCanvas = ({ show, handleClose }: PropType) => {
               <TooltipOverlay content="Indicate the state or region for the organization's address." />
             </div>
             <Form.Control
+              className="mb-1"
               placeholder="Enter State/Region"
               {...register("addressDTO.state")}
             />
+            <Form.Text className="text-danger">
+              {errors.addressDTO?.state?.message}
+            </Form.Text>
           </Form.Group>
           <Form.Group className="mb-3">
             <div className="d-flex">
@@ -157,9 +171,13 @@ const CreateOrgOffCanvas = ({ show, handleClose }: PropType) => {
               <TooltipOverlay content="Select the country where the organization is based." />
             </div>
             <Form.Control
+              className="mb-1"
               placeholder="Enter Country"
               {...register("addressDTO.country")}
             />
+            <Form.Text className="text-danger">
+              {errors.addressDTO?.country?.message}
+            </Form.Text>
           </Form.Group>
           <FormDivider label="Primary Contact" />
           <Form.Group className="mb-3">
@@ -167,31 +185,46 @@ const CreateOrgOffCanvas = ({ show, handleClose }: PropType) => {
               <Form.Label className="required-field">First Name</Form.Label>
             </div>
             <Form.Control
+              className="mb-1"
               placeholder="Enter First Name"
               {...register("primaryContactDTO.firstName")}
             />
+            <Form.Text className="text-danger">
+              {errors.primaryContactDTO?.firstName?.message}
+            </Form.Text>
           </Form.Group>
           <Form.Group className="mb-3">
             <Form.Label className="required-field">Last Name</Form.Label>
             <Form.Control
+              className="mb-1"
               placeholder="Enter Last Name"
               {...register("primaryContactDTO.lastName")}
             />
+            <Form.Text className="text-danger">
+              {errors.primaryContactDTO?.lastName?.message}
+            </Form.Text>
           </Form.Group>
           <Form.Group className="mb-3">
             <Form.Label className="required-field">Email</Form.Label>
             <Form.Control
+              className="mb-1"
               placeholder="Enter Email Address"
               {...register("primaryContactDTO.email")}
             />
-            {/* <Form.Text>{errors.primaryContactDTO?.email}</Form.Text> */}
+            <Form.Text className="text-danger">
+              {errors.primaryContactDTO?.email?.message}
+            </Form.Text>
           </Form.Group>
           <Form.Group className="mb-3">
             <Form.Label>Phone</Form.Label>
             <Form.Control
+              className="mb-1"
               placeholder="Enter Phone Number"
               {...register("primaryContactDTO.contactNumber")}
             />
+            <Form.Text className="text-danger">
+              {errors.primaryContactDTO?.contactNumber?.message}
+            </Form.Text>
           </Form.Group>
           <Form.Group className="mb-3">
             <Form.Label>Job Title</Form.Label>
@@ -221,11 +254,15 @@ const CreateOrgOffCanvas = ({ show, handleClose }: PropType) => {
               <TooltipOverlay content="Add any relevant notes for internal use about the organization." />
             </div>
             <Form.Control
+              className="mb-1"
               as="textarea"
               rows={4}
               placeholder="Enter Internal Note"
               {...register("internalNote.content")}
             />
+            <Form.Text className="text-danger">
+              {errors.internalNote?.content?.message}
+            </Form.Text>
           </Form.Group>
           <div className="d-flex align-items-center gap-3 justify-content-end">
             <Button variant="outline-primary" onClick={onCancel}>

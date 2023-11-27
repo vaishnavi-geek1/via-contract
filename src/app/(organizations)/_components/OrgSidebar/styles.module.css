@@ -9,8 +9,8 @@
 
 .org__img {
   position: relative;
-  width: 80px;
-  height: 80px;
+  width: 96px;
+  height: 96px;
 }
 
 .org__img img {
@@ -24,5 +24,9 @@
 .label {
   color: #666666;
   font-size: 14px;
+  font-weight: 600;
+}
+
+.contact__name {
   font-weight: 600;
 }
