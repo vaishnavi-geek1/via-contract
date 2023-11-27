@@ -3,11 +3,11 @@
 import { nunito, open_sans } from "@/app/fonts";
 import styles from "./styles.module.css";
 import Sidebar from "@/components/Sidebar";
-import { Col, Row, Form ,Button} from "react-bootstrap";
-import DatePicker from 'react-datepicker';
-import 'react-datepicker/dist/react-datepicker.css'
+import { Col, Row, Form, Button } from "react-bootstrap";
+import DatePicker from "react-datepicker";
+import "react-datepicker/dist/react-datepicker.css";
 import { useState } from "react";
-import CreateOrgOffCanvas from "@/app/(organizations)/_components/CreateOrgOffCanvas";
+import CreateOrgOffCanvas from "@/components/Organizations/CreateOrgOffCanvas";
 import { useRouter } from "next/navigation";
 import Image from "next/image";
 import Link from "next/link";
@@ -15,57 +15,53 @@ import FilesUpload from "@/components/FilesUpload";
 import TooltipOverlay from "@/components/common/TooltipOverlay";
 
 const Page = () => {
-    const router = useRouter();
-    const [showCreateOrg , setShowCreateOrg] = useState(false)
-    const [expiryDate, setExpiryDate] = useState(null)
-    const [effectiveDate, setEffectiveDate] = useState(null)
-    const [contractType, setContractType] = useState(null)
-    const [trackBalance, setTrackBalance] = useState('yes');
-    const [trackTime, setTrackTime] = useState('yes');
-    const [activeStep, setActiveStep] = useState(1)
-    const onNameChange = () => {
-        // debugger
-    }
+  const router = useRouter();
+  const [showCreateOrg, setShowCreateOrg] = useState(false);
+  const [expiryDate, setExpiryDate] = useState(null);
+  const [effectiveDate, setEffectiveDate] = useState(null);
+  const [contractType, setContractType] = useState(null);
+  const [trackBalance, setTrackBalance] = useState("yes");
+  const [trackTime, setTrackTime] = useState("yes");
+  const [activeStep, setActiveStep] = useState(1);
+  const onNameChange = () => {
+    // debugger
+  };
 
-    const onChangeEffective = (date:any) => {
-        setEffectiveDate(date)
-    }
+  const onChangeEffective = (date: any) => {
+    setEffectiveDate(date);
+  };
 
-    const onChangeExpiry = (date:any) => {
-        setExpiryDate(date)
-    }
+  const onChangeExpiry = (date: any) => {
+    setExpiryDate(date);
+  };
 
-    const onChangeAssociate = (e:any) => {
-        setShowCreateOrg(true)
-    }
+  const onChangeAssociate = (e: any) => {
+    setShowCreateOrg(true);
+  };
 
-    const onChangeContractType = (e:any) => {
-        setContractType(e.target.value)
-    }
+  const onChangeContractType = (e: any) => {
+    setContractType(e.target.value);
+  };
 
-    const handleCloseCreateOrg = () => {
-        setShowCreateOrg(!showCreateOrg)
-    }
+  const handleCloseCreateOrg = () => {
+    setShowCreateOrg(!showCreateOrg);
+  };
 
-    const onBackClick = () => {
-        if(activeStep <= 1){
-            router.push('/contracts')
-        }
-        setActiveStep(activeStep-1)
+  const onBackClick = () => {
+    if (activeStep <= 1) {
+      router.push("/contracts");
     }
+    setActiveStep(activeStep - 1);
+  };
 
-    const handleOptionChange = (e:any,type:string) =>{
-        if(type === 'balance'){
-            setTrackBalance(e.target.value);
-        }
-        if(type === 'time'){
-            setTrackTime(e.target.value);
-        }
+  const handleOptionChange = (e: any, type: string) => {
+    if (type === "balance") {
+      setTrackBalance(e.target.value);
     }
-
-    const onClickNext = () => {
-        setActiveStep(activeStep+1)
+    if (type === "time") {
+      setTrackTime(e.target.value);
     }
+  };
 
     const renderStepOne = () => {
         return <>
@@ -308,8 +304,9 @@ const Page = () => {
                         Enter the required information below to create a contract..
                     </span>
                 </div>
+                <span>Contract Documents </span>
+              </div>
             </div>
-            
             <div className="d-xl-flex d-lg-flex d-sm-flex justify-content-between">
                 <div className={`mt-5 w-100 ${styles.create_contract_con}`}>
                     <div className="d-xl-flex d-lg-flex d-sm-flex">
@@ -357,8 +354,36 @@ const Page = () => {
                    
                 </div>
             </div>
+                          <CreateOrgOffCanvas
+                            show={showCreateOrg}
+                            handleClose={handleCloseCreateOrg}
+                          />
+                        </div>
+                      </div>
+                    </div>
+                  </>
+                ) : (
+                  <Col lg={8} className="mx-auto">
+                    <h5 className="mt-5 mb-0">Upload Contract Documents</h5>
+                    <p>
+                      Select your contract documents and upload, or select
+                      ‘Next’ to skip and add later.
+                    </p>
+                    <FilesUpload />
+                  </Col>
+                )}
 
+                <div className="mt-5 d-flex justify-content-end gap-4">
+                  <Button variant="outline-secondary">Cancel</Button>
+                  <Button onClick={onClickNext}>
+                    Next <i className="bi bi-arrow-right-short"></i>
+                  </Button>
+                </div>
+              </Col>
+            </Row>
+          </div>
         </div>
+      </div>
     </div>
   );
 };
