@@ -53,6 +53,8 @@
 
 .succesCount i{
     font-size: 20px;
+    position: relative;
+    top: 1px;
 }
 .stepperBar{
     position: relative;
@@ -80,6 +82,12 @@
 
 .balanceImg{
     height: 50px !important;
+    position: relative !important;
+    object-fit: contain;
+}
+
+.successImg{
+    height:85px !important;
     position: relative !important;
     object-fit: contain;
 }
