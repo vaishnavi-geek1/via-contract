@@ -34,7 +34,7 @@ const AddNoteModal = ({ show, handleClose, orgResponse, orgId }: PropType) => {
     }
   }, [orgResponse, orgId]);
 
-  const [addNote, { isLoading, isSuccess, isError }] = useAddNoteMutation();
+  const [addNote, { isLoading, isSuccess }] = useAddNoteMutation();
 
   const [showToast, setShowToast] = useState(false);
   const toggleShowToast = () => {
@@ -127,24 +127,13 @@ const AddNoteModal = ({ show, handleClose, orgResponse, orgId }: PropType) => {
           </Button>
         </div>
       </Offcanvas.Body>
-      {isSuccess && (
-        <ToastNotification
+      <ToastNotification
           show={showToast}
           toggleShow={toggleShowToast}
           title="Internal Note"
-          message="Created"
-          type="success"
+          message={isSuccess ? "Note Added" : "Error Adding"}
+          type={isSuccess ? "success" : "danger"}
         />
-      )}
-      {isError && (
-        <ToastNotification
-          show={showToast}
-          toggleShow={toggleShowToast}
-          title="Internal Note"
-          message="Failed to create"
-          type="danger"
-        />
-      )}
     </Offcanvas>
   );
 };

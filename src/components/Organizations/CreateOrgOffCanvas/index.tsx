@@ -26,7 +26,7 @@ const tags = [
 ];
 
 const CreateOrgOffCanvas = ({ show, handleClose }: PropType) => {
-  const [addOrg, { isLoading }] = useAddOrganizationMutation();
+  const [addOrg, { isLoading, isSuccess }] = useAddOrganizationMutation();
 
   const [orgResponse, setOrgResponse] = useState({
     data: {
@@ -295,8 +295,8 @@ const CreateOrgOffCanvas = ({ show, handleClose }: PropType) => {
         show={showToast}
         toggleShow={toggleShowToast}
         title="Partner Organization"
-        message="Organization Created"
-        type="success"
+        message={isSuccess ? "Organization Created" : "Error Creating"}
+        type={isSuccess ? "success" : "danger"}
       />
     </Offcanvas>
   );

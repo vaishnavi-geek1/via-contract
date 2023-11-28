@@ -34,7 +34,7 @@ const PartnerOrganization = (params: any) => {
 };
 
 const Page = () => {
-  const { data: orgs, isError } = useGetPartnerOrgsQuery(null);
+  const { data: orgs } = useGetPartnerOrgsQuery(null);
   console.log(orgs);
 
   const [orgResponse, setOrgResponse] = useState();
@@ -42,10 +42,6 @@ const Page = () => {
   const [showCreateOrg, setShowCreateOrg] = useState(false);
   const handleCloseCreateOrg = () => setShowCreateOrg(false);
   const handleShowCreateOrg = () => setShowCreateOrg(true);
-
-  const [showConfirmDeletion, setShowConfirmDeletion] = useState(false);
-  const handleCloseConfirmDeletion = () => setShowConfirmDeletion(false);
-  const handleShowConfirmDeletion = () => setShowConfirmDeletion(true);
 
   const [showAddNoteModal, setShowAddNoteModal] = useState(false);
   const handleCloseAddNoteModal = () => setShowAddNoteModal(false);
@@ -200,10 +196,6 @@ const Page = () => {
             show={showAddNoteModal}
             handleClose={handleCloseAddNoteModal}
             orgResponse={orgResponse}
-          />
-          <ConfirmDeletion
-            show={showConfirmDeletion}
-            handleClose={handleCloseConfirmDeletion}
           />
         </div>
       </div>
