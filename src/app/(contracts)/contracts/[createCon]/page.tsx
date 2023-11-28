@@ -18,6 +18,8 @@ import { SubmitHandler, useForm } from "react-hook-form";
 import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { ContractSchema } from "@/schema/ContractSchema";
+import ToastNotification from "@/components/common/ToastNotification";
+import moment from "moment";
 
 type PropType = {
   show: boolean;
@@ -38,6 +40,10 @@ const Page = () => {
   const [trackTime, setTrackTime] = useState("yes");
   const [activeStep, setActiveStep] = useState(1);
   const [addContract, { isLoading, isSuccess }] = useAddContractsMutation();
+  const [showToast, setShowToast] = useState(false);
+  const toggleShowToast = () => {
+    setShowToast(!showToast);
+  };
   const onNameChange = () => {
     // debugger
   };
@@ -78,11 +84,6 @@ const Page = () => {
     }
   };
 
-  const onClickNext = () => {
-    // setActiveStep(activeStep + 1);
-    //setActiveStep(activeStep);
-  };
-
   const {
     control,
     formState: { errors, isSubmitSuccessful },
@@ -98,8 +99,9 @@ const Page = () => {
 
   const onSubmit: SubmitHandler<ContractSchema> = async (data) => {
     setActiveStep(activeStep + 1);
+    let expiryDateFormat = moment(effectiveDate).toISOString();
     let dataObj = {
-      effectiveDate: effectiveDate,
+      effectiveDate: expiryDateFormat,
       expiryDate: "",
       totalValue: 0,
       trackBalances: true,
@@ -116,9 +118,7 @@ const Page = () => {
     }
     try {
       const response = await addContract(dataObj).unwrap();
-
-      console.log(response,'responseresponse')
-      debugger
+      toggleShowToast();
     } catch (error) {
       console.log("error", error);
     }
@@ -523,6 +523,14 @@ const Page = () => {
           </div>
         </div>
       </div>
+
+      <ToastNotification
+        show={showToast}
+        toggleShow={toggleShowToast}
+        title="Create Contract"
+        message={isSuccess ? "Contract Created" : "Error Creating"}
+        type={isSuccess ? "success" : "danger"}
+      />
     </div>
   );
 };

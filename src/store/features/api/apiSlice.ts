@@ -62,7 +62,7 @@ export const apiSlice = createApi({
 
     addContracts: builder.mutation({
       query: (contract) => ({
-        url: `/cms/contracts/v1/admin-orgs/${contract.Id}/contracts`,
+        url: `/cms/contracts/v1/admin-orgs/1/contracts`,
         method: "POST",
         body: contract,
       }),

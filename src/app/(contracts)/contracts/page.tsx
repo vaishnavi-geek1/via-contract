@@ -15,7 +15,6 @@ import AddNoteModal from "@/components/Notes/AddNoteModal";
 // };
 
 const ContractName = (params: any) => {
-  console.log(params.value,'paramsparams')
   const { orgId, orgName } = params.value;
   return (
     <Link
