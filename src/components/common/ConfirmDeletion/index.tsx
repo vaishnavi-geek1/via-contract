@@ -12,10 +12,13 @@ type PropType = {
   show: boolean;
   handleClose: () => void;
   item?: string;
-  id: string;
+  orgId: string;
+  id?: string;
+  handleDelete: (orgId: string | { orgId: string; id: string }) => void;
   isLoading: boolean;
   isSuccess: boolean;
-  handleDelete: (id: string) => void;
+  title: string;
+  message: string;
   redirectPath?: string;
 };
 
@@ -23,20 +26,30 @@ const ConfirmDeletion = ({
   show,
   handleClose,
   item,
+  orgId,
   id,
-  isLoading,
   handleDelete,
+  isLoading,
   isSuccess,
+  title,
+  message,
   redirectPath,
 }: PropType) => {
   const router = useRouter();
   const { register, handleSubmit, reset, setFocus } = useForm();
   const onSubmit = async () => {
     try {
-      await handleDelete(id);
-      handleClose();
-      reset();
-      toggleShowToast();
+      if (!id) {
+        await handleDelete(orgId);
+        handleClose();
+        reset();
+        toggleShowToast();
+      } else {
+        await handleDelete({ orgId, id });
+        handleClose();
+        reset();
+        toggleShowToast();
+      }
       if (redirectPath) {
         router.push(redirectPath);
       }
@@ -82,7 +95,7 @@ const ConfirmDeletion = ({
             </Col>
             <Col md={8} className="pe-4">
               <p>
-                Are you sure you want to delete this {item ? item : "item"}?.
+                Are you sure you want to delete this {item ? item : "item"}?
                 <br />
                 <br />
                 This action is irreversible and will permanently remove the{" "}
@@ -117,9 +130,7 @@ const ConfirmDeletion = ({
                 />
               </Form.Group>
               {deleteMessage !== "DELETE" && (
-                <Form.Text className={styles.errorLogo}>
-                  Required
-                </Form.Text>
+                <Form.Text className={styles.errorLogo}>Required</Form.Text>
               )}
               <div className="py-3 px-5">
                 <Button variant="" className="btn-lg" onClick={handleClose}>
@@ -154,8 +165,8 @@ const ConfirmDeletion = ({
       <ToastNotification
         show={showToast}
         toggleShow={toggleShowToast}
-        title="Organization Details"
-        message={isSuccess ? "Organization Deleted" : "Error Deleting"}
+        title={title}
+        message={isSuccess ? `${message}` : "Error Deleting"}
         type={isSuccess ? "success" : "danger"}
       />
     </>

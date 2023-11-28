@@ -12,7 +12,6 @@ import Image from "next/image";
 import Link from "next/link";
 import FilesUpload from "@/components/FilesUpload";
 import TooltipOverlay from "@/components/common/TooltipOverlay";
-import CreateOrgOffCanvas from "@/components/Organizations/CreateOrgOffCanvas";
 import { useAddContractsMutation } from "@/store/features/api/apiSlice";
 import { SubmitHandler, useForm } from "react-hook-form";
 import { z } from "zod";
@@ -20,6 +19,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { ContractSchema } from "@/schema/ContractSchema";
 import ToastNotification from "@/components/common/ToastNotification";
 import moment from "moment";
+import CreateOrganization from "@/components/Organizations/CreateOrganization";
 
 type PropType = {
   show: boolean;
@@ -375,7 +375,7 @@ const Page = () => {
                 </Form.Select>
               </div>
 
-              <CreateOrgOffCanvas
+              <CreateOrganization
                 show={showCreateOrg}
                 handleClose={handleCloseCreateOrg}
               />
