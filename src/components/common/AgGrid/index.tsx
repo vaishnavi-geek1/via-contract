@@ -29,7 +29,7 @@ const AgGrid = (props: GridType) => {
     <div className="pt-4 mb-4 ag-theme-alpine" style={{ height: 753 }}>
       <AgGridReact
         ref={gridRef}
-        rowData={rowData}
+        rowData={rowData?.contractsList?.length ? rowData?.contractsList : rowData}
         columnDefs={columnDefs}
         animateRows={true}
         rowSelection="multiple"

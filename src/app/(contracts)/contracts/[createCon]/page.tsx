@@ -13,7 +13,7 @@ import Link from "next/link";
 import FilesUpload from "@/components/FilesUpload";
 import TooltipOverlay from "@/components/common/TooltipOverlay";
 import CreateOrgOffCanvas from "@/components/Organizations/CreateOrgOffCanvas";
-import { useAddContractsMutation } from "@/store/features/api/apiSlice";
+import { useAddContractsMutation, useGetPartnerOrgDetailsQuery } from "@/store/features/api/apiSlice";
 import { SubmitHandler, useForm } from "react-hook-form";
 import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -40,6 +40,7 @@ const Page = () => {
   const [trackTime, setTrackTime] = useState("yes");
   const [activeStep, setActiveStep] = useState(1);
   const [addContract, { isLoading, isSuccess }] = useAddContractsMutation();
+
   const [showToast, setShowToast] = useState(false);
   const toggleShowToast = () => {
     setShowToast(!showToast);

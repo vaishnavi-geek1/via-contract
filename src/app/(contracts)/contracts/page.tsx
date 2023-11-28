@@ -9,27 +9,7 @@ import Link from "next/link";
 import Sidebar from "@/components/Sidebar";
 import { useRouter } from "next/navigation";
 import AddNoteModal from "@/components/Notes/AddNoteModal";
-
-// const ContractName = (params: any) => {
-//   return <Link href="#">Contract Name</Link>;
-// };
-
-const ContractName = (params: any) => {
-  const { orgId, orgName } = params.value;
-  return (
-    <Link
-      href={{
-        pathname: `/contracts/contractDetails`
-      }}
-    >
-      Contract Name
-    </Link>
-  );
-};
-
-const OrganizationName = (params: any) => {
-  return <Link href="#">Organization Name</Link>;
-};
+import { useGetContractsQuery } from "@/store/features/api/apiSlice";
 
 const StatusName = (params: any) => {
   return <div className="d-xl-flex d-lg-flex d-sm-flex align-items-center">
@@ -40,13 +20,52 @@ const StatusName = (params: any) => {
 
 const Page = () => {
   const router = useRouter();
-  const [show, setShow] = useState(false);
-
-  const handleClose = () => setShow(false);
-  const handleShow = () => setShow(true);
   const [showAddNoteModal, setShowAddNoteModal] = useState(false);
   const handleCloseAddNoteModal = () => setShowAddNoteModal(false);
   const handleShowAddNoteModal = () => setShowAddNoteModal(true);
+  const { data: orgs } = useGetContractsQuery(null);
+  console.log(orgs,'org');
+
+  const name = (params: any) => {
+    const { name } = params.data;
+    return (
+      <Link
+        href={{
+          pathname: `/contracts/contractDetails`
+        }}
+      >
+        {name}
+      </Link>
+    );
+  };
+
+  const OrganizationName = (params: any) => {
+    const { name } = params.data;
+    return (
+      <>
+        {''}
+      </>
+    );
+  };
+
+  const PrimaryContact = (params: any) => {
+    const { name } = params.data;
+    console.log(params,'params111')
+    return (
+      <>
+        {''}
+      </>
+    );
+  };
+
+  const contractType = (params: any) => {
+    const { contractType } = params?.data;
+    return (
+      <>
+        {contractType}
+      </>
+    );
+  };
 
   const defaultColDef = useMemo(
     () => ({
@@ -61,12 +80,12 @@ const Page = () => {
 
   const [columnDefs, setColumnDefs] = useState([
     {
-      field: "contractName",
+      field: "name",
       headerName: "Contract Name",
-      cellRenderer: ContractName,
+      cellRenderer: name,
       valueGetter: (params: any) => ({
         orgId: params.data?.guid,
-        orgName: params.data?.contractName,
+        orgName: params.data,
       }),
       headerCheckboxSelection: true,
       checkboxSelection: true,
@@ -77,162 +96,29 @@ const Page = () => {
       field: "partnerOrganization", 
       headerName: "Partner Organization",
       cellRenderer: OrganizationName,
+      valueGetter: (params: any) => ({
+        orgId: params.data?.guid,
+        orgName: params.data,
+      }),
       cellStyle: { textAlign: "start", fontWeight: "700" },
       headerClass: "contractHead"
     },
-    { field: "contactType", headerName: "Contact Type",cellStyle: { textAlign: "start" },headerClass: "contractHead"},
+    { 
+      field: "primaryContact", 
+      headerName: "Primary Contact",
+      cellRenderer: PrimaryContact,
+      cellStyle: { textAlign: "start", fontWeight: "700" },
+      headerClass: "contractHead"
+    },
+    { field: "contractType", headerName: "Contract Type",cellStyle: { textAlign: "start" },headerClass: "contractHead",
+      cellRenderer: contractType,
+      valueGetter: (params: any) => ({
+        orgId: params.data?.guid,
+        orgName: params.data,
+      }),
+    },
     { field: "assignedTo", headerName: "Assigned To" ,cellStyle: { textAlign: "start"},headerClass: "contractHead"},
-    { field: "status", headerName: "Status",cellStyle: { textAlign: "start" },headerClass: "contractHead",cellRenderer: StatusName},
-  ]);
-
-  const [rowData, setRowData] = useState([
-    {
-      contactType: "Exchange",
-      primaryContact: "Full Name",
-      assignedTo: "Full Name",
-      activeCotracts: "1",
-      status:"Active"
-    },
-    {
-      contactType: "General",
-      primaryContact: "Full Name",
-      assignedTo: "Full Name",
-      activeCotracts: "1",
-      status:"Expired"
-    },
-    {
-      contactType: "Exchange",
-      primaryContact: "Full Name",
-      assignedTo: "Full Name",
-      activeCotracts: "1",
-      status:"Active"
-    },
-    {
-      contactType: "General",
-      primaryContact: "Full Name",
-      assignedTo: "Full Name",
-      activeCotracts: "1",
-      status:"Expired"
-    },
-    {
-      contactType: "Exchange",
-      primaryContact: "Full Name",
-      assignedTo: "Full Name",
-      activeCotracts: "1",
-      status:"Active"
-    },
-    {
-      contactType: "General",
-      primaryContact: "Full Name",
-      assignedTo: "Full Name",
-      activeCotracts: "1",
-      status:"Expired"
-    },
-    {
-      contactType: "General",
-      primaryContact: "Full Name",
-      assignedTo: "Full Name",
-      activeCotracts: "1",
-      status:"Active"
-    },
-    {
-      contactType: "Exchange",
-      primaryContact: "Full Name",
-      assignedTo: "Full Name",
-      activeCotracts: "1",
-      status:"Expired"
-    },
-    {
-      contactType: "General",
-      primaryContact: "Full Name",
-      assignedTo: "Full Name",
-      activeCotracts: "1",
-      status:"Active"
-    },
-    {
-      contactType: "Exchange",
-      primaryContact: "Full Name",
-      assignedTo: "Full Name",
-      activeCotracts: "1",
-      status:"Expired"
-    },
-    {
-      contactType: "General",
-      primaryContact: "Full Name",
-      assignedTo: "Full Name",
-      activeCotracts: "1",
-      status:"Active"
-    },
-    {
-      contactType: "Exchange",
-      primaryContact: "Full Name",
-      assignedTo: "Full Name",
-      activeCotracts: "1",
-      status:"Active"
-    },
-    {
-      contactType: "General",
-      primaryContact: "Full Name",
-      assignedTo: "Full Name",
-      activeCotracts: "1",
-      status:"Expired"
-    },
-    {
-      contactType: "Exchange",
-      primaryContact: "Full Name",
-      assignedTo: "Full Name",
-      activeCotracts: "1",
-      status:"Active"
-    },
-    {
-      contactType: "General",
-      primaryContact: "Full Name",
-      assignedTo: "Full Name",
-      activeCotracts: "1",
-      status:"Active"
-    },
-    {
-      contactType: "Exchange",
-      primaryContact: "Full Name",
-      assignedTo: "Full Name",
-      activeCotracts: "1",
-      status:"Expired"
-    },
-    {
-      contactType: "General",
-      primaryContact: "Full Name",
-      assignedTo: "Full Name",
-      activeCotracts: "1",
-      status:"Active"
-    },
-    {
-      contactType: "Exchange",
-      primaryContact: "Full Name",
-      assignedTo: "Full Name",
-      activeCotracts: "1",
-      status:"Expired"
-    },
-    {
-      contactType: "General",
-      primaryContact: "Full Name",
-      assignedTo: "Full Name",
-      activeCotracts: "1",
-      status:"Active"
-    },
-    {
-      contactType: "Exchange",
-      primaryContact: "Full Name",
-      assignedTo: "Full Name",
-      activeCotracts: "1",
-      status:"Expired"
-    },
-    {
-      contactType: "General",
-      primaryContact: "Full Name",
-      assignedTo: "Full Name",
-      activeCotracts: "1",
-      status:"Active"
-    },
+    { field: "status", headerName: "Contract Status",cellStyle: { textAlign: "start" },headerClass: "contractHead",cellRenderer: StatusName},
   ]);
 
   const handleAddContract = (params: any) => {
@@ -355,7 +241,7 @@ const Page = () => {
             <AgGrid
               columnDefs={columnDefs}
               defaultColDef={defaultColDef}
-              rowData={rowData}
+              rowData={orgs?.data}
               enableRangeSelection={true}
               paginationPageSize={15}
             />
