@@ -319,40 +319,37 @@ const Page = () => {
                     variant="outline-primary"
                     id="dropdown-toggle"
                   >
-                    <span className="fw-bold">
-                      <i className="bi bi-plus-circle-fill pe-1"></i>
-                        Add Contracts
+                    <span className="fw-bold mx-4">
+                      <i className="bi bi-chevron-down pe-2"></i>Actions
                     </span>
                   </Dropdown.Toggle>
-
-                  <Dropdown.Menu className="w-100">
-                    <Dropdown.Item onClick={handleAddContract}>
-                      Manually Add
-                    </Dropdown.Item>
-                    <Dropdown.Item href="#">Bulk Import</Dropdown.Item>
-                  </Dropdown.Menu>
-                </Dropdown>
-              </div>
-
-              <div className="mx-2">
-                <Dropdown>
-                  <Dropdown.Toggle variant="primary" id="dropdown-toggle">
-                    <span className="fw-bold mx-5">
-                      Actions
-                      <i className="bi bi-caret-down-fill ps-2"></i>
-                    </span>
-                  </Dropdown.Toggle>
-
                   <Dropdown.Menu className="w-100">
                     <Dropdown.Item onClick={handleShowAddNoteModal}>
                       <i className="bi bi-file-text pe-2"></i>Add Note
                     </Dropdown.Item>
-                    <Dropdown.Item href="#" className="text-danger">
-                      <i className="bi bi-trash-fill pe-2"></i>Delete Organization
-                    </Dropdown.Item>
                   </Dropdown.Menu>
                 </Dropdown>
               </div>
+
+
+
+              <div className="mx-2">
+                <Dropdown>
+                  <Dropdown.Toggle variant="primary" id="dropdown-toggle">
+                    <span className="fw-bold">
+                      <i className="bi bi-plus pe-2"></i>
+                        Add Contracts
+                    </span>
+                  </Dropdown.Toggle>
+                  <Dropdown.Menu className="w-100">
+                    <Dropdown.Item onClick={handleAddContract}>
+                      Add Contracts
+                    </Dropdown.Item>
+                    <Dropdown.Item href="#">Bulk Add</Dropdown.Item>
+                  </Dropdown.Menu>
+                </Dropdown>
+              </div>
+              
             </div>
           </div>
           <div>
