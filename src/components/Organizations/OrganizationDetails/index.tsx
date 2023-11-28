@@ -94,6 +94,28 @@ const OrganizationDetails = ({ orgId }: { orgId: string }) => {
             <Col md>
               <Form.Group className="mb-4 mx-4">
                 <div className="d-flex">
+                  <Form.Label className="required-field">
+                    Assigned To
+                  </Form.Label>
+                  <TooltipOverlay content="Select the internal team member responsible for overseeing this contract." />
+                </div>
+                <Form.Select
+                  className="mb-1"
+                  placeholder="Select Internal Assignee"
+                  {...register("assignedTo")}
+                >
+                  <option>First Last</option>
+                </Form.Select>
+                <Form.Text className="text-danger">
+                  {/* {errors.assignedTo?.message} */}
+                </Form.Text>
+              </Form.Group>
+            </Col>
+          </Row>
+          <Row>
+            <Col md>
+              <Form.Group className="mb-4 mx-4">
+                <div className="d-flex">
                   <Form.Label>Website URL</Form.Label>
                   <TooltipOverlay content="Provide the official website link of the organization." />
                 </div>
@@ -107,8 +129,6 @@ const OrganizationDetails = ({ orgId }: { orgId: string }) => {
                 </Form.Text>
               </Form.Group>
             </Col>
-          </Row>
-          <Row>
             <Col md>
               <Form.Group className="mb-4 mx-4">
                 <div className="d-flex">
@@ -125,6 +145,8 @@ const OrganizationDetails = ({ orgId }: { orgId: string }) => {
                 </Form.Text>
               </Form.Group>
             </Col>
+          </Row>
+          <Row>
             <Col md>
               <Form.Group className="mb-4 mx-4">
                 <Form.Label>Address 2</Form.Label>
@@ -137,8 +159,6 @@ const OrganizationDetails = ({ orgId }: { orgId: string }) => {
                 </Form.Text>
               </Form.Group>
             </Col>
-          </Row>
-          <Row>
             <Col md>
               <Form.Group className="mb-4 mx-4">
                 <div className="d-flex">
@@ -155,6 +175,8 @@ const OrganizationDetails = ({ orgId }: { orgId: string }) => {
                 </Form.Text>
               </Form.Group>
             </Col>
+          </Row>
+          <Row>
             <Col md>
               <Form.Group className="mb-4 mx-4">
                 <div className="d-flex">
@@ -171,8 +193,6 @@ const OrganizationDetails = ({ orgId }: { orgId: string }) => {
                 </Form.Text>
               </Form.Group>
             </Col>
-          </Row>
-          <Row>
             <Col md>
               <Form.Group className="mb-4 mx-4">
                 <div className="d-flex">
@@ -189,7 +209,9 @@ const OrganizationDetails = ({ orgId }: { orgId: string }) => {
                 </Form.Text>
               </Form.Group>
             </Col>
-            <Col md>
+          </Row>
+          <Row>
+            <Col md={6}>
               <Form.Group className="mb-4 mx-4">
                 <div className="d-flex">
                   <Form.Label>Organization Tags</Form.Label>
@@ -263,19 +285,19 @@ const OrganizationDetails = ({ orgId }: { orgId: string }) => {
         show={showDelete}
         handleClose={handleCloseDelete}
         handleDelete={deletePartnerOrg}
-        id={orgId}
+        orgId={orgId}
         isLoading={isLoadingDelete}
         isSuccess={isSuccessDelete}
         item="organization"
+        title="Partner Organization"
+        message="Organization Deleted"
         redirectPath="/organizations"
       />
       <ToastNotification
         show={showToast}
         toggleShow={toggleShowToast}
         title="Organization Details"
-        message={
-          isSuccessUpdate ? "Changes Saved" : "Error updating"
-        }
+        message={isSuccessUpdate ? "Changes Saved" : "Error updating"}
         type={isSuccessUpdate ? "success" : "danger"}
       />
     </div>
