@@ -7,10 +7,12 @@ import { z } from "zod";
 import TooltipOverlay from "@/components/common/TooltipOverlay";
 import MultiSelect from "@/components/common/Forms/MultiSelect";
 import {
+  useDeletePartnerOrgMutation,
   useGetPartnerOrgDetailsQuery,
   useUpdatePartnerOrgDetailsMutation,
 } from "@/store/features/api/apiSlice";
 import ToastNotification from "@/components/common/ToastNotification";
+import ConfirmDeletion from "@/components/common/ConfirmDeletion";
 
 const tags = [
   { value: "Tag 1", label: "Tag 1" },
@@ -20,8 +22,14 @@ const tags = [
 
 const OrganizationDetails = ({ orgId }: { orgId: string }) => {
   const { data: partnerOrg } = useGetPartnerOrgDetailsQuery(orgId);
-  const [updateOrgDetails, { isLoading, isSuccess }] =
-    useUpdatePartnerOrgDetailsMutation();
+  const [
+    updateOrgDetails,
+    { isLoading: isLoadingUpate, isSuccess: isSuccessUpdate },
+  ] = useUpdatePartnerOrgDetailsMutation();
+  const [
+    deletePartnerOrg,
+    { isLoading: isLoadingDelete, isSuccess: isSuccessDelete },
+  ] = useDeletePartnerOrgMutation();
   const {
     control,
     formState: { errors, isSubmitSuccessful },
@@ -33,6 +41,9 @@ const OrganizationDetails = ({ orgId }: { orgId: string }) => {
     watch,
   } = useForm();
 
+  const [showDelete, setShowDelete] = useState(false);
+  const handleCloseDelete = () => setShowDelete(false);
+  const handleShowDelete = () => setShowDelete(true);
   const [showToast, setShowToast] = useState(false);
   const toggleShowToast = () => {
     setShowToast(!showToast);
@@ -206,8 +217,8 @@ const OrganizationDetails = ({ orgId }: { orgId: string }) => {
                 </div>
                 <Form.Select className="mb-1">
                   <option selected>
-                    {partnerOrg?.data.assignedTo.firstName}{" "}
-                    {partnerOrg?.data.assignedTo.lastName}
+                    {partnerOrg?.data.primaryContactResponseDTO.firstName}{" "}
+                    {partnerOrg?.data.primaryContactResponseDTO.lastName}
                   </option>
                 </Form.Select>
                 <Form.Text className="text-danger">
@@ -219,16 +230,20 @@ const OrganizationDetails = ({ orgId }: { orgId: string }) => {
         </Container>
       </Form>
       <div className="d-flex align-items-center justify-content-between">
-        <Button variant="link-danger" className="mx-4">
+        <Button
+          variant="link-danger"
+          className="mx-4"
+          onClick={handleShowDelete}
+        >
           <i className="bi bi-trash-fill pe-2"></i>
           <span>Delete Organization</span>
         </Button>
         <Button
           className="mx-4"
-          disabled={isLoading}
+          disabled={isLoadingUpate}
           onClick={handleSubmit(onSubmit)}
         >
-          {isLoading ? (
+          {isLoadingUpate ? (
             <>
               <Spinner
                 as="span"
@@ -244,12 +259,24 @@ const OrganizationDetails = ({ orgId }: { orgId: string }) => {
           )}
         </Button>
       </div>
+      <ConfirmDeletion
+        show={showDelete}
+        handleClose={handleCloseDelete}
+        handleDelete={deletePartnerOrg}
+        id={orgId}
+        isLoading={isLoadingDelete}
+        isSuccess={isSuccessDelete}
+        item="organization"
+        redirectPath="/organizations"
+      />
       <ToastNotification
         show={showToast}
         toggleShow={toggleShowToast}
-        title="Partner Organization"
-        message={isSuccess ? "Organization details updated" : "Error updating"}
-        type={isSuccess ? "success" : "danger"}
+        title="Organization Details"
+        message={
+          isSuccessUpdate ? "Changes Saved" : "Error updating"
+        }
+        type={isSuccessUpdate ? "success" : "danger"}
       />
     </div>
   );

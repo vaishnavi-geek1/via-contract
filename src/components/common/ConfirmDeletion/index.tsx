@@ -6,14 +6,16 @@ import { Button, Col, Form, Modal, Row, Spinner } from "react-bootstrap";
 import styles from "./styles.module.css";
 import { useForm } from "react-hook-form";
 import { useRouter } from "next/navigation";
+import ToastNotification from "../ToastNotification";
 
 type PropType = {
   show: boolean;
   handleClose: () => void;
   item?: string;
-  id?: string;
-  isLoading?: boolean;
-  handleDelete?: (id: string) => void;
+  id: string;
+  isLoading: boolean;
+  isSuccess: boolean;
+  handleDelete: (id: string) => void;
   redirectPath?: string;
 };
 
@@ -24,20 +26,31 @@ const ConfirmDeletion = ({
   id,
   isLoading,
   handleDelete,
+  isSuccess,
   redirectPath,
 }: PropType) => {
   const router = useRouter();
   const { register, handleSubmit, reset, setFocus } = useForm();
   const onSubmit = async () => {
-    // await handleDelete(id);
-    handleClose();
-    reset();
-    if (redirectPath) {
-      router.push(redirectPath);
+    try {
+      await handleDelete(id);
+      handleClose();
+      reset();
+      toggleShowToast();
+      if (redirectPath) {
+        router.push(redirectPath);
+      }
+    } catch (error) {
+      console.log(error);
     }
   };
   const [deleteMessage, setDeleteMessage] = useState("");
   const [isButtonDisabled, setIsButtonDisabled] = useState(true);
+
+  const [showToast, setShowToast] = useState(false);
+  const toggleShowToast = () => {
+    setShowToast(!showToast);
+  };
 
   const handleChange = (event: any) => {
     const inputValue = event.target.value;
@@ -91,7 +104,7 @@ const ConfirmDeletion = ({
             >
               <Form.Group>
                 <Form.Label htmlFor="delete" className="py-2 required-field">
-                  Type DELETE to delete {item ? item : "ITEM"}
+                  Type DELETE to delete this {item ? item : "ITEM"}
                 </Form.Label>
                 <Form.Control
                   {...register("deleteMessage", { required: true })}
@@ -105,7 +118,7 @@ const ConfirmDeletion = ({
               </Form.Group>
               {deleteMessage !== "DELETE" && (
                 <Form.Text className={styles.errorLogo}>
-                  Direct, Clear, Error
+                  Required
                 </Form.Text>
               )}
               <div className="py-3 px-5">
@@ -138,6 +151,13 @@ const ConfirmDeletion = ({
           </div>
         </Modal.Footer>
       </Modal>
+      <ToastNotification
+        show={showToast}
+        toggleShow={toggleShowToast}
+        title="Organization Details"
+        message={isSuccess ? "Organization Deleted" : "Error Deleting"}
+        type={isSuccess ? "success" : "danger"}
+      />
     </>
   );
 };
