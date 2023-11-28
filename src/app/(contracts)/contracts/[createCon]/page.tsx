@@ -12,7 +12,23 @@ import Image from "next/image";
 import Link from "next/link";
 import FilesUpload from "@/components/FilesUpload";
 import TooltipOverlay from "@/components/common/TooltipOverlay";
+import { useAddContractsMutation } from "@/store/features/api/apiSlice";
+import { SubmitHandler, useForm } from "react-hook-form";
+import { z } from "zod";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { ContractSchema } from "@/schema/ContractSchema";
+import ToastNotification from "@/components/common/ToastNotification";
+import moment from "moment";
 import CreateOrganization from "@/components/Organizations/CreateOrganization";
+
+type PropType = {
+  show: boolean;
+  handleClose: () => void;
+  conResponse?: any;
+  conIds?: any;
+};
+
+type ContractSchema = z.infer<typeof ContractSchema>;
 
 const Page = () => {
   const router = useRouter();
@@ -23,6 +39,11 @@ const Page = () => {
   const [trackBalance, setTrackBalance] = useState("yes");
   const [trackTime, setTrackTime] = useState("yes");
   const [activeStep, setActiveStep] = useState(1);
+  const [addContract, { isLoading, isSuccess }] = useAddContractsMutation();
+  const [showToast, setShowToast] = useState(false);
+  const toggleShowToast = () => {
+    setShowToast(!showToast);
+  };
   const onNameChange = () => {
     // debugger
   };
@@ -63,8 +84,44 @@ const Page = () => {
     }
   };
 
-  const onClickNext = () => {
+  const {
+    control,
+    formState: { errors, isSubmitSuccessful },
+    handleSubmit,
+    register,
+    reset,
+    setFocus,
+    setValue,
+    watch,
+  } = useForm<ContractSchema>({
+    resolver: zodResolver(ContractSchema),
+  });
+
+  const onSubmit: SubmitHandler<ContractSchema> = async (data) => {
     setActiveStep(activeStep + 1);
+    let expiryDateFormat = moment(effectiveDate).toISOString();
+    let dataObj = {
+      effectiveDate: expiryDateFormat,
+      expiryDate: "",
+      totalValue: 0,
+      trackBalances: true,
+      balance: {
+        incomingBalance: 0,
+        outgoingBalance: 0
+      },
+      assignedTo: 1,
+      partnerOrganizationDetails: {
+        partnerOrgId: '1',
+        primaryContactPersonId: '1'
+      },
+      ...data
+    }
+    try {
+      const response = await addContract(dataObj).unwrap();
+      toggleShowToast();
+    } catch (error) {
+      console.log("error", error);
+    }
   };
 
   const renderStepOne = () => {
@@ -78,18 +135,27 @@ const Page = () => {
               <span className={`${styles.star_Icon}`}>*</span>
               <TooltipOverlay content="Enter the contract name" />
             </Form.Label>
-
-            <input
+            {/* <input
               placeholder="Enter Contract Name"
               className="form-control"
               onChange={onNameChange}
               autoFocus
+            /> */}
+            <Form.Control
+              className="mb-1"
+              placeholder="Enter Contract Name"
+              {...register("contractName")}
             />
+            <Form.Text className="text-danger">
+              {errors.contractName?.message}
+            </Form.Text>
+          
           </div>
           <Row className={`mt-4 ${styles.type}`}>
             <Col lg={6}>
               <Form.Label className="d-flex">
                 Contract Effective Date
+                <span className={`${styles.star_Icon}`}>*</span>
                 <TooltipOverlay content="Enter the contract effective date" />
               </Form.Label>
               <div className={`${styles.contractDropdown}`}>
@@ -136,18 +202,23 @@ const Page = () => {
               <TooltipOverlay content="Enter the contract assigned to" />
             </Form.Label>
 
-            <Form.Select>
+            <Form.Select 
+              //{...register("assignedTo")}
+            >
               <option>Select Internal Assignee</option>
             </Form.Select>
           </div>
 
           <Row className={`mt-4 ${styles.type}`}>
             <Col md={6}>
-              <Form.Label className="d-flex mb-0">
+              <Form.Label className="d-flex mb-2">
                 Contract Type <span className={`${styles.star_Icon}`}>*</span>
                 <TooltipOverlay content="Enter the contract type" />
               </Form.Label>
-              <Form.Select onChange={(e) => onChangeContractType(e)}>
+              <Form.Select 
+                //onChange={(e) => onChangeContractType(e)}
+                {...register("contractType")}
+              >
                 <option>Select Contract Type</option>
                 <option>Exchanges</option>
               </Form.Select>
@@ -158,10 +229,15 @@ const Page = () => {
                 <TooltipOverlay content="Enter the contract total value" />
               </Form.Label>
               <div className={`${styles.input__view}`}>
-                <input
+                {/* <input
                   placeholder="Enter Total Value"
                   className="form-control"
                   onChange={onNameChange}
+                /> */}
+                <Form.Control
+                  className="mb-1"
+                  placeholder="Enter Total Value"
+                  // {...register("totalValue")}
                 />
               </div>
             </Col>
@@ -278,7 +354,10 @@ const Page = () => {
                 <TooltipOverlay content="Enter the contract partner organization" />
               </Form.Label>
               <div className={`${styles.input__view}`}>
-                <Form.Select onChange={(e) => onChangeAssociate(e)}>
+                <Form.Select 
+                  onChange={(e) => onChangeAssociate(e)}
+                  // {...register("partnerOrganizationDetails")}
+                >
                   <option>Select Associated Organization</option>
                   <option>+ Create a New Organization</option>
                 </Form.Select>
@@ -434,7 +513,7 @@ const Page = () => {
                     >
                       Cancel
                     </Button>
-                    <Button onClick={onClickNext}>
+                    <Button onClick={handleSubmit(onSubmit)}>
                       Next <i className="bi bi-arrow-right-short"></i>
                     </Button>
                   </div>
@@ -444,6 +523,14 @@ const Page = () => {
           </div>
         </div>
       </div>
+
+      <ToastNotification
+        show={showToast}
+        toggleShow={toggleShowToast}
+        title="Create Contract"
+        message={isSuccess ? "Contract Created" : "Error Creating"}
+        type={isSuccess ? "success" : "danger"}
+      />
     </div>
   );
 };
