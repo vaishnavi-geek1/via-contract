@@ -51,13 +51,22 @@ export const apiSlice = createApi({
         `/cms/contracts/v1/admin-orgs/1/partner-orgs/${partnerOrgId}/user-notes`,
       providesTags: ["OrgNotes"],
     }),
-    addNote: builder.mutation({
+    addOrgNote: builder.mutation({
       query: (arg) => ({
         url: `/cms/contracts/v1/admin-orgs/1/partner-orgs/${arg.orgIds}/notes`,
         method: "POST",
         body: arg.note,
       }),
       invalidatesTags: ["OrgNotes"],
+    }),
+
+    deleteOrgNote: builder.mutation({
+      query: (arg) => ({
+        url: `/cms/contracts/v1/admin-orgs/1/partner-orgs/${arg.orgId}/user-notes/${arg.id}`,
+        method: "DELETE",
+      }),
+      invalidatesTags: ["OrgNotes"],
+
     }),
 
     addContracts: builder.mutation({
@@ -84,7 +93,8 @@ export const {
   useUpdatePartnerOrgDetailsMutation,
   useDeletePartnerOrgMutation,
   useGetOrgNotesQuery,
-  useAddNoteMutation,
+  useAddOrgNoteMutation,
+  useDeleteOrgNoteMutation,
   useAddContractsMutation,
   useGetContractsQuery,
 } = apiSlice;

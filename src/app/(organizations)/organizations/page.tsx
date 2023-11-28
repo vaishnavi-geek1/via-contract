@@ -13,7 +13,7 @@ import AgGrid from "@/components/common/AgGrid";
 import { useMemo, useState } from "react";
 import Link from "next/link";
 import Sidebar from "@/components/Sidebar";
-import CreateOrgOffCanvas from "../../../components/Organizations/CreateOrgOffCanvas";
+import CreateOrganization from "@/components/Organizations/CreateOrganization";
 import ConfirmDeletion from "@/components/common/ConfirmDeletion";
 import AddNoteModal from "@/components/Notes/AddNoteModal";
 import { useGetPartnerOrgsQuery } from "@/store/features/api/apiSlice";
@@ -159,7 +159,7 @@ const Page = () => {
                 </Dropdown>
               </div>
 
-              <CreateOrgOffCanvas
+              <CreateOrganization
                 show={showCreateOrg}
                 handleClose={handleCloseCreateOrg}
               />

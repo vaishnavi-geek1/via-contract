@@ -9,6 +9,7 @@ import Link from "next/link";
 import ContractsList from "@/components/Contracts/ContractsList";
 import OrganizationDetails from "@/components/Organizations/OrganizationDetails";
 import { useGetPartnerOrgDetailsQuery } from "@/store/features/api/apiSlice";
+import { usePathname } from "next/navigation";
 
 const Page = ({
   params,
@@ -41,7 +42,7 @@ const Page = ({
     {
       label: "Notes",
       eventKey: "notes",
-      content: <NotesList orgId={partnerOrgId} />,
+      content: <NotesList partnerOrgId={partnerOrgId} />,
     },
     {
       label: "Contacts",
@@ -98,13 +99,29 @@ const Page = ({
               className="w-75"
             >
               {selectedTab.charAt(0).toUpperCase() + selectedTab.slice(1)}
+              <i className="bi bi-chevron-down ps-2"></i>
             </Dropdown.Toggle>
 
             <Dropdown.Menu className="w-75 text-center">
               {tabs.map((tab) => {
                 return (
-                  <Dropdown.Item key={tab.eventKey}>
-                    <Link replace={true} href={`?tab=${tab.eventKey}`}>
+                  <Dropdown.Item
+                    key={tab.eventKey}
+                    className={
+                      selectedTab === tab.eventKey
+                        ? `${styles.active__link}`
+                        : "bg-body"
+                    }
+                  >
+                    <Link
+                      replace={true}
+                      href={`?tab=${tab.eventKey}`}
+                      className={
+                        selectedTab === tab.eventKey
+                          ? "text-light"
+                          : "text-dark"
+                      }
+                    >
                       {tab.label}
                     </Link>
                   </Dropdown.Item>
