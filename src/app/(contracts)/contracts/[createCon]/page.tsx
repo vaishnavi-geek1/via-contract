@@ -97,21 +97,31 @@ const Page = () => {
   });
 
   const onSubmit: SubmitHandler<ContractSchema> = async (data) => {
-    console.log(data,'000')
     setActiveStep(activeStep + 1);
     let dataObj = {
       effectiveDate: effectiveDate,
+      expiryDate: "",
+      totalValue: 0,
+      trackBalances: true,
+      balance: {
+        incomingBalance: 0,
+        outgoingBalance: 0
+      },
+      assignedTo: 1,
+      partnerOrganizationDetails: {
+        partnerOrgId: '1',
+        primaryContactPersonId: '1'
+      },
       ...data
     }
-    console.log(dataObj,'dataObjdataObj')
-    // try {
-    //   const response = await addContract(data).unwrap();
-    //   console.log(response,'response')
-    //   debugger
-    // } catch (error) {
-    //   debugger
-    //   console.log("error", error);
-    // }
+    try {
+      const response = await addContract(dataObj).unwrap();
+
+      console.log(response,'responseresponse')
+      debugger
+    } catch (error) {
+      console.log("error", error);
+    }
   };
 
   const renderStepOne = () => {
@@ -136,12 +146,16 @@ const Page = () => {
               placeholder="Enter Contract Name"
               {...register("contractName")}
             />
+            <Form.Text className="text-danger">
+              {errors.contractName?.message}
+            </Form.Text>
           
           </div>
           <Row className={`mt-4 ${styles.type}`}>
             <Col lg={6}>
               <Form.Label className="d-flex">
                 Contract Effective Date
+                <span className={`${styles.star_Icon}`}>*</span>
                 <TooltipOverlay content="Enter the contract effective date" />
               </Form.Label>
               <div className={`${styles.contractDropdown}`}>
@@ -189,7 +203,7 @@ const Page = () => {
             </Form.Label>
 
             <Form.Select 
-              {...register("assignedTo")}
+              //{...register("assignedTo")}
             >
               <option>Select Internal Assignee</option>
             </Form.Select>
@@ -197,7 +211,7 @@ const Page = () => {
 
           <Row className={`mt-4 ${styles.type}`}>
             <Col md={6}>
-              <Form.Label className="d-flex mb-0">
+              <Form.Label className="d-flex mb-2">
                 Contract Type <span className={`${styles.star_Icon}`}>*</span>
                 <TooltipOverlay content="Enter the contract type" />
               </Form.Label>
