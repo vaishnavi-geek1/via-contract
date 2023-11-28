@@ -12,7 +12,7 @@ import Image from "next/image";
 import Link from "next/link";
 import FilesUpload from "@/components/FilesUpload";
 import TooltipOverlay from "@/components/common/TooltipOverlay";
-import CreateOrgOffCanvas from "@/components/Organizations/CreateOrgOffCanvas";
+import CreateOrganization from "@/components/Organizations/CreateOrganization";
 
 const Page = () => {
   const router = useRouter();
@@ -296,7 +296,7 @@ const Page = () => {
                 </Form.Select>
               </div>
 
-              <CreateOrgOffCanvas
+              <CreateOrganization
                 show={showCreateOrg}
                 handleClose={handleCloseCreateOrg}
               />

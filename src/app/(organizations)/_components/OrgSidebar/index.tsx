@@ -31,7 +31,7 @@ const OrgSidebar = ({ partnerOrgId }: PropType) => {
     register,
   } = useForm();
   return (
-    <aside className={`${styles.sidebar} d-none d-lg-block mb-4`}>
+    <aside className={`${styles.sidebar} d-none d-lg-block mb-4 h-100`}>
       <div className="h-100">
         <div className="p-4">
           <Button variant="outline-primary" href="/organizations">
@@ -68,7 +68,9 @@ const OrgSidebar = ({ partnerOrgId }: PropType) => {
                   </span>
                   <span>
                     <i className="bi bi-link pe-2"></i>
-                    <Link href="#">{partnerOrg?.data.website}</Link>
+                    <Link target="_blank" href={`${partnerOrg?.data.website}`}>
+                      {partnerOrg?.data.website}
+                    </Link>
                     <i className="bi bi-box-arrow-up-right ps-2"></i>
                   </span>
                 </div>
@@ -95,7 +97,13 @@ const OrgSidebar = ({ partnerOrgId }: PropType) => {
                             .contactNumber
                         }
                       </span>
-                      <Link href="#" className="fw-bold">
+                      <Link
+                        href={{
+                          pathname: `/organizations/${partnerOrgId}`,
+                          query: { tab: "contacts" },
+                        }}
+                        className="fw-bold"
+                      >
                         + 3 more
                       </Link>
                     </div>
@@ -104,6 +112,15 @@ const OrgSidebar = ({ partnerOrgId }: PropType) => {
               </div>
             </Card.Body>
           </Card>
+          <Form.Group className="px-2 pt-4 mt-2">
+            <div className="d-flex">
+              <Form.Label className="required-field">Assigned To</Form.Label>
+              <TooltipOverlay content="Select the internal team member responsible for overseeing this contract." />
+            </div>
+            <Form.Select placeholder="Select Internal Assignee">
+              <option>First Last</option>
+            </Form.Select>
+          </Form.Group>
         </div>
         <div className="p-4">
           <Form.Group className="mb-3">
@@ -130,6 +147,7 @@ const OrgSidebar = ({ partnerOrgId }: PropType) => {
               Address
             </span>
             <div className="d-flex flex-column">
+              <span>{partnerOrg?.data.addressResponseDTO.address1}</span>
               <span>{partnerOrg?.data.addressResponseDTO.address2}</span>
               <span>{partnerOrg?.data.addressResponseDTO.city}</span>
               <span>{partnerOrg?.data.addressResponseDTO.state}</span>
