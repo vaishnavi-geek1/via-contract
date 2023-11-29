@@ -6,6 +6,7 @@ import { nunito } from "@/app/fonts";
 import Link from "next/link";
 import ContractSidebar from "../_components/ContractSidebar";
 import ExchangeBalance from "@/components/ExchangeBalance";
+import NotesList from "@/components/Notes/NotesList";
 
 const Page = ({
   params,
@@ -16,7 +17,7 @@ const Page = ({
 }) => {
   const selectedTab = searchParams.tab;
   const { contractId } = params;
-
+console.log(contractId,'contractId')
 
   const tabs = [
     {
@@ -37,7 +38,7 @@ const Page = ({
     {
       label: "Notes",
       eventKey: "notes",
-      content: "Tab content for Notes",
+      content: <NotesList partnerOrgId={contractId} />,
     },
     {
       label: "Contract Details",
