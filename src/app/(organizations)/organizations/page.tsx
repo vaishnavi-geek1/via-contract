@@ -21,6 +21,7 @@ import Search from "@/components/common/Forms/Search";
 
 const PartnerOrganization = (params: any) => {
   const { orgId, orgName } = params.value;
+  console.log(orgId, orgName)
   return (
     <Link
       href={{
@@ -87,7 +88,7 @@ const Page = () => {
     return org;
   };
 
-  console.log(orgs?.data.map((data: any) => _mapOrgs(data)));
+  console.log(orgs?.data.map((data: any) => _mapOrgs(data)))
 
   const columnDefs = useMemo(() => {
     return [
@@ -96,7 +97,7 @@ const Page = () => {
         headerName: "Partner Organization",
         cellRenderer: PartnerOrganization,
         valueGetter: (params: any) => ({
-          orgId: params.data?.guid,
+          orgId: params.data?.orgId,
           orgName: params.data?.orgName,
         }),
         headerCheckboxSelection: true,

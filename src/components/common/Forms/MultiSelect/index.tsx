@@ -4,11 +4,12 @@ import makeAnimated from "react-select/animated";
 type PropType = {
   options: {}[];
   placeholder?: string;
+  defaultValue?: {}[];
 };
 
 const animatedComponents = makeAnimated();
 
-const MultiSelect = ({ options, placeholder }: PropType) => {
+const MultiSelect = ({ options, placeholder, defaultValue }: PropType) => {
   return (
     <Select
       closeMenuOnSelect={false}
@@ -16,6 +17,7 @@ const MultiSelect = ({ options, placeholder }: PropType) => {
       placeholder={placeholder}
       isMulti
       options={options}
+      defaultValue={defaultValue}
     />
   );
 };

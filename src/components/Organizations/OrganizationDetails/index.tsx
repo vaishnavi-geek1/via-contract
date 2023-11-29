@@ -13,11 +13,11 @@ import {
 } from "@/store/features/api/apiSlice";
 import ToastNotification from "@/components/common/ToastNotification";
 import ConfirmDeletion from "@/components/common/ConfirmDeletion";
+import Select from 'react-select';
 
 const tags = [
   { value: "Tag 1", label: "Tag 1" },
   { value: "Tag 2", label: "Tag 2" },
-  { value: "Tag 3", label: "Tag 3" },
 ];
 
 const OrganizationDetails = ({ orgId }: { orgId: string }) => {
@@ -99,13 +99,13 @@ const OrganizationDetails = ({ orgId }: { orgId: string }) => {
                   </Form.Label>
                   <TooltipOverlay content="Select the internal team member responsible for overseeing this contract." />
                 </div>
-                <Form.Select
-                  className="mb-1"
-                  placeholder="Select Internal Assignee"
-                  {...register("assignedTo")}
-                >
-                  <option selected>{partnerOrg?.data.assignedTo.firstName} {partnerOrg?.data.assignedTo.lastName}</option>
-                </Form.Select>
+                <Select
+                  defaultValue={{
+                    value: "Jessica Jones",
+                    label: "Jessica Jones",
+                  }}
+                  options={[{ value: "Jessica Jones", label: "Jessica Jones" }]}
+                />
                 <Form.Text className="text-danger">
                   {/* {errors.assignedTo?.message} */}
                 </Form.Text>
@@ -221,7 +221,7 @@ const OrganizationDetails = ({ orgId }: { orgId: string }) => {
                   name="tags"
                   control={control}
                   render={({ field }) => (
-                    <MultiSelect options={tags} placeholder="Select Tags" />
+                    <MultiSelect defaultValue={tags} options={tags} placeholder="Select Tags" />
                   )}
                 />
               </Form.Group>

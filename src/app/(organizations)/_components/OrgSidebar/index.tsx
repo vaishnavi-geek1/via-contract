@@ -10,6 +10,7 @@ import TooltipOverlay from "@/components/common/TooltipOverlay";
 import { Controller, useForm } from "react-hook-form";
 import MultiSelect from "@/components/common/Forms/MultiSelect";
 import { useGetPartnerOrgDetailsQuery } from "@/store/features/api/apiSlice";
+import Select from "react-select";
 
 type PropType = {
   partnerOrgId: string;
@@ -18,7 +19,6 @@ type PropType = {
 const tags = [
   { value: "Tag 1", label: "Tag 1" },
   { value: "Tag 2", label: "Tag 2" },
-  { value: "Tag 3", label: "Tag 3" },
 ];
 
 const OrgSidebar = ({ partnerOrgId }: PropType) => {
@@ -42,10 +42,7 @@ const OrgSidebar = ({ partnerOrgId }: PropType) => {
         <div className="px-3 py-4 border-top border-bottom">
           <Card className="shadow rounded-4 border-0">
             <Card.Body className="p-4">
-              <div className="d-flex align-items-start justify-content-between mb-3">
-                <div className={styles.org__img}>
-                  <Image src={PartnerOrgLogo} fill alt="avatar" />
-                </div>
+              <div className="d-flex align-items-start justify-content-end mb-3">
                 <Link
                   className={styles.edit__details__btn}
                   href={{
@@ -117,9 +114,10 @@ const OrgSidebar = ({ partnerOrgId }: PropType) => {
               <Form.Label className="required-field">Assigned To</Form.Label>
               <TooltipOverlay content="Select the internal team member responsible for overseeing this contract." />
             </div>
-            <Form.Select placeholder="Select Internal Assignee">
-              <option selected>{partnerOrg?.data.assignedTo.firstName} {partnerOrg?.data.assignedTo.lastName}</option>
-            </Form.Select>
+            <Select
+              defaultValue={{ value: "Jessica Jones", label: "Jessica Jones" }}
+              options={[{ value: "Jessica Jones", label: "Jessica Jones" }]}
+            />
           </Form.Group>
         </div>
         <div className="p-4">
@@ -132,7 +130,7 @@ const OrgSidebar = ({ partnerOrgId }: PropType) => {
               name="tags"
               control={control}
               render={({ field }) => (
-                <MultiSelect options={tags} placeholder="Select Tags" />
+                <MultiSelect defaultValue={tags} options={tags} placeholder="Select Tags" />
               )}
             />
             <div className="text-center border mt-2">
