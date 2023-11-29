@@ -8,7 +8,7 @@ import Image from "next/image";
 import PartnerOrgLogo from "public/via-logo.png";
 import TooltipOverlay from "@/components/common/TooltipOverlay";
 import { Controller, useForm } from "react-hook-form";
-import MultiSelect from "@/components/common/Forms/MultiSelect";
+import Select from "react-select";
 
 const tags = [
   { value: "Tag 1", label: "Tag 1" },
@@ -90,17 +90,21 @@ const ContractSidebar = () => {
           </Card>
         </div>
         <div className="p-4">
-          <Form.Group className="mb-3">
+          <Form.Group className="pt-4 mt-2">
             <div className="d-flex">
-              <Form.Label>Assigned To</Form.Label>
+              <Form.Label className="required-field">Assigned To</Form.Label>
               <TooltipOverlay content="Categorize the organization for internal sorting and reference." />
             </div>
+            <Select
+              defaultValue={{ value: "Jessica Jones", label: "Jessica Jones" }}
+              options={[{ value: "Jessica Jones", label: "Jessica Jones" }]}
+            />
           </Form.Group>
+          <hr></hr>
           <div>
-            <span className={`${nunito.className} ${styles.label}`}>Address</span>
+            <span className={`${nunito.className} ${styles.label}`}>Total Value</span>
             <p>
-              1234 N University Drive <br /> Bolder, CO 80302 <br /> United
-              States
+              $100,000
             </p>
           </div>
         </div>
