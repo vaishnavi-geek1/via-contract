@@ -6,13 +6,24 @@
   width: 245px;
 }
 
-.badge__container {
+.type__exchange {
   border-radius: 10px;
-  background-color: #c74368 !important;
+  background-color: #d18062 !important;
 }
 
-.status {
+.type__general {
+  border-radius: 10px;
+  background-color: #446372 !important;
+}
+
+.status__active {
   color: var(--success);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.status__expired {
+  color: #666666;
   font-size: 14px;
   font-weight: 600;
 }
@@ -20,7 +31,6 @@
 .label__container span {
   font-size: 14px;
   font-weight: 600;
-  
 }
 
 .label {
