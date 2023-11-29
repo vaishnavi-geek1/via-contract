@@ -7,6 +7,7 @@ import Link from "next/link";
 import ContractSidebar from "../_components/ContractSidebar";
 import ExchangeBalance from "@/components/ExchangeBalance";
 import ContractNotesList from "@/components/Notes/ContractNotesList";
+import ContractsDetails from "@/components/Contracts/ContractsDetails";
 
 const Page = ({
   params,
@@ -43,7 +44,7 @@ console.log(contractId,'contractId')
     {
       label: "Contract Details",
       eventKey: "org-details",
-      content: "Tab content for Organization Details",
+      content: <ContractsDetails contractId={contractId} />,
     },
   ];
 
