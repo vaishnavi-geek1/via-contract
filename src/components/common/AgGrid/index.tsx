@@ -1,7 +1,16 @@
 import React from "react";
 import { AgGridReact } from "ag-grid-react";
+import "ag-grid-enterprise";
 import "ag-grid-community/styles/ag-grid.css";
 import "ag-grid-community/styles/ag-theme-alpine.css";
+import {
+  ColDef,
+  ColGroupDef,
+  Grid,
+  GridOptions,
+  GridReadyEvent,
+  SideBarDef,
+} from "ag-grid-community";
 import { useRef } from "react";
 
 type GridType = {
@@ -10,7 +19,7 @@ type GridType = {
   rowData: any;
   paginationPageSize?: number;
   enableRangeSelection?: boolean;
-  onSelectionChanged?: any
+  onSelectionChanged?: any;
 };
 
 const AgGrid = (props: GridType) => {
@@ -22,14 +31,16 @@ const AgGrid = (props: GridType) => {
     rowData,
     paginationPageSize,
     enableRangeSelection,
-    onSelectionChanged
+    onSelectionChanged,
   } = props;
 
   return (
     <div className="pt-4 mb-4 ag-theme-alpine" style={{ height: 753 }}>
       <AgGridReact
         ref={gridRef}
-        rowData={rowData?.contractsList?.length ? rowData?.contractsList : rowData}
+        rowData={
+          rowData?.contractsList?.length ? rowData?.contractsList : rowData
+        }
         columnDefs={columnDefs}
         animateRows={true}
         rowSelection="multiple"
@@ -37,6 +48,7 @@ const AgGrid = (props: GridType) => {
         onSelectionChanged={onSelectionChanged}
         pagination={true}
         paginationPageSize={paginationPageSize}
+        sideBar={true}
       />
     </div>
   );
