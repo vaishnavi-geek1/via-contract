@@ -46,6 +46,8 @@ const Page = () => {
   const handleCloseAddNoteModal = () => setShowAddNoteModal(false);
   const handleShowAddNoteModal = () => setShowAddNoteModal(true);
 
+  const [searchTerm, setSearchTerm] = useState("");
+
   const defaultColDef = useMemo(
     () => ({
       flex: 1,
@@ -58,14 +60,13 @@ const Page = () => {
   );
 
   const _mapOrgs = (data: any) => {
-    // let activeContractTypes =
-    //   data?.partnerOrganizationContractResponseDTO.listOfPartnerOrganizationContracts.map(
-    //     (contract: any) => {
-    //       contract.filter(
-    //         (contract: any) => contract.contractType === "Exchange"
-    //       );
-    //     }
-    //   );
+    let contractTypeSet = new Set();
+    data?.partnerOrganizationContractResponseDTO.listOfPartnerOrganizationContracts.map(
+      (contract: any) => {
+        contractTypeSet.add(contract.contractType);
+      }
+    );
+    let activeContractTypes = Array.from(contractTypeSet).join(", ");
     let primaryContact =
       data?.primaryContactResponse?.firstName +
       " " +
@@ -77,7 +78,7 @@ const Page = () => {
     let org = {
       orgId: data?.guid,
       orgName: data?.orgName,
-      // activeContractTypes,
+      activeContractTypes,
       primaryContact,
       assignedTo,
       activeContracts: data?.numberOfContract,
@@ -133,7 +134,10 @@ const Page = () => {
         <div className="my-3">
           <div className="d-xl-flex d-lg-flex align-items-end justify-content-between">
             <div className="d-xl-flex d-lg-flex d-sm-flex align-items-center justify-content-between">
-              <Search placeholder="Search Organizations" />
+              <Search
+                placeholder="Search Organizations"
+                setSearchTerm={setSearchTerm}
+              />
               <Form.Group className="ms-lg-3">
                 <Form.Label>Quick Views</Form.Label>
                 <Form.Select>
@@ -218,7 +222,7 @@ const Page = () => {
             <AgGrid
               columnDefs={columnDefs}
               defaultColDef={defaultColDef}
-              rowData={orgs?.data}
+              rowData={orgs?.data.map((data: any) => _mapOrgs(data))}
               enableRangeSelection={true}
               onSelectionChanged={onSelectionChanged}
               paginationPageSize={15}
