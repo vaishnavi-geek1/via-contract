@@ -11,6 +11,7 @@ import { z } from "zod";
 import { useState } from "react";
 import ToastNotification from "@/components/common/ToastNotification";
 import MultiSelect from "@/components/common/Forms/MultiSelect";
+import Select from "react-select";
 
 type PropType = {
   show: boolean;
@@ -96,13 +97,10 @@ const CreateOrganization = ({ show, handleClose }: PropType) => {
                 <Form.Label className="required-field">Assigned To</Form.Label>
                 <TooltipOverlay content="Select the internal team member responsible for overseeing this contract." />
               </div>
-              <Form.Select
-                className="mb-1"
-                placeholder="Select Internal Assignee"
-                {...register("assignedTo")}
-              >
-                <option>First Last</option>
-              </Form.Select>
+              <Select
+                placeholder="Type to select internal assignee"
+                options={[{ value: "Jessica Jones", label: "Jessica Jones" }]}
+              />
               <Form.Text className="text-danger">
                 {errors.assignedTo?.message}
               </Form.Text>

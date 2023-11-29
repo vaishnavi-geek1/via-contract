@@ -9,6 +9,7 @@ export const apiSlice = createApi({
     baseUrl: process.env.NEXT_PUBLIC_API_BASEURL,
   }),
   tagTypes: ["partnerOrgs", "OrgNotes", "contractNames","contractsList","contractNotes"],
+
   endpoints: (builder) => ({
     getCurrentUser: builder.query({
       query: () => ({
@@ -45,6 +46,10 @@ export const apiSlice = createApi({
         method: "DELETE",
       }),
       invalidatesTags: ["partnerOrgs"],
+    }),
+    getAllOrgContracts: builder.query({
+      query: (partnerOrgId) =>
+        `/cms/contracts/v1/admin-orgs/1/partner-orgs/${partnerOrgId}/contracts`,
     }),
     getOrgNotes: builder.query({
       query: (partnerOrgId) =>
@@ -100,6 +105,7 @@ export const {
   useGetPartnerOrgDetailsQuery,
   useUpdatePartnerOrgDetailsMutation,
   useDeletePartnerOrgMutation,
+  useGetAllOrgContractsQuery,
   useGetOrgNotesQuery,
   useAddOrgNoteMutation,
   useDeleteOrgNoteMutation,
