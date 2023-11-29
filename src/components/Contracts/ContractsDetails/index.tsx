@@ -262,7 +262,7 @@ const ContractsDetails = ({ contractId }: { contractId: string }) => {
         show={showDelete}
         handleClose={handleCloseDelete}
         handleDelete={deletePartnerOrg}
-        contractId={contractId}
+        orgId={contractId}
         isLoading={isLoadingDelete}
         isSuccess={isSuccessDelete}
         item="organization"
