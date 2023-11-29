@@ -1,6 +1,6 @@
 "use client";
 
-import { Button, Card, Form } from "react-bootstrap";
+import { Button, Card, Form, Badge } from "react-bootstrap";
 import styles from "./styles.module.css";
 import { nunito } from "@/app/fonts";
 import Link from "next/link";
@@ -42,8 +42,16 @@ const ContractSidebar = () => {
                 </Button>
               </div>
               <div>
-                <div className={`${nunito.className} mb-3`}>
+                <div className={`${nunito.className} mb-2`}>
                   <h4 className="mx-0 px-0">contract_name</h4>
+                </div>
+                <div className="mb-3 d-flex justify-content-between">
+                  <Badge className={styles.type__exchange}>
+                    Exchange
+                  </Badge>
+                  <span className={`${styles.status__active} mx-4`}>
+                    <i className="bi bi-circle-fill pe-2"></i>Active
+                  </span>
                 </div>
                 <div className="d-flex flex-column mb-3">
                   <span className={`${nunito.className} ${styles.label}`}>
