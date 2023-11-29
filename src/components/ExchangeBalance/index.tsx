@@ -11,12 +11,12 @@ import styles from "./styles.module.css";
 import { useState ,useMemo} from "react";
 import AgGrid from "../common/AgGrid";
 
-const ExchangeBalance = ({ orgId }: { orgId: string }) => {
+const ExchangeBalance = ({ contractId }: { contractId: string }) => {
 
     const [columnDefs, setColumnDefs] = useState([
         {
           field: "contractName",
-          headerName: "Contract Name",
+          headerName: "Student Name",
           cellRenderer: 'First Last',
           headerCheckboxSelection: true,
           checkboxSelection: true,
@@ -25,7 +25,7 @@ const ExchangeBalance = ({ orgId }: { orgId: string }) => {
         },
         { 
           field: "partnerOrganization", 
-          headerName: "Partner Organization",
+          headerName: "Student ID",
           cellRenderer: '2132',
           cellStyle: { textAlign: "start", fontWeight: "700" },
           headerClass: "contractHead"

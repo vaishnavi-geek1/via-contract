@@ -3,7 +3,7 @@
 import { nunito, open_sans } from "@/app/fonts";
 import styles from "./styles.module.css";
 import Sidebar from "@/components/Sidebar";
-import { Col, Row, Form, Button } from "react-bootstrap";
+import { Col, Row, Form, Button,Breadcrumb } from "react-bootstrap";
 import DatePicker from "react-datepicker";
 import "react-datepicker/dist/react-datepicker.css";
 import { useState } from "react";
@@ -117,11 +117,13 @@ const Page = () => {
       },
       ...data
     }
-    try {
-      const response = await addContract(dataObj).unwrap();
-      toggleShowToast();
-    } catch (error) {
-      console.log("error", error);
+    if(activeStep === 1){
+      try {
+        const response = await addContract(dataObj).unwrap();
+        toggleShowToast();
+      } catch (error) {
+        console.log("error", error);
+      }
     }
   };
 
@@ -442,8 +444,15 @@ const Page = () => {
     <div className="d-flex">
       <Sidebar />
       <div className="container-fluid px-4 bg-light">
+        <Breadcrumb className="pt-3">
+          <Breadcrumb.Item href="/">Home</Breadcrumb.Item>
+          <Breadcrumb.Item href="/contracts">Contracts</Breadcrumb.Item>
+          <Breadcrumb.Item href="#" active>
+            New Contract
+          </Breadcrumb.Item>
+        </Breadcrumb>
         <div className="d-xl-flex d-lg-flex d-sm-flex justify-content-between">
-          <div className="mt-5">
+          <div>
             <h1 className={`${nunito.className} ${styles.page__title}`}>
               New Contract
             </h1>
