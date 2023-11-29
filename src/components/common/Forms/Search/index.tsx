@@ -4,7 +4,7 @@ import styles from "./styles.module.css";
 
 type PropType = {
   placeholder: string;
-  setSearchTerm: any;
+  setSearchTerm?: any;
 };
 
 const Search = ({ placeholder, setSearchTerm }: PropType) => {
