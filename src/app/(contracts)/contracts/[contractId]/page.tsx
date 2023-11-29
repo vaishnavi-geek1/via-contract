@@ -6,7 +6,7 @@ import { nunito } from "@/app/fonts";
 import Link from "next/link";
 import ContractSidebar from "../_components/ContractSidebar";
 import ExchangeBalance from "@/components/ExchangeBalance";
-import NotesList from "@/components/Notes/NotesList";
+import ContractNotesList from "@/components/Notes/ContractNotesList";
 
 const Page = ({
   params,
@@ -38,7 +38,7 @@ console.log(contractId,'contractId')
     {
       label: "Notes",
       eventKey: "notes",
-      content: <NotesList partnerOrgId={contractId} />,
+      content: <ContractNotesList contractId={contractId} />,
     },
     {
       label: "Contract Details",

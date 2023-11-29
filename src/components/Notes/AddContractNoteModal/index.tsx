@@ -22,14 +22,12 @@ const NoteSchema = z.object({
 type NoteSchema = z.infer<typeof NoteSchema>;
 
 const AddContractNoteModal = ({ show, handleClose, conResponse, conId }: PropType) => {
-
-    console.log(conResponse,'conResponse')
     const [conIds, setConIds] = useState();
-    const orgCount = conResponse?.length;
+    const contractsCount = conResponse?.length;
 
     useEffect(() => {
         if (conResponse) {
-            const partnerOrgId = conResponse?.at(0)?.guid;
+            const partnerOrgId = conResponse;
                 setConIds(partnerOrgId);
             } else if (conId) {
                 setConIds(conId);
@@ -78,10 +76,10 @@ const AddContractNoteModal = ({ show, handleClose, conResponse, conId }: PropTyp
             <Offcanvas.Title>Add Note</Offcanvas.Title>
             </Offcanvas.Header>
             <Offcanvas.Body>
-            {orgCount > 1 ? (
+            {contractsCount > 1 ? (
                 <div className="text-center py-2 mb-3">
                 <span className={styles.org__count}>
-                    Adding note to {orgCount} Contracts
+                    Adding note to {contractsCount} Contracts
                 </span>
                 </div>
             ) : (

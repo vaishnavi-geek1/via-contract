@@ -1,0 +1,10 @@
+.note__header {
+    color: #666;
+    font-weight: 600;
+}
+  
+.note__date,
+.note__footer {
+font-size: 14px;
+color: #666;
+}
