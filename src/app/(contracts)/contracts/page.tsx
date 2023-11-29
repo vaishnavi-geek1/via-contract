@@ -25,8 +25,6 @@ const Page = () => {
   const handleShowAddNoteModal = () => setShowAddNoteModal(true);
   const { data: contracts } = useGetContractsQuery(null);
   const { data: conInsights } = useGetContractsInsightsQuery(null);
-  console.log(contracts,'contracts');
-  console.log(conInsights?.data,'conInsights')
 
   const name = (params: any) => {
     const { name } = params.data;
