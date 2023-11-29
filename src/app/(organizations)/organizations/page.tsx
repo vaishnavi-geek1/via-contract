@@ -35,7 +35,6 @@ const PartnerOrganization = (params: any) => {
 
 const Page = () => {
   const { data: orgs } = useGetPartnerOrgsQuery(null);
-  console.log(orgs);
 
   const [orgResponse, setOrgResponse] = useState();
 
@@ -58,24 +57,57 @@ const Page = () => {
     []
   );
 
-  const [columnDefs, setColumnDefs] = useState([
-    {
-      field: "orgName",
-      headerName: "Partner Organization",
-      cellRenderer: PartnerOrganization,
-      valueGetter: (params: any) => ({
-        orgId: params.data?.guid,
-        orgName: params.data?.orgName,
-      }),
-      headerCheckboxSelection: true,
-      checkboxSelection: true,
-      cellStyle: { textAlign: "start", fontWeight: "700" },
-    },
-    { field: "contractType" },
-    { field: "primaryContact", headerName: "Primary Contact" },
-    { field: "assignedTo", headerName: "Assigned To" },
-    { field: "activeCotracts", headerName: "Active Contracts" },
-  ]);
+  const _mapOrgs = (data: any) => {
+    // let activeContractTypes =
+    //   data?.partnerOrganizationContractResponseDTO.listOfPartnerOrganizationContracts.map(
+    //     (contract: any) => {
+    //       contract.filter(
+    //         (contract: any) => contract.contractType === "Exchange"
+    //       );
+    //     }
+    //   );
+    let primaryContact =
+      data?.primaryContactResponse?.firstName +
+      " " +
+      data?.primaryContactResponse?.lastName;
+    let assignedTo =
+      data?.assigneeResponseDTO?.firstName +
+      " " +
+      data?.assigneeResponseDTO?.lastName;
+    let org = {
+      orgId: data?.guid,
+      orgName: data?.orgName,
+      // activeContractTypes,
+      primaryContact,
+      assignedTo,
+      activeContracts: data?.numberOfContract,
+    };
+
+    return org;
+  };
+
+  console.log(orgs?.data.map((data: any) => _mapOrgs(data)));
+
+  const columnDefs = useMemo(() => {
+    return [
+      {
+        field: "orgName",
+        headerName: "Partner Organization",
+        cellRenderer: PartnerOrganization,
+        valueGetter: (params: any) => ({
+          orgId: params.data?.guid,
+          orgName: params.data?.orgName,
+        }),
+        headerCheckboxSelection: true,
+        checkboxSelection: true,
+        cellStyle: { textAlign: "start", fontWeight: "700" },
+      },
+      { field: "activeContractTypes", headerName: "Active Contract Types" },
+      { field: "primaryContact", headerName: "Primary Contact" },
+      { field: "assignedTo", headerName: "Assigned To" },
+      { field: "activeContracts", headerName: "Active Contracts" },
+    ];
+  }, []);
 
   const onSelectionChanged = (event: any) => {
     const selectedOrgs = event.api.getSelectedRows();

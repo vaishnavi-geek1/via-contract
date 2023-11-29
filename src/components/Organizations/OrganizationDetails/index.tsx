@@ -104,7 +104,7 @@ const OrganizationDetails = ({ orgId }: { orgId: string }) => {
                   placeholder="Select Internal Assignee"
                   {...register("assignedTo")}
                 >
-                  <option>First Last</option>
+                  <option selected>{partnerOrg?.data.assignedTo.firstName} {partnerOrg?.data.assignedTo.lastName}</option>
                 </Form.Select>
                 <Form.Text className="text-danger">
                   {/* {errors.assignedTo?.message} */}

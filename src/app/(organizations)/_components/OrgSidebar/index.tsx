@@ -118,7 +118,7 @@ const OrgSidebar = ({ partnerOrgId }: PropType) => {
               <TooltipOverlay content="Select the internal team member responsible for overseeing this contract." />
             </div>
             <Form.Select placeholder="Select Internal Assignee">
-              <option>First Last</option>
+              <option selected>{partnerOrg?.data.assignedTo.firstName} {partnerOrg?.data.assignedTo.lastName}</option>
             </Form.Select>
           </Form.Group>
         </div>
