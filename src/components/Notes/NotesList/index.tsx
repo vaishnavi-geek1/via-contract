@@ -18,6 +18,9 @@ const NotesList = ({ partnerOrgId }: { partnerOrgId: string }) => {
   const { data: notes } = useGetOrgNotesQuery(partnerOrgId);
   const [deleteNote, { isLoading: isNoteDeleting, isSuccess: isNoteDeleted }] =
     useDeleteOrgNoteMutation();
+
+  const [searchTerm, setSearchTerm] = useState("");
+
   const [showAddNoteModal, setShowAddNoteModal] = useState(false);
   const handleCloseAddNoteModal = () => setShowAddNoteModal(false);
   const handleShowAddNoteModal = () => setShowAddNoteModal(true);
@@ -33,7 +36,7 @@ const NotesList = ({ partnerOrgId }: { partnerOrgId: string }) => {
   return (
     <section>
       <div className="d-flex align-items-end justify-content-between">
-        <Search placeholder="Search Notes" />
+        <Search placeholder="Search Notes" setSearchTerm={setSearchTerm} />
         <div>
           <Button onClick={handleShowAddNoteModal}>
             <i className="bi bi-plus pe-1"></i>
@@ -42,44 +45,54 @@ const NotesList = ({ partnerOrgId }: { partnerOrgId: string }) => {
         </div>
       </div>
       <div className="bg-body px-4 my-4 rounded-3 border">
-        {notes?.data.map((note: Note) => {
-          return (
-            <Card key={note.guid} body className="rounded-4 shadow my-4">
-              <div className="d-flex justify-content-between align-items-start">
-                <div className="d-md-flex">
-                  <div>
-                    <span className={`${styles.note__header} pe-2`}>
-                      Cheyenne Kenter
-                    </span>
+        {notes?.data
+          .filter((val: any) => {
+            if (searchTerm === "") {
+              return val;
+            } else if (
+              val.content.toLowerCase().includes(searchTerm.toLowerCase())
+            ) {
+              return val;
+            }
+          })
+          .map((note: Note) => {
+            return (
+              <Card key={note.guid} body className="rounded-4 shadow my-4">
+                <div className="d-flex justify-content-between align-items-start">
+                  <div className="d-md-flex">
+                    <div>
+                      <span className={`${styles.note__header} pe-2`}>
+                        Cheyenne Kenter
+                      </span>
+                    </div>
+                    <div>
+                      <span className={styles.note__date}>
+                        Nov 2, 2023 | 12:00 PM EST
+                      </span>
+                    </div>
                   </div>
-                  <div>
-                    <span className={styles.note__date}>
-                      Nov 2, 2023 | 12:00 PM EST
-                    </span>
+                  <div className="d-flex align-items-center">
+                    <Button
+                      variant="link-danger"
+                      onClick={() => handleShowDelete(note.guid)}
+                    >
+                      <i className="bi bi-trash-fill pe-2"></i>
+                      <span className="d-none d-sm-inline">Delete</span>
+                    </Button>
+                    <Button variant="link-primary">
+                      <i className="bi bi-pencil-fill pe-2"></i>
+                      <span className="d-none d-sm-inline">Edit</span>
+                    </Button>
                   </div>
                 </div>
-                <div className="d-flex align-items-center">
-                  <Button
-                    variant="link-danger"
-                    onClick={() => handleShowDelete(note.guid)}
-                  >
-                    <i className="bi bi-trash-fill pe-2"></i>
-                    <span className="d-none d-sm-inline">Delete</span>
-                  </Button>
-                  <Button variant="link-primary">
-                    <i className="bi bi-pencil-fill pe-2"></i>
-                    <span className="d-none d-sm-inline">Edit</span>
-                  </Button>
+                <div className="mt-2 mb-4">{note.content}</div>
+                <div className={styles.note__footer}>
+                  <i className="bi bi-file-earmark-text-fill pe-2"></i>Contract
+                  Note | Contract Name
                 </div>
-              </div>
-              <div className="mt-2 mb-4">{note.content}</div>
-              <div className={styles.note__footer}>
-                <i className="bi bi-file-earmark-text-fill pe-2"></i>Contract
-                Note | Contract Name
-              </div>
-            </Card>
-          );
-        })}
+              </Card>
+            );
+          })}
       </div>
       <AddNoteModal
         show={showAddNoteModal}
