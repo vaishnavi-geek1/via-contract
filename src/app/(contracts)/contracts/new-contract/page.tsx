@@ -6,13 +6,13 @@ import Sidebar from "@/components/Sidebar";
 import { Col, Row, Form, Button,Breadcrumb } from "react-bootstrap";
 import DatePicker from "react-datepicker";
 import "react-datepicker/dist/react-datepicker.css";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import Image from "next/image";
 import Link from "next/link";
 import FilesUpload from "@/components/FilesUpload";
 import TooltipOverlay from "@/components/common/TooltipOverlay";
-import { useAddContractsMutation } from "@/store/features/api/apiSlice";
+import { useAddContractsMutation, useGetPartnerOrgsQuery, useGetPrimaryContractsQuery } from "@/store/features/api/apiSlice";
 import { SubmitHandler, useForm } from "react-hook-form";
 import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -38,13 +38,26 @@ const Page = () => {
   const [contractType, setContractType] = useState(null);
   const [trackBalance, setTrackBalance] = useState("yes");
   const [trackTime, setTrackTime] = useState("yes");
+  const [contactId, setContactId] = useState(null);
+  const [contactList, setContactList] = useState(null)
   const [activeStep, setActiveStep] = useState(1);
   const [addContract, { isLoading, isSuccess }] = useAddContractsMutation();
-
+  const { data: orgs } = useGetPartnerOrgsQuery(null);
   const [showToast, setShowToast] = useState(false);
   const toggleShowToast = () => {
     setShowToast(!showToast);
   };
+
+  useEffect(() => {
+    if (contactId) {
+        // const { data: primaryContacts } = useGetPrimaryContractsQuery(contactId);
+        // return 
+        // let response = useGetPrimaryContractsQuery(contactId); 
+        // console.log(response,'response')
+        // return 
+    }
+  }, [contactId]);
+
   const onNameChange = () => {
     // debugger
   };
@@ -58,7 +71,13 @@ const Page = () => {
   };
 
   const onChangeAssociate = (e: any) => {
-    setShowCreateOrg(true);
+    let createNewOrg = e.target.value.includes('+')
+    let filterContactList = orgs?.data?.filter((item:any) => item?.orgName === e.target.value)
+    let getContactId = filterContactList?.[0]?.guid
+    if(createNewOrg){
+      setShowCreateOrg(true);
+    }
+    setContactId(getContactId)
   };
 
   const onChangeContractType = (e: any) => {
@@ -138,12 +157,6 @@ const Page = () => {
               <span className={`${styles.star_Icon}`}>*</span>
               <TooltipOverlay content="Enter the contract name" />
             </Form.Label>
-            {/* <input
-              placeholder="Enter Contract Name"
-              className="form-control"
-              onChange={onNameChange}
-              autoFocus
-            /> */}
             <Form.Control
               className="mb-1"
               placeholder="Enter Contract Name"
@@ -232,11 +245,6 @@ const Page = () => {
                 <TooltipOverlay content="Enter the contract total value" />
               </Form.Label>
               <div className={`${styles.input__view}`}>
-                {/* <input
-                  placeholder="Enter Total Value"
-                  className="form-control"
-                  onChange={onNameChange}
-                /> */}
                 <Form.Control
                   className="mb-1"
                   placeholder="Enter Total Value"
@@ -361,6 +369,12 @@ const Page = () => {
                   onChange={(e) => onChangeAssociate(e)}
                   // {...register("partnerOrganizationDetails")}
                 >
+
+                  {orgs?.data?.map((item:any,i:any) => {
+                    return <>
+                      <option>{item?.orgName}</option>
+                    </>
+                  })}
                   <option>Select Associated Organization</option>
                   <option>+ Create a New Organization</option>
                 </Form.Select>
