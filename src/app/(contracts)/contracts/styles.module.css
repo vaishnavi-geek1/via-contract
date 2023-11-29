@@ -15,6 +15,23 @@
     padding: 5px 10px
 }
 
+.expire_contract h6, .new_contract h6{
+    font-size: var(--fs-500);
+    font-weight: 500;
+    color: var(--gray-dark, #474747);
+}
+
+.expire_contract p, .new_contract p{
+    font-size: var(--fs-200);
+    font-weight: 400;
+    color: var(--gray-dark, #474747);
+}
+
+.expire_contract span, .new_contract span{
+    font-weight: 500;
+    line-height: 1.28;
+}
+
 .new_contract{
     min-width: 252px;
     border: 2px solid var(--borderSecondaryColor);

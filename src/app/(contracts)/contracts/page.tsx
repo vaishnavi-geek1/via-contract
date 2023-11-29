@@ -9,7 +9,7 @@ import Link from "next/link";
 import Sidebar from "@/components/Sidebar";
 import { useRouter } from "next/navigation";
 import AddNoteModal from "@/components/Notes/AddNoteModal";
-import { useGetContractsQuery } from "@/store/features/api/apiSlice";
+import { useGetContractsQuery,useGetContractsInsightsQuery } from "@/store/features/api/apiSlice";
 
 const StatusName = (params: any) => {
   return <div className="d-xl-flex d-lg-flex d-sm-flex align-items-center">
@@ -23,15 +23,17 @@ const Page = () => {
   const [showAddNoteModal, setShowAddNoteModal] = useState(false);
   const handleCloseAddNoteModal = () => setShowAddNoteModal(false);
   const handleShowAddNoteModal = () => setShowAddNoteModal(true);
-  const { data: orgs } = useGetContractsQuery(null);
-  console.log(orgs,'org');
+  const { data: contracts } = useGetContractsQuery(null);
+  const { data: conInsights } = useGetContractsInsightsQuery(null);
+  console.log(contracts,'contracts');
+  console.log(conInsights?.data,'conInsights')
 
   const name = (params: any) => {
     const { name } = params.data;
     return (
       <Link
         href={{
-          pathname: `/contracts/contractDetails`
+          pathname: `/contracts/contract-details`
         }}
       >
         {name}
@@ -50,7 +52,6 @@ const Page = () => {
 
   const PrimaryContact = (params: any) => {
     const { name } = params.data;
-    console.log(params,'params111')
     return (
       <>
         {''}
@@ -144,14 +145,17 @@ const Page = () => {
             <span className="text-primary"> Learn More</span>
           </div>
 
+          {conInsights &&
           <div className="d-xl-flex d-lg-flex d-sm-flex">
             <div className={`mx-2 ${styles.expire_contract}`}>
-              <h6 className="mb-0">Expiring Contracts<p className="mb-0">Next 90 Days</p></h6>
+              <h6 className="mb-0">Expiring Contracts
+                <p className="mb-0">Next 90 Days</p>
+              </h6>
               <div className="d-xl-flex d-lg-flex d-sm-flex justify-content-between align-items-center">
                 <div className="px-0">
-                  <i className="bi bi-clock-fill"></i>
+                  <i className="bi bi-graph-up-arrow"></i>
                 </div>
-                <span className={`${styles.con_txt}`}>100</span>
+                <span className={`${styles.con_txt}`}>{conInsights?.data?.expiringContracts}</span>
               </div>
             </div>
             <div className={`mx-2 ${styles.new_contract}`}>
@@ -164,11 +168,11 @@ const Page = () => {
                 <div className="px-0">
                   <i className="bi bi-graph-up-arrow"></i>
                 </div>
-                <span className={`${styles.con_txt}`}>100</span>
+                <span className={`${styles.con_txt}`}>{conInsights?.data?.newContracts}</span>
               </div>
           
             </div> 
-          </div>
+          </div>}
         </div>
         
         <div className="mt-5">
@@ -241,7 +245,7 @@ const Page = () => {
             <AgGrid
               columnDefs={columnDefs}
               defaultColDef={defaultColDef}
-              rowData={orgs?.data}
+              rowData={contracts?.data}
               enableRangeSelection={true}
               paginationPageSize={15}
             />
