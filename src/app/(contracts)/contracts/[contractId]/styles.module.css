@@ -1,0 +1,8 @@
+.tabs__container a {
+    text-decoration: none;
+    color: var(--theme-primary);
+}
+  
+.active__link {
+background-color: var(--secondary-darkest);
+}

@@ -29,16 +29,13 @@ const ContractSidebar = () => {
         <div className="p-4">
           <Button variant="outline-primary" href="/contracts">
             <i className="bi bi-chevron-left pe-1"></i>
-            <span className="fw-bold">Back to Organizations</span>
+            <span className="fw-bold">All Contracts</span>
           </Button>
         </div>
         <div className="px-3 py-4 border-top border-bottom">
           <Card className="shadow rounded-4 border-0">
             <Card.Body className="p-4">
-              <div className="d-flex align-items-start justify-content-between mb-3">
-                <div className={styles.org__img}>
-                  <Image src={PartnerOrgLogo} fill alt="avatar" />
-                </div>
+              <div className="d-flex align-items-start justify-content-end mb-3">
                 <Button variant="outline-primary" size="sm" className={styles.edit__details__btn}>
                   <i className="bi bi-pencil-fill pe-2"></i>
                   <span>Edit Details</span>
@@ -50,7 +47,7 @@ const ContractSidebar = () => {
                 </div>
                 <div className="d-flex flex-column mb-3">
                   <span className={`${nunito.className} ${styles.label}`}>
-                    partner Organization
+                    Partner Organization
                   </span>
                   <span>
                     <i className="bi bi-link pe-2"></i>

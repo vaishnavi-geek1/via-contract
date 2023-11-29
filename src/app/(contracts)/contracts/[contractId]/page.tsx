@@ -11,17 +11,18 @@ const Page = ({
   params,
   searchParams,
 }: {
-  params: { orgId: string; orgName: string };
+  params: { contractId: string; name: string };
   searchParams: { [key: string]: string };
 }) => {
   const selectedTab = searchParams.tab;
-  const { orgId } = params;
+  const { contractId } = params;
+
 
   const tabs = [
     {
       label: "Exchange Balance",
-      eventKey: "exchangebalance",
-      content: <ExchangeBalance orgId={orgId} />,
+      eventKey: "exchange-balance",
+      content: <ExchangeBalance contractId={contractId} />,
     },
     {
       label: "Documents",
@@ -54,7 +55,7 @@ const Page = ({
                 <Breadcrumb.Item href="/">Home</Breadcrumb.Item>
                 <Breadcrumb.Item href="/contracts">Contracts</Breadcrumb.Item>
                 <Breadcrumb.Item href="#" active>
-                    {"{{OrgName}}"}
+                    {"{{ConName}}"}
                 </Breadcrumb.Item>
             </Breadcrumb>
             <div className="mt-4">

@@ -27,11 +27,12 @@ const Page = () => {
   const { data: conInsights } = useGetContractsInsightsQuery(null);
 
   const name = (params: any) => {
-    const { name } = params.data;
+    const { name, guid } = params.data;
     return (
       <Link
         href={{
-          pathname: `/contracts/contract-details`
+          pathname: `/contracts/${guid}`,
+          query: { tab: "exchange-balance" },
         }}
       >
         {name}
