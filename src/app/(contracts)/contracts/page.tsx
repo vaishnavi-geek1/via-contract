@@ -2,7 +2,7 @@
 
 import { nunito } from "@/app/fonts";
 import styles from "./styles.module.css";
-import { Button, Dropdown, Form, InputGroup,Breadcrumb } from "react-bootstrap";
+import { Button, Dropdown, Form, InputGroup,Breadcrumb,OverlayTrigger,Tooltip } from "react-bootstrap";
 import AgGrid from "@/components/common/AgGrid";
 import { useMemo, useState } from "react";
 import Link from "next/link";
@@ -10,6 +10,7 @@ import Sidebar from "@/components/Sidebar";
 import { useRouter } from "next/navigation";
 import AddNoteModal from "@/components/Notes/AddNoteModal";
 import { useGetContractsQuery,useGetContractsInsightsQuery } from "@/store/features/api/apiSlice";
+import AddContractNoteModal from "@/components/Notes/AddContractNoteModal";
 
 const StatusName = (params: any) => {
   return <div className="d-xl-flex d-lg-flex d-sm-flex align-items-center">
@@ -25,6 +26,7 @@ const Page = () => {
   const handleShowAddNoteModal = () => setShowAddNoteModal(true);
   const { data: contracts } = useGetContractsQuery(null);
   const { data: conInsights } = useGetContractsInsightsQuery(null);
+  const [contractResponse, setContractResponse] = useState();
 
   const name = (params: any) => {
     const { name, guid } = params.data;
@@ -125,6 +127,11 @@ const Page = () => {
     router.push('/contracts/new-contract');
   };
 
+  const onSelectionChanged = (event: any) => {
+    const selectedOrgs = event.api.getSelectedRows();
+    setContractResponse(selectedOrgs);
+  };
+
   return (
     <div className="d-flex">
       <Sidebar/>
@@ -211,10 +218,30 @@ const Page = () => {
                       <i className="bi bi-chevron-down pe-2"></i>Actions
                     </span>
                   </Dropdown.Toggle>
+
                   <Dropdown.Menu className="w-100">
-                    <Dropdown.Item onClick={handleShowAddNoteModal}>
-                      <i className="bi bi-file-text pe-2"></i>Add Note
-                    </Dropdown.Item>
+                    {contractResponse ? (
+                      <Dropdown.Item
+                        onClick={handleShowAddNoteModal}
+                        disabled={!contractResponse}
+                      >
+                        <i className="bi bi-file-text pe-2"></i>Add Note
+                      </Dropdown.Item>
+                    ) : (
+                      <OverlayTrigger
+                        placement="left"
+                        delay={{ show: 250, hide: 400 }}
+                        overlay={
+                          <Tooltip>Select at least one contract</Tooltip>
+                        }
+                      >
+                        <div>
+                          <Dropdown.Item disabled>
+                            <i className="bi bi-file-text pe-2"></i>Add Note
+                          </Dropdown.Item>
+                        </div>
+                      </OverlayTrigger>
+                    )}
                   </Dropdown.Menu>
                 </Dropdown>
               </div>
@@ -247,10 +274,12 @@ const Page = () => {
               rowData={contracts?.data}
               enableRangeSelection={true}
               paginationPageSize={15}
+              onSelectionChanged={onSelectionChanged}
             />
-            <AddNoteModal
+            <AddContractNoteModal
               show={showAddNoteModal}
               handleClose={handleCloseAddNoteModal}
+              conResponse={contractResponse}
             />
           </div>
         </div>
