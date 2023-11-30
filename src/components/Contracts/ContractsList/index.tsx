@@ -1,52 +1,128 @@
 import Search from "@/components/common/Forms/Search";
-import {
-  Badge,
-  Button,
-  ButtonGroup,
-  Card,
-  Dropdown,
-  Form,
-} from "react-bootstrap";
+import { Badge, Button, ButtonGroup, Card, Form } from "react-bootstrap";
 import styles from "./styles.module.css";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useGetAllOrgContractsQuery } from "@/store/features/api/apiSlice";
+import { useSearchParams } from "next/navigation";
+import Link from "next/link";
 
 const ContractsList = ({ partnerOrgId }: { partnerOrgId: string }) => {
   const { data: contracts } = useGetAllOrgContractsQuery(partnerOrgId);
-  const [searchTerm, setSearchTerm] = useState("");
+  const [filteredResult, setFilteredResult] = useState([]);
+  const [selectedContracts, setSelectedContracts] = useState([]);
+
+  const searchParams = useSearchParams();
+  const status = searchParams.get("status")
+    ? searchParams.get("status")
+    : "all";
+
+  useEffect(() => {
+    if (contracts && status === "all") {
+      return setFilteredResult(
+        contracts?.data.listOfPartnerOrganizationContracts
+      );
+    } else if (status === "active") {
+      return setFilteredResult(
+        contracts?.data.listOfPartnerOrganizationContracts.filter(
+          (contract: any) => contract.trackBalance
+        )
+      );
+    } else if (status === "expired") {
+      return setFilteredResult(
+        contracts?.data.listOfPartnerOrganizationContracts.filter(
+          (contract: any) => !contract.trackBalance
+        )
+      );
+    }
+  }, [contracts, status]);
+
+  const handleSearchChange = (e: any) => {
+    if (!e.target.value)
+      return setFilteredResult(
+        contracts?.data.listOfPartnerOrganizationContracts
+      );
+    const result = contracts?.data.listOfPartnerOrganizationContracts.filter(
+      (contract: any) =>
+        contract.contractName
+          .toLowerCase()
+          .includes(e.target.value.toLowerCase())
+    );
+    setFilteredResult(result);
+  };
+
+  const handleFilterChange = (e: any) => {
+    if (e.target.value === "all" || !e.target.value)
+      return setFilteredResult(
+        contracts?.data.listOfPartnerOrganizationContracts
+      );
+    const result = contracts?.data.listOfPartnerOrganizationContracts.filter(
+      (contract: any) => contract.contractType.toLowerCase() === e.target.value
+    );
+    setFilteredResult(result);
+  };
   return (
     <section>
       <div className="d-flex align-items-end justify-content-between">
         <div className="d-flex">
-          <Search placeholder="Search Balances" setSearchTerm={setSearchTerm} />
-          <Form.Group className={`${styles.contract__type__container} mb-3`}>
+          <Search
+            placeholder="Search Balances"
+            handleSearchChange={handleSearchChange}
+          />
+          <Form.Group
+            className={`${styles.contract__type__container} mb-3 d-none d-sm-block`}
+          >
             <Form.Label>Contract Type</Form.Label>
-            <Form.Select>
-              <option value="1" selected>
-                All
-              </option>
-              <option value="2">General</option>
-              <option value="3">Exchange</option>
+            <Form.Select defaultValue={"all"} onChange={handleFilterChange}>
+              <option value="all">All</option>
+              <option value="general">General</option>
+              <option value="exchange">Exchange</option>
             </Form.Select>
           </Form.Group>
         </div>
-        <div>
+        <div className="d-none d-sm-block ms-3">
           <ButtonGroup className="mb-3">
-            <Button variant="primary">
+            <Link
+              className={`${styles.status__toggle__btn} rounded-start ${
+                status === "all" ? `${styles.active} text-light` : ""
+              }`}
+              replace={true}
+              href={{
+                pathname: `${partnerOrgId}`,
+                query: { tab: "contracts", status: "all" },
+              }}
+            >
               <span>All</span>
-            </Button>
-            <Button variant="outline-primary">
+            </Link>
+            <Link
+              className={`${styles.status__toggle__btn} ${
+                status === "active" ? `${styles.active} text-light` : ""
+              }`}
+              replace={true}
+              href={{
+                pathname: `${partnerOrgId}`,
+                query: { tab: "contracts", status: "active" },
+              }}
+            >
               <span>Active</span>
-            </Button>
-            <Button variant="outline-primary">
+            </Link>
+            <Link
+              className={`${styles.status__toggle__btn} rounded-end ${
+                status === "expired" ? `${styles.active} text-light` : ""
+              }`}
+              replace={true}
+              href={{
+                pathname: `${partnerOrgId}`,
+                query: { tab: "contracts", status: "expired" },
+              }}
+            >
               <span>Expired</span>
-            </Button>
+            </Link>
           </ButtonGroup>
         </div>
       </div>
-      <div className="d-flex align-items-center justify-content-between">
+      <div className="d-none d-sm-flex align-items-center justify-content-between">
         <div className="d-flex">
-          <Form.Check checked className="me-3" />
+          <Form.Check className="me-3" />
           <span>Select All | </span>
           <Button variant="link" className="p-0 ms-1">
             Deselect All
@@ -60,95 +136,97 @@ const ContractsList = ({ partnerOrgId }: { partnerOrgId: string }) => {
         </div>
       </div>
       <div>
-        {contracts?.data.listOfPartnerOrganizationContracts
-          .filter((val: any) => {
-            if (searchTerm === "") {
-              return val;
-            } else if (
-              val.contractName
-                .toLowerCase()
-                .includes(searchTerm.toLowerCase()) ||
-              val.contractType.toLowerCase().includes(searchTerm.toLowerCase())
-            ) {
-              return val;
-            }
-          })
-          .map((contract: any) => {
-            return (
-              <Card body className="my-4 shadow" key={contract.contractName}>
-                <div className="d-flex justify-content-between">
-                  <div className="d-flex">
-                    <Form.Check checked />
-                    <div className="mx-3">
-                      <span className={styles.contract__title}>
-                        {contract.contractName}
-                      </span>
-                      <div className="d-flex mt-2">
-                        {contract.contractType === "Exchange" ? (
-                          <Badge className={styles.type__exchange}>
-                            Exchange
-                          </Badge>
-                        ) : (
-                          <Badge className={styles.type__general}>
-                            General
-                          </Badge>
-                        )}
-                        {contract.trackBalance ? (
-                          <span className={`${styles.status__active} mx-4`}>
-                            <i className="bi bi-circle-fill pe-2"></i>Active
-                          </span>
-                        ) : (
-                          <span className={`${styles.status__expired} mx-4`}>
-                            <i className="bi bi-circle-fill pe-2"></i>Expired
-                          </span>
-                        )}
-                      </div>
-                    </div>
-                    <div className="mx-4">
-                      <div
-                        className={`${styles.label__container} d-flex flex-column`}
-                      >
-                        <span className={styles.label}>Effective:</span>
-                        <span>{contract.effectiveDate}</span>
-                      </div>
-                      <div
-                        className={`${styles.label__container} d-flex flex-column`}
-                      >
-                        <span className={styles.label}>Expires On:</span>
-                        <span>{contract.expiryDate}</span>
-                      </div>
-                    </div>
-                    <div className="mx-4">
-                      <div
-                        className={`${styles.label__container} d-flex flex-column`}
-                      >
-                        <span className={styles.label}>Assigned To:</span>
-                        <span>{contract.assignedTo}</span>
-                      </div>
+        {filteredResult?.map((contract: any) => {
+          return (
+            <Card body className="my-4 shadow" key={contract.guid}>
+              <div className="d-xl-flex justify-content-between">
+                <div className="d-md-flex">
+                  <Form.Check className="d-none d-md-block" />
+                  <div className="mx-4">
+                    <span className={styles.contract__title}>
+                      {contract.contractName}
+                    </span>
+                    <div className="d-flex my-2">
+                      {contract.contractType === "Exchange" ? (
+                        <Badge className={styles.type__exchange}>
+                          Exchange
+                        </Badge>
+                      ) : (
+                        <Badge className={styles.type__general}>General</Badge>
+                      )}
+                      {contract.trackBalance ? (
+                        <span className={`${styles.status__active} mx-4`}>
+                          <i className="bi bi-circle-fill pe-2"></i>Active
+                        </span>
+                      ) : (
+                        <span className={`${styles.status__expired} mx-4`}>
+                          <i className="bi bi-circle-fill pe-2"></i>Expired
+                        </span>
+                      )}
                     </div>
                   </div>
-                  <div className="mx-4 d-flex align-items-center gap-4">
-                    <div>
-                      <span className={styles.label}>Incoming</span>
-                      <div className={styles.in__out__status}>
-                        <span>{contract.balance.incomingBalance}</span>
-                      </div>
+                  <div className="d-flex d-md-block mb-2 mb-md-0">
+                    <div
+                      className={`${styles.label__container} mx-4 d-flex flex-column`}
+                    >
+                      <span className={styles.label}>Effective:</span>
+                      <span>{contract.effectiveDate.slice(0, 10)}</span>
                     </div>
-                    <div>
-                      <span className={styles.label}>Outgoing</span>
-                      <div className={styles.in__out__status}>
-                        <span>{contract.balance.outgoingBalance}</span>
-                      </div>
+                    <div
+                      className={`${styles.label__container} mx-4 d-flex flex-column`}
+                    >
+                      <span className={styles.label}>Expires On:</span>
+                      <span>{contract.expiryDate.slice(0, 10)}</span>
                     </div>
-                    <div>
-                      <i className="bi bi-trash-fill ms-4 me-3"></i>
-                      <Button variant="outline-primary">View</Button>
+                  </div>
+                  <div className="mx-4 mb-2 mb-sm-0">
+                    <div
+                      className={`${styles.label__container} d-flex flex-column`}
+                    >
+                      <span className={styles.label}>Assigned To:</span>
+                      <span>{contract.assignedTo}</span>
                     </div>
                   </div>
                 </div>
-              </Card>
-            );
-          })}
+                <div className="mx-4 d-flex align-items-center gap-4">
+                  <div>
+                    <span className={styles.label}>Incoming</span>
+                    <div className={styles.in__out__status}>
+                      <span>{contract.balance.incomingBalance}</span>
+                    </div>
+                  </div>
+                  <div>
+                    <span className={styles.label}>Outgoing</span>
+                    <div className={styles.in__out__status}>
+                      <span>{contract.balance.outgoingBalance}</span>
+                    </div>
+                  </div>
+                  <div className="d-flex">
+                    <Button variant="outline-danger" className="ms-4 me-3">
+                      <i className="bi bi-trash-fill"></i>
+                    </Button>
+                    <Link
+                      className={styles.view__btn}
+                      replace={true}
+                      href={{
+                        pathname: `/contracts/${contract.guid}`,
+                        query: { tab: "exchange-balance" },
+                      }}
+                    >
+                      <span>View</span>
+                    </Link>
+                    <Button
+                      variant="outline-primary"
+                      className="d-block d-sm-none"
+                    >
+                      <i className="bi bi-eye-fill"></i>
+                    </Button>
+                  </div>
+                </div>
+              </div>
+            </Card>
+          );
+        })}
       </div>
     </section>
   );

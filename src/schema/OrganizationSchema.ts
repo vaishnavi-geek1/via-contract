@@ -2,8 +2,8 @@ import { z } from "zod";
 
 export const OrganizationSchema = z.object({
   orgName: z.string().min(1, "Partner Organization Name must be entered"),
-  assignedTo: z.string().min(1, "Internal assignee must be selected"),
-  website: z.string().url().min(1, "Website must be entered"),
+  assignedTo: z.string().optional(),
+  website: z.string().url().optional().or(z.literal('')),
   primaryContactDTO: z.object({
     firstName: z.string().min(1, "First Name must be entered"),
     lastName: z.string().min(1, "Last Name must be entered"),

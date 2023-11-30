@@ -14,24 +14,14 @@ import { useMemo, useState } from "react";
 import Link from "next/link";
 import Sidebar from "@/components/Sidebar";
 import CreateOrganization from "@/components/Organizations/CreateOrganization";
-import ConfirmDeletion from "@/components/common/ConfirmDeletion";
 import AddNoteModal from "@/components/Notes/AddNoteModal";
 import { useGetPartnerOrgsQuery } from "@/store/features/api/apiSlice";
 import Search from "@/components/common/Forms/Search";
 
 const PartnerOrganization = (params: any) => {
   const { orgId, orgName } = params.value;
-  console.log(orgId, orgName)
-  return (
-    <Link
-      href={{
-        pathname: `/organizations/${orgId}`,
-        query: { tab: "contracts" },
-      }}
-    >
-      {orgName}
-    </Link>
-  );
+  console.log(orgId, orgName);
+  return <Link href={`/organizations/${orgId}`}>{orgName}</Link>;
 };
 
 const Page = () => {
@@ -88,7 +78,7 @@ const Page = () => {
     return org;
   };
 
-  console.log(orgs?.data.map((data: any) => _mapOrgs(data)))
+  console.log(orgs?.data.map((data: any) => _mapOrgs(data)));
 
   const columnDefs = useMemo(() => {
     return [
@@ -135,10 +125,7 @@ const Page = () => {
         <div className="my-3">
           <div className="d-xl-flex d-lg-flex align-items-end justify-content-between">
             <div className="d-xl-flex d-lg-flex d-sm-flex align-items-center justify-content-between">
-              <Search
-                placeholder="Search Organizations"
-                setSearchTerm={setSearchTerm}
-              />
+              <Search placeholder="Search Organizations" />
               <Form.Group className="ms-lg-3">
                 <Form.Label>Quick Views</Form.Label>
                 <Form.Select>
