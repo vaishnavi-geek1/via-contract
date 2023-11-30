@@ -3,15 +3,18 @@
 import { Button, Form, Offcanvas, Spinner } from "react-bootstrap";
 import FormDivider from "@/components/common/Forms/FormDivider";
 import TooltipOverlay from "@/components/common/TooltipOverlay";
-import { useAddOrganizationMutation } from "@/store/features/api/apiSlice";
+import {
+  useAddOrganizationMutation,
+  useGetAllAssigneesQuery,
+} from "@/store/features/api/apiSlice";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Controller, SubmitHandler, useForm } from "react-hook-form";
 import { OrganizationSchema } from "@/schema/OrganizationSchema";
 import { z } from "zod";
 import { useState } from "react";
 import ToastNotification from "@/components/common/ToastNotification";
-import MultiSelect from "@/components/common/Forms/MultiSelect";
 import Select from "react-select";
+import TagsMultiSelect from "@/components/TagsMultiSelect";
 
 type PropType = {
   show: boolean;
@@ -20,14 +23,16 @@ type PropType = {
 
 type OrganizationSchema = z.infer<typeof OrganizationSchema>;
 
-const tags = [
-  { value: "Tag 1", label: "Tag 1" },
-  { value: "Tag 2", label: "Tag 2" },
-  { value: "Tag 3", label: "Tag 3" },
-];
-
 const CreateOrganization = ({ show, handleClose }: PropType) => {
   const [addOrg, { isLoading, isSuccess }] = useAddOrganizationMutation();
+  const { data: assignees } = useGetAllAssigneesQuery([]);
+
+  const AssigneeList = assignees?.data.adminContactPersons.map(
+    (assignee: any) => ({
+      value: assignee.guid,
+      label: `${assignee.firstName} ${assignee.lastName}`,
+    })
+  );
 
   const [orgResponse, setOrgResponse] = useState({
     data: {
@@ -97,9 +102,17 @@ const CreateOrganization = ({ show, handleClose }: PropType) => {
                 <Form.Label className="required-field">Assigned To</Form.Label>
                 <TooltipOverlay content="Select the internal team member responsible for overseeing this contract." />
               </div>
-              <Select
-                placeholder="Type to select internal assignee"
-                options={[{ value: "Jessica Jones", label: "Jessica Jones" }]}
+              <Controller
+                control={control}
+                name="assignedTo"
+                render={({ field }) => (
+                  <Select
+                    ref={field.ref}
+                    placeholder="Type to select internal assignee"
+                    options={AssigneeList}
+                    onChange={(e: any) => field.onChange(e.value)}
+                  />
+                )}
               />
               <Form.Text className="text-danger">
                 {errors.assignedTo?.message}
@@ -250,17 +263,13 @@ const CreateOrganization = ({ show, handleClose }: PropType) => {
                 <Form.Label>Organization Tags</Form.Label>
                 <TooltipOverlay content="Categorize the organization for internal sorting and reference." />
               </div>
-              <Controller
+              <TagsMultiSelect
                 name="tags"
                 control={control}
-                render={({ field }) => (
-                  <MultiSelect
-                    options={tags}
-                    placeholder="Enter Custom Internal Category
-                "
-                  />
-                )}
               />
+              <Form.Text className="text-danger">
+                {errors.tags?.message}
+              </Form.Text>
             </Form.Group>
             <Form.Group className="mb-3">
               <div className="d-flex">

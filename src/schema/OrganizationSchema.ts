@@ -2,7 +2,7 @@ import { z } from "zod";
 
 export const OrganizationSchema = z.object({
   orgName: z.string().min(1, "Partner Organization Name must be entered"),
-  assignedTo: z.string().optional(),
+  assignedTo: z.string().min(1, "Partner Organization must be assigned"),
   website: z.string().url().optional().or(z.literal('')),
   primaryContactDTO: z.object({
     firstName: z.string().min(1, "First Name must be entered"),
