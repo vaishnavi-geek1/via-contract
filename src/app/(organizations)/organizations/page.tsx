@@ -20,7 +20,6 @@ import Search from "@/components/common/Forms/Search";
 
 const PartnerOrganization = (params: any) => {
   const { orgId, orgName } = params.value;
-  console.log(orgId, orgName);
   return <Link href={`/organizations/${orgId}`}>{orgName}</Link>;
 };
 
@@ -36,8 +35,6 @@ const Page = () => {
   const [showAddNoteModal, setShowAddNoteModal] = useState(false);
   const handleCloseAddNoteModal = () => setShowAddNoteModal(false);
   const handleShowAddNoteModal = () => setShowAddNoteModal(true);
-
-  const [searchTerm, setSearchTerm] = useState("");
 
   const defaultColDef = useMemo(
     () => ({
@@ -78,31 +75,28 @@ const Page = () => {
     return org;
   };
 
-  console.log(orgs?.data.map((data: any) => _mapOrgs(data)));
-
-  const columnDefs = useMemo(() => {
-    return [
-      {
-        field: "orgName",
-        headerName: "Partner Organization",
-        cellRenderer: PartnerOrganization,
-        valueGetter: (params: any) => ({
-          orgId: params.data?.orgId,
-          orgName: params.data?.orgName,
-        }),
-        headerCheckboxSelection: true,
-        checkboxSelection: true,
-        cellStyle: { textAlign: "start", fontWeight: "700" },
-      },
-      { field: "activeContractTypes", headerName: "Active Contract Types" },
-      { field: "primaryContact", headerName: "Primary Contact" },
-      { field: "assignedTo", headerName: "Assigned To" },
-      { field: "activeContracts", headerName: "Active Contracts" },
-    ];
-  }, []);
+  const [columnDefs, setColumnDefs] = useState([
+    {
+      field: "orgName",
+      headerName: "Partner Organization",
+      cellRenderer: PartnerOrganization,
+      valueGetter: (params: any) => ({
+        orgId: params.data?.orgId,
+        orgName: params.data?.orgName,
+      }),
+      headerCheckboxSelection: true,
+      checkboxSelection: true,
+      cellStyle: { textAlign: "start", fontWeight: "700" },
+    },
+    { field: "activeContractTypes", headerName: "Active Contract Types" },
+    { field: "primaryContact", headerName: "Primary Contact" },
+    { field: "assignedTo", headerName: "Assigned To" },
+    { field: "activeContracts", headerName: "Active Contracts" },
+  ]);
 
   const onSelectionChanged = (event: any) => {
     const selectedOrgs = event.api.getSelectedRows();
+    console.log(selectedOrgs);
     setOrgResponse(selectedOrgs);
   };
 
@@ -211,7 +205,6 @@ const Page = () => {
               columnDefs={columnDefs}
               defaultColDef={defaultColDef}
               rowData={orgs?.data.map((data: any) => _mapOrgs(data))}
-              enableRangeSelection={true}
               onSelectionChanged={onSelectionChanged}
               paginationPageSize={15}
             />
