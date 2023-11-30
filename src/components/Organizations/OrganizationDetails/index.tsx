@@ -13,7 +13,7 @@ import {
 } from "@/store/features/api/apiSlice";
 import ToastNotification from "@/components/common/ToastNotification";
 import ConfirmDeletion from "@/components/common/ConfirmDeletion";
-import Select from 'react-select';
+import Select from "react-select";
 
 const tags = [
   { value: "Tag 1", label: "Tag 1" },
@@ -221,7 +221,11 @@ const OrganizationDetails = ({ orgId }: { orgId: string }) => {
                   name="tags"
                   control={control}
                   render={({ field }) => (
-                    <MultiSelect defaultValue={tags} options={tags} placeholder="Select Tags" />
+                    <MultiSelect
+                      defaultValue={tags}
+                      options={tags}
+                      placeholder="Select Tags"
+                    />
                   )}
                 />
               </Form.Group>
@@ -237,11 +241,11 @@ const OrganizationDetails = ({ orgId }: { orgId: string }) => {
                   </Form.Label>
                   <TooltipOverlay content="Primary contact for this organization." />
                 </div>
-                <Form.Select className="mb-1">
-                  <option selected>
-                    {partnerOrg?.data.primaryContactResponseDTO.firstName}{" "}
-                    {partnerOrg?.data.primaryContactResponseDTO.lastName}
-                  </option>
+                <Form.Select
+                  defaultValue={"Jessica Jones"}
+                  className="mb-1"
+                >
+                  <option value="Jessica Jones">Jessica Jones</option>
                 </Form.Select>
                 <Form.Text className="text-danger">
                   {/* {errors.orgName?.message} */}
