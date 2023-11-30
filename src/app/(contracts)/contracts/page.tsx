@@ -34,7 +34,6 @@ const Page = () => {
       <Link
         href={{
           pathname: `/contracts/${guid}`,
-          query: { tab: "exchange-balance" },
         }}
       >
         {name}

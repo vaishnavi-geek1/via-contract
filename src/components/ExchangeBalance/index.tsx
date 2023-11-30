@@ -11,8 +11,10 @@ import styles from "./styles.module.css";
 import { useState ,useMemo} from "react";
 import AgGrid from "../common/AgGrid";
 import Link from "next/link";
+import { useGetConDetailsQuery } from "@/store/features/api/apiSlice";
 
 const ExchangeBalance = ({ contractId }: { contractId: string }) => {
+  const { data: contractData } = useGetConDetailsQuery(contractId);
 
   const [columnDefs, setColumnDefs] = useState([
       {
