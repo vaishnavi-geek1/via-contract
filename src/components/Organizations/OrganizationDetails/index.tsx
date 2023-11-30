@@ -8,12 +8,14 @@ import TooltipOverlay from "@/components/common/TooltipOverlay";
 import MultiSelect from "@/components/common/Forms/MultiSelect";
 import {
   useDeletePartnerOrgMutation,
+  useGetAllAssigneesQuery,
   useGetPartnerOrgDetailsQuery,
   useUpdatePartnerOrgDetailsMutation,
 } from "@/store/features/api/apiSlice";
 import ToastNotification from "@/components/common/ToastNotification";
 import ConfirmDeletion from "@/components/common/ConfirmDeletion";
 import Select from "react-select";
+import TagsMultiSelect from "@/components/TagsMultiSelect";
 
 const tags = [
   { value: "Tag 1", label: "Tag 1" },
@@ -30,6 +32,21 @@ const OrganizationDetails = ({ orgId }: { orgId: string }) => {
     deletePartnerOrg,
     { isLoading: isLoadingDelete, isSuccess: isSuccessDelete },
   ] = useDeletePartnerOrgMutation();
+
+  const { data: assignees } = useGetAllAssigneesQuery([]);
+
+  const AssigneeList = assignees?.data.adminContactPersons.map(
+    (assignee: any) => ({
+      value: assignee.guid,
+      label: `${assignee.firstName} ${assignee.lastName}`,
+    })
+  );
+
+  const AssignedTo = {
+    value: partnerOrg?.data.assignedTo.guid,
+    label: `${partnerOrg?.data.assignedTo.firstName} ${partnerOrg?.data.assignedTo.lastName}`,
+  };
+
   const {
     control,
     formState: { errors, isSubmitSuccessful },
@@ -99,12 +116,18 @@ const OrganizationDetails = ({ orgId }: { orgId: string }) => {
                   </Form.Label>
                   <TooltipOverlay content="Select the internal team member responsible for overseeing this contract." />
                 </div>
-                <Select
-                  defaultValue={{
-                    value: "Jessica Jones",
-                    label: "Jessica Jones",
-                  }}
-                  options={[{ value: "Jessica Jones", label: "Jessica Jones" }]}
+                <Controller
+                  control={control}
+                  name="assignedTo"
+                  render={({ field }) => (
+                    <Select
+                      ref={field.ref}
+                      placeholder="Type to select internal assignee"
+                      options={AssigneeList}
+                      value={partnerOrg && AssignedTo}
+                      onChange={(e: any) => field.onChange(e.value)}
+                    />
+                  )}
                 />
                 <Form.Text className="text-danger">
                   {/* {errors.assignedTo?.message} */}
@@ -217,17 +240,7 @@ const OrganizationDetails = ({ orgId }: { orgId: string }) => {
                   <Form.Label>Organization Tags</Form.Label>
                   <TooltipOverlay content="Categorize the organization for internal sorting and reference." />
                 </div>
-                <Controller
-                  name="tags"
-                  control={control}
-                  render={({ field }) => (
-                    <MultiSelect
-                      defaultValue={tags}
-                      options={tags}
-                      placeholder="Select Tags"
-                    />
-                  )}
-                />
+                <TagsMultiSelect control={control} isEdit={true} />
               </Form.Group>
             </Col>
           </Row>
@@ -241,10 +254,7 @@ const OrganizationDetails = ({ orgId }: { orgId: string }) => {
                   </Form.Label>
                   <TooltipOverlay content="Primary contact for this organization." />
                 </div>
-                <Form.Select
-                  defaultValue={"Jessica Jones"}
-                  className="mb-1"
-                >
+                <Form.Select defaultValue={"Jessica Jones"} className="mb-1">
                   <option value="Jessica Jones">Jessica Jones</option>
                 </Form.Select>
                 <Form.Text className="text-danger">
