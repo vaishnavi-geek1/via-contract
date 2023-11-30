@@ -71,7 +71,8 @@ const Page = ({
                   </h1>
                 </div>
               </div>
-              <div className="d-xl-flex d-lg-flex d-sm-flex">
+              {contractData?.data?.contractType?.id !== 1 && 
+                <div className="d-xl-flex d-lg-flex d-sm-flex">
                   <div className={`mx-2 ${styles.incomingBalance}`}>
                     <h6 className="mb-0">Incoming Balance
                       <p className="mb-3 mt-2">8  of 10</p>
@@ -90,12 +91,14 @@ const Page = ({
                     </div>
                   </div> 
                 </div>
+              }
             </div>
 
             <div className={`${styles.tabs__container} d-none d-lg-block`}>             
               <Tabs activeKey={selectedTab} className="my-3">
                   {tabs.map((tab) => {
                   return (
+                      (contractData?.data?.contractType?.id !== 1 || tab?.eventKey !== 'exchange-balance') && 
                       <Tab
                         key={tab.eventKey}
                         eventKey={tab.eventKey}
