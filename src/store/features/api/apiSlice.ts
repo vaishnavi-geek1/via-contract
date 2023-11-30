@@ -87,6 +87,11 @@ export const apiSlice = createApi({
       }),
       invalidatesTags: ["contractNotes"],
     }),
+    getConNotes: builder.query({
+      query: (contractId) =>
+        `/cms/contracts/v1/admin-orgs/1/contract-notes/${contractId}`,
+      providesTags: ["contractNotes"],
+    }),
     getContracts: builder.query({
       query: () => `/cms/contracts/v1/admin-orgs/1/contracts`,
       providesTags: ["contractsList"],
@@ -121,6 +126,7 @@ export const {
   useAddOrgNoteMutation,
   useDeleteOrgNoteMutation,
   useAddContractsMutation,
+  useGetConNotesQuery,
   useGetContractsQuery,
   useGetContractsInsightsQuery,
   useDeleteContractsMutation,

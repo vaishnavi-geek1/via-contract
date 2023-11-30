@@ -5,7 +5,7 @@ import AddNoteModal from "@/components/Notes/AddNoteModal";
 import { useState } from "react";
 import {
   useDeleteOrgNoteMutation,
-  useGetOrgNotesQuery,
+  useGetConNotesQuery,
 } from "@/store/features/api/apiSlice";
 import ConfirmDeletion from "@/components/common/ConfirmDeletion";
 import AddContractNoteModal from "../AddContractNoteModal";
@@ -16,7 +16,9 @@ type Note = {
 };
 
 const ContractNotesList = ({ contractId }: { contractId: string }) => {
-  const { data: notes } = useGetOrgNotesQuery(contractId);
+  const { data: notes } = useGetConNotesQuery(contractId);
+
+  console.log(notes,'notes')
   const [deleteNote, { isLoading: isNoteDeleting, isSuccess: isNoteDeleted }] =
     useDeleteOrgNoteMutation();
 
@@ -46,7 +48,7 @@ const ContractNotesList = ({ contractId }: { contractId: string }) => {
         </div>
       </div>
       <div className="bg-body px-4 my-4 rounded-3 border">
-        {notes?.data
+        {notes?.data?.loadContractList
           .filter((val: any) => {
             if (searchTerm === "") {
               return val;
