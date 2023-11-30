@@ -11,8 +11,10 @@ import styles from "./styles.module.css";
 import { useState ,useMemo} from "react";
 import AgGrid from "../common/AgGrid";
 import Link from "next/link";
+import { useGetConDetailsQuery } from "@/store/features/api/apiSlice";
 
 const ExchangeBalance = ({ contractId }: { contractId: string }) => {
+  const { data: contractData } = useGetConDetailsQuery(contractId);
 
   const [columnDefs, setColumnDefs] = useState([
       {
@@ -219,18 +221,20 @@ const ExchangeBalance = ({ contractId }: { contractId: string }) => {
     <section>
       <div className="d-flex align-items-end justify-content-between">
         <div className="d-flex">
-          <Search
-            placeholder="Search Balances"
-            handleSearchChange={handleSearchChange}
-          />
-          <Form.Group
-            className={`${styles.contract__type__container} mb-3 d-none d-sm-block`}
-          >
-            <Form.Label>Quick Views</Form.Label>
-            <Form.Select defaultValue={"all"} onChange={handleFilterChange}>
-              <option value="all">Current Tracking Period</option>
-            </Form.Select>
-          </Form.Group>
+          <div className="d-flex">
+            <Search
+              placeholder="Search Balances"
+              handleSearchChange={handleSearchChange}
+            />
+            <Form.Group
+              className={`${styles.contract__type__container} mb-3 d-none d-sm-block`}
+            >
+              <Form.Label>Quick Views</Form.Label>
+              <Form.Select defaultValue={"all"} onChange={handleFilterChange}>
+                <option value="all">Current Tracking Period</option>
+              </Form.Select>
+            </Form.Group>
+          </div>
 
           <div className="d-xl-flex d-lg-flex  justify-content-between mt-4">
             <div className="d-flex justify-content-between flex-grow-1">
@@ -257,7 +261,6 @@ const ExchangeBalance = ({ contractId }: { contractId: string }) => {
                 <Dropdown.Menu className="w-100">
                     <Dropdown.Item
                       onClick={handleShowAddNoteModal}
-                      
                     >
                       <i className="bi bi-file-text pe-2"></i>Add Note
                     </Dropdown.Item>
@@ -269,12 +272,12 @@ const ExchangeBalance = ({ contractId }: { contractId: string }) => {
                 <Dropdown.Toggle variant="primary" id="dropdown-toggle">
                   <span className="fw-bold">
                     <i className="bi bi-plus pe-2"></i>
-                      Add Contracts
+                      Add Students
                   </span>
                 </Dropdown.Toggle>
                 <Dropdown.Menu className="w-100">
                   <Dropdown.Item onClick={handleAddContract}>
-                    Add Contracts
+                    Add Students
                   </Dropdown.Item>
                   <Dropdown.Item href="#">Bulk Add</Dropdown.Item>
                 </Dropdown.Menu>

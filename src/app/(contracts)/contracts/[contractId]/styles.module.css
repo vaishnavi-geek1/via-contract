@@ -4,5 +4,48 @@
 }
   
 .active__link {
-background-color: var(--secondary-darkest);
+    background-color: var(--secondary-darkest);
+}
+
+.incomingBalance{
+    min-width: 252px;
+    border: 2px solid var(--themePrimaryBg);
+    border-radius: 10px;
+    padding: 5px 10px
+}
+
+.incomingBalance h6, .outgoingBalance h6{
+    font-size: var(--fs-500);
+    font-weight: 500;
+    color: var(--gray-dark, #474747);
+}
+
+.incomingBalance p, .outgoingBalance p{
+    font-size: var(--fs-200);
+    font-weight: 400;
+    color: var(--gray-dark, #474747);
+}
+
+.incomingBalance span, .outgoingBalance span{
+    font-weight: 500;
+    line-height: 1.28;
+}
+
+.outgoingBalance{
+    min-width: 252px;
+    border: 2px solid var(--warning-light, #DDAF64);
+    border-radius: 10px;
+    padding: 5px 10px
+}
+
+.progress >div{
+    width: 100%;
+}
+
+.progress >div >div{
+    background-color: var(--success, #2A8A53) !important;
+}
+
+.outgoing >div > div{
+    background-color: var(--warning-light, #DDAF64) !important;
 }
