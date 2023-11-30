@@ -8,7 +8,13 @@ export const apiSlice = createApi({
   baseQuery: fetchBaseQuery({
     baseUrl: process.env.NEXT_PUBLIC_API_BASEURL,
   }),
-  tagTypes: ["partnerOrgs", "OrgNotes", "contractNames","contractsList","contractNotes"],
+  tagTypes: [
+    "partnerOrgs",
+    "OrgNotes",
+    "contractNames",
+    "contractsList",
+    "contractNotes",
+  ],
 
   endpoints: (builder) => ({
     getCurrentUser: builder.query({
@@ -101,7 +107,8 @@ export const apiSlice = createApi({
       providesTags: ["contractsList"],
     }),
     getPrimaryContracts: builder.query({
-      query: (arg) => `/cms/contracts/v1/admin-orgs/1/partner-orgs/${arg.id}/primary-contact`,
+      query: (arg) =>
+        `/cms/contracts/v1/admin-orgs/1/partner-orgs/${arg.id}/primary-contact`,
       providesTags: ["contractsList"],
     }),
     getContractsInsights: builder.query({
@@ -115,6 +122,12 @@ export const apiSlice = createApi({
       }),
       invalidatesTags: ["contractsList"],
     }),
+    getAllAssignees: builder.query({
+      query: () => `/cms/contracts/v1/admin-orgs/1/assignee`,
+    }),
+    getAllTags: builder.query({
+      query: () => `/cms/contracts/v1/admin-orgs/1/tags`
+    })
   }),
 });
 
@@ -136,5 +149,7 @@ export const {
   useGetContractsInsightsQuery,
   useDeleteContractsMutation,
   useAddConNotesMutation,
-  useGetPrimaryContractsQuery
+  useGetPrimaryContractsQuery,
+  useGetAllAssigneesQuery,
+  useGetAllTagsQuery,
 } = apiSlice;
