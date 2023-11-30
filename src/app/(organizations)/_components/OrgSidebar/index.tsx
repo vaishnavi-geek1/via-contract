@@ -9,20 +9,39 @@ import PartnerOrgLogo from "public/via-logo.png";
 import TooltipOverlay from "@/components/common/TooltipOverlay";
 import { Controller, useForm } from "react-hook-form";
 import MultiSelect from "@/components/common/Forms/MultiSelect";
-import { useGetPartnerOrgDetailsQuery } from "@/store/features/api/apiSlice";
+import {
+  useGetAllAssigneesQuery,
+  useGetAllTagsQuery,
+  useGetPartnerOrgDetailsQuery,
+} from "@/store/features/api/apiSlice";
 import Select from "react-select";
+import TagsMultiSelect from "@/components/TagsMultiSelect";
 
 type PropType = {
   partnerOrgId: string;
 };
 
-const tags = [
-  { value: "Tag 1", label: "Tag 1" },
-  { value: "Tag 2", label: "Tag 2" },
-];
-
 const OrgSidebar = ({ partnerOrgId }: PropType) => {
   const { data: partnerOrg } = useGetPartnerOrgDetailsQuery(partnerOrgId);
+  const { data: tags } = useGetAllTagsQuery([]);
+  const { data: assignees } = useGetAllAssigneesQuery([]);
+
+  const AssigneeList = assignees?.data.adminContactPersons.map(
+    (assignee: any) => ({
+      value: assignee.guid,
+      label: `${assignee.firstName} ${assignee.lastName}`,
+    })
+  );
+
+  const AssignedTo = {
+    value: partnerOrg?.data.assignedTo.guid,
+    label: `${partnerOrg?.data.assignedTo.firstName} ${partnerOrg?.data.assignedTo.lastName}`,
+  };
+
+  const TagList = tags?.data.tags.map((tag: any) => ({
+    value: tag.guid,
+    label: tag.name,
+  }));
 
   const {
     control,
@@ -114,10 +133,7 @@ const OrgSidebar = ({ partnerOrgId }: PropType) => {
               <Form.Label className="required-field">Assigned To</Form.Label>
               <TooltipOverlay content="Select the internal team member responsible for overseeing this contract." />
             </div>
-            <Select
-              defaultValue={{ value: "Jessica Jones", label: "Jessica Jones" }}
-              options={[{ value: "Jessica Jones", label: "Jessica Jones" }]}
-            />
+            <Select value={partnerOrg && AssignedTo} options={AssigneeList} />
           </Form.Group>
         </div>
         <div className="p-4">
@@ -126,13 +142,7 @@ const OrgSidebar = ({ partnerOrgId }: PropType) => {
               <Form.Label>Organization Tags</Form.Label>
               <TooltipOverlay content="Categorize the organization for internal sorting and reference." />
             </div>
-            <Controller
-              name="tags"
-              control={control}
-              render={({ field }) => (
-                <MultiSelect defaultValue={tags} options={tags} placeholder="Select Tags" />
-              )}
-            />
+            <TagsMultiSelect control={control} isEdit={true} />
             <div className="text-center border mt-2">
               <Button variant="link">
                 <i className="bi bi-plus-circle-fill pe-2"></i>

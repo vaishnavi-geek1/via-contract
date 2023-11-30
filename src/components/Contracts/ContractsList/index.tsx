@@ -69,7 +69,7 @@ const ContractsList = ({ partnerOrgId }: { partnerOrgId: string }) => {
             handleSearchChange={handleSearchChange}
           />
           <Form.Group
-            className={`${styles.contract__type__container} mb-3 d-none d-sm-block`}
+            className={`${styles.contract__type__container} mb-2 d-none d-sm-block`}
           >
             <Form.Label>Contract Type</Form.Label>
             <Form.Select defaultValue={"all"} onChange={handleFilterChange}>
@@ -80,7 +80,7 @@ const ContractsList = ({ partnerOrgId }: { partnerOrgId: string }) => {
           </Form.Group>
         </div>
         <div className="d-none d-sm-block ms-3">
-          <ButtonGroup className="mb-3">
+          <ButtonGroup className="mb-2">
             <Link
               className={`${styles.status__toggle__btn} rounded-start ${
                 status === "all" ? `${styles.active} text-light` : ""
@@ -120,8 +120,8 @@ const ContractsList = ({ partnerOrgId }: { partnerOrgId: string }) => {
           </ButtonGroup>
         </div>
       </div>
-      <div className="d-none d-sm-flex align-items-center justify-content-between">
-        <div className="d-flex">
+      {/* <div className="d-none d-sm-flex align-items-center justify-content-between"> */}
+      {/* <div className="d-flex">
           <Form.Check className="me-3" />
           <span>Select All | </span>
           <Button variant="link" className="p-0 ms-1">
@@ -133,15 +133,15 @@ const ContractsList = ({ partnerOrgId }: { partnerOrgId: string }) => {
             <i className="bi bi-trash-fill pe-2"></i>
             <span>Delete Contracts</span>
           </Button>
-        </div>
-      </div>
+        </div> */}
+      {/* </div> */}
       <div>
         {filteredResult?.map((contract: any) => {
           return (
             <Card body className="my-4 shadow" key={contract.guid}>
               <div className="d-xl-flex justify-content-between">
                 <div className="d-md-flex">
-                  <Form.Check className="d-none d-md-block" />
+                  {/* <Form.Check className="d-none d-md-block" /> */}
                   <div className="mx-4">
                     <span className={styles.contract__title}>
                       {contract.contractName}
@@ -189,24 +189,29 @@ const ContractsList = ({ partnerOrgId }: { partnerOrgId: string }) => {
                   </div>
                 </div>
                 <div className="mx-4 d-flex align-items-center gap-4">
-                  <div>
-                    <span className={styles.label}>Incoming</span>
-                    <div className={styles.in__out__status}>
-                      <span>{contract.balance.incomingBalance}</span>
-                    </div>
-                  </div>
-                  <div>
-                    <span className={styles.label}>Outgoing</span>
-                    <div className={styles.in__out__status}>
-                      <span>{contract.balance.outgoingBalance}</span>
-                    </div>
-                  </div>
+                  {contract.contractType === "Exchange" && (
+                    <>
+                      <div>
+                        <span className={styles.label}>Incoming</span>
+                        <div className={styles.in__out__status}>
+                          <span>{contract.balance.incomingBalance}</span>
+                        </div>
+                      </div>
+                      <div>
+                        <span className={styles.label}>Outgoing</span>
+                        <div className={styles.in__out__status}>
+                          <span>{contract.balance.outgoingBalance}</span>
+                        </div>
+                      </div>
+                    </>
+                  )}
                   <div className="d-flex">
                     <Button variant="outline-danger" className="ms-4 me-3">
                       <i className="bi bi-trash-fill"></i>
                     </Button>
                     <Link
                       className={styles.view__btn}
+                      target="_blank"
                       replace={true}
                       href={{
                         pathname: `/contracts/${contract.guid}`,
@@ -215,12 +220,12 @@ const ContractsList = ({ partnerOrgId }: { partnerOrgId: string }) => {
                     >
                       <span>View</span>
                     </Link>
-                    <Button
+                    {/* <Button
                       variant="outline-primary"
                       className="d-block d-sm-none"
                     >
                       <i className="bi bi-eye-fill"></i>
-                    </Button>
+                    </Button> */}
                   </div>
                 </div>
               </div>

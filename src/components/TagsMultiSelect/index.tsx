@@ -1,21 +1,15 @@
 import { useGetAllTagsQuery } from "@/store/features/api/apiSlice";
-import { Form } from "react-bootstrap";
 import { Controller } from "react-hook-form";
 import Select from "react-select";
 
 type PropType = {
-  defaultValue?: any;
   placeholder?: string;
-  name: string;
   control: any;
+  value?: any;
+  isEdit?: boolean;
 };
 
-const TagsMultiSelect = ({
-  defaultValue,
-  placeholder,
-  name,
-  control,
-}: PropType) => {
+const TagsMultiSelect = ({ placeholder, control, value, isEdit }: PropType) => {
   const { data: tags } = useGetAllTagsQuery([]);
 
   const TagList = tags?.data.tags.map((tag: any) => ({
@@ -27,16 +21,15 @@ const TagsMultiSelect = ({
     <>
       <Controller
         control={control}
-        name={name}
-        defaultValue={defaultValue}
+        name="tags"
         render={({ field: { onChange, value, ref } }) => (
           <Select
             isMulti
-            name={name}
+            name="tags"
             ref={ref}
             placeholder={placeholder}
             options={TagList}
-            value={value}
+            value={isEdit && TagList}
             onChange={(e: any) => onChange(e.map((c: any) => c))}
           />
         )}
