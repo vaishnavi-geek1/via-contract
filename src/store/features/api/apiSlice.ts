@@ -111,6 +111,10 @@ export const apiSlice = createApi({
       query: () => `/cms/contracts/v1/admin-orgs/1/contracts-insights`,
       providesTags: ["contractsList"],
     }),
+    getContractsTypes: builder.query({
+      query: () => `/cms/contracts/v1/admin-orgs/1/contracts/contract-types`,
+      providesTags: ["contractsList"],
+    }),
     deleteContracts: builder.mutation({
       query: (arg) => ({
         url: `/cms/contracts/v1/admin-orgs/1/contracts/${arg.id}`,
@@ -142,6 +146,7 @@ export const {
   useGetConNotesQuery,
   useGetContractsQuery,
   useGetContractsInsightsQuery,
+  useGetContractsTypesQuery,
   useDeleteContractsMutation,
   useAddConNotesMutation,
   useGetPrimaryContractsQuery,

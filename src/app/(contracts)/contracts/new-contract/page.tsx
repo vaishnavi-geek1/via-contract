@@ -12,7 +12,7 @@ import Image from "next/image";
 import Link from "next/link";
 import FilesUpload from "@/components/FilesUpload";
 import TooltipOverlay from "@/components/common/TooltipOverlay";
-import { useAddContractsMutation, useGetPartnerOrgsQuery, useGetPrimaryContractsQuery } from "@/store/features/api/apiSlice";
+import { useAddContractsMutation, useGetAllAssigneesQuery, useGetContractsTypesQuery, useGetPartnerOrgsQuery, useGetPrimaryContractsQuery } from "@/store/features/api/apiSlice";
 import { SubmitHandler, useForm } from "react-hook-form";
 import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -44,6 +44,26 @@ const Page = () => {
   const [addContract, { isLoading, isSuccess }] = useAddContractsMutation();
   const { data: orgs } = useGetPartnerOrgsQuery(null);
   const [showToast, setShowToast] = useState(false);
+  const { data: assignees } = useGetAllAssigneesQuery([]);
+  const { data: contractTypes } = useGetContractsTypesQuery([])
+  
+  const AssigneeList = assignees?.data.adminContactPersons.map(
+    (assignee: any) => ({
+      value: assignee.guid,
+      label: `${assignee.firstName} ${assignee.lastName}`,
+    })
+  );
+
+  const contractTypeList = contractTypes?.data?.map(
+    (contractsType: any) => ({
+      name: contractsType.name,
+      id: contractsType.id,
+      description: contractsType.description
+    })
+  )
+
+  console.log(contractTypeList,'contractTypeList')
+
   const toggleShowToast = () => {
     setShowToast(!showToast);
   };
@@ -222,6 +242,10 @@ const Page = () => {
               //{...register("assignedTo")}
             >
               <option>Select Internal Assignee</option>
+              {AssigneeList?.map((item:any) => {
+                return <option>{item?.label}</option>
+              })}
+              
             </Form.Select>
           </div>
 
@@ -236,7 +260,9 @@ const Page = () => {
                 {...register("contractType")}
               >
                 <option>Select Contract Type</option>
-                <option>Exchanges</option>
+                {contractTypeList?.map((item:any) => {
+                  return <option>{item?.name}</option>
+                })}
               </Form.Select>
             </Col>
             <Col md={6}>
