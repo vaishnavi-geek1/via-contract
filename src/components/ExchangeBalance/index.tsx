@@ -217,70 +217,69 @@ const ExchangeBalance = ({ contractId }: { contractId: string }) => {
 
   return (
     <section>
-      <div className="d-flex align-items-end justify-content-between">
-        <div className="d-flex">
+      <div className="d-xl-flex d-lg-flex align-items-end justify-content-between">
+        <div className="d-xl-flex d-lg-flex d-sm-flex align-items-center justify-content-between">
           <Search
             placeholder="Search Balances"
             handleSearchChange={handleSearchChange}
           />
           <Form.Group
-            className={`${styles.contract__type__container} mb-3 d-none d-sm-block`}
+            className={`${styles.contract__type__container} mb-0 d-none d-sm-block`}
           >
             <Form.Label>Quick Views</Form.Label>
             <Form.Select defaultValue={"all"} onChange={handleFilterChange}>
               <option value="all">Current Tracking Period</option>
             </Form.Select>
           </Form.Group>
+        </div>
+        <div className="d-xl-flex d-lg-flex d-sm-flex align-items-center justify-content-between">
+          <div>
+            <Button variant="link">
+              {/* <span className="fw-bold">
+                <i className="bi bi-plus"></i> Save View
+              </span> */}
+            </Button>
+            <Button variant="link text-decoration-none text-dark">
+              <i className="bi bi-cloud-download-fill"></i>
+            </Button>
+          </div>
+          <div className="mx-2">
+            <Dropdown className="mb-2 mb-sm-0 mb-xxl-0">
+              <Dropdown.Toggle
+                variant="outline-primary"
+                id="dropdown-toggle"
+              >
+                <span className="fw-bold mx-4">
+                  <i className="bi bi-chevron-down pe-2"></i>Actions
+                </span>
+              </Dropdown.Toggle>
 
-          <div className="d-xl-flex d-lg-flex  justify-content-between mt-4">
-            <div className="d-flex justify-content-between flex-grow-1">
-              <Button variant="link">
-                {/* <span className="fw-bold">
-                  <i className="bi bi-plus"></i> Save View
-                </span> */}
-              </Button>
-              <Button variant="link text-decoration-none text-dark">
-                <i className="bi bi-cloud-download-fill"></i>
-              </Button>
-            </div>
-            <div className="mx-2">
-              <Dropdown className="mb-2 mb-sm-0 mb-xxl-0">
-                <Dropdown.Toggle
-                  variant="outline-primary"
-                  id="dropdown-toggle"
-                >
-                  <span className="fw-bold mx-4">
-                    <i className="bi bi-chevron-down pe-2"></i>Actions
-                  </span>
-                </Dropdown.Toggle>
-
-                <Dropdown.Menu className="w-100">
-                    <Dropdown.Item
-                      onClick={handleShowAddNoteModal}
-                      
-                    >
-                      <i className="bi bi-file-text pe-2"></i>Add Note
-                    </Dropdown.Item>
-                </Dropdown.Menu>
-              </Dropdown>
+              <Dropdown.Menu className="w-100">
+                  <Dropdown.Item
+                    onClick={handleShowAddNoteModal}
+                    
+                  >
+                    <i className="bi bi-file-text pe-2"></i>Add Note
+                  </Dropdown.Item>
+              </Dropdown.Menu>
+            </Dropdown>
             </div>
             <div className="mx-2">
               <Dropdown>
                 <Dropdown.Toggle variant="primary" id="dropdown-toggle">
                   <span className="fw-bold">
                     <i className="bi bi-plus pe-2"></i>
-                      Add Contracts
+                      Add Students
                   </span>
                 </Dropdown.Toggle>
                 <Dropdown.Menu className="w-100">
                   <Dropdown.Item onClick={handleAddContract}>
-                    Add Contracts
+                    Add Students
                   </Dropdown.Item>
                   <Dropdown.Item href="#">Bulk Add</Dropdown.Item>
                 </Dropdown.Menu>
               </Dropdown>
             </div>
-          </div>
         </div>
       </div>
       <AgGrid
