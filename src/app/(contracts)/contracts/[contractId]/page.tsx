@@ -8,6 +8,7 @@ import ContractSidebar from "../_components/ContractSidebar";
 import ExchangeBalance from "@/components/ExchangeBalance";
 import ContractNotesList from "@/components/Notes/ContractNotesList";
 import ContractsDetails from "@/components/Contracts/ContractsDetails";
+import { useGetConDetailsQuery } from "@/store/features/api/apiSlice";
 
 const Page = ({
   params,
@@ -18,6 +19,7 @@ const Page = ({
 }) => {
   const selectedTab = searchParams.tab;
   const { contractId } = params;
+  const { data: contractData } = useGetConDetailsQuery(contractId);
 
   const tabs = [
     {
@@ -50,13 +52,13 @@ const Page = ({
 
   return (
     <main className="d-flex">
-        <ContractSidebar />
+        <ContractSidebar contractId={contractId} />
         <div className="container-fluid px-4 w-100 bg-light">
             <Breadcrumb className="pt-3">
                 <Breadcrumb.Item href="/">Home</Breadcrumb.Item>
                 <Breadcrumb.Item href="/contracts">Contracts</Breadcrumb.Item>
                 <Breadcrumb.Item href="#" active>
-                    {"{{ConName}}"}
+                    {contractData?.data?.contractName}
                 </Breadcrumb.Item>
             </Breadcrumb>
             <div className="mt-4">

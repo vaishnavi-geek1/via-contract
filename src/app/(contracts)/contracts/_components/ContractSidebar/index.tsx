@@ -4,25 +4,23 @@ import { Button, Card, Form, Badge } from "react-bootstrap";
 import styles from "./styles.module.css";
 import { nunito } from "@/app/fonts";
 import Link from "next/link";
-import Image from "next/image";
-import PartnerOrgLogo from "public/via-logo.png";
 import TooltipOverlay from "@/components/common/TooltipOverlay";
 import { Controller, useForm } from "react-hook-form";
 import Select from "react-select";
+import { useGetConDetailsQuery } from "@/store/features/api/apiSlice";
 
-const tags = [
-  { value: "Tag 1", label: "Tag 1" },
-  { value: "Tag 2", label: "Tag 2" },
-  { value: "Tag 3", label: "Tag 3" },
-];
-
-const ContractSidebar = () => {
+const ContractSidebar = ({ contractId }: { contractId: string }) => {
   const {
     control,
     formState: { errors, isSubmitSuccessful },
     handleSubmit,
     register,
   } = useForm();
+
+  const { data: contractData } = useGetConDetailsQuery(contractId);
+  const { contractName } = contractData?.data
+  console.log(contractName,'name')
+  console.log(contractData?.data, 'sidebar')
   return (
     <aside className={`${styles.sidebar} d-none d-lg-block`}>
       <div className="h-100">
@@ -43,7 +41,7 @@ const ContractSidebar = () => {
               </div>
               <div>
                 <div className={`${nunito.className} mb-2`}>
-                  <h4 className="mx-0 px-0">contract_name</h4>
+                  <h4 className="mx-0 px-0">{contractName}</h4>
                 </div>
                 <div className="mb-3 d-flex justify-content-between">
                   <Badge className={styles.type__exchange}>
