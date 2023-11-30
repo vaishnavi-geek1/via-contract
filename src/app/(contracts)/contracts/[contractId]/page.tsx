@@ -18,7 +18,6 @@ const Page = ({
 }) => {
   const selectedTab = searchParams.tab;
   const { contractId } = params;
-console.log(contractId,'contractId')
 
   const tabs = [
     {
@@ -65,24 +64,24 @@ console.log(contractId,'contractId')
                     Contract Overview
                 </h1>
             </div>
-            <div className={`${styles.tabs__container} d-none d-lg-block`}>
-                <Tabs activeKey={selectedTab} className="my-3">
-                    {tabs.map((tab) => {
-                    return (
-                        <Tab
-                        key={tab.eventKey}
-                        eventKey={tab.eventKey}
-                        title={
-                            <Link replace={true} href={`?tab=${tab.eventKey}`}>
-                            {tab.label}
-                            </Link>
-                        }
-                        >
-                        {tab.content}
-                        </Tab>
+            <div className={`${styles.tabs__container} d-none d-lg-block`}>             
+              <Tabs activeKey={selectedTab} className="my-3">
+                  {tabs.map((tab) => {
+                  return (
+                      <Tab
+                      key={tab.eventKey}
+                      eventKey={tab.eventKey}
+                      title={
+                          <Link replace={true} href={`?tab=${tab.eventKey}`}>
+                          {tab.label}
+                          </Link>
+                      }
+                      >
+                      {tab.content}
+                      </Tab>
                     );
                 })}
-            </Tabs>
+              </Tabs>
             </div>        
         </div>
     </main>

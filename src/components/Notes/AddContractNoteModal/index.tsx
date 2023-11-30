@@ -24,11 +24,10 @@ type NoteSchema = z.infer<typeof NoteSchema>;
 const AddContractNoteModal = ({ show, handleClose, conResponse, conId }: PropType) => {
     const [conIds, setConIds] = useState();
     const contractsCount = conResponse?.length;
-
     useEffect(() => {
         if (conResponse) {
-            const partnerOrgId = conResponse;
-                setConIds(partnerOrgId);
+            const contractId = conResponse?.at(0)?.guid;;
+                setConIds(contractId);
             } else if (conId) {
                 setConIds(conId);
             }

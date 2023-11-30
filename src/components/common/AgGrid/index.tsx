@@ -24,7 +24,6 @@ type GridType = {
 
 const AgGrid = (props: GridType) => {
   const gridRef = useRef<AgGridReact>(null);
-
   const {
     defaultColDef,
     columnDefs,
@@ -33,14 +32,11 @@ const AgGrid = (props: GridType) => {
     enableRangeSelection,
     onSelectionChanged,
   } = props;
-
   return (
     <div className="pt-4 mb-4 ag-theme-alpine" style={{ height: 753 }}>
       <AgGridReact
         ref={gridRef}
-        rowData={
-          rowData?.contractsList?.length ? rowData?.contractsList : rowData
-        }
+        rowData={rowData}
         columnDefs={columnDefs}
         animateRows={true}
         rowSelection="multiple"
