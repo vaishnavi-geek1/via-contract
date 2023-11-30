@@ -14,24 +14,13 @@ import { useMemo, useState } from "react";
 import Link from "next/link";
 import Sidebar from "@/components/Sidebar";
 import CreateOrganization from "@/components/Organizations/CreateOrganization";
-import ConfirmDeletion from "@/components/common/ConfirmDeletion";
 import AddNoteModal from "@/components/Notes/AddNoteModal";
 import { useGetPartnerOrgsQuery } from "@/store/features/api/apiSlice";
 import Search from "@/components/common/Forms/Search";
 
 const PartnerOrganization = (params: any) => {
   const { orgId, orgName } = params.value;
-  console.log(orgId, orgName)
-  return (
-    <Link
-      href={{
-        pathname: `/organizations/${orgId}`,
-        query: { tab: "contracts" },
-      }}
-    >
-      {orgName}
-    </Link>
-  );
+  return <Link href={`/organizations/${orgId}`}>{orgName}</Link>;
 };
 
 const Page = () => {
@@ -46,8 +35,6 @@ const Page = () => {
   const [showAddNoteModal, setShowAddNoteModal] = useState(false);
   const handleCloseAddNoteModal = () => setShowAddNoteModal(false);
   const handleShowAddNoteModal = () => setShowAddNoteModal(true);
-
-  const [searchTerm, setSearchTerm] = useState("");
 
   const defaultColDef = useMemo(
     () => ({
@@ -88,31 +75,28 @@ const Page = () => {
     return org;
   };
 
-  console.log(orgs?.data.map((data: any) => _mapOrgs(data)))
-
-  const columnDefs = useMemo(() => {
-    return [
-      {
-        field: "orgName",
-        headerName: "Partner Organization",
-        cellRenderer: PartnerOrganization,
-        valueGetter: (params: any) => ({
-          orgId: params.data?.orgId,
-          orgName: params.data?.orgName,
-        }),
-        headerCheckboxSelection: true,
-        checkboxSelection: true,
-        cellStyle: { textAlign: "start", fontWeight: "700" },
-      },
-      { field: "activeContractTypes", headerName: "Active Contract Types" },
-      { field: "primaryContact", headerName: "Primary Contact" },
-      { field: "assignedTo", headerName: "Assigned To" },
-      { field: "activeContracts", headerName: "Active Contracts" },
-    ];
-  }, []);
+  const [columnDefs, setColumnDefs] = useState([
+    {
+      field: "orgName",
+      headerName: "Partner Organization",
+      cellRenderer: PartnerOrganization,
+      valueGetter: (params: any) => ({
+        orgId: params.data?.orgId,
+        orgName: params.data?.orgName,
+      }),
+      headerCheckboxSelection: true,
+      checkboxSelection: true,
+      cellStyle: { textAlign: "start", fontWeight: "700" },
+    },
+    { field: "activeContractTypes", headerName: "Active Contract Types" },
+    { field: "primaryContact", headerName: "Primary Contact" },
+    { field: "assignedTo", headerName: "Assigned To" },
+    { field: "activeContracts", headerName: "Active Contracts" },
+  ]);
 
   const onSelectionChanged = (event: any) => {
     const selectedOrgs = event.api.getSelectedRows();
+    console.log(selectedOrgs);
     setOrgResponse(selectedOrgs);
   };
 
@@ -135,10 +119,7 @@ const Page = () => {
         <div className="my-3">
           <div className="d-xl-flex d-lg-flex align-items-end justify-content-between">
             <div className="d-xl-flex d-lg-flex d-sm-flex align-items-center justify-content-between">
-              <Search
-                placeholder="Search Organizations"
-                setSearchTerm={setSearchTerm}
-              />
+              <Search placeholder="Search Organizations" />
               <Form.Group className="ms-lg-3">
                 <Form.Label>Quick Views</Form.Label>
                 <Form.Select>
@@ -224,7 +205,6 @@ const Page = () => {
               columnDefs={columnDefs}
               defaultColDef={defaultColDef}
               rowData={orgs?.data.map((data: any) => _mapOrgs(data))}
-              enableRangeSelection={true}
               onSelectionChanged={onSelectionChanged}
               paginationPageSize={15}
             />

@@ -9,28 +9,33 @@
 .type__exchange {
   border-radius: 10px;
   background-color: #d18062 !important;
+  height: 22px;
 }
 
 .type__general {
   border-radius: 10px;
   background-color: #446372 !important;
+  height: 22px;
 }
 
 .status__active {
   color: var(--success);
   font-size: 14px;
   font-weight: 600;
+  text-wrap: nowrap;
 }
 
 .status__expired {
   color: #666666;
   font-size: 14px;
   font-weight: 600;
+  text-wrap: nowrap;
 }
 
 .label__container span {
   font-size: 14px;
   font-weight: 600;
+  text-wrap: nowrap;
 }
 
 .label {
@@ -50,4 +55,34 @@
 .in__out__status span {
   font-size: 12px;
   font-weight: 700;
+}
+
+.status__toggle__btn {
+  background-color: transparent;
+  border: 1px solid var(--theme-primary, #446372);
+  display: flex;
+  align-items: center;
+}
+
+.status__toggle__btn span {
+  font-size: 14px;
+  font-weight: 700;
+  padding: 6px 12px;
+}
+
+.active {
+  background-color: var(--theme-primary, #446372);
+}
+
+.view__btn {
+  border-radius: 5px;
+  border: 1px solid var(--theme-primary, #446372);
+  display: flex;
+  align-items: center;
+}
+
+.view__btn span {
+  font-size: 14px;
+  font-weight: 700;
+  padding: 4px 8px;
 }

@@ -39,7 +39,7 @@ const ContractNotesList = ({ contractId }: { contractId: string }) => {
   return (
     <section>
       <div className="d-flex align-items-end justify-content-between">
-        <Search placeholder="Search Notes" setSearchTerm={setSearchTerm} />
+        <Search placeholder="Search Notes"/>
         <div>
           <Button onClick={handleShowAddNoteModal}>
             <i className="bi bi-plus pe-1"></i>

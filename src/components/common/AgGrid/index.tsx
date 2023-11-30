@@ -34,21 +34,19 @@ const AgGrid = (props: GridType) => {
   } = props;
   return (
     <div className="pt-4 mb-4 ag-theme-alpine" style={{ height: 753 }}>
-      {rowData?.length ?
-        <AgGridReact
-          ref={gridRef}
-          rowData={rowData}
-          columnDefs={columnDefs}
-          animateRows={true}
-          rowSelection="multiple"
-          defaultColDef={defaultColDef}
-          onSelectionChanged={onSelectionChanged}
-          pagination={true}
-          paginationPageSize={paginationPageSize}
-          sideBar={true}
-        />
-      :
-      ''}
+      <AgGridReact
+        ref={gridRef}
+        rowData={rowData}
+        columnDefs={columnDefs}
+        animateRows={true}
+        rowSelection="multiple"
+        defaultColDef={defaultColDef}
+        enableRangeSelection={enableRangeSelection}
+        onSelectionChanged={onSelectionChanged}
+        pagination={true}
+        paginationPageSize={paginationPageSize}
+        sideBar={true}
+      />
     </div>
   );
 };
