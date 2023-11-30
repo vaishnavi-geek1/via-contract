@@ -112,13 +112,13 @@ const Page = () => {
       cellStyle: { textAlign: "start", fontWeight: "700" },
       headerClass: "contractHead"
     },
-    { field: "contractType", headerName: "Contract Type",cellStyle: { textAlign: "start" },headerClass: "contractHead",
-      cellRenderer: contractType,
-      valueGetter: (params: any) => ({
-        orgId: params.data?.guid,
-        orgName: params.data,
-      }),
-    },
+    // { field: "contractType", headerName: "Contract Type",cellStyle: { textAlign: "start" },headerClass: "contractHead",
+    //   cellRenderer: contractType,
+    //   // valueGetter: (params: any) => ({
+    //   //   orgId: params.data?.guid,
+    //   //   orgName: params.data,
+    //   // }),
+    // },
     { field: "assignedTo", headerName: "Assigned To" ,cellStyle: { textAlign: "start"},headerClass: "contractHead"},
     { field: "status", headerName: "Contract Status",cellStyle: { textAlign: "start" },headerClass: "contractHead",cellRenderer: StatusName},
   ]);
@@ -271,7 +271,7 @@ const Page = () => {
             <AgGrid
               columnDefs={columnDefs}
               defaultColDef={defaultColDef}
-              rowData={contracts?.data}
+              rowData={contracts?.data?.contractsList}
               enableRangeSelection={true}
               paginationPageSize={15}
               onSelectionChanged={onSelectionChanged}

@@ -81,7 +81,7 @@ export const apiSlice = createApi({
     }),
     addConNotes: builder.mutation({
       query: (arg) => ({
-        url: `/cms/contracts/v1/admin-orgs/1/contracts/${arg.conIds}/notes`,
+        url: `/cms/contracts/v1/admin-orgs/1/contract-notes`,
         method: "POST",
         body: arg.note,
       }),
