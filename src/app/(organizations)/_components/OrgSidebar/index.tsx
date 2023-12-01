@@ -26,23 +26,6 @@ const OrgSidebar = ({ partnerOrgId }: PropType) => {
   const { data: tags } = useGetAllTagsQuery([]);
   const { data: assignees } = useGetAllAssigneesQuery([]);
 
-  const AssigneeList = assignees?.data.adminContactPersons.map(
-    (assignee: any) => ({
-      value: assignee.guid,
-      label: `${assignee.firstName} ${assignee.lastName}`,
-    })
-  );
-
-  const AssignedTo = {
-    value: partnerOrg?.data.assignedTo.guid,
-    label: `${partnerOrg?.data.assignedTo.firstName} ${partnerOrg?.data.assignedTo.lastName}`,
-  };
-
-  const TagList = tags?.data.tags.map((tag: any) => ({
-    value: tag.guid,
-    label: tag.name,
-  }));
-
   const {
     control,
     formState: { errors, isSubmitSuccessful },
@@ -132,10 +115,13 @@ const OrgSidebar = ({ partnerOrgId }: PropType) => {
           </Card>
           <Form.Group className="px-2 pt-4 mt-2">
             <div className="d-flex">
-              <Form.Label className="required-field">Assigned To</Form.Label>
-              <TooltipOverlay content="Select the internal team member responsible for overseeing this contract." />
+              <Form.Label>Assigned To:</Form.Label>
+              {/* <TooltipOverlay content="Select the internal team member responsible for overseeing this contract." /> */}
             </div>
-            <Select value={partnerOrg && AssignedTo} options={AssigneeList} />
+            <span>
+              {partnerOrg &&
+                `${partnerOrg?.data.assignedTo.firstName} ${partnerOrg?.data.assignedTo.lastName}`}
+            </span>
           </Form.Group>
         </div>
         <div className="p-4">
@@ -144,7 +130,7 @@ const OrgSidebar = ({ partnerOrgId }: PropType) => {
               <Form.Label>Organization Tags</Form.Label>
               <TooltipOverlay content="Categorize the organization for internal sorting and reference." />
             </div>
-            <TagsMultiSelect control={control} isEdit={true} />
+            <TagsMultiSelect control={control} />
             <div className="text-center border mt-2">
               <Button variant="link">
                 <i className="bi bi-plus-circle-fill pe-2"></i>
