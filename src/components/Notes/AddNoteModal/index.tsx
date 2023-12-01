@@ -1,7 +1,7 @@
 import { Button, Form, Offcanvas, Spinner } from "react-bootstrap";
 import styles from "./styles.module.css";
 import {
-  useAddOrgNoteMutation,
+  useAddOrgNotesMutation,
   useGetOrgNoteDetailsQuery,
 } from "@/store/features/api/apiSlice";
 import { z } from "zod";
@@ -14,8 +14,7 @@ import TooltipOverlay from "@/components/common/TooltipOverlay";
 type PropType = {
   show: boolean;
   handleClose: () => void;
-  orgResponse?: any;
-  orgId?: any;
+  partnerOrgIds?: string[];
   orgNoteId?: string;
 };
 
@@ -28,27 +27,16 @@ type NoteSchema = z.infer<typeof NoteSchema>;
 const AddNoteModal = ({
   show,
   handleClose,
-  orgResponse,
-  orgId,
+  partnerOrgIds,
   orgNoteId,
 }: PropType) => {
-  const [orgIds, setOrgIds] = useState();
-  const orgCount = orgResponse?.length;
+  const partnerOrgCount = partnerOrgIds?.length;
 
-  const isAddMode = orgNoteId === null;
+  const isAddMode = orgNoteId === undefined;
 
-  useEffect(() => {
-    if (orgResponse) {
-      const partnerOrgId = orgResponse?.at(0)?.guid;
-      setOrgIds(partnerOrgId);
-    } else if (orgId) {
-      setOrgIds(orgId);
-    }
-  }, [orgResponse, orgId]);
-
-  const [addNote, { isLoading, isSuccess }] = useAddOrgNoteMutation();
+  const [addNote, { isLoading, isSuccess }] = useAddOrgNotesMutation();
   const { data: note } = useGetOrgNoteDetailsQuery({
-    partnerOrgId: orgId,
+    partnerOrgId: partnerOrgIds?.at(0),
     orgNoteId,
   });
 
@@ -71,13 +59,12 @@ const AddNoteModal = ({
   const onSubmit: SubmitHandler<NoteSchema> = async (note) => {
     try {
       if (isAddMode) {
-        await addNote({ orgIds, note }).unwrap();
+        await addNote({...note, partnerOrgIds}).unwrap();
         toggleShowToast();
         reset();
         handleClose();
       }
     } catch (error) {
-      toggleShowToast();
       console.log("error", error);
     }
   };
@@ -102,10 +89,10 @@ const AddNoteModal = ({
           <Offcanvas.Title>Add Note</Offcanvas.Title>
         </Offcanvas.Header>
         <Offcanvas.Body>
-          {orgCount > 1 ? (
+          {partnerOrgCount! > 1 ? (
             <div className="text-center py-2 mb-3">
               <span className={styles.org__count}>
-                Adding note to {orgCount} Organizations
+                Adding note to {partnerOrgCount} Organizations
               </span>
             </div>
           ) : (
