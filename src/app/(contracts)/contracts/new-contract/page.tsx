@@ -12,13 +12,14 @@ import Image from "next/image";
 import Link from "next/link";
 import FilesUpload from "@/components/FilesUpload";
 import TooltipOverlay from "@/components/common/TooltipOverlay";
-import { useAddContractsMutation, useGetPartnerOrgsQuery, useGetPrimaryContractsQuery } from "@/store/features/api/apiSlice";
-import { SubmitHandler, useForm } from "react-hook-form";
+import { useAddContractsMutation, useGetAllAssigneesQuery, useGetContractsTypesQuery, useGetPartnerOrgsQuery, useGetPrimaryContractsQuery } from "@/store/features/api/apiSlice";
+import { SubmitHandler, useForm,Controller } from "react-hook-form";
 import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { ContractSchema } from "@/schema/ContractSchema";
 import ToastNotification from "@/components/common/ToastNotification";
 import moment from "moment";
+import Select from "react-select";
 import CreateOrganization from "@/components/Organizations/CreateOrganization";
 
 type PropType = {
@@ -35,15 +36,37 @@ const Page = () => {
   const [showCreateOrg, setShowCreateOrg] = useState(false);
   const [expiryDate, setExpiryDate] = useState(null);
   const [effectiveDate, setEffectiveDate] = useState(null);
-  const [contractType, setContractType] = useState(null);
+  const [associateValue, setAssociateValue] = useState(null)
   const [trackBalance, setTrackBalance] = useState("yes");
   const [trackTime, setTrackTime] = useState("yes");
   const [contactId, setContactId] = useState(null);
-  const [contactList, setContactList] = useState(null)
   const [activeStep, setActiveStep] = useState(1);
+  const [effectiveDateError, setEffectiveDateError] = useState('')
+  const [associateValueError, setAssociateValueError] = useState('')
   const [addContract, { isLoading, isSuccess }] = useAddContractsMutation();
   const { data: orgs } = useGetPartnerOrgsQuery(null);
   const [showToast, setShowToast] = useState(false);
+  const { data: assignees } = useGetAllAssigneesQuery([]);
+  const { data: contractTypes } = useGetContractsTypesQuery([])
+  const AssigneeList = assignees?.data.adminContactPersons.map(
+    (assignee: any) => ({
+      value: assignee.guid,
+      label: `${assignee.firstName} ${assignee.lastName}`,
+    })
+  );
+
+  const ContractTypeList = contractTypes?.data?.map(
+    (contractsType: any) => ({
+      label: contractsType.name,
+      id: contractsType.id,
+    })
+  )
+
+  console.log(orgs,'orgs')
+  console.log(AssigneeList,'AssigneeList')
+  console.log(setAssociateValueError,'setAssociateValueError')
+  console.log(ContractTypeList,'contractTypeList')
+
   const toggleShowToast = () => {
     setShowToast(!showToast);
   };
@@ -77,11 +100,8 @@ const Page = () => {
     if(createNewOrg){
       setShowCreateOrg(true);
     }
+    setAssociateValue(e.target.value)
     setContactId(getContactId)
-  };
-
-  const onChangeContractType = (e: any) => {
-    setContractType(e.target.value);
   };
 
   const handleCloseCreateOrg = () => {
@@ -117,31 +137,49 @@ const Page = () => {
     resolver: zodResolver(ContractSchema),
   });
 
+  let checkContractType = watch('contractType');
+  console.log(associateValue,'associateValue')
+  console.log(effectiveDate,'effectiveDate')
+
   const onSubmit: SubmitHandler<ContractSchema> = async (data) => {
-    setActiveStep(activeStep + 1);
     let expiryDateFormat = moment(effectiveDate).toISOString();
-    let dataObj = {
-      effectiveDate: expiryDateFormat,
-      expiryDate: "",
-      totalValue: 0,
-      trackBalances: true,
-      balance: {
-        incomingBalance: 0,
-        outgoingBalance: 0
-      },
-      assignedTo: 1,
-      partnerOrganizationDetails: {
-        partnerOrgId: '1',
-        primaryContactPersonId: '1'
-      },
-      ...data
+    if(!effectiveDate || effectiveDate === null){
+      setEffectiveDateError('required') 
     }
-    if(activeStep === 1){
-      try {
-        const response = await addContract(dataObj).unwrap();
-        toggleShowToast();
-      } catch (error) {
-        console.log("error", error);
+    else if(!associateValue || associateValue === null){
+      setAssociateValueError('required')
+    }
+    else{
+      setActiveStep(activeStep + 1);
+      let dataObj = {
+        contractName: data?.contractName,
+        effectiveDate: expiryDateFormat,
+        expiryDate: "",
+        contractType: data?.contractType,
+        totalValue: 0,
+        trackBalances: true,
+        balance: {
+          incomingBalance: 0,
+          outgoingBalance: 0
+        },
+        assignedTo: data?.assignedTo === 'exchange' ? 2 : 1,
+        partnerOrganizationDetails: {
+          partnerOrgId: '1',
+          primaryContactPersonId: '1'
+        },
+      }
+      if(activeStep === 1){
+        try {
+          const response = await addContract(dataObj).unwrap();
+          reset();
+          setEffectiveDate(null)
+          setAssociateValue(null)
+          setEffectiveDateError('')
+          setAssociateValueError('')
+          toggleShowToast();
+        } catch (error) {
+          console.log("error", error);
+        }
       }
     }
   };
@@ -185,8 +223,13 @@ const Page = () => {
                   placeholderText="MM/DD/YYYY"
                   className="border rounded"
                   showIcon
+                  // {...register("contractEffectiveDate")}
                   //ref={ref}
                 />
+                {(!effectiveDate || effectiveDate === null) && 
+                <Form.Text className="text-danger">
+                  {effectiveDateError}
+                </Form.Text>}
               </div>
             </Col>
             <Col lg={6}>
@@ -211,33 +254,51 @@ const Page = () => {
             </Col>
           </Row>
 
-          <div className="mt-4">
-            <Form.Label className="d-flex">
-              Assigned To
-              <span className={`${styles.star_Icon}`}>*</span>
+          <Form.Group className="mt-4">
+            <div className="d-flex">
+              <Form.Label className="required-field">Assigned To</Form.Label>
               <TooltipOverlay content="Enter the contract assigned to" />
-            </Form.Label>
-
-            <Form.Select 
-              //{...register("assignedTo")}
-            >
-              <option>Select Internal Assignee</option>
-            </Form.Select>
-          </div>
+            </div>
+            <Controller
+              control={control}
+              name="assignedTo"
+              render={({ field }) => (
+                <Select
+                  ref={field.ref}
+                  placeholder="Type to select internal assignee"
+                  options={AssigneeList}
+                  onChange={(e: any) => field.onChange(e.label)}
+                />
+              )}
+            />
+            <Form.Text className="text-danger">
+              {errors.assignedTo?.message}
+            </Form.Text>
+          </Form.Group>
 
           <Row className={`mt-4 ${styles.type}`}>
             <Col md={6}>
-              <Form.Label className="d-flex mb-2">
-                Contract Type <span className={`${styles.star_Icon}`}>*</span>
-                <TooltipOverlay content="Enter the contract type" />
-              </Form.Label>
-              <Form.Select 
-                //onChange={(e) => onChangeContractType(e)}
-                {...register("contractType")}
-              >
-                <option>Select Contract Type</option>
-                <option>Exchanges</option>
-              </Form.Select>
+              <Form.Group className="mt-1">
+                <div className="d-flex">
+                  <Form.Label className="required-field">Contract Type</Form.Label>
+                  <TooltipOverlay content="Enter the contract type" />
+                </div>
+                <Controller
+                  control={control}
+                  name="contractType"
+                  render={({ field }) => (
+                    <Select
+                      ref={field.ref}
+                      placeholder="Select Contract Type"
+                      options={ContractTypeList}
+                      onChange={(e: any) => field.onChange(e.label)}
+                    />
+                  )}
+                />
+                <Form.Text className="text-danger">
+                  {errors.contractType?.message}
+                </Form.Text>
+              </Form.Group>
             </Col>
             <Col md={6}>
               <Form.Label className="d-flex">
@@ -254,7 +315,7 @@ const Page = () => {
             </Col>
           </Row>
 
-          {contractType === "Exchanges" && (
+          {checkContractType === "exchange" && (
             <div className="container-fluid px-4 py-4 border rounded">
               <Row className="mx-auto">
                 <Col md={1} className="px-0">
@@ -367,7 +428,7 @@ const Page = () => {
               <div className={`${styles.input__view}`}>
                 <Form.Select 
                   onChange={(e) => onChangeAssociate(e)}
-                  // {...register("partnerOrganizationDetails")}
+                  // {...register("associatePartnerOrg")}
                 >
 
                   {orgs?.data?.map((item:any,i:any) => {
@@ -379,6 +440,10 @@ const Page = () => {
                   <option>+ Create a New Organization</option>
                 </Form.Select>
               </div>
+              {(!associateValue || associateValue === null) && 
+                <Form.Text className="text-danger">
+                  {associateValueError}
+                </Form.Text>}
             </div>
 
             <div className="mt-4">

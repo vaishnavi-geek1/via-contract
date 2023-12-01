@@ -100,7 +100,7 @@ const CreateOrganization = ({ show, handleClose }: PropType) => {
             <Form.Group className="mb-3">
               <div className="d-flex">
                 <Form.Label className="required-field">Assigned To</Form.Label>
-                <TooltipOverlay content="Select the internal team member responsible for overseeing this contract." />
+                {/* <TooltipOverlay content="Select the internal team member responsible for overseeing this contract." /> */}
               </div>
               <Controller
                 control={control}

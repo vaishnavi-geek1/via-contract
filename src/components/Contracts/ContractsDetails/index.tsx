@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { Button, Col, Container, Form, Row, Spinner } from "react-bootstrap";
+import styles from "./styles.module.css";
 import { OrganizationSchema } from "@/schema/OrganizationSchema";
 import { Controller, useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -8,12 +9,14 @@ import TooltipOverlay from "@/components/common/TooltipOverlay";
 import MultiSelect from "@/components/common/Forms/MultiSelect";
 import {
   useDeletePartnerOrgMutation,
+  useGetContractsTypesQuery,
   useGetPartnerOrgDetailsQuery,
   useUpdatePartnerOrgDetailsMutation,
 } from "@/store/features/api/apiSlice";
 import ToastNotification from "@/components/common/ToastNotification";
 import ConfirmDeletion from "@/components/common/ConfirmDeletion";
 import Select from 'react-select';
+import DatePicker from "react-datepicker";
 
 const tags = [
   { value: "Tag 1", label: "Tag 1" },
@@ -22,6 +25,13 @@ const tags = [
 
 const ContractsDetails = ({ contractId }: { contractId: string }) => {
   const { data: partnerOrg } = useGetPartnerOrgDetailsQuery(contractId);
+  const { data: contractTypes } = useGetContractsTypesQuery([])
+  const ContractTypeList = contractTypes?.data?.map(
+    (contractsType: any) => ({
+      label: contractsType.name,
+      id: contractsType.id,
+    })
+  )
   const [
     updateOrgDetails,
     { isLoading: isLoadingUpate, isSuccess: isSuccessUpdate },
@@ -45,8 +55,18 @@ const ContractsDetails = ({ contractId }: { contractId: string }) => {
   const handleCloseDelete = () => setShowDelete(false);
   const handleShowDelete = () => setShowDelete(true);
   const [showToast, setShowToast] = useState(false);
+  const [effectiveDate, setEffectiveDate] = useState(null);
+  const [expiryDate, setExpiryDate] = useState(null);
   const toggleShowToast = () => {
     setShowToast(!showToast);
+  };
+
+  const onChangeEffective = (date: any) => {
+    setEffectiveDate(date);
+  };
+
+  const onChangeExpiry = (date: any) => {
+    setExpiryDate(date);
   };
 
   const onSubmit = async (data: any) => {
@@ -154,16 +174,34 @@ const ContractsDetails = ({ contractId }: { contractId: string }) => {
           </Row>
           <Row>
             <Col md>
-              <Form.Group className="mb-4 mx-4">
+              {/* <Form.Group className="mb-4 mx-4">
                 <Form.Label>Contract Effective Date</Form.Label>
                 <Form.Control
                   placeholder="Contract Effective Date"
                   {...register("address.address2")}
                 />
-                <Form.Text className="text-danger">
-                  {/* {errors.address?.address2?.message} */}
-                </Form.Text>
-              </Form.Group>
+               
+              </Form.Group> */}
+
+              <Form.Label className="d-flex">
+                Contract Effective Date
+                <span className={`${styles.star_Icon}`}>*</span>
+                <TooltipOverlay content="Enter the contract effective date" />
+              </Form.Label>
+              <div className={`${styles.contractDropdown}`}>
+                <DatePicker
+                  // id={name}
+                  selected={effectiveDate}
+                  onChange={(date: any) => onChangeEffective(date)}
+                  minDate={new Date()}
+                  showYearDropdown
+                  scrollableMonthYearDropdown
+                  placeholderText="MM/DD/YYYY"
+                  className="border rounded"
+                  showIcon
+                  //ref={ref}
+                />
+              </div>
             </Col>
             <Col md>
                 <Form.Group className="mb-4 mx-4">
@@ -188,7 +226,7 @@ const ContractsDetails = ({ contractId }: { contractId: string }) => {
           </Row>
           <Row>
             <Col md>
-              <Form.Group className="mb-4 mx-4">
+              {/* <Form.Group className="mb-4 mx-4">
                 <div className="d-flex">
                   <Form.Label>Contract Expiry Date</Form.Label>
                   <TooltipOverlay content="Indicate the state or region for the organization's address." />
@@ -198,10 +236,26 @@ const ContractsDetails = ({ contractId }: { contractId: string }) => {
                   placeholder="Contract Expiry Date"
                   {...register("address.state")}
                 />
-                <Form.Text className="text-danger">
-                  {/* {errors.address?.state?.message} */}
-                </Form.Text>
-              </Form.Group>
+              </Form.Group> */}
+
+              <Form.Label className="d-flex">
+                Contract Expiry Date
+                <TooltipOverlay content="Enter the contract expiry date" />
+              </Form.Label>
+              <div className={`${styles.contractDropdown}`}>
+                <DatePicker
+                  // id={name}
+                  selected={expiryDate}
+                  onChange={(date: any) => onChangeExpiry(date)}
+                  minDate={new Date()}
+                  showYearDropdown
+                  scrollableMonthYearDropdown
+                  placeholderText="MM/DD/YYYY"
+                  className="border rounded"
+                  showIcon
+                  //ref={ref}
+                />
+              </div>
             </Col>
           </Row>
           <hr className="mx-3" />
@@ -223,6 +277,38 @@ const ContractsDetails = ({ contractId }: { contractId: string }) => {
                 <Form.Text className="text-danger">
                   {/* {errors.orgName?.message} */}
                 </Form.Text>
+              </Form.Group>
+            </Col>
+          </Row>
+
+          <hr className="mx-3" />
+          <Row>
+            <Col md={6}>
+              <Form.Group className="mb-4 mx-4">
+                <div className="d-flex">
+                  <Form.Label className="required-field">
+                    Contract Settings
+                  </Form.Label>
+                  <TooltipOverlay content="Primary contact for this organization." />
+                </div>
+              </Form.Group>
+              <Form.Group className="mt-1">
+                <div className="d-flex">
+                  <Form.Label className="required-field">Contract Type</Form.Label>
+                  <TooltipOverlay content="Enter the contract type" />
+                </div>
+                <Controller
+                  control={control}
+                  name="contractType"
+                  render={({ field }) => (
+                    <Select
+                      ref={field.ref}
+                      placeholder="Select Contract Type"
+                      options={ContractTypeList}
+                      onChange={(e: any) => field.onChange(e.label)}
+                    />
+                  )}
+                />
               </Form.Group>
             </Col>
           </Row>

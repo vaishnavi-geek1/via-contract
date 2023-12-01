@@ -1,0 +1,13 @@
+.contractDropdown >div, 
+.contractDropdown input
+{
+    width: 100%
+}
+.contractDropdown input{
+    padding-left:14px;
+}
+
+.contractDropdown svg{
+    right: 5px;
+    top: 2px;
+}
