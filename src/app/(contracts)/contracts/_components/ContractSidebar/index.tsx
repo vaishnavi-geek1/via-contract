@@ -24,6 +24,9 @@ const ContractSidebar = ({ contractId }: { contractId: string }) => {
   let lastModifiedDate = contractData?.data?.contractDetailsMetaDataResponseDTO?.lastModifiedDate?.split('T')
   let createdDateModify = moment(createdDate?.[0]).format('MM/DD/YYYY')
   let modifyDateModification = moment(lastModifiedDate?.[0]).format('MM/DD/YYYY')
+  let startDate = contractData?.data?.startDate?.split('T')
+  let expiryDate =  contractData?.data?.expiryDate?.split('T')
+  console.log(contractData?.data,startDate,'contractData?.data')
 
   return (
     <aside className={`${styles.sidebar} d-none d-lg-block h-100`}>
@@ -74,7 +77,7 @@ const ContractSidebar = ({ contractId }: { contractId: string }) => {
                   </span>
                   <span>
                     <i className="bi bi-calendar3 pe-2"></i>
-                    <Link href="#">{createdDateModify}</Link>
+                    <Link href="#">{`${startDate?.[0]}`}</Link>
                   </span>
                 </div>
 
