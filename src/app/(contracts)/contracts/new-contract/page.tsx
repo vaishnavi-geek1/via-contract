@@ -36,11 +36,13 @@ const Page = () => {
   const [showCreateOrg, setShowCreateOrg] = useState(false);
   const [expiryDate, setExpiryDate] = useState(null);
   const [effectiveDate, setEffectiveDate] = useState(null);
+  const [associateValue, setAssociateValue] = useState(null)
   const [trackBalance, setTrackBalance] = useState("yes");
   const [trackTime, setTrackTime] = useState("yes");
   const [contactId, setContactId] = useState(null);
   const [activeStep, setActiveStep] = useState(1);
   const [effectiveDateError, setEffectiveDateError] = useState('')
+  const [associateValueError, setAssociateValueError] = useState('')
   const [addContract, { isLoading, isSuccess }] = useAddContractsMutation();
   const { data: orgs } = useGetPartnerOrgsQuery(null);
   const [showToast, setShowToast] = useState(false);
@@ -62,7 +64,7 @@ const Page = () => {
 
   console.log(orgs,'orgs')
   console.log(AssigneeList,'AssigneeList')
-  console.log(effectiveDateError,'effectiveDateError')
+  console.log(setAssociateValueError,'setAssociateValueError')
   console.log(ContractTypeList,'contractTypeList')
 
   const toggleShowToast = () => {
@@ -98,6 +100,7 @@ const Page = () => {
     if(createNewOrg){
       setShowCreateOrg(true);
     }
+    setAssociateValue(e.target.value)
     setContactId(getContactId)
   };
 
@@ -135,17 +138,19 @@ const Page = () => {
   });
 
   let checkContractType = watch('contractType');
-  console.log(checkContractType,'checkContractType')
+  console.log(associateValue,'associateValue')
   console.log(effectiveDate,'effectiveDate')
-  const onSubmit: SubmitHandler<ContractSchema> = async (data) => {
 
-    console.log(data,'data')
-    setActiveStep(activeStep + 1);
+  const onSubmit: SubmitHandler<ContractSchema> = async (data) => {
     let expiryDateFormat = moment(effectiveDate).toISOString();
     if(!effectiveDate || effectiveDate === null){
-      setEffectiveDateError('required')
-      
-    }else{
+      setEffectiveDateError('required') 
+    }
+    else if(!associateValue || associateValue === null){
+      setAssociateValueError('required')
+    }
+    else{
+      setActiveStep(activeStep + 1);
       let dataObj = {
         contractName: data?.contractName,
         effectiveDate: expiryDateFormat,
@@ -166,6 +171,11 @@ const Page = () => {
       if(activeStep === 1){
         try {
           const response = await addContract(dataObj).unwrap();
+          reset();
+          setEffectiveDate(null)
+          setAssociateValue(null)
+          setEffectiveDateError('')
+          setAssociateValueError('')
           toggleShowToast();
         } catch (error) {
           console.log("error", error);
@@ -430,6 +440,10 @@ const Page = () => {
                   <option>+ Create a New Organization</option>
                 </Form.Select>
               </div>
+              {(!associateValue || associateValue === null) && 
+                <Form.Text className="text-danger">
+                  {associateValueError}
+                </Form.Text>}
             </div>
 
             <div className="mt-4">
