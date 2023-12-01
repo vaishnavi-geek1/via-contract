@@ -113,7 +113,7 @@ export const apiSlice = createApi({
     }),
     getPrimaryContracts: builder.query({
       query: (arg) =>
-        `/cms/contracts/v1/admin-orgs/1/partner-orgs/${arg.id}/primary-contact`,
+        `/cms/contracts/v1/admin-orgs/1/partner-orgs/${arg}/primary-contact`,
       providesTags: ["contractsList"],
     }),
     getContractsInsights: builder.query({
@@ -161,6 +161,7 @@ export const {
   useDeleteContractMutation,
   useAddConNotesMutation,
   useGetPrimaryContractsQuery,
+  useLazyGetPrimaryContractsQuery,
   useGetAllAssigneesQuery,
   useGetAllTagsQuery,
 } = apiSlice;
