@@ -67,11 +67,11 @@ export const apiSlice = createApi({
       query: (arg) =>
         `/cms/contracts/v1/admin-orgs/1/partner-orgs/${arg.partnerOrgId}/user-notes/${arg.orgNoteId}`,
     }),
-    addOrgNote: builder.mutation({
-      query: (arg) => ({
-        url: `/cms/contracts/v1/admin-orgs/1/partner-orgs/${arg.orgIds}/notes`,
+    addOrgNotes: builder.mutation({
+      query: (note) => ({
+        url: `/cms/contracts/v1/admin-orgs/1/partner-org-notes`,
         method: "POST",
-        body: arg.note,
+        body: note,
       }),
       invalidatesTags: ["OrgNotes"],
     }),
@@ -150,7 +150,7 @@ export const {
   useGetAllOrgContractsQuery,
   useGetOrgNotesQuery,
   useGetOrgNoteDetailsQuery,
-  useAddOrgNoteMutation,
+  useAddOrgNotesMutation,
   useDeleteOrgNoteMutation,
   useAddContractsMutation,
   useGetConDetailsQuery,
