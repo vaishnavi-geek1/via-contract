@@ -11,4 +11,8 @@ export const ContractSchema = z.object({
   //   partnerOrgId: z.string().min(1, "Partner id must be entered"),
   //   primaryContactPersonId: z.string().min(1, "Contact Person id must be entered"),
   // }),
+
+  totalValue:  z.string().optional(),
+  inComingBalance:  z.string().optional(),
+  outGoingBalance:  z.string().optional(),
 });

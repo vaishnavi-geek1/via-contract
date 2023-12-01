@@ -12,7 +12,7 @@ import Image from "next/image";
 import Link from "next/link";
 import FilesUpload from "@/components/FilesUpload";
 import TooltipOverlay from "@/components/common/TooltipOverlay";
-import { useAddContractsMutation, useGetAllAssigneesQuery, useGetContractsTypesQuery, useGetPartnerOrgsQuery, useGetPrimaryContractsQuery } from "@/store/features/api/apiSlice";
+import { useAddContractsMutation, useGetAllAssigneesQuery, useGetContractsTypesQuery, useGetPartnerOrgsQuery, useLazyGetPrimaryContractsQuery, useGetPrimaryContractsQuery } from "@/store/features/api/apiSlice";
 import { SubmitHandler, useForm,Controller } from "react-hook-form";
 import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -31,6 +31,7 @@ type PropType = {
 
 type ContractSchema = z.infer<typeof ContractSchema>;
 
+
 const Page = () => {
   const router = useRouter();
   const [showCreateOrg, setShowCreateOrg] = useState(false);
@@ -43,11 +44,14 @@ const Page = () => {
   const [activeStep, setActiveStep] = useState(1);
   const [effectiveDateError, setEffectiveDateError] = useState('')
   const [associateValueError, setAssociateValueError] = useState('')
+  const [primaryContacts , setPrimaryContacts] = useState([])
   const [addContract, { isLoading, isSuccess }] = useAddContractsMutation();
   const { data: orgs } = useGetPartnerOrgsQuery(null);
   const [showToast, setShowToast] = useState(false);
   const { data: assignees } = useGetAllAssigneesQuery([]);
-  const { data: contractTypes } = useGetContractsTypesQuery([])
+  const { data: contractTypes } = useGetContractsTypesQuery([]);
+  const [ getPrimaryContracts ] = useLazyGetPrimaryContractsQuery();
+  
   const AssigneeList = assignees?.data.adminContactPersons.map(
     (assignee: any) => ({
       value: assignee.guid,
@@ -62,42 +66,21 @@ const Page = () => {
     })
   )
 
-  console.log(orgs?.data?.[0],'orgs')
-  console.log(AssigneeList,'AssigneeList')
-  console.log(setAssociateValueError,'setAssociateValueError')
-  console.log(ContractTypeList,'contractTypeList')
+  useEffect(() => {
+    const fetchData = async () => {
+      if (associateValue && contactId) {
+        const { data: contacts } = await getPrimaryContracts(contactId).unwrap();
+        setPrimaryContacts(contacts)
+      }
+    };
+
+    fetchData();
+  }, [associateValue,contactId]);
+
+  console.log(primaryContacts,'primaryContacts')
 
   const toggleShowToast = () => {
     setShowToast(!showToast);
-  };
-
-  // useEffect(() => {
-  //   const fetchData = async () => {
-  //     if (associateValue) {
-  //       console.log(contactId,'contactId')
-  //       debugger
-  //         const { data: primaryContacts } = await useGetPrimaryContractsQuery(contactId);
-  //         console.log(primaryContacts,'primaryContacts')
-          
-  //     }
-  //   };
-
-  //   fetchData();
-    
-  //   // If you want to clean up the effect, you can return a function
-  //   // The returned function will be called when the component unmounts or before the next effect runs
-   
-  //   // if (associateValue) {
-  //   //   console.log(contactId,'contactId')
-  //   //   debugger
-  //   //     const { data: primaryContacts } = useGetPrimaryContractsQuery(contactId);
-  //   //     console.log(primaryContacts,'primaryContacts')
-        
-  //   // }
-  // }, [associateValue]);
-
-  const onNameChange = () => {
-    // debugger
   };
 
   const onChangeEffective = (date: any) => {
@@ -151,11 +134,10 @@ const Page = () => {
   } = useForm<ContractSchema>({
     resolver: zodResolver(ContractSchema),
   });
-
   let checkContractType = watch('contractType');
-
   const onSubmit: SubmitHandler<ContractSchema> = async (data) => {
-    let expiryDateFormat = moment(effectiveDate).toISOString();
+    let effectiveDateFormat = moment(effectiveDate).toISOString();
+    let expiryDateFormat = moment(expiryDate).toISOString();
     if(!effectiveDate || effectiveDate === null){
       setEffectiveDateError('required') 
     }
@@ -166,21 +148,22 @@ const Page = () => {
       setActiveStep(activeStep + 1);
       let dataObj = {
         contractName: data?.contractName,
-        effectiveDate: expiryDateFormat,
-        expiryDate: "",
+        effectiveDate: effectiveDateFormat,
+        expiryDate: expiryDateFormat,
         contractType: data?.contractType,
-        totalValue: 0,
+        totalValue: data?.totalValue,
         trackBalances: true,
         balance: {
-          incomingBalance: 0,
-          outgoingBalance: 0
+          incomingBalance: data?.inComingBalance,
+          outgoingBalance: data?.outGoingBalance
         },
-        assignedTo: data?.assignedTo === 'exchange' ? 2 : 1,
+        assignedTo: data?.assignedTo === 'Exchange' ? 2 : 1,
         partnerOrganizationDetails: {
           partnerOrgId: orgs?.data?.[0]?.guid,
           primaryContactPersonId: orgs?.data?.[0]?.primaryContactResponse?.guid
         },
       }
+
       if(activeStep === 1){
         try {
           const response = await addContract(dataObj).unwrap();
@@ -322,13 +305,13 @@ const Page = () => {
                 <Form.Control
                   className="mb-1"
                   placeholder="Enter Total Value"
-                  // {...register("totalValue")}
+                  {...register("totalValue")}
                 />
               </div>
             </Col>
           </Row>
 
-          {checkContractType === "exchange" && (
+          {checkContractType === "Exchange" && (
             <div className="container-fluid px-4 py-4 border rounded">
               <Row className="mx-auto">
                 <Col md={1} className="px-0">
@@ -374,10 +357,10 @@ const Page = () => {
                           <Form.Label>Incoming Balance</Form.Label>
                           <i className={`bi bi-info-circle ${styles.info}`}></i>
                           <div className={`${styles.input__view}`}>
-                            <input
-                              placeholder="3"
-                              className="form-control"
-                              onChange={onNameChange}
+                            <Form.Control
+                              className="mb-1"
+                              placeholder="2"
+                              {...register("inComingBalance")}
                             />
                           </div>
                         </Col>
@@ -388,7 +371,7 @@ const Page = () => {
                             <input
                               placeholder="3"
                               className="form-control"
-                              onChange={onNameChange}
+                              {...register("outGoingBalance")}
                             />
                           </div>
                         </Col>
