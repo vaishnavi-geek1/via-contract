@@ -62,7 +62,7 @@ const Page = () => {
     })
   )
 
-  console.log(orgs,'orgs')
+  console.log(orgs?.data?.[0],'orgs')
   console.log(AssigneeList,'AssigneeList')
   console.log(setAssociateValueError,'setAssociateValueError')
   console.log(ContractTypeList,'contractTypeList')
@@ -71,15 +71,30 @@ const Page = () => {
     setShowToast(!showToast);
   };
 
-  useEffect(() => {
-    if (contactId) {
-        // const { data: primaryContacts } = useGetPrimaryContractsQuery(contactId);
-        // return 
-        // let response = useGetPrimaryContractsQuery(contactId); 
-        // console.log(response,'response')
-        // return 
-    }
-  }, [contactId]);
+  // useEffect(() => {
+  //   const fetchData = async () => {
+  //     if (associateValue) {
+  //       console.log(contactId,'contactId')
+  //       debugger
+  //         const { data: primaryContacts } = await useGetPrimaryContractsQuery(contactId);
+  //         console.log(primaryContacts,'primaryContacts')
+          
+  //     }
+  //   };
+
+  //   fetchData();
+    
+  //   // If you want to clean up the effect, you can return a function
+  //   // The returned function will be called when the component unmounts or before the next effect runs
+   
+  //   // if (associateValue) {
+  //   //   console.log(contactId,'contactId')
+  //   //   debugger
+  //   //     const { data: primaryContacts } = useGetPrimaryContractsQuery(contactId);
+  //   //     console.log(primaryContacts,'primaryContacts')
+        
+  //   // }
+  // }, [associateValue]);
 
   const onNameChange = () => {
     // debugger
@@ -164,8 +179,8 @@ const Page = () => {
         },
         assignedTo: data?.assignedTo === 'exchange' ? 2 : 1,
         partnerOrganizationDetails: {
-          partnerOrgId: '1',
-          primaryContactPersonId: '1'
+          partnerOrgId: orgs?.data?.[0]?.guid,
+          primaryContactPersonId: orgs?.data?.[0]?.primaryContactResponse?.guid
         },
       }
       if(activeStep === 1){

@@ -29,14 +29,15 @@ const Page = () => {
   const [contractResponse, setContractResponse] = useState();
 
   const name = (params: any) => {
-    const { name, guid } = params.data;
+    const { contractName, guid } = params.data;
+    console.log(params.data,'params')
     return (
       <Link
         href={{
           pathname: `/contracts/${guid}`,
         }}
       >
-        {name}
+        {contractName}
       </Link>
     );
   };
