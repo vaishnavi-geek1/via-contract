@@ -153,8 +153,6 @@ const Page = () => {
   });
 
   let checkContractType = watch('contractType');
-  console.log(associateValue,'associateValue')
-  console.log(effectiveDate,'effectiveDate')
 
   const onSubmit: SubmitHandler<ContractSchema> = async (data) => {
     let expiryDateFormat = moment(effectiveDate).toISOString();

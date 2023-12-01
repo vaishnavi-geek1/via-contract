@@ -17,6 +17,7 @@ import ToastNotification from "@/components/common/ToastNotification";
 import ConfirmDeletion from "@/components/common/ConfirmDeletion";
 import Select from 'react-select';
 import DatePicker from "react-datepicker";
+import "react-datepicker/dist/react-datepicker.css";
 
 const tags = [
   { value: "Tag 1", label: "Tag 1" },
@@ -134,128 +135,111 @@ const ContractsDetails = ({ contractId }: { contractId: string }) => {
           </Row>
           <Row>
             <Col md>
-                <Form.Group className="mb-4 mx-4">
-                    <div className="d-flex">
-                    <Form.Label className="required-field">
-                        Assigned To
-                    </Form.Label>
-                    <TooltipOverlay content="Select the internal team member responsible for overseeing this contract." />
-                    </div>
-                    <Select
-                    defaultValue={{
-                        value: "Jessica Jones",
-                        label: "Jessica Jones",
-                    }}
-                    options={[{ value: "Jessica Jones", label: "Jessica Jones" }]}
-                    />
-                    <Form.Text className="text-danger">
-                    {/* {errors.assignedTo?.message} */}
-                    </Form.Text>
-                </Form.Group>
-            </Col>
-            <Col md>
-                <Form.Group className="mb-4 mx-4">
-                    <div className="d-flex">
-                    <Form.Label className="required-field">
-                        Contract Value
-                    </Form.Label>
-                    <TooltipOverlay content="Enter Contract Value" />
-                    </div>
-                    <Form.Control
-                    className="mb-1"
-                    placeholder="Enter Contract Value"
-                    {...register("orgName")}
-                    />
-                    <Form.Text className="text-danger">
-                    {/* {errors.orgName?.message} */}
-                    </Form.Text>
-                </Form.Group>
-            </Col>
-          </Row>
-          <Row>
-            <Col md>
-              {/* <Form.Group className="mb-4 mx-4">
-                <Form.Label>Contract Effective Date</Form.Label>
-                <Form.Control
-                  placeholder="Contract Effective Date"
-                  {...register("address.address2")}
-                />
-               
-              </Form.Group> */}
-
-              <Form.Label className="d-flex">
-                Contract Effective Date
-                <span className={`${styles.star_Icon}`}>*</span>
-                <TooltipOverlay content="Enter the contract effective date" />
-              </Form.Label>
-              <div className={`${styles.contractDropdown}`}>
-                <DatePicker
-                  // id={name}
-                  selected={effectiveDate}
-                  onChange={(date: any) => onChangeEffective(date)}
-                  minDate={new Date()}
-                  showYearDropdown
-                  scrollableMonthYearDropdown
-                  placeholderText="MM/DD/YYYY"
-                  className="border rounded"
-                  showIcon
-                  //ref={ref}
-                />
-              </div>
-            </Col>
-            <Col md>
-                <Form.Group className="mb-4 mx-4">
-                    <div className="d-flex">
-                    <Form.Label className="required-field">
-                        Status
-                    </Form.Label>
-                    <TooltipOverlay content="Select the status." />
-                    </div>
-                    <Select
-                    defaultValue={{
-                        value: "Jessica Jones",
-                        label: "Jessica Jones",
-                    }}
-                    options={[{ value: "Jessica Jones", label: "Jessica Jones" }]}
-                    />
-                    <Form.Text className="text-danger">
-                    {/* {errors.assignedTo?.message} */}
-                    </Form.Text>
-                </Form.Group>
-            </Col>
-          </Row>
-          <Row>
-            <Col md>
-              {/* <Form.Group className="mb-4 mx-4">
+              <Form.Group className="mb-4 mx-4">
                 <div className="d-flex">
-                  <Form.Label>Contract Expiry Date</Form.Label>
-                  <TooltipOverlay content="Indicate the state or region for the organization's address." />
+                  <Form.Label className="required-field">
+                    Assigned To
+                  </Form.Label>
+                  <TooltipOverlay content="Select the internal team member responsible for overseeing this contract." />
+                </div>
+                <Select
+                  defaultValue={{
+                    value: "Jessica Jones",
+                    label: "Jessica Jones",
+                  }}
+                  options={[{ value: "Jessica Jones", label: "Jessica Jones" }]}
+                />
+                <Form.Text className="text-danger">
+                {/* {errors.assignedTo?.message} */}
+                </Form.Text>
+              </Form.Group>
+            </Col>
+            <Col md>
+              <Form.Group className="mb-4 mx-4">
+                <div className="d-flex">
+                  <Form.Label className="required-field">
+                    Contract Value
+                  </Form.Label>
+                  <TooltipOverlay content="Enter Contract Value" />
                 </div>
                 <Form.Control
                   className="mb-1"
-                  placeholder="Contract Expiry Date"
-                  {...register("address.state")}
+                  placeholder="Enter Contract Value"
+                  {...register("orgName")}
                 />
-              </Form.Group> */}
-
-              <Form.Label className="d-flex">
-                Contract Expiry Date
-                <TooltipOverlay content="Enter the contract expiry date" />
-              </Form.Label>
-              <div className={`${styles.contractDropdown}`}>
-                <DatePicker
-                  // id={name}
-                  selected={expiryDate}
-                  onChange={(date: any) => onChangeExpiry(date)}
-                  minDate={new Date()}
-                  showYearDropdown
-                  scrollableMonthYearDropdown
-                  placeholderText="MM/DD/YYYY"
-                  className="border rounded"
-                  showIcon
-                  //ref={ref}
+                <Form.Text className="text-danger">
+                {/* {errors.orgName?.message} */}
+                </Form.Text>
+              </Form.Group>
+            </Col>
+          </Row>
+          <Row>
+            <Col md>
+              <Form.Group className="mb-4 mx-4">
+                <Form.Label className="d-flex">
+                  Contract Effective Date
+                  <span className={`${styles.star_Icon}`}>*</span>
+                  <TooltipOverlay content="Enter the contract effective date" />
+                </Form.Label>
+                <div className={`${styles.contractDropdown}`}>
+                  <DatePicker
+                    // id={name}
+                    selected={effectiveDate}
+                    onChange={(date: any) => onChangeEffective(date)}
+                    minDate={new Date()}
+                    showYearDropdown
+                    scrollableMonthYearDropdown
+                    placeholderText="MM/DD/YYYY"
+                    className="border rounded"
+                    showIcon
+                    //ref={ref}
+                  />
+                </div>
+              </Form.Group>
+            </Col>
+            <Col md>
+              <Form.Group className="mb-4 mx-4">
+                <div className="d-flex">
+                  <Form.Label className="required-field">
+                    Status
+                  </Form.Label>
+                  <TooltipOverlay content="Select the status." />
+                </div>
+                <Select
+                  defaultValue={{
+                    value: "Jessica Jones",
+                    label: "Jessica Jones",
+                  }}
+                  options={[{ value: "Jessica Jones", label: "Jessica Jones" }]}
                 />
-              </div>
+                <Form.Text className="text-danger">
+                {/* {errors.assignedTo?.message} */}
+                </Form.Text>
+              </Form.Group>
+            </Col>
+          </Row>
+          <Row>
+            <Col md>
+              <Form.Group className="mb-4 mx-4">
+                <Form.Label className="d-flex">
+                  Contract Expiry Date
+                  <TooltipOverlay content="Enter the contract expiry date" />
+                </Form.Label>
+                <div className={`${styles.contractDropdown}`}>
+                  <DatePicker
+                    // id={name}
+                    selected={expiryDate}
+                    onChange={(date: any) => onChangeExpiry(date)}
+                    minDate={new Date()}
+                    showYearDropdown
+                    scrollableMonthYearDropdown
+                    placeholderText="MM/DD/YYYY"
+                    className="border rounded"
+                    showIcon
+                    //ref={ref}
+                  />
+                </div>
+              </Form.Group>
             </Col>
           </Row>
           <hr className="mx-3" />
@@ -292,7 +276,7 @@ const ContractsDetails = ({ contractId }: { contractId: string }) => {
                   <TooltipOverlay content="Primary contact for this organization." />
                 </div>
               </Form.Group>
-              <Form.Group className="mt-1">
+              <Form.Group className="mt-1 mx-4">
                 <div className="d-flex">
                   <Form.Label className="required-field">Contract Type</Form.Label>
                   <TooltipOverlay content="Enter the contract type" />
