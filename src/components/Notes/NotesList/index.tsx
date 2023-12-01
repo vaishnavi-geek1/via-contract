@@ -2,17 +2,12 @@ import Search from "@/components/common/Forms/Search";
 import { Button, Card, Placeholder } from "react-bootstrap";
 import styles from "./styles.module.css";
 import AddNoteModal from "@/components/Notes/AddNoteModal";
-import { useEffect, useState } from "react";
+import { use, useEffect, useState } from "react";
 import {
   useDeleteOrgNoteMutation,
   useGetOrgNotesQuery,
 } from "@/store/features/api/apiSlice";
 import ConfirmDeletion from "@/components/common/ConfirmDeletion";
-
-type Note = {
-  guid: string;
-  content: string;
-};
 
 const NotesList = ({ partnerOrgId }: { partnerOrgId: string }) => {
   const { data: notes } = useGetOrgNotesQuery(partnerOrgId);
@@ -22,14 +17,14 @@ const NotesList = ({ partnerOrgId }: { partnerOrgId: string }) => {
   const [searchResults, setSearchResults] = useState([]);
 
   useEffect(() => {
-    if (notes?.data) {
-      setSearchResults(notes?.data);
+    if (notes?.data.consolidatedList) {
+      setSearchResults(notes?.data.consolidatedList);
     }
-  }, [notes?.data]);
+  }, [notes?.data.consolidatedList]);
 
   const handleSearchChange = (e: any) => {
-    if (!e.target.value) return setSearchResults(notes?.data);
-    const result = notes?.data.filter((note: any) =>
+    if (!e.target.value) return setSearchResults(notes?.data.consolidatedList);
+    const result = notes?.data.consolidatedList.filter((note: any) =>
       note.content.includes(e.target.value)
     );
     setSearchResults(result);
@@ -37,9 +32,12 @@ const NotesList = ({ partnerOrgId }: { partnerOrgId: string }) => {
 
   const [showAddNoteModal, setShowAddNoteModal] = useState(false);
   const handleCloseAddNoteModal = () => setShowAddNoteModal(false);
-  const handleShowAddNoteModal = () => setShowAddNoteModal(true);
+  const handleShowAddNoteModal = (id: string | null) => {
+    setOrgNoteId(id!);
+    setShowAddNoteModal(true);
+  };
 
-  const [orgNoteId, setOrgNoteId] = useState("");
+  const [orgNoteId, setOrgNoteId] = useState<string>();
   const [showDelete, setShowDelete] = useState(false);
   const handleCloseDelete = () => setShowDelete(false);
   const handleShowDelete = (id: string) => {
@@ -55,26 +53,26 @@ const NotesList = ({ partnerOrgId }: { partnerOrgId: string }) => {
           handleSearchChange={handleSearchChange}
         />
         <div>
-          <Button onClick={handleShowAddNoteModal}>
+          <Button onClick={() => handleShowAddNoteModal(null)}>
             <i className="bi bi-plus pe-1"></i>
             <span>Add Note</span>
           </Button>
         </div>
       </div>
       <div className="bg-body px-4 my-4 rounded-3 border">
-        {searchResults?.map((note: Note) => {
+        {searchResults?.map((note: any) => {
           return (
             <Card key={note.guid} body className="rounded-4 shadow my-4">
               <div className="d-flex justify-content-between align-items-start">
                 <div className="d-md-flex">
                   <div>
                     <span className={`${styles.note__header} pe-2`}>
-                      Cheyenne Kenter
+                      {note.createdBy}
                     </span>
                   </div>
                   <div>
                     <span className={styles.note__date}>
-                      Nov 2, 2023 | 12:00 PM EST
+                      {note.modifiedDate}
                     </span>
                   </div>
                 </div>
@@ -86,7 +84,10 @@ const NotesList = ({ partnerOrgId }: { partnerOrgId: string }) => {
                     <i className="bi bi-trash-fill pe-2"></i>
                     <span className="d-none d-sm-inline">Delete</span>
                   </Button>
-                  <Button variant="link-primary">
+                  <Button
+                    variant="link-primary"
+                    onClick={() => handleShowAddNoteModal(note.guid)}
+                  >
                     <i className="bi bi-pencil-fill pe-2"></i>
                     <span className="d-none d-sm-inline">Edit</span>
                   </Button>
@@ -94,8 +95,10 @@ const NotesList = ({ partnerOrgId }: { partnerOrgId: string }) => {
               </div>
               <div className="mt-2 mb-4">{note.content}</div>
               <div className={styles.note__footer}>
-                <i className="bi bi-file-earmark-text-fill pe-2"></i>Contract
-                Note | Contract Name
+                <i className="bi bi-file-earmark-text-fill pe-2"></i>
+                {note.notesType === "1"
+                  ? "Organization Note"
+                  : `Contract Note | ${note.contractName}`}
               </div>
             </Card>
           );
@@ -105,6 +108,7 @@ const NotesList = ({ partnerOrgId }: { partnerOrgId: string }) => {
         show={showAddNoteModal}
         handleClose={handleCloseAddNoteModal}
         orgId={partnerOrgId}
+        orgNoteId={orgNoteId}
       />
       <ConfirmDeletion
         show={showDelete}

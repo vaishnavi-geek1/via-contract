@@ -113,15 +113,17 @@ const OrgSidebar = ({ partnerOrgId }: PropType) => {
                             .contactNumber
                         }
                       </span>
-                      <Link
-                        href={{
-                          pathname: `/organizations/${partnerOrgId}`,
-                          query: { tab: "contacts" },
-                        }}
-                        className="fw-bold"
-                      >
-                        + 3 more
-                      </Link>
+                      {partnerOrg?.data.numberOfContacts > 1 && (
+                        <Link
+                          href={{
+                            pathname: `/organizations/${partnerOrgId}`,
+                            query: { tab: "contacts" },
+                          }}
+                          className="fw-bold"
+                        >
+                          {`+ ${partnerOrg?.data.numberOfContacts - 1} more`}
+                        </Link>
+                      )}
                     </div>
                   </div>
                 </div>
