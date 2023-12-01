@@ -2,14 +2,27 @@ import Search from "@/components/common/Forms/Search";
 import { Badge, Button, ButtonGroup, Card, Form } from "react-bootstrap";
 import styles from "./styles.module.css";
 import { useEffect, useState } from "react";
-import { useGetAllOrgContractsQuery } from "@/store/features/api/apiSlice";
+import {
+  useDeleteContractMutation,
+  useGetAllOrgContractsQuery,
+} from "@/store/features/api/apiSlice";
 import { useSearchParams } from "next/navigation";
 import Link from "next/link";
+import ConfirmDeletion from "@/components/common/ConfirmDeletion";
 
 const ContractsList = ({ partnerOrgId }: { partnerOrgId: string }) => {
   const { data: contracts } = useGetAllOrgContractsQuery(partnerOrgId);
+  const [deleteContract, { isLoading, isSuccess }] =
+    useDeleteContractMutation();
   const [filteredResult, setFilteredResult] = useState([]);
-  const [selectedContracts, setSelectedContracts] = useState([]);
+
+  const [contractId, setContractId] = useState<string>();
+  const [showDelete, setShowDelete] = useState(false);
+  const handleCloseDelete = () => setShowDelete(false);
+  const handleShowDelete = (id: string) => {
+    setContractId(id);
+    setShowDelete(true);
+  };
 
   const searchParams = useSearchParams();
   const status = searchParams.get("status")
@@ -147,12 +160,12 @@ const ContractsList = ({ partnerOrgId }: { partnerOrgId: string }) => {
                       {contract.contractName}
                     </span>
                     <div className="d-flex my-2">
-                      {contract.contractType === "Exchange" ? (
+                      {contract.contractType.id === 1 ? (
+                        <Badge className={styles.type__general}>General</Badge>
+                      ) : (
                         <Badge className={styles.type__exchange}>
                           Exchange
                         </Badge>
-                      ) : (
-                        <Badge className={styles.type__general}>General</Badge>
                       )}
                       {contract.trackBalance ? (
                         <span className={`${styles.status__active} mx-4`}>
@@ -170,13 +183,13 @@ const ContractsList = ({ partnerOrgId }: { partnerOrgId: string }) => {
                       className={`${styles.label__container} mx-4 d-flex flex-column`}
                     >
                       <span className={styles.label}>Effective:</span>
-                      <span>{contract.effectiveDate.slice(0, 10)}</span>
+                      <span>{contract.startDate?.slice(0, 10)}</span>
                     </div>
                     <div
                       className={`${styles.label__container} mx-4 d-flex flex-column`}
                     >
                       <span className={styles.label}>Expires On:</span>
-                      <span>{contract.expiryDate.slice(0, 10)}</span>
+                      <span>{contract.expiryDate?.slice(0, 10)}</span>
                     </div>
                   </div>
                   <div className="mx-4 mb-2 mb-sm-0">
@@ -184,12 +197,12 @@ const ContractsList = ({ partnerOrgId }: { partnerOrgId: string }) => {
                       className={`${styles.label__container} d-flex flex-column`}
                     >
                       <span className={styles.label}>Assigned To:</span>
-                      <span>{contract.assignedTo}</span>
+                      <span>{`${contract.assignedTo.firstName} ${contract.assignedTo.lastName}`}</span>
                     </div>
                   </div>
                 </div>
                 <div className="mx-4 d-flex align-items-center gap-4">
-                  {contract.contractType === "Exchange" && (
+                  {contract.contractType.id === !1 && (
                     <>
                       <div>
                         <span className={styles.label}>Incoming</span>
@@ -206,7 +219,11 @@ const ContractsList = ({ partnerOrgId }: { partnerOrgId: string }) => {
                     </>
                   )}
                   <div className="d-flex">
-                    <Button variant="outline-danger" className="ms-4 me-3">
+                    <Button
+                      variant="outline-danger"
+                      className="ms-4 me-3"
+                      onClick={() => handleShowDelete(contract.guid)}
+                    >
                       <i className="bi bi-trash-fill"></i>
                     </Button>
                     <Link
@@ -233,6 +250,17 @@ const ContractsList = ({ partnerOrgId }: { partnerOrgId: string }) => {
           );
         })}
       </div>
+      <ConfirmDeletion
+        show={showDelete}
+        handleClose={handleCloseDelete}
+        handleDelete={deleteContract}
+        orgId={contractId!}
+        isLoading={isLoading}
+        isSuccess={isSuccess}
+        item="contract"
+        title="Contracts"
+        message="Contract Deleted"
+      />
     </section>
   );
 };

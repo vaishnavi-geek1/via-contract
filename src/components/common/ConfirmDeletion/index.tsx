@@ -132,14 +132,14 @@ const ConfirmDeletion = ({
               {deleteMessage !== "DELETE" && (
                 <Form.Text className={styles.errorLogo}>Required</Form.Text>
               )}
-              <div className="py-3 px-5">
-                <Button variant="" className="btn-lg" onClick={handleClose}>
+              <div className="py-4 px-5">
+                <Button variant="" onClick={handleClose}>
                   Cancel
                 </Button>
                 <Button
                   type="submit"
                   variant="danger"
-                  className="btn-lg ms-5"
+                  className="ms-5"
                   disabled={isButtonDisabled || isLoading}
                 >
                   {isLoading ? (
