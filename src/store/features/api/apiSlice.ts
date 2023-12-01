@@ -59,8 +59,12 @@ export const apiSlice = createApi({
     }),
     getOrgNotes: builder.query({
       query: (partnerOrgId) =>
-        `/cms/contracts/v1/admin-orgs/1/partner-orgs/${partnerOrgId}/user-notes`,
+        `/cms/contracts/v1/admin-orgs/1/partner-orgs/${partnerOrgId}/all-notes`,
       providesTags: ["OrgNotes"],
+    }),
+    getOrgNoteDetails: builder.query({
+      query: (arg) =>
+        `/cms/contracts/v1/admin-orgs/1/partner-orgs/${arg.partnerOrgId}/user-notes/${arg.orgNoteId}`,
     }),
     addOrgNote: builder.mutation({
       query: (arg) => ({
@@ -126,8 +130,8 @@ export const apiSlice = createApi({
       query: () => `/cms/contracts/v1/admin-orgs/1/assignee`,
     }),
     getAllTags: builder.query({
-      query: () => `/cms/contracts/v1/admin-orgs/1/tags`
-    })
+      query: () => `/cms/contracts/v1/admin-orgs/1/tags`,
+    }),
   }),
 });
 
@@ -140,6 +144,7 @@ export const {
   useDeletePartnerOrgMutation,
   useGetAllOrgContractsQuery,
   useGetOrgNotesQuery,
+  useGetOrgNoteDetailsQuery,
   useAddOrgNoteMutation,
   useDeleteOrgNoteMutation,
   useAddContractsMutation,

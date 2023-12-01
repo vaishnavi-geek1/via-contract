@@ -1,6 +1,9 @@
 import { Button, Form, Offcanvas, Spinner } from "react-bootstrap";
 import styles from "./styles.module.css";
-import { useAddOrgNoteMutation } from "@/store/features/api/apiSlice";
+import {
+  useAddOrgNoteMutation,
+  useGetOrgNoteDetailsQuery,
+} from "@/store/features/api/apiSlice";
 import { z } from "zod";
 import { SubmitHandler, useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -13,6 +16,7 @@ type PropType = {
   handleClose: () => void;
   orgResponse?: any;
   orgId?: any;
+  orgNoteId?: string;
 };
 
 const NoteSchema = z.object({
@@ -21,9 +25,17 @@ const NoteSchema = z.object({
 
 type NoteSchema = z.infer<typeof NoteSchema>;
 
-const AddNoteModal = ({ show, handleClose, orgResponse, orgId }: PropType) => {
+const AddNoteModal = ({
+  show,
+  handleClose,
+  orgResponse,
+  orgId,
+  orgNoteId,
+}: PropType) => {
   const [orgIds, setOrgIds] = useState();
   const orgCount = orgResponse?.length;
+
+  const isAddMode = orgNoteId === null;
 
   useEffect(() => {
     if (orgResponse) {
@@ -35,6 +47,10 @@ const AddNoteModal = ({ show, handleClose, orgResponse, orgId }: PropType) => {
   }, [orgResponse, orgId]);
 
   const [addNote, { isLoading, isSuccess }] = useAddOrgNoteMutation();
+  const { data: note } = useGetOrgNoteDetailsQuery({
+    partnerOrgId: orgId,
+    orgNoteId,
+  });
 
   const [showToast, setShowToast] = useState(false);
   const toggleShowToast = () => {
@@ -47,22 +63,32 @@ const AddNoteModal = ({ show, handleClose, orgResponse, orgId }: PropType) => {
     handleSubmit,
     register,
     reset,
+    setValue,
   } = useForm<NoteSchema>({
     resolver: zodResolver(NoteSchema),
   });
 
   const onSubmit: SubmitHandler<NoteSchema> = async (note) => {
     try {
-      await addNote({ orgIds, note }).unwrap();
-      toggleShowToast();
-      reset();
-      handleClose()
+      if (isAddMode) {
+        await addNote({ orgIds, note }).unwrap();
+        toggleShowToast();
+        reset();
+        handleClose();
+      }
     } catch (error) {
-      reset();
       toggleShowToast();
       console.log("error", error);
     }
   };
+
+  useEffect(() => {
+    if (!isAddMode) {
+      setValue("content", note?.data.content);
+    } else {
+      reset();
+    }
+  }, [isAddMode, note?.data.content, setValue, reset]);
 
   const onCancle = () => {
     handleClose();
