@@ -6,6 +6,7 @@ import TooltipOverlay from "@/components/common/TooltipOverlay";
 import {
   useAddOrganizationMutation,
   useGetAllAssigneesQuery,
+  useGetAllTagsQuery,
 } from "@/store/features/api/apiSlice";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Controller, SubmitHandler, useForm } from "react-hook-form";
@@ -26,6 +27,7 @@ type OrganizationSchema = z.infer<typeof OrganizationSchema>;
 const CreateOrganization = ({ show, handleClose }: PropType) => {
   const [addOrg, { isLoading, isSuccess }] = useAddOrganizationMutation();
   const { data: assignees } = useGetAllAssigneesQuery([]);
+  const { data: tags } = useGetAllTagsQuery([]);
 
   const AssigneeList = assignees?.data.adminContactPersons.map(
     (assignee: any) => ({
@@ -33,6 +35,11 @@ const CreateOrganization = ({ show, handleClose }: PropType) => {
       label: `${assignee.firstName} ${assignee.lastName}`,
     })
   );
+
+  const TagList = tags?.data.tags.map((tag: any) => ({
+    value: tag.guid,
+    label: tag.name,
+  }));
 
   const [orgResponse, setOrgResponse] = useState({
     data: {
@@ -49,6 +56,7 @@ const CreateOrganization = ({ show, handleClose }: PropType) => {
   const {
     control,
     formState: { errors, isSubmitSuccessful },
+    getValues,
     handleSubmit,
     register,
     reset,
@@ -58,9 +66,17 @@ const CreateOrganization = ({ show, handleClose }: PropType) => {
 
   const onSubmit: SubmitHandler<OrganizationSchema> = async (data) => {
     try {
+      let tags = getValues("tags").map((tag: any) => {
+        console.log(tag.value);
+        return {
+          guid: tag.value,
+        };
+      });
+      data.tags = tags;
+      console.log(data);
       const response = await addOrg(data).unwrap();
-      setOrgResponse(response?.data);
       toggleShowToast();
+      setOrgResponse(response?.data);
       reset();
       handleClose();
     } catch (error) {
@@ -72,10 +88,18 @@ const CreateOrganization = ({ show, handleClose }: PropType) => {
     handleClose();
     reset();
   };
+  // console.log("errors", errors);
 
   return (
     <>
-      <Offcanvas placement="end" show={show} onHide={handleClose}>
+      <Offcanvas
+        placement="end"
+        show={show}
+        onHide={() => {
+          reset();
+          handleClose();
+        }}
+      >
         <Offcanvas.Header className="border-bottom" closeButton>
           <Offcanvas.Title>Create Organization</Offcanvas.Title>
         </Offcanvas.Header>
@@ -263,7 +287,23 @@ const CreateOrganization = ({ show, handleClose }: PropType) => {
                 <Form.Label>Organization Tags</Form.Label>
                 <TooltipOverlay content="Categorize the organization for internal sorting and reference." />
               </div>
-              <TagsMultiSelect control={control} />
+              <Controller
+                control={control}
+                name="tags"
+                render={({ field: { onChange, value, ref } }) => (
+                  <>
+                    {JSON.stringify(value)}
+                    <Select
+                      isMulti
+                      name="tags"
+                      ref={ref}
+                      options={TagList}
+                      value={value}
+                      onChange={onChange}
+                    />
+                  </>
+                )}
+              />
               <Form.Text className="text-danger">
                 {errors.tags?.message}
               </Form.Text>

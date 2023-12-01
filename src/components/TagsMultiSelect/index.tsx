@@ -6,10 +6,9 @@ type PropType = {
   placeholder?: string;
   control: any;
   value?: any;
-  isEdit?: boolean;
 };
 
-const TagsMultiSelect = ({ placeholder, control, value, isEdit }: PropType) => {
+const TagsMultiSelect = ({ placeholder, control, value }: PropType) => {
   const { data: tags } = useGetAllTagsQuery([]);
 
   const TagList = tags?.data.tags.map((tag: any) => ({
@@ -29,7 +28,7 @@ const TagsMultiSelect = ({ placeholder, control, value, isEdit }: PropType) => {
             ref={ref}
             placeholder={placeholder}
             options={TagList}
-            value={isEdit && TagList}
+            value={value}
             onChange={(e: any) => onChange(e.map((c: any) => c))}
           />
         )}

@@ -26,7 +26,7 @@ const PartnerOrganization = (params: any) => {
 const Page = () => {
   const { data: orgs } = useGetPartnerOrgsQuery(null);
 
-  const [orgResponse, setOrgResponse] = useState();
+  const [partnerOrgIds, setPartnerOrgIds] = useState<string[]>();
 
   const [showCreateOrg, setShowCreateOrg] = useState(false);
   const handleCloseCreateOrg = () => setShowCreateOrg(false);
@@ -51,7 +51,7 @@ const Page = () => {
     let contractTypeSet = new Set();
     data?.partnerOrganizationContractResponseDTO.listOfPartnerOrganizationContracts.map(
       (contract: any) => {
-        contractTypeSet.add(contract.contractType);
+        contractTypeSet.add(contract.contractType.name);
       }
     );
     let activeContractTypes = Array.from(contractTypeSet).join(", ");
@@ -95,9 +95,9 @@ const Page = () => {
   ]);
 
   const onSelectionChanged = (event: any) => {
-    const selectedOrgs = event.api.getSelectedRows();
+    const selectedOrgs = event.api.getSelectedRows().map((row: any) => row.orgId);
     console.log(selectedOrgs);
-    setOrgResponse(selectedOrgs);
+    setPartnerOrgIds(selectedOrgs);
   };
 
   return (
@@ -144,10 +144,10 @@ const Page = () => {
                     </span>
                   </Dropdown.Toggle>
                   <Dropdown.Menu className="w-100">
-                    {orgResponse ? (
+                    {partnerOrgIds ? (
                       <Dropdown.Item
                         onClick={handleShowAddNoteModal}
-                        disabled={!orgResponse}
+                        disabled={!partnerOrgIds}
                       >
                         <i className="bi bi-file-text pe-2"></i>Add Note
                       </Dropdown.Item>
@@ -212,7 +212,7 @@ const Page = () => {
           <AddNoteModal
             show={showAddNoteModal}
             handleClose={handleCloseAddNoteModal}
-            orgResponse={orgResponse}
+            partnerOrgIds={partnerOrgIds}
           />
         </div>
       </div>

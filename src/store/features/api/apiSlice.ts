@@ -56,6 +56,7 @@ export const apiSlice = createApi({
     getAllOrgContracts: builder.query({
       query: (partnerOrgId) =>
         `/cms/contracts/v1/admin-orgs/1/partner-orgs/${partnerOrgId}/contracts`,
+      providesTags: ["contractsList"],
     }),
     getOrgNotes: builder.query({
       query: (partnerOrgId) =>
@@ -66,11 +67,11 @@ export const apiSlice = createApi({
       query: (arg) =>
         `/cms/contracts/v1/admin-orgs/1/partner-orgs/${arg.partnerOrgId}/user-notes/${arg.orgNoteId}`,
     }),
-    addOrgNote: builder.mutation({
-      query: (arg) => ({
-        url: `/cms/contracts/v1/admin-orgs/1/partner-orgs/${arg.orgIds}/notes`,
+    addOrgNotes: builder.mutation({
+      query: (note) => ({
+        url: `/cms/contracts/v1/admin-orgs/1/partner-org-notes`,
         method: "POST",
-        body: arg.note,
+        body: note,
       }),
       invalidatesTags: ["OrgNotes"],
     }),
@@ -123,9 +124,9 @@ export const apiSlice = createApi({
       query: () => `/cms/contracts/v1/admin-orgs/1/contracts/contract-types`,
       providesTags: ["contractsList"],
     }),
-    deleteContracts: builder.mutation({
-      query: (arg) => ({
-        url: `/cms/contracts/v1/admin-orgs/1/contracts/${arg.id}`,
+    deleteContract: builder.mutation({
+      query: (contractId) => ({
+        url: `/cms/contracts/v1/admin-orgs/1/contracts/${contractId}`,
         method: "DELETE",
       }),
       invalidatesTags: ["contractsList"],
@@ -149,7 +150,7 @@ export const {
   useGetAllOrgContractsQuery,
   useGetOrgNotesQuery,
   useGetOrgNoteDetailsQuery,
-  useAddOrgNoteMutation,
+  useAddOrgNotesMutation,
   useDeleteOrgNoteMutation,
   useAddContractsMutation,
   useGetConDetailsQuery,
@@ -157,7 +158,7 @@ export const {
   useGetContractsQuery,
   useGetContractsInsightsQuery,
   useGetContractsTypesQuery,
-  useDeleteContractsMutation,
+  useDeleteContractMutation,
   useAddConNotesMutation,
   useGetPrimaryContractsQuery,
   useLazyGetPrimaryContractsQuery,

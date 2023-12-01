@@ -10,6 +10,7 @@ import {
 import ConfirmDeletion from "@/components/common/ConfirmDeletion";
 
 const NotesList = ({ partnerOrgId }: { partnerOrgId: string }) => {
+  const partnerOrgIds = [partnerOrgId];
   const { data: notes } = useGetOrgNotesQuery(partnerOrgId);
   const [deleteNote, { isLoading: isNoteDeleting, isSuccess: isNoteDeleted }] =
     useDeleteOrgNoteMutation();
@@ -107,7 +108,7 @@ const NotesList = ({ partnerOrgId }: { partnerOrgId: string }) => {
       <AddNoteModal
         show={showAddNoteModal}
         handleClose={handleCloseAddNoteModal}
-        orgId={partnerOrgId}
+        partnerOrgIds={partnerOrgIds}
         orgNoteId={orgNoteId}
       />
       <ConfirmDeletion

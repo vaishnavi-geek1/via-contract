@@ -17,11 +17,6 @@ import ConfirmDeletion from "@/components/common/ConfirmDeletion";
 import Select from "react-select";
 import TagsMultiSelect from "@/components/TagsMultiSelect";
 
-const tags = [
-  { value: "Tag 1", label: "Tag 1" },
-  { value: "Tag 2", label: "Tag 2" },
-];
-
 const OrganizationDetails = ({ orgId }: { orgId: string }) => {
   const { data: partnerOrg } = useGetPartnerOrgDetailsQuery(orgId);
   const [
@@ -240,7 +235,7 @@ const OrganizationDetails = ({ orgId }: { orgId: string }) => {
                   <Form.Label>Organization Tags</Form.Label>
                   <TooltipOverlay content="Categorize the organization for internal sorting and reference." />
                 </div>
-                <TagsMultiSelect control={control} isEdit={true} />
+                <TagsMultiSelect control={control} />
               </Form.Group>
             </Col>
           </Row>
