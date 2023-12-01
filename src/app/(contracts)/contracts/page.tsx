@@ -30,7 +30,6 @@ const Page = () => {
 
   const name = (params: any) => {
     const { contractName, guid } = params.data;
-    console.log(params.data,'params')
     return (
       <Link
         href={{
@@ -43,19 +42,19 @@ const Page = () => {
   };
 
   const OrganizationName = (params: any) => {
-    const { name } = params.data;
+    const { partnerOrg } = params.data;
     return (
       <>
-        {''}
+        {partnerOrg?.name}
       </>
     );
   };
 
   const PrimaryContact = (params: any) => {
-    const { name } = params.data;
+    const { primaryContactResponse } = params.data;
     return (
       <>
-        {''}
+        {primaryContactResponse}
       </>
     );
   };
@@ -64,7 +63,16 @@ const Page = () => {
     const { contractType } = params?.data;
     return (
       <>
-        {contractType}
+        {contractType?.name}
+      </>
+    );
+  };
+
+  const assignedTo = (params: any) => {
+    const { assignedTo } = params?.data;
+    return (
+      <>
+        {assignedTo?.firstName + ' ' +assignedTo?.lastName}
       </>
     );
   };
@@ -105,6 +113,9 @@ const Page = () => {
       cellStyle: { textAlign: "start", fontWeight: "700" },
       headerClass: "contractHead"
     },
+    { field: "contractType", headerName: "Contract Type",cellStyle: { textAlign: "start" },headerClass: "contractHead",
+      cellRenderer: contractType
+    },
     { 
       field: "primaryContact", 
       headerName: "Primary Contact",
@@ -112,14 +123,7 @@ const Page = () => {
       cellStyle: { textAlign: "start", fontWeight: "700" },
       headerClass: "contractHead"
     },
-    // { field: "contractType", headerName: "Contract Type",cellStyle: { textAlign: "start" },headerClass: "contractHead",
-    //   cellRenderer: contractType,
-    //   // valueGetter: (params: any) => ({
-    //   //   orgId: params.data?.guid,
-    //   //   orgName: params.data,
-    //   // }),
-    // },
-    { field: "assignedTo", headerName: "Assigned To" ,cellStyle: { textAlign: "start"},headerClass: "contractHead"},
+    { field: "assignedTo", headerName: "Assigned To" ,cellStyle: { textAlign: "start"},headerClass: "contractHead",cellRenderer: assignedTo,},
     { field: "status", headerName: "Contract Status",cellStyle: { textAlign: "start" },headerClass: "contractHead",cellRenderer: StatusName},
   ]);
 
