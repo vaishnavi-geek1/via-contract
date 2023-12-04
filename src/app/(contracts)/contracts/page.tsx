@@ -21,6 +21,7 @@ const Page = () => {
   const { data: contracts } = useGetContractsQuery(null);
   const { data: conInsights } = useGetContractsInsightsQuery(null);
   const [contractResponse, setContractResponse] = useState();
+  const [contractsIds, setContractsIds] = useState<string[]>();
 
   const name = (params: any) => {
     const { contractName, guid } = params.data;
@@ -46,7 +47,6 @@ const Page = () => {
 
   const PrimaryContact = (params: any) => {
     const { primaryContactResponse } = params.data;
-    console.log(primaryContactResponse,'primaryContactResponse')
     return (
       <span className={`${styles.fieldStyle}`}>
         {!primaryContactResponse ? '' : primaryContactResponse?.firstName + ' ' +primaryContactResponse?.lastName}
@@ -134,8 +134,8 @@ const Page = () => {
   };
 
   const onSelectionChanged = (event: any) => {
-    const selectedOrgs = event.api.getSelectedRows();
-    setContractResponse(selectedOrgs);
+    const selectedCons = event.api.getSelectedRows().map((row: any) => row.guid);
+    setContractsIds(selectedCons);
   };
 
   return (
@@ -226,10 +226,10 @@ const Page = () => {
                   </Dropdown.Toggle>
 
                   <Dropdown.Menu className="w-100">
-                    {contractResponse ? (
+                    {contractsIds ? (
                       <Dropdown.Item
                         onClick={handleShowAddNoteModal}
-                        disabled={!contractResponse}
+                        disabled={!contractsIds}
                       >
                         <i className="bi bi-file-text pe-2"></i>Add Note
                       </Dropdown.Item>
@@ -285,7 +285,7 @@ const Page = () => {
             <AddContractNoteModal
               show={showAddNoteModal}
               handleClose={handleCloseAddNoteModal}
-              conResponse={contractResponse}
+              contractsIds={contractsIds}
             />
           </div>
         </div>

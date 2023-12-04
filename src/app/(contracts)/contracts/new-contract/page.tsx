@@ -151,9 +151,8 @@ const Page = () => {
       setAssociateValueError('required')
     }
     else{
-      let checkSelectedPartnerDetail = primaryContacts?.filter((item:any) => item?.firstName + ' '+ item?.lastName === contact)
+      let checkSelectedPartnerDetail:any[] = primaryContacts?.filter((item:any) => item?.firstName + ' '+ item?.lastName === contact)
       const contactGuid = checkSelectedPartnerDetail?.[0]?.guid
-  
       setActiveStep(activeStep + 1);
       let dataObj = {
         contractName: data?.contractName,
