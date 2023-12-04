@@ -17,6 +17,7 @@ type Note = {
 
 const ContractNotesList = ({ contractId }: { contractId: string }) => {
   const { data: notes } = useGetConNotesQuery(contractId);
+
   const contractsIds = [contractId];
 
   const [deleteNote, { isLoading: isNoteDeleting, isSuccess: isNoteDeleted }] =
@@ -62,19 +63,20 @@ const ContractNotesList = ({ contractId }: { contractId: string }) => {
               return val;
             }
           })
-          .map((note: Note) => {
+          .map((note: any) => {
+            console.log(note,'note')
             return (
               <Card key={note.guid} body className="rounded-4 shadow my-4">
                 <div className="d-flex justify-content-between align-items-start">
                   <div className="d-md-flex">
                     <div>
                       <span className={`${styles.note__header} pe-2`}>
-                        Cheyenne Kenter
+                        {note?.createdBy?.firstName} {note?.createdBy?.lastName}
                       </span>
                     </div>
                     <div>
                       <span className={styles.note__date}>
-                        Nov 2, 2023 | 12:00 PM EST
+                        {note?.createDate}
                       </span>
                     </div>
                   </div>
@@ -94,8 +96,7 @@ const ContractNotesList = ({ contractId }: { contractId: string }) => {
                 </div>
                 <div className="mt-2 mb-4">{note.content}</div>
                 <div className={styles.note__footer}>
-                  <i className="bi bi-file-earmark-text-fill pe-2"></i>Contract
-                  Note | Contract Name
+                  <i className="bi bi-file-earmark-text-fill pe-2"></i>{note?.noteType} | {note?.contractName}
                 </div>
               </Card>
             );
