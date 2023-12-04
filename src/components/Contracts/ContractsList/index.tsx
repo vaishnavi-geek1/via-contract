@@ -154,7 +154,6 @@ const ContractsList = ({ partnerOrgId }: { partnerOrgId: string }) => {
             <Card body className="my-4 shadow" key={contract.guid}>
               <div className="d-xl-flex justify-content-between">
                 <div className="d-md-flex">
-                  {/* <Form.Check className="d-none d-md-block" /> */}
                   <div className="mx-4">
                     <span className={styles.contract__title}>
                       {contract.contractName}
@@ -237,12 +236,6 @@ const ContractsList = ({ partnerOrgId }: { partnerOrgId: string }) => {
                     >
                       <span>View</span>
                     </Link>
-                    {/* <Button
-                      variant="outline-primary"
-                      className="d-block d-sm-none"
-                    >
-                      <i className="bi bi-eye-fill"></i>
-                    </Button> */}
                   </div>
                 </div>
               </div>

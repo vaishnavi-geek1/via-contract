@@ -32,7 +32,8 @@ const AddNoteModal = ({
 }: PropType) => {
   const partnerOrgCount = partnerOrgIds?.length;
 
-  const isAddMode = orgNoteId === undefined;
+  const isAddMode = orgNoteId === undefined
+  console.log(isAddMode)
 
   const [addNote, { isLoading, isSuccess }] = useAddOrgNotesMutation();
   const { data: note } = useGetOrgNoteDetailsQuery({
