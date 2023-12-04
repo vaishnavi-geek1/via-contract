@@ -37,7 +37,8 @@ const Page = () => {
   const [showCreateOrg, setShowCreateOrg] = useState(false);
   const [expiryDate, setExpiryDate] = useState(null);
   const [effectiveDate, setEffectiveDate] = useState(null);
-  const [associateValue, setAssociateValue] = useState(null)
+  const [associateValue, setAssociateValue] = useState(null);
+  let [contact, setContact] = useState(null);
   const [trackBalance, setTrackBalance] = useState("yes");
   const [trackTime, setTrackTime] = useState("yes");
   const [contactId, setContactId] = useState(null);
@@ -76,8 +77,6 @@ const Page = () => {
 
     fetchData();
   }, [associateValue,contactId]);
-
-  console.log(primaryContacts,'primaryContacts')
 
   const toggleShowToast = () => {
     setShowToast(!showToast);
@@ -122,6 +121,12 @@ const Page = () => {
     }
   };
 
+  const onChangeContact = (e: any) => {
+    setContact(e.target.value)
+  }
+
+  console.log(orgs,'orgsorgsorgs')
+
   const {
     control,
     formState: { errors, isSubmitSuccessful },
@@ -134,7 +139,7 @@ const Page = () => {
   } = useForm<ContractSchema>({
     resolver: zodResolver(ContractSchema),
   });
-  let checkContractType = watch('contractType');
+
   const onSubmit: SubmitHandler<ContractSchema> = async (data) => {
     let effectiveDateFormat = moment(effectiveDate).toISOString();
     let expiryDateFormat = moment(expiryDate).toISOString();
@@ -145,6 +150,11 @@ const Page = () => {
       setAssociateValueError('required')
     }
     else{
+      let checkSelectedPartnerDetail = primaryContacts?.filter((item:any, i:any) => {
+        let selected = item?.firstName + ' '+ item?.lastName
+        return selected === contact
+      })
+      console.log(checkSelectedPartnerDetail,'checkSelectedPartnerDetail')
       setActiveStep(activeStep + 1);
       let dataObj = {
         contractName: data?.contractName,
@@ -160,7 +170,7 @@ const Page = () => {
         assignedTo: data?.assignedTo === 'Exchange' ? 2 : 1,
         partnerOrganizationDetails: {
           partnerOrgId: orgs?.data?.[0]?.guid,
-          primaryContactPersonId: orgs?.data?.[0]?.primaryContactResponse?.guid
+          primaryContactPersonId: checkSelectedPartnerDetail?.[0]?.guid
         },
       }
 
@@ -448,7 +458,12 @@ const Page = () => {
                 <TooltipOverlay content="Enter the contract primary contact" />
               </Form.Label>
               <div className={`${styles.input__view}`}>
-                <Form.Select>
+                <Form.Select
+                  onChange={(e) => onChangeContact(e)}
+                >
+                  {primaryContacts?.map((item:any) => {
+                    return <option>{item?.firstName + ' '+ item?.lastName}</option>
+                  })}
                   <option>Select Primary Contract Contact</option>
                 </Form.Select>
               </div>

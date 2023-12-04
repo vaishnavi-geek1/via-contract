@@ -43,15 +43,19 @@
     font-size: var(--fs-700);
 }
 
-.con_status{
+.con_status,.expire_status{
     width: 15px;
     height: 15px;
     background-color: var(--themePrimaryBg);
     border-radius: 50%;
     margin-right: 8px;
 }
-.con_status_text{
+.con_status_text,.exp_status_Text{
     color: var(--themePrimaryBg);
+}
+
+.fieldStyle{
+    font-weight: 400;
 }
   
 @media (max-width: 1200px) {

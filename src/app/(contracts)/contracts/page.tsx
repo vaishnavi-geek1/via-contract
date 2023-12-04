@@ -12,12 +12,6 @@ import AddNoteModal from "@/components/Notes/AddNoteModal";
 import { useGetContractsQuery,useGetContractsInsightsQuery } from "@/store/features/api/apiSlice";
 import AddContractNoteModal from "@/components/Notes/AddContractNoteModal";
 
-const StatusName = (params: any) => {
-  return <div className="d-xl-flex d-lg-flex d-sm-flex align-items-center">
-      <div className={`${styles.con_status}`}></div>
-      <span className={`${styles.con_status_text}`}>Active</span>
-    </div>;
-};
 
 const Page = () => {
   const router = useRouter();
@@ -44,38 +38,47 @@ const Page = () => {
   const OrganizationName = (params: any) => {
     const { partnerOrg } = params.data;
     return (
-      <>
+      <span className={`${styles.fieldStyle}`}>
         {partnerOrg?.name}
-      </>
+      </span>
     );
   };
 
   const PrimaryContact = (params: any) => {
     const { primaryContactResponse } = params.data;
     return (
-      <>
-        {primaryContactResponse}
-      </>
+      <span className={`${styles.fieldStyle}`}>
+        {primaryContactResponse?.firstName + ' ' +primaryContactResponse?.lastName}
+      </span>
     );
   };
 
   const contractType = (params: any) => {
     const { contractType } = params?.data;
     return (
-      <>
+      <span className={`${styles.fieldStyle}`}>
         {contractType?.name}
-      </>
+      </span>
     );
   };
 
   const assignedTo = (params: any) => {
     const { assignedTo } = params?.data;
     return (
-      <>
+      <span>
         {assignedTo?.firstName + ' ' +assignedTo?.lastName}
-      </>
+      </span>
     );
   };
+
+  const StatusName = (params: any) => {
+    const { contractStatus } = params?.data;
+    console.log(contractStatus,'contractStatus')
+    return <div className="d-xl-flex d-lg-flex d-sm-flex align-items-center">
+      <div className={contractStatus?.name === 'Active' ? `${styles.con_status}` : `${styles.expire_status}`}></div>
+      <span className={contractStatus?.name === 'Active' ? `${styles.con_status_text}` : `${styles.exp_status_Text}`}>{contractStatus?.name}</span>
+    </div>;
+  }
 
   const defaultColDef = useMemo(
     () => ({
