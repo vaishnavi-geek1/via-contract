@@ -34,8 +34,7 @@ const ContactList = ({ partnerOrgId }: { partnerOrgId: string }) => {
         {/* <AgGrid
           columnDefs={columnDefs}
           defaultColDef={defaultColDef}
-          rowData={orgs?.data.map((data: any) => _mapOrgs(data))}
-          onSelectionChanged={onSelectionChanged}
+          rowData={contacts?.data}
           paginationPageSize={15}
         /> */}
       </div>
