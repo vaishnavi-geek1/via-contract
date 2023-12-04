@@ -85,21 +85,13 @@ const CreateOrganization = ({ show, handleClose }: PropType) => {
   };
 
   const onCancel = () => {
-    handleClose();
     reset();
+    handleClose();
   };
-  // console.log("errors", errors);
 
   return (
     <>
-      <Offcanvas
-        placement="end"
-        show={show}
-        onHide={() => {
-          reset();
-          handleClose();
-        }}
-      >
+      <Offcanvas placement="end" show={show} onHide={onCancel}>
         <Offcanvas.Header className="border-bottom" closeButton>
           <Offcanvas.Title>Create Organization</Offcanvas.Title>
         </Offcanvas.Header>

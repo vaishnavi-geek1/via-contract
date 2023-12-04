@@ -14,7 +14,7 @@ import { useMemo, useState } from "react";
 import Link from "next/link";
 import Sidebar from "@/components/Sidebar";
 import CreateOrganization from "@/components/Organizations/CreateOrganization";
-import AddNoteModal from "@/components/Notes/AddNoteModal";
+import AddNoteModal from "@/components/Notes/AddNote";
 import { useGetPartnerOrgsQuery } from "@/store/features/api/apiSlice";
 import Search from "@/components/common/Forms/Search";
 
@@ -33,8 +33,15 @@ const Page = () => {
   const handleShowCreateOrg = () => setShowCreateOrg(true);
 
   const [showAddNoteModal, setShowAddNoteModal] = useState(false);
-  const handleCloseAddNoteModal = () => setShowAddNoteModal(false);
+  const handleCloseAddNoteModal = () => {
+    setPartnerOrgIds(() => {
+      return [];
+    });
+    setShowAddNoteModal(false);
+  };
   const handleShowAddNoteModal = () => setShowAddNoteModal(true);
+
+  const [rowData, setRowData] = useState([{}]);
 
   const defaultColDef = useMemo(
     () => ({
@@ -95,10 +102,18 @@ const Page = () => {
   ]);
 
   const onSelectionChanged = (event: any) => {
-    const selectedOrgs = event.api.getSelectedRows().map((row: any) => row.orgId);
+    const selectedOrgs = event.api
+      .getSelectedRows()
+      .map((row: any) => row.orgId);
     console.log(selectedOrgs);
     setPartnerOrgIds(selectedOrgs);
   };
+
+  useMemo(() => {
+    if (orgs) {
+      setRowData(orgs?.data.map((data: any) => _mapOrgs(data)));
+    }
+  }, [orgs]);
 
   return (
     <main className="d-flex">
@@ -144,10 +159,10 @@ const Page = () => {
                     </span>
                   </Dropdown.Toggle>
                   <Dropdown.Menu className="w-100">
-                    {partnerOrgIds ? (
+                    {partnerOrgIds?.length! > 0 ? (
                       <Dropdown.Item
                         onClick={handleShowAddNoteModal}
-                        disabled={!partnerOrgIds}
+                        disabled={partnerOrgIds?.length! === 0}
                       >
                         <i className="bi bi-file-text pe-2"></i>Add Note
                       </Dropdown.Item>
@@ -204,7 +219,7 @@ const Page = () => {
             <AgGrid
               columnDefs={columnDefs}
               defaultColDef={defaultColDef}
-              rowData={orgs?.data.map((data: any) => _mapOrgs(data))}
+              rowData={rowData}
               onSelectionChanged={onSelectionChanged}
               paginationPageSize={15}
             />

@@ -10,6 +10,8 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { useEffect, useState } from "react";
 import ToastNotification from "@/components/common/ToastNotification";
 import TooltipOverlay from "@/components/common/TooltipOverlay";
+import { on } from "events";
+import { NoteSchema } from "@/schema/NoteSchema";
 
 type PropType = {
   show: boolean;
@@ -18,13 +20,9 @@ type PropType = {
   orgNoteId?: string;
 };
 
-const NoteSchema = z.object({
-  content: z.string().min(1, "Note cannot be empty"),
-});
-
 type NoteSchema = z.infer<typeof NoteSchema>;
 
-const AddNoteModal = ({
+const AddNote = ({
   show,
   handleClose,
   partnerOrgIds,
@@ -32,8 +30,8 @@ const AddNoteModal = ({
 }: PropType) => {
   const partnerOrgCount = partnerOrgIds?.length;
 
-  const isAddMode = orgNoteId === undefined
-  console.log(isAddMode)
+  const isAddMode = !orgNoteId
+  console.log(isAddMode, orgNoteId)
 
   const [addNote, { isLoading, isSuccess }] = useAddOrgNotesMutation();
   const { data: note } = useGetOrgNoteDetailsQuery({
@@ -59,12 +57,13 @@ const AddNoteModal = ({
 
   const onSubmit: SubmitHandler<NoteSchema> = async (note) => {
     try {
-      // if (isAddMode) {
-        await addNote({...note, partnerOrgIds}).unwrap();
+      if (isAddMode) {
+        console.log(note)
+        await addNote({ ...note, partnerOrgIds }).unwrap();
         toggleShowToast();
         reset();
         handleClose();
-      // }
+      }
     } catch (error) {
       console.log("error", error);
     }
@@ -78,14 +77,14 @@ const AddNoteModal = ({
     }
   }, [isAddMode, note?.data.content, setValue, reset]);
 
-  const onCancle = () => {
-    handleClose();
-    reset();
-  };
+  const onCancel = () => { 
+    reset()
+    handleClose()
+  }
 
   return (
     <>
-      <Offcanvas placement="end" show={show} onHide={handleClose}>
+      <Offcanvas placement="end" show={show} onHide={onCancel}>
         <Offcanvas.Header className="border-bottom" closeButton>
           <Offcanvas.Title>Add Note</Offcanvas.Title>
         </Offcanvas.Header>
@@ -118,7 +117,7 @@ const AddNoteModal = ({
             </Form.Group>
           </Form>
           <div className="d-flex align-items-center gap-3 justify-content-end">
-            <Button variant="outline-primary" onClick={onCancle}>
+            <Button variant="outline-primary" onClick={onCancel}>
               Cancel
             </Button>
             <Button
@@ -155,4 +154,4 @@ const AddNoteModal = ({
   );
 };
 
-export default AddNoteModal;
+export default AddNote;

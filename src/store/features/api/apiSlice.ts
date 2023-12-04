@@ -148,6 +148,13 @@ export const apiSlice = createApi({
     getAllTags: builder.query({
       query: () => `/cms/contracts/v1/admin-orgs/1/tags`,
     }),
+    addContact: builder.mutation({
+      query: (arg) => ({
+        url: `/cms/contracts/v1/admin-orgs/1/partner-orgs/${arg.partnerOrgId}/contacts`,
+        method: "POST",
+        body: arg.contact,
+      })
+    }),
   }),
 });
 
@@ -177,4 +184,5 @@ export const {
   useLazyGetPrimaryContractsQuery,
   useGetAllAssigneesQuery,
   useGetAllTagsQuery,
+  useAddContactMutation,
 } = apiSlice;
