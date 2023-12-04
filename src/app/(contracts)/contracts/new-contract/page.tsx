@@ -151,12 +151,9 @@ const Page = () => {
       setAssociateValueError('required')
     }
     else{
-      let checkSelectedPartnerDetail = primaryContacts?.filter((item:any, i:any) => {
-        let selected = item?.firstName + ' '+ item?.lastName
-        return selected === contact
-      })
-      console.log(checkSelectedPartnerDetail,'checkSelectedPartnerDetail')
-      console.log(orgs,'orgsorgsorgs')
+      let checkSelectedPartnerDetail = primaryContacts?.filter((item:any) => item?.firstName + ' '+ item?.lastName === contact)
+      const contactGuid = checkSelectedPartnerDetail?.[0]?.guid
+  
       setActiveStep(activeStep + 1);
       let dataObj = {
         contractName: data?.contractName,
@@ -172,7 +169,7 @@ const Page = () => {
         assignedTo: data?.assignedTo === 'Exchange' ? 2 : 1,
         partnerOrganizationDetails: {
           partnerOrgId: orgs?.data?.[0]?.guid,
-          primaryContactPersonId: checkSelectedPartnerDetail && checkSelectedPartnerDetail?.[0]?.guid
+          primaryContactPersonId: contactGuid
         },
       }
 
