@@ -11,6 +11,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { useEffect, useState } from "react";
 import ToastNotification from "@/components/common/ToastNotification";
 import TooltipOverlay from "@/components/common/TooltipOverlay";
+import { on } from "events";
 import { NoteSchema } from "@/schema/NoteSchema";
 
 type PropType = {
