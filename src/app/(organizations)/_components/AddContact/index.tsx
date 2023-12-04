@@ -37,7 +37,6 @@ const AddContact = ({ show, handleClose, partnerOrgId }: PropType) => {
 
   const onSubmit: SubmitHandler<ContactSchema> = async (data) => {
     try {
-      console.log(data);
       await addContact({ partnerOrgId, data }).unwrap();
       toggleShowToast();
       reset();

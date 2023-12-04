@@ -2,7 +2,8 @@ import { Button, Form, Offcanvas, Spinner } from "react-bootstrap";
 import styles from "./styles.module.css";
 import {
   useAddOrgNotesMutation,
-  useGetOrgNoteDetailsQuery,
+  useGetOrgNoteQuery,
+  useUpdateOrgNoteMutation,
 } from "@/store/features/api/apiSlice";
 import { z } from "zod";
 import { SubmitHandler, useForm } from "react-hook-form";
@@ -22,22 +23,20 @@ type PropType = {
 
 type NoteSchema = z.infer<typeof NoteSchema>;
 
-const AddNote = ({
-  show,
-  handleClose,
-  partnerOrgIds,
-  orgNoteId,
-}: PropType) => {
+const AddNote = ({ show, handleClose, partnerOrgIds, orgNoteId }: PropType) => {
   const partnerOrgCount = partnerOrgIds?.length;
 
-  const isAddMode = !orgNoteId
-  console.log(isAddMode, orgNoteId)
+  const isAddMode = !orgNoteId;
 
-  const [addNote, { isLoading, isSuccess }] = useAddOrgNotesMutation();
-  const { data: note } = useGetOrgNoteDetailsQuery({
+  const [addNote, { isLoading: isAdding, isSuccess: isAdded }] =
+    useAddOrgNotesMutation();
+  const { data: note } = useGetOrgNoteQuery({
     partnerOrgId: partnerOrgIds?.at(0),
     orgNoteId,
   });
+
+  const [updateNote, { isLoading: isUpdating, isSuccess: isUpdated }] =
+    useUpdateOrgNoteMutation();
 
   const [showToast, setShowToast] = useState(false);
   const toggleShowToast = () => {
@@ -55,11 +54,22 @@ const AddNote = ({
     resolver: zodResolver(NoteSchema),
   });
 
-  const onSubmit: SubmitHandler<NoteSchema> = async (note) => {
+  const onSubmit: SubmitHandler<NoteSchema> = async (content) => {
     try {
       if (isAddMode) {
-        console.log(note)
-        await addNote({ ...note, partnerOrgIds }).unwrap();
+        await addNote({ ...content, partnerOrgIds }).unwrap();
+        toggleShowToast();
+        reset();
+        handleClose();
+      } else {
+        let note = {
+          ...content,
+          guid: orgNoteId,
+        };
+        await updateNote({
+          note,
+          partnerOrgId: partnerOrgIds?.at(0),
+        }).unwrap();
         toggleShowToast();
         reset();
         handleClose();
@@ -77,10 +87,10 @@ const AddNote = ({
     }
   }, [isAddMode, note?.data.content, setValue, reset]);
 
-  const onCancel = () => { 
-    reset()
-    handleClose()
-  }
+  const onCancel = () => {
+    reset();
+    handleClose();
+  };
 
   return (
     <>
@@ -122,10 +132,10 @@ const AddNote = ({
             </Button>
             <Button
               variant="primary"
-              disabled={isLoading}
+              disabled={isAdding || isUpdating}
               onClick={handleSubmit(onSubmit)}
             >
-              {isLoading ? (
+              {isAdding || isUpdating ? (
                 <>
                   <Spinner
                     as="span"
@@ -147,8 +157,8 @@ const AddNote = ({
         show={showToast}
         toggleShow={toggleShowToast}
         title="Internal Note"
-        message={isSuccess ? "Note Added" : "Error Adding"}
-        type={isSuccess ? "success" : "danger"}
+        message={isAdded || isUpdated ? isAdded ? "Note Added" : "Changes Saved" : "Error Adding"}
+        type={isAdded || isUpdated ? "success" : "danger"}
       />
     </>
   );

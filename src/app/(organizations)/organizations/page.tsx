@@ -105,7 +105,6 @@ const Page = () => {
     const selectedOrgs = event.api
       .getSelectedRows()
       .map((row: any) => row.orgId);
-    console.log(selectedOrgs);
     setPartnerOrgIds(selectedOrgs);
   };
 

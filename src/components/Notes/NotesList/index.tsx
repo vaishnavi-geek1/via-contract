@@ -44,7 +44,6 @@ const NotesList = ({ partnerOrgId }: { partnerOrgId: string }) => {
     setShowAddNoteModal(true);
   };
 
-  console.log("notelist", orgNoteId);
   const [showDelete, setShowDelete] = useState(false);
   const handleCloseDelete = () => setShowDelete(false);
   const handleShowDelete = (id: string) => {
