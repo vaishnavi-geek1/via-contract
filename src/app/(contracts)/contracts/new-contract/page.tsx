@@ -181,6 +181,7 @@ const Page = () => {
           reset();
           setEffectiveDate(null)
           setAssociateValue(null)
+          setAssociateValue(null)
           setEffectiveDateError('')
           setAssociateValueError('')
           toggleShowToast();

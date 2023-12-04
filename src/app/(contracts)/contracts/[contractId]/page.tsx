@@ -21,8 +21,6 @@ const Page = ({
   const { contractId } = params;
   const { data: contractData } = useGetConDetailsQuery(contractId);
 
-  console.log(contractData?.data?.contractType?.id,'id')
-
   const tabs = [
     { 
       label: "Exchange Balance",
@@ -50,7 +48,6 @@ const Page = ({
       content: <ContractsDetails contractId={contractId} />,
     },
   ];
-
 
   return (
     <main className="d-flex">

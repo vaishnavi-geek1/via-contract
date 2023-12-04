@@ -26,7 +26,8 @@ const ContractSidebar = ({ contractId }: { contractId: string }) => {
   let modifyDateModification = moment(lastModifiedDate?.[0]).format('MM/DD/YYYY')
   let startDate = contractData?.data?.startDate?.split('T')
   let expiryDate =  contractData?.data?.expiryDate?.split('T')
-  console.log(contractData,'contractData detail')
+  let modifyStart = moment(startDate?.[0]).format('MM/DD/YYYY')
+  let modifyExpire =  moment(expiryDate?.[0]).format('MM/DD/YYYY')
 
   return (
     <aside className={`${styles.sidebar} d-none d-lg-block h-100`}>
@@ -77,7 +78,7 @@ const ContractSidebar = ({ contractId }: { contractId: string }) => {
                   </span>
                   <span>
                     <i className="bi bi-calendar3 pe-2"></i>
-                    <Link href="#">{`${startDate?.[0]}`}</Link>
+                    <Link href="#">{`${modifyStart} - ${modifyExpire}`}</Link>
                   </span>
                 </div>
 
@@ -95,14 +96,14 @@ const ContractSidebar = ({ contractId }: { contractId: string }) => {
               </div>
             </Card.Body>
           </Card>
-          <div className="pt-3 mt-2 ">
+          <div className="pt-3 mt-2 px-2">
             <span className={`${nunito.className} ${styles.label}`}>Assigned To</span>
             <p>
               <span>{contractData?.data?.assignedTo?.firstName + ' ' +contractData?.data?.assignedTo?.lastName}</span>
             </p>
           </div>
         </div>
-        <div className="p-3">
+        <div className="p-4">
           <div>
             <span className={`${nunito.className} ${styles.label}`}>Total Value</span>
             <p>
