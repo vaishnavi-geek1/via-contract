@@ -46,9 +46,10 @@ const Page = () => {
 
   const PrimaryContact = (params: any) => {
     const { primaryContactResponse } = params.data;
+    console.log(primaryContactResponse,'primaryContactResponse')
     return (
       <span className={`${styles.fieldStyle}`}>
-        {primaryContactResponse?.firstName + ' ' +primaryContactResponse?.lastName}
+        {!primaryContactResponse ? '' : primaryContactResponse?.firstName + ' ' +primaryContactResponse?.lastName}
       </span>
     );
   };
@@ -73,9 +74,7 @@ const Page = () => {
 
   const StatusName = (params: any) => {
     const { contractStatus } = params?.data;
-    console.log(contractStatus,'contractStatus')
     return <div className="d-xl-flex d-lg-flex d-sm-flex align-items-center">
-      <div className={contractStatus?.name === 'Active' ? `${styles.con_status}` : `${styles.expire_status}`}></div>
       <span className={contractStatus?.name === 'Active' ? `${styles.con_status_text}` : `${styles.exp_status_Text}`}>{contractStatus?.name}</span>
     </div>;
   }

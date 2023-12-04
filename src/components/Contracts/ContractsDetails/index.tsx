@@ -9,6 +9,7 @@ import TooltipOverlay from "@/components/common/TooltipOverlay";
 import MultiSelect from "@/components/common/Forms/MultiSelect";
 import {
   useDeletePartnerOrgMutation,
+  useGetConDetailsQuery,
   useGetContractsTypesQuery,
   useGetPartnerOrgDetailsQuery,
   useUpdatePartnerOrgDetailsMutation,
@@ -26,6 +27,7 @@ const tags = [
 
 const ContractsDetails = ({ contractId }: { contractId: string }) => {
   const { data: partnerOrg } = useGetPartnerOrgDetailsQuery(contractId);
+   const { data: contractData } = useGetConDetailsQuery(contractId);
   const { data: contractTypes } = useGetContractsTypesQuery([])
   const ContractTypeList = contractTypes?.data?.map(
     (contractsType: any) => ({
@@ -80,7 +82,7 @@ const ContractsDetails = ({ contractId }: { contractId: string }) => {
   };
 
   useEffect(() => {
-    setValue("orgName", partnerOrg?.data.orgName);
+    setValue("contractName", contractData?.data?.contractName);
     setValue("website", partnerOrg?.data.website);
     setValue("address.address1", partnerOrg?.data.addressResponseDTO.address1);
     setValue("address.address2", partnerOrg?.data.addressResponseDTO.address2);
@@ -89,6 +91,7 @@ const ContractsDetails = ({ contractId }: { contractId: string }) => {
     setValue("address.country", partnerOrg?.data.addressResponseDTO.country);
   });
 
+  console.log(contractData,'contractData')
   return (
     <div className="bg-body py-4 my-4 rounded-3 border">
       <Form>
@@ -105,7 +108,7 @@ const ContractsDetails = ({ contractId }: { contractId: string }) => {
                 <Form.Control
                   className="mb-1"
                   placeholder="Enter Contract Name"
-                  {...register("orgName")}
+                  {...register("contractName")}
                 />
                 <Form.Text className="text-danger">
                   {/* {errors.orgName?.message} */}
@@ -296,6 +299,53 @@ const ContractsDetails = ({ contractId }: { contractId: string }) => {
               </Form.Group>
             </Col>
           </Row>
+
+    
+          <Row className="mt-4 mb-4 mx-4">
+            <Col md={4}>
+              <Form.Label>Incoming Balance</Form.Label>
+              <i className={`bi bi-info-circle ${styles.info}`}></i>
+              <div className={`${styles.input__view}`}>
+                <Form.Control
+                  className="mb-1"
+                  placeholder="2"
+                  {...register("inComingBalance")}
+                />
+              </div>
+            </Col>
+            <Col md={4}>
+              <Form.Label>Outgoing Balance</Form.Label>
+              <i className={`bi bi-info-circle ${styles.info}`}></i>
+              <div className={`${styles.input__view}`}>
+                <input
+                  placeholder="3"
+                  className="form-control"
+                  {...register("outGoingBalance")}
+                />
+              </div>
+            </Col>
+          </Row>
+
+          <h6>Track By</h6>
+          <Form.Group
+            className={`mb-3 mx-4 d-flex ${styles.contractRadio} gap-4`}
+            // onChange={(e: any) => handleOptionChange(e, "time")}
+          >
+            <Form.Check
+              id="alltime"
+              type="radio"
+              label="All Time"
+              value="yes"
+              // checked={trackTime === "yes"}
+            />
+            <Form.Check
+              id="yearly"
+              type="radio"
+              label="Yearly"
+              value="no"
+              // checked={trackTime === "no"}
+            />
+          </Form.Group>
         </Container>
       </Form>
       <div className="d-flex align-items-center justify-content-between">
