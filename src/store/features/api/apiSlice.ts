@@ -194,5 +194,4 @@ export const {
   useGetAllAssigneesQuery,
   useGetAllTagsQuery,
   useAddContactMutation,
-  useDeleteContactMutation,
 } = apiSlice;

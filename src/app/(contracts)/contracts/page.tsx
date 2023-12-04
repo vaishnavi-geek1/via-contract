@@ -75,23 +75,6 @@ const Page = () => {
     return <>{assignedTo?.firstName + " " + assignedTo?.lastName}</>;
   };
 
-  const StatusName = (params: any) => {
-    const { contractStatus } = params?.data;
-    return (
-      <div className="d-xl-flex d-lg-flex d-sm-flex align-items-center">
-        <span
-          className={
-            contractStatus?.name === "Active"
-              ? `${styles.con_status_text}`
-              : `${styles.exp_status_Text}`
-          }
-        >
-          {contractStatus?.name}
-        </span>
-      </div>
-    );
-  };
-
   const defaultColDef = useMemo(
     () => ({
       flex: 1,
