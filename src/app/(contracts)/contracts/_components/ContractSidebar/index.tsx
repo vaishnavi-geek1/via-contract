@@ -26,7 +26,7 @@ const ContractSidebar = ({ contractId }: { contractId: string }) => {
   let modifyDateModification = moment(lastModifiedDate?.[0]).format('MM/DD/YYYY')
   let startDate = contractData?.data?.startDate?.split('T')
   let expiryDate =  contractData?.data?.expiryDate?.split('T')
-  console.log(contractData?.data,startDate,'contractData?.data')
+  console.log(contractData,'contractData detail')
 
   return (
     <aside className={`${styles.sidebar} d-none d-lg-block h-100`}>
@@ -55,7 +55,7 @@ const ContractSidebar = ({ contractId }: { contractId: string }) => {
                     {contractData?.data?.contractType?.name}
                   </Badge>
                   <span className={`${styles.status__active} mx-4`}>
-                    <i className="bi bi-circle-fill pe-2"></i>Active
+                    <i className="bi bi-circle-fill pe-2"></i>{contractData?.data?.contractType?.name}
                   </span>
                 </div>
                 <div className="d-flex flex-column mb-3">
@@ -95,24 +95,20 @@ const ContractSidebar = ({ contractId }: { contractId: string }) => {
               </div>
             </Card.Body>
           </Card>
-          <Form.Group className="pt-3 mt-2">
-            <div className="d-flex">
-              <Form.Label className="required-field">Assigned To</Form.Label>
-              <TooltipOverlay content="Categorize the organization for internal sorting and reference." />
-            </div>
-            <Select
-              defaultValue={{ value: "Jessica Jones", label: "Jessica Jones" }}
-              options={[{ value: "Jessica Jones", label: "Jessica Jones" }]}
-            />
-          </Form.Group>
+          <div className="pt-3 mt-2 ">
+            <span className={`${nunito.className} ${styles.label}`}>Assigned To</span>
+            <p>
+              <span>{contractData?.data?.assignedTo?.firstName + ' ' +contractData?.data?.assignedTo?.lastName}</span>
+            </p>
+          </div>
         </div>
-        <div className="p-4">
-          {contractData?.data?.totalValue && <div>
+        <div className="p-3">
+          <div>
             <span className={`${nunito.className} ${styles.label}`}>Total Value</span>
             <p>
-              {`$${contractData?.data?.totalValue}`}
+              {`${contractData?.data?.totalValue}`}
             </p>
-          </div>}
+          </div>
           <div>
             <span className={`${nunito.className} ${styles.label}`}>Created On</span>
             <p>
