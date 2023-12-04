@@ -59,12 +59,12 @@ const AddNoteModal = ({
 
   const onSubmit: SubmitHandler<NoteSchema> = async (note) => {
     try {
-      if (isAddMode) {
+      // if (isAddMode) {
         await addNote({...note, partnerOrgIds}).unwrap();
         toggleShowToast();
         reset();
         handleClose();
-      }
+      // }
     } catch (error) {
       console.log("error", error);
     }
