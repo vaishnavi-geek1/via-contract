@@ -1,5 +1,5 @@
 import Search from "@/components/common/Forms/Search";
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import { Button } from "react-bootstrap";
 import AddContact from "../AddContact";
 import AgGrid from "@/components/common/AgGrid";
@@ -36,6 +36,43 @@ const ContactList = ({ partnerOrgId }: { partnerOrgId: string }) => {
   const [showAddContact, setShowAddContact] = useState(false);
   const handleCloseAddContact = () => setShowAddContact(false);
   const handleShowAddContact = () => setShowAddContact(true);
+
+  const [showDelete, setShowDelete] = useState(false);
+  const handleCloseDelete = () => setShowDelete(false);
+  const handleShowDelete = (id: string) => {
+    setContactId(id);
+    setShowDelete(true);
+  };
+
+  const defaultColDef = useMemo(
+    () => ({
+      flex: 1,
+      sortable: true,
+      filter: true,
+      minWidth: 100,
+      cellStyle: { textAlign: "center" },
+    }),
+    []
+  );
+
+  const [columnDefs] = useState([
+    { field: "firstName", headerName: "First Name" },
+    { field: "lastName", headerName: "Last Name" },
+    { field: "email", headerName: "Email" },
+    { field: "jobTitle", headerName: "Job Title" },
+    { field: "department", headerName: "Department" },
+    {
+      field: "actions",
+      headerName: "Actions",
+      cellRenderer: Actions,
+      valueGetter: (params: any) => ({
+        contactId: params.data?.guid,
+        handleShowAddContact: handleShowAddContact,
+        handleShowDelete: handleShowDelete,
+      }),
+    },
+  ]);
+
   return (
     <div className="my-3">
       <div className="d-xl-flex d-lg-flex align-items-end justify-content-between">
@@ -60,12 +97,12 @@ const ContactList = ({ partnerOrgId }: { partnerOrgId: string }) => {
         </div>
       </div>
       <div>
-        {/* <AgGrid
+        <AgGrid
           columnDefs={columnDefs}
           defaultColDef={defaultColDef}
           rowData={contacts?.data}
           paginationPageSize={15}
-        /> */}
+        />
       </div>
       <AddContact
         show={showAddContact}
