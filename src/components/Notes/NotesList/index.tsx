@@ -2,7 +2,7 @@ import Search from "@/components/common/Forms/Search";
 import { Button, Card, Placeholder } from "react-bootstrap";
 import styles from "./styles.module.css";
 import AddNoteModal from "@/components/Notes/AddNoteModal";
-import { use, useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import {
   useDeleteOrgNoteMutation,
   useGetOrgNotesQuery,
@@ -11,6 +11,7 @@ import ConfirmDeletion from "@/components/common/ConfirmDeletion";
 
 const NotesList = ({ partnerOrgId }: { partnerOrgId: string }) => {
   const partnerOrgIds = [partnerOrgId];
+
   const { data: notes } = useGetOrgNotesQuery(partnerOrgId);
   const [deleteNote, { isLoading: isNoteDeleting, isSuccess: isNoteDeleted }] =
     useDeleteOrgNoteMutation();
@@ -18,10 +19,10 @@ const NotesList = ({ partnerOrgId }: { partnerOrgId: string }) => {
   const [searchResults, setSearchResults] = useState([]);
 
   useEffect(() => {
-    if (notes?.data.consolidatedList) {
+    if (notes) {
       setSearchResults(notes?.data.consolidatedList);
     }
-  }, [notes?.data.consolidatedList]);
+  }, [notes]);
 
   const handleSearchChange = (e: any) => {
     if (!e.target.value) return setSearchResults(notes?.data.consolidatedList);
@@ -68,12 +69,12 @@ const NotesList = ({ partnerOrgId }: { partnerOrgId: string }) => {
                 <div className="d-md-flex">
                   <div>
                     <span className={`${styles.note__header} pe-2`}>
-                      {note.createdBy}
+                      {note.createdBy.firstName} {note.createdBy.lastName}
                     </span>
                   </div>
                   <div>
                     <span className={styles.note__date}>
-                      {note.modifiedDate}
+                      {note.createdDate}
                     </span>
                   </div>
                 </div>

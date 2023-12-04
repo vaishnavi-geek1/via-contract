@@ -4,17 +4,9 @@ import { Button, Card, Form } from "react-bootstrap";
 import styles from "./styles.module.css";
 import { nunito } from "@/app/fonts";
 import Link from "next/link";
-import Image from "next/image";
-import PartnerOrgLogo from "public/via-logo.png";
 import TooltipOverlay from "@/components/common/TooltipOverlay";
-import { Controller, useForm } from "react-hook-form";
-import MultiSelect from "@/components/common/Forms/MultiSelect";
-import {
-  useGetAllAssigneesQuery,
-  useGetAllTagsQuery,
-  useGetPartnerOrgDetailsQuery,
-} from "@/store/features/api/apiSlice";
-import Select from "react-select";
+import { useForm } from "react-hook-form";
+import { useGetPartnerOrgDetailsQuery } from "@/store/features/api/apiSlice";
 import TagsMultiSelect from "@/components/TagsMultiSelect";
 
 type PropType = {
@@ -23,8 +15,6 @@ type PropType = {
 
 const OrgSidebar = ({ partnerOrgId }: PropType) => {
   const { data: partnerOrg } = useGetPartnerOrgDetailsQuery(partnerOrgId);
-  const { data: tags } = useGetAllTagsQuery([]);
-  const { data: assignees } = useGetAllAssigneesQuery([]);
 
   const {
     control,
