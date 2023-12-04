@@ -4,7 +4,7 @@ import styles from "./styles.module.css";
 import AddNoteModal from "@/components/Notes/AddNoteModal";
 import { useState } from "react";
 import {
-  useDeleteOrgNoteMutation,
+  useDeleteConNoteMutation,
   useGetConNotesQuery,
 } from "@/store/features/api/apiSlice";
 import ConfirmDeletion from "@/components/common/ConfirmDeletion";
@@ -21,7 +21,7 @@ const ContractNotesList = ({ contractId }: { contractId: string }) => {
   const contractsIds = [contractId];
 
   const [deleteNote, { isLoading: isNoteDeleting, isSuccess: isNoteDeleted }] =
-    useDeleteOrgNoteMutation();
+  useDeleteConNoteMutation();
 
   const [searchTerm, setSearchTerm] = useState("");
 

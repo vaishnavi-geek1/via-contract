@@ -93,7 +93,7 @@ const AddNoteModal = ({
           {contractCount! > 1 ? (
             <div className="text-center py-2 mb-3">
               <span className={styles.org__count}>
-                Adding note to {contractCount} Contracts
+                Adding note to {contractCount} contracts
               </span>
             </div>
           ) : (
