@@ -56,7 +56,7 @@ const ContractSidebar = ({ contractId }: { contractId: string }) => {
                     {contractData?.data?.contractType?.name}
                   </Badge>
                   <span className={`${styles.status__active} mx-4`}>
-                    <i className="bi bi-circle-fill pe-2"></i>{contractData?.data?.contractType?.name}
+                    <i className="bi bi-circle-fill pe-2"></i>{contractData?.data?.contractStatusDTO?.name}
                   </span>
                 </div>
                 <div className="d-flex flex-column mb-3">

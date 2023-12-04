@@ -47,7 +47,6 @@ const Page = () => {
 
   const PrimaryContact = (params: any) => {
     const { primaryContactResponse } = params.data;
-    console.log(primaryContactResponse,'primaryContactResponse')
     return (
       <span className={`${styles.fieldStyle}`}>
         {!primaryContactResponse ? '' : primaryContactResponse?.firstName + ' ' +primaryContactResponse?.lastName}
