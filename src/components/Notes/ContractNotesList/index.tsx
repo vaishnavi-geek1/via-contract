@@ -17,8 +17,8 @@ type Note = {
 
 const ContractNotesList = ({ contractId }: { contractId: string }) => {
   const { data: notes } = useGetConNotesQuery(contractId);
+  const contractsIds = [contractId];
 
-  console.log(notes,'notes')
   const [deleteNote, { isLoading: isNoteDeleting, isSuccess: isNoteDeleted }] =
     useDeleteOrgNoteMutation();
 
@@ -26,14 +26,18 @@ const ContractNotesList = ({ contractId }: { contractId: string }) => {
 
   const [showAddNoteModal, setShowAddNoteModal] = useState(false);
   const handleCloseAddNoteModal = () => setShowAddNoteModal(false);
-  const handleShowAddNoteModal = () => setShowAddNoteModal(true);
 
-  const [orgNoteId, setOrgNoteId] = useState("");
+  const [conNoteId, setConNoteId] = useState("");
   const [showDelete, setShowDelete] = useState(false);
   const handleCloseDelete = () => setShowDelete(false);
   const handleShowDelete = (id: string) => {
-    setOrgNoteId(id);
+    setConNoteId(id);
     setShowDelete(true);
+  };
+
+  const handleShowAddNoteModal = (id: string | null) => {
+    setConNoteId(id!);
+    setShowAddNoteModal(true);
   };
 
   return (
@@ -41,7 +45,7 @@ const ContractNotesList = ({ contractId }: { contractId: string }) => {
       <div className="d-flex align-items-end justify-content-between">
         <Search placeholder="Search Notes"/>
         <div>
-          <Button onClick={handleShowAddNoteModal}>
+          <Button onClick={() => handleShowAddNoteModal(null)}>
             <i className="bi bi-plus pe-1"></i>
             <span>Add Note</span>
           </Button>
@@ -100,14 +104,15 @@ const ContractNotesList = ({ contractId }: { contractId: string }) => {
       <AddContractNoteModal
         show={showAddNoteModal}
         handleClose={handleCloseAddNoteModal}
-        conResponse={contractId}
+        contractsIds={contractsIds}
+        conNoteId={conNoteId}
       />
       <ConfirmDeletion
         show={showDelete}
         handleClose={handleCloseDelete}
         handleDelete={deleteNote}
         orgId={contractId}
-        id={orgNoteId}
+        id={conNoteId}
         isLoading={isNoteDeleting}
         isSuccess={isNoteDeleted}
         item="note"
