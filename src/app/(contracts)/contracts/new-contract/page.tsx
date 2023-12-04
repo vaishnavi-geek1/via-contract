@@ -125,8 +125,6 @@ const Page = () => {
     setContact(e.target.value)
   }
 
-  console.log(orgs,'orgsorgsorgs')
-
   const {
     control,
     formState: { errors, isSubmitSuccessful },
@@ -139,6 +137,8 @@ const Page = () => {
   } = useForm<ContractSchema>({
     resolver: zodResolver(ContractSchema),
   });
+
+  let checkContractType = watch('contractType');
 
   const onSubmit: SubmitHandler<ContractSchema> = async (data) => {
     let effectiveDateFormat = moment(effectiveDate).toISOString();
@@ -155,6 +155,7 @@ const Page = () => {
         return selected === contact
       })
       console.log(checkSelectedPartnerDetail,'checkSelectedPartnerDetail')
+      console.log(orgs,'orgsorgsorgs')
       setActiveStep(activeStep + 1);
       let dataObj = {
         contractName: data?.contractName,
@@ -170,7 +171,7 @@ const Page = () => {
         assignedTo: data?.assignedTo === 'Exchange' ? 2 : 1,
         partnerOrganizationDetails: {
           partnerOrgId: orgs?.data?.[0]?.guid,
-          primaryContactPersonId: checkSelectedPartnerDetail?.[0]?.guid
+          primaryContactPersonId: ''
         },
       }
 
@@ -461,8 +462,8 @@ const Page = () => {
                 <Form.Select
                   onChange={(e) => onChangeContact(e)}
                 >
-                  {primaryContacts?.map((item:any) => {
-                    return <option>{item?.firstName + ' '+ item?.lastName}</option>
+                  {primaryContacts?.map((item:any,i:any) => {
+                    return <option key={i}>{item?.firstName + ' '+ item?.lastName}</option>
                   })}
                   <option>Select Primary Contract Contact</option>
                 </Form.Select>
