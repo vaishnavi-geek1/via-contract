@@ -44,7 +44,7 @@ const Page = ({
     },
     {
       label: "Contract Details",
-      eventKey: "org-details",
+      eventKey: "con-details",
       content: <ContractsDetails contractId={contractId} />,
     },
   ];

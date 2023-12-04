@@ -8,7 +8,6 @@ import { useMemo, useState } from "react";
 import Link from "next/link";
 import Sidebar from "@/components/Sidebar";
 import { useRouter } from "next/navigation";
-import AddNoteModal from "@/components/Notes/AddNoteModal";
 import { useGetContractsQuery,useGetContractsInsightsQuery } from "@/store/features/api/apiSlice";
 import AddContractNoteModal from "@/components/Notes/AddContractNoteModal";
 
@@ -20,7 +19,6 @@ const Page = () => {
   const handleShowAddNoteModal = () => setShowAddNoteModal(true);
   const { data: contracts } = useGetContractsQuery(null);
   const { data: conInsights } = useGetContractsInsightsQuery(null);
-  const [contractResponse, setContractResponse] = useState();
   const [contractsIds, setContractsIds] = useState<string[]>();
 
   const name = (params: any) => {
