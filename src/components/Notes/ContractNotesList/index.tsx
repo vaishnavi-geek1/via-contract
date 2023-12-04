@@ -1,7 +1,7 @@
 import Search from "@/components/common/Forms/Search";
 import { Button, Card, Placeholder } from "react-bootstrap";
 import styles from "./styles.module.css";
-import AddNoteModal from "@/components/Notes/AddNote";
+import AddNote from "@/components/Notes/AddNote";
 import { useState } from "react";
 import {
   useDeleteConNoteMutation,
@@ -18,9 +18,10 @@ type Note = {
 const ContractNotesList = ({ contractId }: { contractId: string }) => {
   const { data: notes } = useGetConNotesQuery(contractId);
 
-  console.log(notes, "notes");
+  const contractsIds = [contractId];
+
   const [deleteNote, { isLoading: isNoteDeleting, isSuccess: isNoteDeleted }] =
-    useDeleteConNoteMutation();
+  useDeleteConNoteMutation();
 
   const [searchTerm, setSearchTerm] = useState("");
 
@@ -43,7 +44,7 @@ const ContractNotesList = ({ contractId }: { contractId: string }) => {
   return (
     <section>
       <div className="d-flex align-items-end justify-content-between">
-        <Search placeholder="Search Notes" />
+        <Search placeholder="Search Notes"/>
         <div>
           <Button onClick={() => handleShowAddNoteModal(null)}>
             <i className="bi bi-plus pe-1"></i>
@@ -63,7 +64,7 @@ const ContractNotesList = ({ contractId }: { contractId: string }) => {
             }
           })
           .map((note: any) => {
-            console.log(note, "note");
+            console.log(note,'note')
             return (
               <Card key={note.guid} body className="rounded-4 shadow my-4">
                 <div className="d-flex justify-content-between align-items-start">
@@ -95,8 +96,7 @@ const ContractNotesList = ({ contractId }: { contractId: string }) => {
                 </div>
                 <div className="mt-2 mb-4">{note.content}</div>
                 <div className={styles.note__footer}>
-                  <i className="bi bi-file-earmark-text-fill pe-2"></i>
-                  {note?.noteType} | {note?.contractName}
+                  <i className="bi bi-file-earmark-text-fill pe-2"></i>{note?.noteType} | {note?.contractName}
                 </div>
               </Card>
             );
