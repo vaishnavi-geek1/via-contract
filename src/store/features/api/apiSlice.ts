@@ -10,6 +10,7 @@ export const apiSlice = createApi({
   }),
   tagTypes: [
     "partnerOrgs",
+    "Contacts",
     "OrgNotes",
     "contractNames",
     "contractsList",
@@ -161,7 +162,15 @@ export const apiSlice = createApi({
         url: `/cms/contracts/v1/admin-orgs/1/partner-orgs/${arg.partnerOrgId}/contacts`,
         method: "POST",
         body: arg.contact,
-      })
+      }),
+      invalidatesTags: ["Contacts"],
+    }),
+    deleteContact: builder.mutation({
+      query: (arg) => ({
+        url: `/cms/contracts/v1/admin-orgs/1/partner-orgs/${arg.orgId}/contacts/${arg.id}`,
+        method: "DELETE",
+      }),
+      invalidatesTags: ["Contacts"],
     }),
   }),
 });
@@ -194,4 +203,5 @@ export const {
   useGetAllAssigneesQuery,
   useGetAllTagsQuery,
   useAddContactMutation,
+  useDeleteContactMutation,
 } = apiSlice;

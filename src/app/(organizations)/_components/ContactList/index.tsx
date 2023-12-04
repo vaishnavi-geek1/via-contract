@@ -2,8 +2,37 @@ import Search from "@/components/common/Forms/Search";
 import { useState } from "react";
 import { Button } from "react-bootstrap";
 import AddContact from "../AddContact";
+import AgGrid from "@/components/common/AgGrid";
+import {
+  useDeleteContactMutation,
+  useGetAllContactsQuery,
+} from "@/store/features/api/apiSlice";
+import ConfirmDeletion from "@/components/common/ConfirmDeletion";
+
+const Actions = (params: any) => {
+  const { contactId, handleShowAddContact, handleShowDelete } = params.value;
+
+  return (
+    <>
+      <Button variant="" onClick={() => handleShowAddContact(contactId)}>
+        <i className="bi bi-pencil-fill pe-2"></i>
+      </Button>
+      <Button variant="" onClick={() => handleShowDelete(contactId)}>
+        <i className="bi bi-trash-fill"></i>
+      </Button>
+    </>
+  );
+};
 
 const ContactList = ({ partnerOrgId }: { partnerOrgId: string }) => {
+  const { data: contacts } = useGetAllContactsQuery(partnerOrgId);
+  const [
+    deleteContact,
+    { isLoading: isContactDeleting, isSuccess: isContactDeleted },
+  ] = useDeleteContactMutation();
+
+  const [contactId, setContactId] = useState<string | null>();
+
   const [showAddContact, setShowAddContact] = useState(false);
   const handleCloseAddContact = () => setShowAddContact(false);
   const handleShowAddContact = () => setShowAddContact(true);
@@ -42,6 +71,18 @@ const ContactList = ({ partnerOrgId }: { partnerOrgId: string }) => {
         show={showAddContact}
         handleClose={handleCloseAddContact}
         partnerOrgId={partnerOrgId}
+      />
+      <ConfirmDeletion
+        show={showDelete}
+        handleClose={handleCloseDelete}
+        handleDelete={deleteContact}
+        orgId={partnerOrgId}
+        id={contactId!}
+        isLoading={isContactDeleting}
+        isSuccess={isContactDeleted}
+        item="contact"
+        title="Contacts"
+        message="Contact Deleted"
       />
     </div>
   );
