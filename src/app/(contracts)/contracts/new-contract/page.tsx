@@ -110,6 +110,7 @@ const Page = () => {
       router.push("/contracts");
     }
     setActiveStep(activeStep - 1);
+    resetForm()
   };
 
   const handleOptionChange = (e: any, type: string) => {
@@ -171,26 +172,31 @@ const Page = () => {
         assignedTo: data?.assignedTo === 'Exchange' ? 2 : 1,
         partnerOrganizationDetails: {
           partnerOrgId: orgs?.data?.[0]?.guid,
-          primaryContactPersonId: ''
+          primaryContactPersonId: checkSelectedPartnerDetail && checkSelectedPartnerDetail?.[0]?.guid
         },
       }
 
       if(activeStep === 1){
         try {
           const response = await addContract(dataObj).unwrap();
-          reset();
-          setEffectiveDate(null)
-          setAssociateValue(null)
-          setAssociateValue(null)
-          setEffectiveDateError('')
-          setAssociateValueError('')
+          resetForm()
           toggleShowToast();
         } catch (error) {
+          resetForm()
           console.log("error", error);
         }
       }
     }
   };
+
+  const resetForm = () => {
+    reset();
+    setEffectiveDate(null)
+    setAssociateValue(null)
+    setAssociateValue(null)
+    setEffectiveDateError('')
+    setAssociateValueError('')
+  }
 
   const renderStepOne = () => {
     return (
