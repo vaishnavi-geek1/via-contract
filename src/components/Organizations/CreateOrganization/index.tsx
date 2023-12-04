@@ -67,13 +67,11 @@ const CreateOrganization = ({ show, handleClose }: PropType) => {
   const onSubmit: SubmitHandler<OrganizationSchema> = async (data) => {
     try {
       let tags = getValues("tags").map((tag: any) => {
-        console.log(tag.value);
         return {
           guid: tag.value,
         };
       });
       data.tags = tags;
-      console.log(data);
       const response = await addOrg(data).unwrap();
       toggleShowToast();
       setOrgResponse(response?.data);
@@ -85,21 +83,13 @@ const CreateOrganization = ({ show, handleClose }: PropType) => {
   };
 
   const onCancel = () => {
-    handleClose();
     reset();
+    handleClose();
   };
-  // console.log("errors", errors);
 
   return (
     <>
-      <Offcanvas
-        placement="end"
-        show={show}
-        onHide={() => {
-          reset();
-          handleClose();
-        }}
-      >
+      <Offcanvas placement="end" show={show} onHide={onCancel}>
         <Offcanvas.Header className="border-bottom" closeButton>
           <Offcanvas.Title>Create Organization</Offcanvas.Title>
         </Offcanvas.Header>
