@@ -99,6 +99,13 @@ export const apiSlice = createApi({
       }),
       invalidatesTags: ["contractNames"],
     }),
+    uploadConDocuments: builder.mutation({
+      query: (arg) => ({
+        url: `/cms/contracts/v1/admin-orgs/1/contracts/${arg?.contractId}/upload`,
+        method: "POST",
+        body: arg.formData,
+      }),
+    }),
     addConNotes: builder.mutation({
       query: (note) => ({
         url: `/cms/contracts/v1/admin-orgs/1/contract-notes`,
@@ -210,6 +217,7 @@ export const {
   useUpdateOrgNoteMutation,
   useDeleteOrgNoteMutation,
   useAddContractsMutation,
+  useUploadConDocumentsMutation,
   useGetConDetailsQuery,
   useGetConNotesQuery,
   useGetConNoteDetailsQuery,
