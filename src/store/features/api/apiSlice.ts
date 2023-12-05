@@ -12,6 +12,7 @@ export const apiSlice = createApi({
     "partnerOrgs",
     "Contacts",
     "OrgNotes",
+    "Documents",
     "contractNames",
     "contractsList",
     "contractNotes",
@@ -48,8 +49,8 @@ export const apiSlice = createApi({
       }),
     }),
     deletePartnerOrg: builder.mutation({
-      query: (partnerOrgId) => ({
-        url: `/cms/contracts/v1/admin-orgs/1/partner-orgs/${partnerOrgId}`,
+      query: (arg) => ({
+        url: `/cms/contracts/v1/admin-orgs/1/partner-orgs/${arg.partnerOrgId}`,
         method: "DELETE",
       }),
       invalidatesTags: ["partnerOrgs"],
@@ -86,7 +87,7 @@ export const apiSlice = createApi({
     }),
     deleteOrgNote: builder.mutation({
       query: (arg) => ({
-        url: `/cms/contracts/v1/admin-orgs/1/partner-orgs/${arg.orgId}/user-notes/${arg.id}`,
+        url: `/cms/contracts/v1/admin-orgs/1/partner-orgs/${arg.partnerOrgId}/user-notes/${arg.noteId}`,
         method: "DELETE",
       }),
       invalidatesTags: ["OrgNotes"],
@@ -132,7 +133,7 @@ export const apiSlice = createApi({
     }),
     deleteConNote: builder.mutation({
       query: (arg) => ({
-        url: `/cms/contracts/v1/admin-orgs/1/contracts/${arg.orgId}/contract-notes/${arg.id}`,
+        url: `/cms/contracts/v1/admin-orgs/1/contracts/${arg.contractId}/contract-notes/${arg.conNoteId}`,
         method: "DELETE",
       }),
       invalidatesTags: ["OrgNotes"],
@@ -198,7 +199,7 @@ export const apiSlice = createApi({
     }),
     deleteContact: builder.mutation({
       query: (arg) => ({
-        url: `/cms/contracts/v1/admin-orgs/1/partner-orgs/${arg.orgId}/contacts/${arg.id}`,
+        url: `/cms/contracts/v1/admin-orgs/1/partner-orgs/${arg.partnerOrgId}/contacts/${arg.contactId}`,
         method: "DELETE",
       }),
       invalidatesTags: ["Contacts"],
@@ -206,6 +207,14 @@ export const apiSlice = createApi({
     getOrgDocuments: builder.query({
       query: (partnerOrgId) =>
         `/cms/contracts/v1/admin-orgs/1/partner-orgs/${partnerOrgId}/documents`,
+      providesTags: ["Documents"],
+    }),
+    deleteOrgDocument: builder.mutation({
+      query: (arg) => ({
+        url: `/cms/contracts/v1/admin-orgs/1/partner-orgs/${arg.partnerOrgId}/contract/${arg.contractId}/documents/${arg.documentId}`,
+        method: "DELETE",
+      }),
+      invalidatesTags: ["Documents"],
     }),
   }),
 });
@@ -244,5 +253,6 @@ export const {
   useAddContactMutation,
   useUpdateContactMutation,
   useDeleteContactMutation,
-  useGetOrgDocumentsQuery
+  useGetOrgDocumentsQuery,
+  useDeleteOrgDocumentMutation,
 } = apiSlice;

@@ -17,10 +17,12 @@ const ContractsList = ({ partnerOrgId }: { partnerOrgId: string }) => {
   const [filteredResult, setFilteredResult] = useState([]);
 
   const [contractId, setContractId] = useState<string>();
+  const [deleteArgs, setDeleteArgs] = useState({});
+
   const [showDelete, setShowDelete] = useState(false);
   const handleCloseDelete = () => setShowDelete(false);
-  const handleShowDelete = (id: string) => {
-    setContractId(id);
+  const handleShowDelete = (contractId: string) => {
+    setDeleteArgs({ contractId });
     setShowDelete(true);
   };
 
@@ -233,7 +235,7 @@ const ContractsList = ({ partnerOrgId }: { partnerOrgId: string }) => {
         show={showDelete}
         handleClose={handleCloseDelete}
         handleDelete={deleteContract}
-        orgId={contractId!}
+        deleteArgs={deleteArgs}
         isLoading={isLoading}
         isSuccess={isSuccess}
         item="contract"

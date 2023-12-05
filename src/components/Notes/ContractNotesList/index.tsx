@@ -1,7 +1,6 @@
 import Search from "@/components/common/Forms/Search";
 import { Button, Card, Placeholder } from "react-bootstrap";
 import styles from "./styles.module.css";
-import AddNote from "@/components/Notes/AddNote";
 import { useState } from "react";
 import {
   useDeleteConNoteMutation,
@@ -29,10 +28,12 @@ const ContractNotesList = ({ contractId }: { contractId: string }) => {
   const handleCloseAddNoteModal = () => setShowAddNoteModal(false);
 
   const [conNoteId, setConNoteId] = useState("");
+  const [deleteArgs, setDeleteArgs] = useState({});
+
   const [showDelete, setShowDelete] = useState(false);
   const handleCloseDelete = () => setShowDelete(false);
-  const handleShowDelete = (id: string) => {
-    setConNoteId(id);
+  const handleShowDelete = (conNoteId: string) => {
+    setDeleteArgs({contractId, conNoteId});
     setShowDelete(true);
   };
 
@@ -111,8 +112,7 @@ const ContractNotesList = ({ contractId }: { contractId: string }) => {
         show={showDelete}
         handleClose={handleCloseDelete}
         handleDelete={deleteNote}
-        orgId={contractId}
-        id={conNoteId}
+        deleteArgs={deleteArgs}
         isLoading={isNoteDeleting}
         isSuccess={isNoteDeleted}
         item="note"
