@@ -1,14 +1,30 @@
 import { nunito } from "@/app/fonts";
 import styles from "./styles.module.css";
 import Search from "@/components/common/Forms/Search";
-import { useGetOrgDocumentsQuery } from "@/store/features/api/apiSlice";
+import {
+  useDeleteOrgDocumentMutation,
+  useGetOrgDocumentsQuery,
+} from "@/store/features/api/apiSlice";
 import React, { useEffect, useState } from "react";
-import { Button, Col, ListGroup, Row, Stack } from "react-bootstrap";
+import { Button, Col, ListGroup, Row } from "react-bootstrap";
+import ConfirmDeletion from "@/components/common/ConfirmDeletion";
+import Link from "next/link";
 
 const DocumentList = ({ partnerOrgId }: { partnerOrgId: string }) => {
   const { data: documents } = useGetOrgDocumentsQuery(partnerOrgId);
+  const [deleteDocument, { isLoading: isDeleting, isSuccess: isDeleted }] =
+    useDeleteOrgDocumentMutation();
 
   const [searchResults, setSearchResults] = useState([]);
+
+  const [deleteArgs, setDeleteArgs] = useState({});
+
+  const [showDelete, setShowDelete] = useState(false);
+  const handleCloseDelete = () => setShowDelete(false);
+  const handleShowDelete = (contractId: string, documentId: string) => {
+    setDeleteArgs({ partnerOrgId, contractId, documentId });
+    setShowDelete(true);
+  };
 
   useEffect(() => {
     if (documents) {
@@ -19,7 +35,7 @@ const DocumentList = ({ partnerOrgId }: { partnerOrgId: string }) => {
   const handleSearchChange = (e: any) => {
     if (!e.target.value) return setSearchResults(documents?.data.documents);
     const result = documents?.data.documents.filter((document: any) =>
-      document.name.includes(e.target.value)
+      document.name.toLowerCase().includes(e.target.value.toLowerCase())
     );
     setSearchResults(result);
   };
@@ -71,9 +87,10 @@ const DocumentList = ({ partnerOrgId }: { partnerOrgId: string }) => {
                       </span>
                     </div>
                     <div>
-                      <div className={`${styles.file__name} mx-2 my-1`}>
-                        <span>{document.name}</span>
-                      </div>
+                      <Link href="" className={`${styles.file__name} mx-2 my-1`}>
+                        <span className="">{document.name}</span>
+                        <i className="bi bi-file-earmark-arrow-down-fill ps-2"></i>
+                      </Link>
                       <div className={`${styles.file__size} mx-2 my-1`}>
                         <span>0.00 MB</span>
                       </div>
@@ -90,7 +107,12 @@ const DocumentList = ({ partnerOrgId }: { partnerOrgId: string }) => {
                     <span>{document.metaData.createDate}</span>
                   </Col>
                   <Col className="d-flex align-items-center justify-content-end">
-                    <Button variant="outline-danger">
+                    <Button
+                      variant="outline-danger"
+                      onClick={() =>
+                        handleShowDelete(document.contract.guid, document.guid)
+                      }
+                    >
                       <i className="bi bi-trash-fill"></i>
                     </Button>
                   </Col>
@@ -100,9 +122,19 @@ const DocumentList = ({ partnerOrgId }: { partnerOrgId: string }) => {
           })}
         </ListGroup>
       </div>
+      <ConfirmDeletion
+        show={showDelete}
+        handleClose={handleCloseDelete}
+        handleDelete={deleteDocument}
+        deleteArgs={deleteArgs}
+        isLoading={isDeleting}
+        isSuccess={isDeleted}
+        item="document"
+        title="Documents"
+        message="Document Deleted"
+      />
     </section>
   );
 };
 
 export default DocumentList;
-

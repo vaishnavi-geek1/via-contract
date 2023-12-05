@@ -32,6 +32,7 @@ const ContactList = ({ partnerOrgId }: { partnerOrgId: string }) => {
   ] = useDeleteContactMutation();
 
   const [contactId, setContactId] = useState<string | null>();
+  const [deleteArgs, setDeleteArgs] = useState({});
 
   const [showAddContact, setShowAddContact] = useState(false);
   const handleCloseAddContact = () => {
@@ -45,8 +46,8 @@ const ContactList = ({ partnerOrgId }: { partnerOrgId: string }) => {
 
   const [showDelete, setShowDelete] = useState(false);
   const handleCloseDelete = () => setShowDelete(false);
-  const handleShowDelete = (id: string) => {
-    setContactId(id);
+  const handleShowDelete = (contactId: string) => {
+    setDeleteArgs({ partnerOrgId, contactId });
     setShowDelete(true);
   };
 
@@ -120,8 +121,7 @@ const ContactList = ({ partnerOrgId }: { partnerOrgId: string }) => {
         show={showDelete}
         handleClose={handleCloseDelete}
         handleDelete={deleteContact}
-        orgId={partnerOrgId}
-        id={contactId!}
+        deleteArgs={deleteArgs}
         isLoading={isContactDeleting}
         isSuccess={isContactDeleted}
         item="contact"

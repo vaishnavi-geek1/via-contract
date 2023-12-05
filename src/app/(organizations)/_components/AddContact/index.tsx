@@ -113,7 +113,7 @@ const AddContact = ({
         }}
       >
         <Offcanvas.Header className="border-bottom" closeButton>
-          <Offcanvas.Title>Add Contact</Offcanvas.Title>
+          <Offcanvas.Title>{isAddMode ? "Add" : "Edit"} Contact</Offcanvas.Title>
         </Offcanvas.Header>
         <Offcanvas.Body>
           <Form>
