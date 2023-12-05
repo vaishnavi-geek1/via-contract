@@ -12,6 +12,7 @@ import { useGetPartnerOrgDetailsQuery } from "@/store/features/api/apiSlice";
 import { usePathname } from "next/navigation";
 import OrgInfoMobile from "../../_components/OrgInfoMobile";
 import ContactList from "../../_components/ContactList";
+import DocumentList from "@/components/Documents/DocumentList";
 
 const Page = ({
   params,
@@ -34,7 +35,7 @@ const Page = ({
     {
       label: "Documents",
       eventKey: "documents",
-      content: "Tab content for Documents",
+      content: <DocumentList partnerOrgId={partnerOrgId} />,
     },
     {
       label: "Activity Log",

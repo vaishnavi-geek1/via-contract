@@ -63,56 +63,59 @@ const OrgSidebar = ({ partnerOrgId }: PropType) => {
                     <i className="bi bi-box-arrow-up-right ps-2"></i>
                   </span>
                 </div>
-                <div>
-                  <span className={`${nunito.className} ${styles.label}`}>
-                    Organization Primary Contact
-                  </span>
-                  <div className="d-flex align-items-start">
-                    <i className="bi bi-person-circle pe-2"></i>
-                    <div
-                      className={`${styles.contact__name} d-flex flex-column`}
-                    >
-                      <Link href="#">
-                        {partnerOrg?.data.primaryContactResponseDTO.firstName}{" "}
-                        {partnerOrg?.data.primaryContactResponseDTO.lastName}
-                      </Link>
-                      <span>{ partnerOrg?.data.primaryContactResponseDTO.jobTitle}</span>
-                      <Link href="#">
-                        {partnerOrg?.data.primaryContactResponseDTO.email}
-                      </Link>
-                      <span className="mb-3">
-                        {
-                          partnerOrg?.data.primaryContactResponseDTO
-                            .contactNumber
-                        }
-                      </span>
-                      {partnerOrg?.data.numberOfContacts > 1 && (
-                        <Link
-                          href={{
-                            pathname: `/organizations/${partnerOrgId}`,
-                            query: { tab: "contacts" },
-                          }}
-                          className="fw-bold"
-                        >
-                          {`+ ${partnerOrg?.data.numberOfContacts - 1} more`}
+                {partnerOrg?.data.primaryContactResponseDTO.length > 0 && (
+                  <div>
+                    <span className={`${nunito.className} ${styles.label}`}>
+                      Organization Primary Contact
+                    </span>
+                    <div className="d-flex align-items-start">
+                      <i className="bi bi-person-circle pe-2"></i>
+                      <div
+                        className={`${styles.contact__name} d-flex flex-column`}
+                      >
+                        <Link href="#">
+                          {partnerOrg?.data.primaryContactResponseDTO.firstName}{" "}
+                          {partnerOrg?.data.primaryContactResponseDTO.lastName}
                         </Link>
-                      )}
+                        <span>
+                          {partnerOrg?.data.primaryContactResponseDTO.jobTitle}
+                        </span>
+                        <Link href="#">
+                          {partnerOrg?.data.primaryContactResponseDTO.email}
+                        </Link>
+                        <span className="mb-3">
+                          {
+                            partnerOrg?.data.primaryContactResponseDTO
+                              .contactNumber
+                          }
+                        </span>
+                        {partnerOrg?.data.numberOfContacts > 1 && (
+                          <Link
+                            href={{
+                              pathname: `/organizations/${partnerOrgId}`,
+                              query: { tab: "contacts" },
+                            }}
+                            className="fw-bold"
+                          >
+                            {`+ ${partnerOrg?.data.numberOfContacts} more`}
+                          </Link>
+                        )}
+                      </div>
                     </div>
                   </div>
-                </div>
+                )}
               </div>
             </Card.Body>
           </Card>
-          <Form.Group className="px-2 pt-4 mt-2">
+          <div className="px-2 pt-4 mt-2">
             <div className="d-flex">
-              <Form.Label>Assigned To:</Form.Label>
-              {/* <TooltipOverlay content="Select the internal team member responsible for overseeing this contract." /> */}
+              <span>Assigned To:</span>
             </div>
             <span>
               {partnerOrg &&
-                `${partnerOrg?.data.assignedTo.firstName} ${partnerOrg?.data.assignedTo.lastName}`}
+                `${partnerOrg?.data.assignedTo.at(0).firstName} ${partnerOrg?.data.assignedTo.at(0).lastName}`}
             </span>
-          </Form.Group>
+          </div>
         </div>
         <div className="p-4">
           <Form.Group className="mb-3">

@@ -165,11 +165,13 @@ export const apiSlice = createApi({
       query: () => `/cms/contracts/v1/admin-orgs/1/tags`,
     }),
     getAllContacts: builder.query({
-      query: (partnerOrgId) => `/cms/contracts/v1/admin-orgs/1/partner-orgs/${partnerOrgId}/contacts`,
+      query: (partnerOrgId) =>
+        `/cms/contracts/v1/admin-orgs/1/partner-orgs/${partnerOrgId}/contacts`,
       providesTags: ["Contacts"],
     }),
     getContact: builder.query({
-      query: (arg) => `/cms/contracts/v1/admin-orgs/1/partner-orgs/${arg.partnerOrgId}/contacts/${arg.contactId}`,
+      query: (arg) =>
+        `/cms/contracts/v1/admin-orgs/1/partner-orgs/${arg.partnerOrgId}/contacts/${arg.contactId}`,
     }),
     addContact: builder.mutation({
       query: (arg) => ({
@@ -193,6 +195,10 @@ export const apiSlice = createApi({
         method: "DELETE",
       }),
       invalidatesTags: ["Contacts"],
+    }),
+    getOrgDocuments: builder.query({
+      query: (partnerOrgId) =>
+        `/cms/contracts/v1/admin-orgs/1/partner-orgs/${partnerOrgId}/documents`,
     }),
   }),
 });
@@ -230,5 +236,5 @@ export const {
   useAddContactMutation,
   useUpdateContactMutation,
   useDeleteContactMutation,
+  useGetOrgDocumentsQuery
 } = apiSlice;
-
