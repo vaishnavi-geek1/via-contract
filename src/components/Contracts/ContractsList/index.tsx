@@ -69,7 +69,7 @@ const ContractsList = ({ partnerOrgId }: { partnerOrgId: string }) => {
         contracts?.data.listOfPartnerOrganizationContracts
       );
     const result = contracts?.data.listOfPartnerOrganizationContracts.filter(
-      (contract: any) => contract.contractType.toLowerCase() === e.target.value
+      (contract: any) => contract.contractType.name.toLowerCase() === e.target.value
     );
     setFilteredResult(result);
   };
