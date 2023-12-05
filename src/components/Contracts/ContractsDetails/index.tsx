@@ -9,10 +9,9 @@ import {
   useGetAllAssigneesQuery,
   useGetConDetailsQuery,
   useGetContractsTypesQuery,
-  useGetPartnerOrgDetailsQuery,
   useGetPartnerOrgsQuery,
   useLazyGetPrimaryContractsQuery,
-  useUpdatePartnerOrgDetailsMutation,
+  useUpdateConDetailsMutation,
 } from "@/store/features/api/apiSlice";
 import ToastNotification from "@/components/common/ToastNotification";
 import ConfirmDeletion from "@/components/common/ConfirmDeletion";
@@ -22,7 +21,6 @@ import "react-datepicker/dist/react-datepicker.css";
 import { open_sans } from "@/app/fonts";
 
 const ContractsDetails = ({ contractId }: { contractId: string }) => {
-  const { data: partnerOrg } = useGetPartnerOrgDetailsQuery(contractId);
   const { data: contractData } = useGetConDetailsQuery(contractId);
   const { data: contractTypes } = useGetContractsTypesQuery([])
   const { data: assignees } = useGetAllAssigneesQuery([]);
@@ -82,9 +80,9 @@ const ContractsDetails = ({ contractId }: { contractId: string }) => {
   };
   
   const [
-    updateOrgDetails,
+    updateConDetails,
     { isLoading: isLoadingUpate, isSuccess: isSuccessUpdate },
-  ] = useUpdatePartnerOrgDetailsMutation();
+  ] = useUpdateConDetailsMutation();
   const [
     deleteContract,
     { isLoading: isLoadingDelete, isSuccess: isSuccessDelete },
@@ -131,8 +129,24 @@ const ContractsDetails = ({ contractId }: { contractId: string }) => {
   };
 
   const onSubmit = async (data: any) => {
+    let dataObj = {
+      effectiveDate: effectiveDate ? effectiveDate : contractData?.data?.startDate,
+      expiryDate: expiryDate ? expiryDate : contractData?.data?.expiryDate,
+      assignedToGuid: '',
+      partnerOrganizationDetails: {
+        partnerOrgId: '',
+        primaryContactPersonId: ''
+      },
+      trackBalances: true,
+      balance:{
+        incomingBalance: data?.inComingBalance,
+        outgoingBalance: data?.outGoingBalance
+      },
+      ...data
+    }
+    console.log(dataObj,'dataObj')
     try {
-      updateOrgDetails({ contractId, data }).unwrap();
+      updateConDetails({ contractId, dataObj }).unwrap();
       toggleShowToast();
     } catch (error) {
       console.log(error);
