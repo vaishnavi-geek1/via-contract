@@ -11,3 +11,9 @@
     right: 5px;
     top: 2px;
 }
+
+.balanceImg{
+    height: 50px !important;
+    position: relative !important;
+    object-fit: contain;
+}

@@ -7,8 +7,10 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import TooltipOverlay from "@/components/common/TooltipOverlay";
 import MultiSelect from "@/components/common/Forms/MultiSelect";
+import Image from "next/image";
 import {
   useDeletePartnerOrgMutation,
+  useGetAllAssigneesQuery,
   useGetConDetailsQuery,
   useGetContractsTypesQuery,
   useGetPartnerOrgDetailsQuery,
@@ -19,22 +21,33 @@ import ConfirmDeletion from "@/components/common/ConfirmDeletion";
 import Select from 'react-select';
 import DatePicker from "react-datepicker";
 import "react-datepicker/dist/react-datepicker.css";
-
-const tags = [
-  { value: "Tag 1", label: "Tag 1" },
-  { value: "Tag 2", label: "Tag 2" },
-];
+import { open_sans } from "@/app/fonts";
 
 const ContractsDetails = ({ contractId }: { contractId: string }) => {
   const { data: partnerOrg } = useGetPartnerOrgDetailsQuery(contractId);
    const { data: contractData } = useGetConDetailsQuery(contractId);
   const { data: contractTypes } = useGetContractsTypesQuery([])
+  const { data: assignees } = useGetAllAssigneesQuery([]);
   const ContractTypeList = contractTypes?.data?.map(
     (contractsType: any) => ({
       label: contractsType.name,
       id: contractsType.id,
     })
   )
+  const AssigneeList = assignees?.data.adminContactPersons.map(
+    (assignee: any) => ({
+      value: assignee.guid,
+      label: `${assignee.firstName} ${assignee.lastName}`,
+    })
+  );
+
+  const AssignedTo = {
+    value: partnerOrg?.data.assignedTo.guid,
+    label: `${partnerOrg?.data.assignedTo.firstName} ${partnerOrg?.data.assignedTo.lastName}`,
+  };
+
+  console.log(AssignedTo,'AssignedTo')
+  
   const [
     updateOrgDetails,
     { isLoading: isLoadingUpate, isSuccess: isSuccessUpdate },
@@ -83,7 +96,7 @@ const ContractsDetails = ({ contractId }: { contractId: string }) => {
 
   useEffect(() => {
     setValue("contractName", contractData?.data?.contractName);
-    setValue("website", partnerOrg?.data.website);
+    setValue("totalValue", contractData?.data.totalValue);
     setValue("address.address1", partnerOrg?.data.addressResponseDTO.address1);
     setValue("address.address2", partnerOrg?.data.addressResponseDTO.address2);
     setValue("address.city", partnerOrg?.data.addressResponseDTO.city);
@@ -145,16 +158,19 @@ const ContractsDetails = ({ contractId }: { contractId: string }) => {
                   </Form.Label>
                   <TooltipOverlay content="Select the internal team member responsible for overseeing this contract." />
                 </div>
-                <Select
-                  defaultValue={{
-                    value: "Jessica Jones",
-                    label: "Jessica Jones",
-                  }}
-                  options={[{ value: "Jessica Jones", label: "Jessica Jones" }]}
+                <Controller
+                  control={control}
+                  name="assignedTo"
+                  render={({ field }) => (
+                    <Select
+                      ref={field.ref}
+                      placeholder="Type to select internal assignee"
+                      options={AssigneeList}
+                      value={partnerOrg && AssignedTo}
+                      onChange={(e: any) => field.onChange(e.value)}
+                    />
+                  )}
                 />
-                <Form.Text className="text-danger">
-                {/* {errors.assignedTo?.message} */}
-                </Form.Text>
               </Form.Group>
             </Col>
             <Col md>
@@ -168,7 +184,7 @@ const ContractsDetails = ({ contractId }: { contractId: string }) => {
                 <Form.Control
                   className="mb-1"
                   placeholder="Enter Contract Value"
-                  {...register("orgName")}
+                  {...register("totalValue")}
                 />
                 <Form.Text className="text-danger">
                 {/* {errors.orgName?.message} */}
@@ -267,18 +283,19 @@ const ContractsDetails = ({ contractId }: { contractId: string }) => {
               </Form.Group>
             </Col>
           </Row>
-
-          <hr className="mx-3" />
+          <Row>
+            <Form.Group className="mx-4">
+              <div className="d-flex">
+                <Form.Label className="required-field">
+                  Contract Settings
+                </Form.Label>
+                <TooltipOverlay content="Primary contact for this organization." />
+              </div>
+            </Form.Group>
+          </Row>
+          <hr className="mx-3"></hr>
           <Row>
             <Col md={6}>
-              <Form.Group className="mb-4 mx-4">
-                <div className="d-flex">
-                  <Form.Label className="required-field">
-                    Contract Settings
-                  </Form.Label>
-                  <TooltipOverlay content="Primary contact for this organization." />
-                </div>
-              </Form.Group>
               <Form.Group className="mt-1 mx-4">
                 <div className="d-flex">
                   <Form.Label className="required-field">Contract Type</Form.Label>
@@ -300,8 +317,26 @@ const ContractsDetails = ({ contractId }: { contractId: string }) => {
             </Col>
           </Row>
 
-    
-          <Row className="mt-4 mb-4 mx-4">
+          <Row className="mx-auto mt-5">
+            <Col md={1} className="px-0">
+              <Image
+                src="/track-balance.png"
+                fill
+                alt="avatar"
+                className={`${styles.balanceImg}`}
+              />
+            </Col>
+
+            <Col md={10} className="px-0">
+              <h6 className={`${open_sans.className}`}>Balance Tracking</h6>
+              <p className={`${open_sans.className}`}>
+                Automatic Tracking: ON
+              </p>
+              
+            </Col>
+          </Row>
+                    
+          <Row className="mt-4 mb-4 mx-3">
             <Col md={4}>
               <Form.Label>Incoming Balance</Form.Label>
               <i className={`bi bi-info-circle ${styles.info}`}></i>
@@ -325,30 +360,32 @@ const ContractsDetails = ({ contractId }: { contractId: string }) => {
               </div>
             </Col>
           </Row>
-
-          <h6>Track By</h6>
-          <Form.Group
-            className={`mb-3 mx-4 d-flex ${styles.contractRadio} gap-4`}
-            // onChange={(e: any) => handleOptionChange(e, "time")}
-          >
-            <Form.Check
-              id="alltime"
-              type="radio"
-              label="All Time"
-              value="yes"
-              // checked={trackTime === "yes"}
-            />
-            <Form.Check
-              id="yearly"
-              type="radio"
-              label="Yearly"
-              value="no"
-              // checked={trackTime === "no"}
-            />
-          </Form.Group>
+          <Row>
+            <h6 className="mx-4 mb-2">Track By</h6>
+            <Form.Group
+              className={`mb-3 mx-4 d-flex ${styles.contractRadio} gap-4`}
+              // onChange={(e: any) => handleOptionChange(e, "time")}
+            >
+              <Form.Check
+                id="alltime"
+                type="radio"
+                label="All Time"
+                value="yes"
+                // checked={trackTime === "yes"}
+              />
+              <Form.Check
+                id="yearly"
+                type="radio"
+                label="Yearly"
+                value="no"
+                // checked={trackTime === "no"}
+              />
+            </Form.Group>
+          </Row>
+          
         </Container>
       </Form>
-      <div className="d-flex align-items-center justify-content-between">
+      <div className="d-flex align-items-center justify-content-between mt-3">
         <Button
           variant="link-danger"
           className="mx-4"
@@ -382,7 +419,7 @@ const ContractsDetails = ({ contractId }: { contractId: string }) => {
         show={showDelete}
         handleClose={handleCloseDelete}
         handleDelete={deletePartnerOrg}
-        orgId={contractId}
+        deleteArgs={{contractId}}
         isLoading={isLoadingDelete}
         isSuccess={isSuccessDelete}
         item="organization"

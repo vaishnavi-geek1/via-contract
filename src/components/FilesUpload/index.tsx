@@ -3,17 +3,38 @@
 import { useRef, useState } from "react";
 import styles from "./styles.module.css";
 import Image from "next/image";
+import { useUploadConDocumentsMutation } from "@/store/features/api/apiSlice";
 
-const FilesUpload = () => {
+const FilesUpload = (id:any) => {
+    let contractId = id?.id
     const [uploadedFileName, setUploadedFileName] = useState<string | null>(null);
+    const [uploadConDocuments, { isLoading, isSuccess }] = useUploadConDocumentsMutation();
     const inputRef = useRef<HTMLInputElement>(null);
-
-    const handleUpload = () => {
+    const [files, setFiles] = useState<any>([]);
+    console.log(files,'78686876')
+    const handleUpload = async(e:any) => {
         inputRef.current?.click();
     };
-    const handleDisplayFileDetails = () => {
-        inputRef.current?.files &&
-        setUploadedFileName(inputRef.current.files[0].name);
+    const handleDisplayFileDetails = async(e:any) => {
+        console.log(e.target.files,'e.target.files')
+        console.log(e.target.files?.[0],'0th')
+        setFiles([...e.target.files])
+        let formData = new FormData();
+
+        formData.append("multipartFile ", e.target.files?.[0]);
+        
+        // files.forEach((file:any, index:any) => {
+        //     console.log(file,'0000')
+        //     formData.append(`file${index + 1}`, file);
+        //   });
+        console.log(formData,'formData')
+
+        const response = await uploadConDocuments({
+            formData,
+            contractId,
+          }).unwrap();
+        console.log(response,'response')
+        setUploadedFileName(response?.data?.name);
     };
 
     return (
@@ -33,15 +54,16 @@ const FilesUpload = () => {
                     
                     </div>
                 </button>
-
-                <p>
+                
+                <div className="d-flex mt-2">
                     {uploadedFileName && 
-                        <>
+                        <div className="border rounded p-3">
                             {uploadedFileName} 
-                            <i className="bi bi-x-circle-fill px-2 pt-1"></i>
-                        </>
-}  
-                </p>
+                            <i className="bi bi-trash-fill px-2 pt-1"></i>
+                        </div>
+                    } 
+                </div>
+                
             </>
             <input
                 ref={inputRef}
