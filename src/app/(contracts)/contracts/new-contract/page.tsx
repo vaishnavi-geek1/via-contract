@@ -53,7 +53,10 @@ const Page = () => {
   const { data: assignees } = useGetAllAssigneesQuery([]);
   const { data: contractTypes } = useGetContractsTypesQuery([]);
   const [ getPrimaryContracts ] = useLazyGetPrimaryContractsQuery();
-  console.log(addConRes,'addConRes')
+  // console.log(addConRes,'addConRes')
+  // let contractResGuid:any[] = addConRes
+  // console.log(contractResGuid,'contractResGuid')
+
   const AssigneeList = assignees?.data.adminContactPersons.map(
     (assignee: any) => ({
       value: assignee.guid,
@@ -141,7 +144,7 @@ const Page = () => {
   });
 
   let checkContractType = watch('contractType');
-console.log(activeStep,'2173517')
+  console.log(activeStep,'2173517')
   const onSubmit: SubmitHandler<ContractSchema> = async (data) => {
     setActiveStep(activeStep + 1);
     let effectiveDateFormat = moment(effectiveDate).toISOString();
@@ -198,6 +201,11 @@ console.log(activeStep,'2173517')
     setAssociateValue(null)
     setEffectiveDateError('')
     setAssociateValueError('')
+  }
+
+  const renderRedirection = () => {
+    // router.push(contractResGuid)
+    // debugger
   }
 
   const renderStepOne = () => {
@@ -532,7 +540,7 @@ console.log(activeStep,'2173517')
           >
             Go Back to Contracts
           </Button>
-          <Button onClick={() => router.push(addConRes?.data?.guid)}>
+          <Button onClick={() => renderRedirection()}>
             Go to Contracts <i className="bi bi-arrow-right-short"></i>
           </Button>
         </div>
