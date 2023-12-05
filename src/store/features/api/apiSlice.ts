@@ -162,6 +162,11 @@ export const apiSlice = createApi({
         body: contract,
       }),
     }),
+    getConDocuments: builder.query({
+      query: (conId) =>
+        `/cms/contracts/v1/admin-orgs/1/contracts/${conId}/documents`,
+      providesTags: ["Documents"],
+    }),
     getContractsTypes: builder.query({
       query: () => `/cms/contracts/v1/admin-orgs/1/contracts/contract-types`,
       providesTags: ["contractsList"],
@@ -216,6 +221,13 @@ export const apiSlice = createApi({
       }),
       invalidatesTags: ["Documents"],
     }),
+    // deleteConDocument: builder.mutation({
+    //   query: (arg) => ({
+    //     url: `/cms/contracts/v1/admin-orgs/1/partner-orgs/${arg.partnerOrgId}/contract/${arg.contractId}/documents/${arg.documentId}`,
+    //     method: "DELETE",
+    //   }),
+    //   invalidatesTags: ["Documents"],
+    // }),
   }),
 });
 
@@ -243,6 +255,7 @@ export const {
   useGetContractsInsightsQuery,
   useGetContractsTypesQuery,
   useAddConNotesMutation,
+  useGetConDocumentsQuery,
   useGetPrimaryContractsQuery,
   useLazyGetPrimaryContractsQuery,
   useGetAllAssigneesQuery,

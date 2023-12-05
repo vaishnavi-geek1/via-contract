@@ -9,6 +9,7 @@ import ExchangeBalance from "@/components/ExchangeBalance";
 import ContractNotesList from "@/components/Notes/ContractNotesList";
 import ContractsDetails from "@/components/Contracts/ContractsDetails";
 import { useGetConDetailsQuery } from "@/store/features/api/apiSlice";
+import DocumentList from "@/components/Documents/DocumentList";
 
 const Page = ({
   params,
@@ -30,7 +31,7 @@ const Page = ({
     {
       label: "Documents",
       eventKey: "documents",
-      content: "Tab content for Documents",
+      content: <DocumentList partnerOrgId={contractId} pageType="contract" />,
     },
     {
       label: "Activity Log",

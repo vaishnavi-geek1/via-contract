@@ -3,6 +3,7 @@ import styles from "./styles.module.css";
 import Search from "@/components/common/Forms/Search";
 import {
   useDeleteOrgDocumentMutation,
+  useGetConDocumentsQuery,
   useGetOrgDocumentsQuery,
 } from "@/store/features/api/apiSlice";
 import React, { useEffect, useState } from "react";
@@ -10,8 +11,10 @@ import { Button, Col, ListGroup, Row } from "react-bootstrap";
 import ConfirmDeletion from "@/components/common/ConfirmDeletion";
 import Link from "next/link";
 
-const DocumentList = ({ partnerOrgId }: { partnerOrgId: string }) => {
+const DocumentList = ({ partnerOrgId,pageType }: { partnerOrgId: string, pageType?: string }) => {
   const { data: documents } = useGetOrgDocumentsQuery(partnerOrgId);
+  const { data: contractDocuments } = useGetConDocumentsQuery(partnerOrgId);
+  
   const [deleteDocument, { isLoading: isDeleting, isSuccess: isDeleted }] =
     useDeleteOrgDocumentMutation();
 
@@ -39,6 +42,53 @@ const DocumentList = ({ partnerOrgId }: { partnerOrgId: string }) => {
     );
     setSearchResults(result);
   };
+
+  const renderDocumentsView = (document: any) => {
+    return <ListGroup.Item
+      className="border-start-0 border-end-0"
+      key={document.guid}
+    >
+      <Row className="bg-body px-2 py-1 mb-1">
+        <Col className="d-flex align-items-center justify-content-start">
+          <div className={styles.icon__container}>
+            <span>
+              <i className="bi bi-file-earmark-text-fill"></i>
+            </span>
+          </div>
+          <div>
+            <Link href="" className={`${styles.file__name} mx-2 my-1`}>
+              <span className="">{document.name}</span>
+              <i className="bi bi-file-earmark-arrow-down-fill ps-2"></i>
+            </Link>
+            <div className={`${styles.file__size} mx-2 my-1`}>
+              <span>0.00 MB</span>
+            </div>
+          </div>
+        </Col>
+        <Col
+          className={`${styles.contract__name} d-flex align-items-center justify-content-center`}
+        >
+          <span>{document.contract.name}</span>
+        </Col>
+        <Col
+          className={`${styles.contract__name} d-flex align-items-center justify-content-center`}
+        >
+          <span>{document.metaData.createDate}</span>
+        </Col>
+        <Col className="d-flex align-items-center justify-content-end">
+          <Button
+            variant="outline-danger"
+            onClick={() =>
+              handleShowDelete(document.contract.guid, document.guid)
+            }
+          >
+            <i className="bi bi-trash-fill"></i>
+          </Button>
+        </Col>
+      </Row>
+    </ListGroup.Item>
+  }
+
   return (
     <section>
       <div className="d-flex align-items-end justify-content-between">
@@ -73,53 +123,21 @@ const DocumentList = ({ partnerOrgId }: { partnerOrgId: string }) => {
               </Col>
             </Row>
           </ListGroup.Item>
-          {searchResults?.map((document: any) => {
-            return (
-              <ListGroup.Item
-                className="border-start-0 border-end-0"
-                key={document.guid}
-              >
-                <Row className="bg-body px-2 py-1 mb-1">
-                  <Col className="d-flex align-items-center justify-content-start">
-                    <div className={styles.icon__container}>
-                      <span>
-                        <i className="bi bi-file-earmark-text-fill"></i>
-                      </span>
-                    </div>
-                    <div>
-                      <Link href="" className={`${styles.file__name} mx-2 my-1`}>
-                        <span className="">{document.name}</span>
-                        <i className="bi bi-file-earmark-arrow-down-fill ps-2"></i>
-                      </Link>
-                      <div className={`${styles.file__size} mx-2 my-1`}>
-                        <span>0.00 MB</span>
-                      </div>
-                    </div>
-                  </Col>
-                  <Col
-                    className={`${styles.contract__name} d-flex align-items-center justify-content-center`}
-                  >
-                    <span>{document.contract.name}</span>
-                  </Col>
-                  <Col
-                    className={`${styles.contract__name} d-flex align-items-center justify-content-center`}
-                  >
-                    <span>{document.metaData.createDate}</span>
-                  </Col>
-                  <Col className="d-flex align-items-center justify-content-end">
-                    <Button
-                      variant="outline-danger"
-                      onClick={() =>
-                        handleShowDelete(document.contract.guid, document.guid)
-                      }
-                    >
-                      <i className="bi bi-trash-fill"></i>
-                    </Button>
-                  </Col>
-                </Row>
-              </ListGroup.Item>
-            );
-          })}
+          {pageType === 'contract' ?
+            contractDocuments?.data?.documents?.map((document: any) => {
+              return ( <>
+                {renderDocumentsView(document)}
+              </>
+              );
+            })
+          :
+            searchResults?.map((document: any) => {
+              return ( <>
+                {renderDocumentsView(document)}
+              </>
+              );
+            })
+          }
         </ListGroup>
       </div>
       <ConfirmDeletion
