@@ -9,6 +9,7 @@ export const OrganizationSchema = z.object({
     lastName: z.string().min(1, "Last Name must be entered"),
     email: z.string().email().min(1, "Email must be entered"),
     contactNumber: z.string(),
+    jobTitle: z.string(),
   }),
   addressDTO: z.object({
     address1: z.string(),

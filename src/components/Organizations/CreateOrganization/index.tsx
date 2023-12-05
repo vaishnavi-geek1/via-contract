@@ -269,7 +269,7 @@ const CreateOrganization = ({ show, handleClose }: PropType) => {
             </Form.Group>
             <Form.Group className="mb-3">
               <Form.Label>Job Title</Form.Label>
-              <Form.Control placeholder="Enter Job Title" />
+              <Form.Control placeholder="Enter Job Title" {...register("primaryContactDTO.jobTitle")} />
             </Form.Group>
             <FormDivider label="Additional Information" />
             <Form.Group className="mb-3">
@@ -282,7 +282,6 @@ const CreateOrganization = ({ show, handleClose }: PropType) => {
                 name="tags"
                 render={({ field: { onChange, value, ref } }) => (
                   <>
-                    {JSON.stringify(value)}
                     <Select
                       isMulti
                       name="tags"

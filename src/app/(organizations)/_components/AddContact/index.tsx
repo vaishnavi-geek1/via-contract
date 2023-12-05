@@ -4,6 +4,7 @@ import { ContactSchema } from "@/schema/ContactSchema";
 import {
   useAddContactMutation,
   useGetContactQuery,
+  useUpdateContactMutation,
 } from "@/store/features/api/apiSlice";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useEffect, useState } from "react";
@@ -28,8 +29,10 @@ const AddContact = ({
 }: PropType) => {
   const isAddMode = !contactId;
 
-  const [addContact, { isLoading, isSuccess }] = useAddContactMutation();
+  const [addContact, { isLoading: isAdding, isSuccess: isAdded }] = useAddContactMutation();
   const { data: contact } = useGetContactQuery({ partnerOrgId, contactId });
+  const [updateContact, { isLoading: isUpdating, isSuccess: isUpdated }] =
+    useUpdateContactMutation();
 
   const [showToast, setShowToast] = useState(false);
   const toggleShowToast = () => {
@@ -54,6 +57,17 @@ const AddContact = ({
           ...data,
         };
         await addContact({ partnerOrgId, contact }).unwrap();
+        console.log('added')
+        toggleShowToast();
+        reset();
+        handleClose();
+      } else {
+        let contact = {
+          ...data,
+          guid: contactId,
+        };
+        await updateContact({ partnerOrgId, contact }).unwrap();
+        console.log('updated')
         toggleShowToast();
         reset();
         handleClose();
@@ -187,10 +201,10 @@ const AddContact = ({
               </Button>
               <Button
                 variant="primary"
-                disabled={isLoading}
+                disabled={isAdding || isUpdating}
                 onClick={handleSubmit(onSubmit)}
               >
-                {isLoading ? (
+                {isAdding || isUpdating ? (
                   <>
                     <Spinner
                       as="span"
@@ -213,12 +227,11 @@ const AddContact = ({
         show={showToast}
         toggleShow={toggleShowToast}
         title="Contacts"
-        message={isSuccess ? "Contact Added" : "Error Adding"}
-        type={isSuccess ? "success" : "danger"}
+        message={isAdded || isUpdated ? isAdded ? "Contact Added" : "Changes Saved" : "Error Adding"}
+        type={isAdded || isUpdated ? "success" : "danger"}
       />
     </>
   );
 };
 
 export default AddContact;
-

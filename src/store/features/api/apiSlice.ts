@@ -172,6 +172,14 @@ export const apiSlice = createApi({
       }),
       invalidatesTags: ["Contacts"],
     }),
+    updateContact: builder.mutation({
+      query: (arg) => ({
+        url: `/cms/contracts/v1/admin-orgs/1/partner-orgs/${arg.partnerOrgId}/contacts`,
+        method: "PUT",
+        body: arg.contact,
+      }),
+      invalidatesTags: ["Contacts"],
+    }),
     deleteContact: builder.mutation({
       query: (arg) => ({
         url: `/cms/contracts/v1/admin-orgs/1/partner-orgs/${arg.orgId}/contacts/${arg.id}`,
@@ -212,6 +220,7 @@ export const {
   useGetAllContactsQuery,
   useGetContactQuery,
   useAddContactMutation,
+  useUpdateContactMutation,
   useDeleteContactMutation,
 } = apiSlice;
 
