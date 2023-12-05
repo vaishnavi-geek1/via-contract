@@ -3,6 +3,7 @@ import styles from "./styles.module.css";
 import {
     useAddConNotesMutation,
     useGetConNoteDetailsQuery,
+    useUpdateConNoteMutation,
 } from "@/store/features/api/apiSlice";
 import { z } from "zod";
 import { SubmitHandler, useForm } from "react-hook-form";
@@ -30,18 +31,18 @@ const AddNoteModal = ({
   contractsIds,
   conNoteId,
 }: PropType) => {
+
   const contractCount = contractsIds?.length;
 
   const isAddMode = conNoteId === undefined
-
-
-  const [addNote, { isLoading, isSuccess }] = useAddConNotesMutation();
   const { data: note } = useGetConNoteDetailsQuery({
-    partnerOrgId: contractsIds?.at(0),
+    contractId: contractsIds?.at(0),
     conNoteId,
   });
 
-  console.log(note,'note')
+  const [addNote, { isLoading, isSuccess }] = useAddConNotesMutation();
+  const [updateConNote, { isLoading: isUpdating, isSuccess: isUpdated }] =
+  useUpdateConNoteMutation();
 
   const [showToast, setShowToast] = useState(false);
   const toggleShowToast = () => {
@@ -59,14 +60,26 @@ const AddNoteModal = ({
     resolver: zodResolver(NoteSchema),
   });
 
-  const onSubmit: SubmitHandler<NoteSchema> = async (note) => {
+  const onSubmit: SubmitHandler<NoteSchema> = async (content) => {
     try {
-      // if (isAddMode) {
-        await addNote({...note, contractsIds}).unwrap();
+      if (isAddMode) {
+        await addNote({ ...content, contractsIds }).unwrap();
         toggleShowToast();
         reset();
         handleClose();
-      // }
+      } else {
+        let note = {
+          ...content,
+          guid: conNoteId,
+        };
+        await updateConNote({
+          note,
+          contractId: contractsIds?.at(0),
+        }).unwrap();
+        toggleShowToast();
+        reset();
+        handleClose();
+      }
     } catch (error) {
       console.log("error", error);
     }
@@ -79,6 +92,7 @@ const AddNoteModal = ({
       reset();
     }
   }, [isAddMode, note?.data.content, setValue, reset]);
+
 
   const onCancle = () => {
     handleClose();
