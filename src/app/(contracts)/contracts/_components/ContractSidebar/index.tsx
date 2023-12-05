@@ -41,10 +41,6 @@ const ContractSidebar = ({ contractId }: { contractId: string }) => {
           <Card className="shadow rounded-4 border-0">
             <Card.Body className="p-4">
               <div className="d-flex align-items-start justify-content-end mb-3">
-                {/* <Button variant="outline-primary" size="sm" className={styles.edit__details__btn}>
-                  <i className="bi bi-pencil-fill pe-2"></i>
-                  <span>Edit Details</span>
-                </Button> */}
                 <Link
                   className={styles.edit__details__btn}
                   href={{
@@ -75,7 +71,7 @@ const ContractSidebar = ({ contractId }: { contractId: string }) => {
                   </span>
                   <span>
                     <i className="bi bi-link pe-2"></i>
-                    <Link href={contractData?.data?.partnerOrg?.links ? contractData?.data?.partnerOrg?.links : '#'}>  
+                    <Link href={`/organizations/${contractData?.data?.partnerOrg?.guid}`}>  
                       {contractData?.data?.partnerOrg?.name}
                     </Link>
                     <i className="bi bi-box-arrow-up-right ps-2"></i>
