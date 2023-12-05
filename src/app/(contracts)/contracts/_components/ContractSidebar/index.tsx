@@ -4,7 +4,6 @@ import { Button, Card, Form, Badge } from "react-bootstrap";
 import styles from "./styles.module.css";
 import { nunito } from "@/app/fonts";
 import Link from "next/link";
-import TooltipOverlay from "@/components/common/TooltipOverlay";
 import { Controller, useForm } from "react-hook-form";
 import Select from "react-select";
 import { useGetConDetailsQuery } from "@/store/features/api/apiSlice";
@@ -42,11 +41,18 @@ const ContractSidebar = ({ contractId }: { contractId: string }) => {
           <Card className="shadow rounded-4 border-0">
             <Card.Body className="p-4">
               <div className="d-flex align-items-start justify-content-end mb-3">
-                <Button variant="outline-primary" size="sm" className={styles.edit__details__btn}>
+                <Link
+                  className={styles.edit__details__btn}
+                  href={{
+                    pathname: `/contracts/${contractId}`,
+                    query: { tab: "con-details" },
+                  }}
+                >
                   <i className="bi bi-pencil-fill pe-2"></i>
                   <span>Edit Details</span>
-                </Button>
+                </Link>
               </div>
+  
               <div>
                 <div className={`${nunito.className} mb-2`}>
                   <h4 className="mx-0 px-0">{contractData?.data?.contractName}</h4>
@@ -65,7 +71,7 @@ const ContractSidebar = ({ contractId }: { contractId: string }) => {
                   </span>
                   <span>
                     <i className="bi bi-link pe-2"></i>
-                    <Link href={contractData?.data?.partnerOrg?.links ? contractData?.data?.partnerOrg?.links : '#'}>  
+                    <Link href={`/organizations/${contractData?.data?.partnerOrg?.guid}`}>  
                       {contractData?.data?.partnerOrg?.name}
                     </Link>
                     <i className="bi bi-box-arrow-up-right ps-2"></i>

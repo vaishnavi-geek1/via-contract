@@ -47,12 +47,16 @@ const Page = () => {
   const [associateValueError, setAssociateValueError] = useState('')
   const [primaryContacts , setPrimaryContacts] = useState([])
   const [addContract, { isLoading, isSuccess }] = useAddContractsMutation();
+  const [ addConRes, setAddConRes ] = useState('')
   const { data: orgs } = useGetPartnerOrgsQuery(null);
   const [showToast, setShowToast] = useState(false);
   const { data: assignees } = useGetAllAssigneesQuery([]);
   const { data: contractTypes } = useGetContractsTypesQuery([]);
   const [ getPrimaryContracts ] = useLazyGetPrimaryContractsQuery();
-  
+  // console.log(addConRes,'addConRes')
+  // let contractResGuid:any[] = addConRes
+  // console.log(contractResGuid,'contractResGuid')
+
   const AssigneeList = assignees?.data.adminContactPersons.map(
     (assignee: any) => ({
       value: assignee.guid,
@@ -140,8 +144,9 @@ const Page = () => {
   });
 
   let checkContractType = watch('contractType');
-
+  console.log(activeStep,'2173517')
   const onSubmit: SubmitHandler<ContractSchema> = async (data) => {
+    setActiveStep(activeStep + 1);
     let effectiveDateFormat = moment(effectiveDate).toISOString();
     let expiryDateFormat = moment(expiryDate).toISOString();
     if(!effectiveDate || effectiveDate === null){
@@ -153,7 +158,6 @@ const Page = () => {
     else{
       let checkSelectedPartnerDetail:any[] = primaryContacts?.filter((item:any) => item?.firstName + ' '+ item?.lastName === contact)
       const contactGuid = checkSelectedPartnerDetail?.[0]?.guid
-      setActiveStep(activeStep + 1);
       let dataObj = {
         contractName: data?.contractName,
         effectiveDate: effectiveDateFormat,
@@ -175,6 +179,7 @@ const Page = () => {
       if(activeStep === 1){
         try {
           const response = await addContract(dataObj).unwrap();
+          setAddConRes(response)
           resetForm()
           toggleShowToast();
         } catch (error) {
@@ -185,6 +190,10 @@ const Page = () => {
     }
   };
 
+  const handleUploadSubmit = () => {
+    setActiveStep(activeStep + 1);
+  }
+
   const resetForm = () => {
     reset();
     setEffectiveDate(null)
@@ -192,6 +201,11 @@ const Page = () => {
     setAssociateValue(null)
     setEffectiveDateError('')
     setAssociateValueError('')
+  }
+
+  const renderRedirection = () => {
+    // router.push(contractResGuid)
+    // debugger
   }
 
   const renderStepOne = () => {
@@ -526,7 +540,7 @@ const Page = () => {
           >
             Go Back to Contracts
           </Button>
-          <Button>
+          <Button onClick={() => renderRedirection()}>
             Go to Contracts <i className="bi bi-arrow-right-short"></i>
           </Button>
         </div>
@@ -617,9 +631,14 @@ const Page = () => {
                     >
                       Cancel
                     </Button>
-                    <Button onClick={handleSubmit(onSubmit)}>
-                      Next <i className="bi bi-arrow-right-short"></i>
-                    </Button>
+                    {activeStep === 1 ?
+                      <Button onClick={handleSubmit(onSubmit)}>
+                        Next <i className="bi bi-arrow-right-short"></i>
+                      </Button>:
+                      <Button onClick={() => handleUploadSubmit()}>
+                        Next <i className="bi bi-arrow-right-short"></i>
+                      </Button>
+                    }
                   </div>
                 )}
               </Col>
