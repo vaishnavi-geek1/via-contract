@@ -219,7 +219,6 @@ const ContractsList = ({ partnerOrgId }: { partnerOrgId: string }) => {
                       replace={true}
                       href={{
                         pathname: `/contracts/${contract.guid}`,
-                        query: { tab: "exchange-balance" },
                       }}
                     >
                       <span>View</span>
