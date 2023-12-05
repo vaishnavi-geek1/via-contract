@@ -1,23 +1,38 @@
 import ToastNotification from "@/components/common/ToastNotification";
 import TooltipOverlay from "@/components/common/TooltipOverlay";
 import { ContactSchema } from "@/schema/ContactSchema";
-import { useAddContactMutation } from "@/store/features/api/apiSlice";
+import {
+  useAddContactMutation,
+  useGetContactQuery,
+  useUpdateContactMutation,
+} from "@/store/features/api/apiSlice";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Button, Form, Offcanvas, Spinner } from "react-bootstrap";
-import { SubmitHandler, useForm } from "react-hook-form";
+import { SubmitHandler, set, useForm } from "react-hook-form";
 import { z } from "zod";
 
 type PropType = {
   show: boolean;
   handleClose: () => void;
   partnerOrgId: string;
+  contactId: string | null;
 };
 
 type ContactSchema = z.infer<typeof ContactSchema>;
 
-const AddContact = ({ show, handleClose, partnerOrgId }: PropType) => {
-  const [addContact, { isLoading, isSuccess }] = useAddContactMutation();
+const AddContact = ({
+  show,
+  handleClose,
+  partnerOrgId,
+  contactId,
+}: PropType) => {
+  const isAddMode = !contactId;
+
+  const [addContact, { isLoading: isAdding, isSuccess: isAdded }] = useAddContactMutation();
+  const { data: contact } = useGetContactQuery({ partnerOrgId, contactId });
+  const [updateContact, { isLoading: isUpdating, isSuccess: isUpdated }] =
+    useUpdateContactMutation();
 
   const [showToast, setShowToast] = useState(false);
   const toggleShowToast = () => {
@@ -27,27 +42,60 @@ const AddContact = ({ show, handleClose, partnerOrgId }: PropType) => {
   const {
     control,
     formState: { errors, isSubmitSuccessful },
-    getValues,
     handleSubmit,
     register,
     reset,
+    setValue,
   } = useForm<ContactSchema>({
     resolver: zodResolver(ContactSchema),
   });
 
   const onSubmit: SubmitHandler<ContactSchema> = async (data) => {
     try {
-      let contact = {
-        ...data
+      if (isAddMode) {
+        let contact = {
+          ...data,
+        };
+        await addContact({ partnerOrgId, contact }).unwrap();
+        console.log('added')
+        toggleShowToast();
+        reset();
+        handleClose();
+      } else {
+        let contact = {
+          ...data,
+          guid: contactId,
+        };
+        await updateContact({ partnerOrgId, contact }).unwrap();
+        console.log('updated')
+        toggleShowToast();
+        reset();
+        handleClose();
       }
-      await addContact({ partnerOrgId, contact }).unwrap();
-      toggleShowToast();
-      reset();
-      handleClose();
     } catch (error) {
       console.log("error", error);
     }
   };
+
+  useEffect(() => {
+    if (!isAddMode) {
+      setValue("firstName", contact?.data.firstName);
+      setValue("lastName", contact?.data.lastName);
+      setValue("email", contact?.data.email);
+      setValue("jobTitle", contact?.data.jobTitle);
+      setValue("contactNumber", contact?.data.contactNumber);
+      setValue("department", contact?.data.department);
+    }
+  }, [
+    contact?.data.contactNumber,
+    contact?.data.department,
+    contact?.data.email,
+    contact?.data.firstName,
+    contact?.data.jobTitle,
+    contact?.data.lastName,
+    isAddMode,
+    setValue,
+  ]);
 
   const onCancel = () => {
     handleClose();
@@ -153,10 +201,10 @@ const AddContact = ({ show, handleClose, partnerOrgId }: PropType) => {
               </Button>
               <Button
                 variant="primary"
-                disabled={isLoading}
+                disabled={isAdding || isUpdating}
                 onClick={handleSubmit(onSubmit)}
               >
-                {isLoading ? (
+                {isAdding || isUpdating ? (
                   <>
                     <Spinner
                       as="span"
@@ -179,8 +227,8 @@ const AddContact = ({ show, handleClose, partnerOrgId }: PropType) => {
         show={showToast}
         toggleShow={toggleShowToast}
         title="Contacts"
-        message={isSuccess ? "Contact Added" : "Error Adding"}
-        type={isSuccess ? "success" : "danger"}
+        message={isAdded || isUpdated ? isAdded ? "Contact Added" : "Changes Saved" : "Error Adding"}
+        type={isAdded || isUpdated ? "success" : "danger"}
       />
     </>
   );

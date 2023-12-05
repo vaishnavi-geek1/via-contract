@@ -76,7 +76,7 @@ const OrgSidebar = ({ partnerOrgId }: PropType) => {
                         {partnerOrg?.data.primaryContactResponseDTO.firstName}{" "}
                         {partnerOrg?.data.primaryContactResponseDTO.lastName}
                       </Link>
-                      <span>Study Abroad Coordinator</span>
+                      <span>{ partnerOrg?.data.primaryContactResponseDTO.jobTitle}</span>
                       <Link href="#">
                         {partnerOrg?.data.primaryContactResponseDTO.email}
                       </Link>

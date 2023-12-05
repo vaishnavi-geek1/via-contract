@@ -34,8 +34,14 @@ const ContactList = ({ partnerOrgId }: { partnerOrgId: string }) => {
   const [contactId, setContactId] = useState<string | null>();
 
   const [showAddContact, setShowAddContact] = useState(false);
-  const handleCloseAddContact = () => setShowAddContact(false);
-  const handleShowAddContact = () => setShowAddContact(true);
+  const handleCloseAddContact = () => {
+    setContactId(null);
+    setShowAddContact(false);
+  }
+  const handleShowAddContact = (id: string | null) => {
+    setContactId(id);
+    setShowAddContact(true);
+  }
 
   const [showDelete, setShowDelete] = useState(false);
   const handleCloseDelete = () => setShowDelete(false);
@@ -87,7 +93,7 @@ const ContactList = ({ partnerOrgId }: { partnerOrgId: string }) => {
           </div>
 
           <div className="mx-2">
-            <Button onClick={handleShowAddContact}>
+            <Button onClick={() => handleShowAddContact(null)}>
               <span className="fw-bold">
                 <i className="bi bi-plus pe-2"></i>
                 Add Contact
@@ -108,6 +114,7 @@ const ContactList = ({ partnerOrgId }: { partnerOrgId: string }) => {
         show={showAddContact}
         handleClose={handleCloseAddContact}
         partnerOrgId={partnerOrgId}
+        contactId={contactId!}
       />
       <ConfirmDeletion
         show={showDelete}
@@ -126,3 +133,4 @@ const ContactList = ({ partnerOrgId }: { partnerOrgId: string }) => {
 };
 
 export default ContactList;
+
