@@ -12,7 +12,7 @@ import Image from "next/image";
 import Link from "next/link";
 import FilesUpload from "@/components/FilesUpload";
 import TooltipOverlay from "@/components/common/TooltipOverlay";
-import { useAddContractsMutation, useGetAllAssigneesQuery, useGetContractsTypesQuery, useGetPartnerOrgsQuery, useLazyGetPrimaryContractsQuery, useGetPrimaryContractsQuery } from "@/store/features/api/apiSlice";
+import { useAddContractsMutation, useGetAllAssigneesQuery, useGetContractsTypesQuery, useGetPartnerOrgsQuery, useLazyGetPrimaryContractsQuery } from "@/store/features/api/apiSlice";
 import { SubmitHandler, useForm,Controller } from "react-hook-form";
 import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -53,9 +53,7 @@ const Page = () => {
   const { data: assignees } = useGetAllAssigneesQuery([]);
   const { data: contractTypes } = useGetContractsTypesQuery([]);
   const [ getPrimaryContracts ] = useLazyGetPrimaryContractsQuery();
-  // console.log(addConRes,'addConRes')
-  // let contractResGuid:any[] = addConRes
-  // console.log(contractResGuid,'contractResGuid')
+  let contractResGuid:any = addConRes
 
   const AssigneeList = assignees?.data.adminContactPersons.map(
     (assignee: any) => ({
@@ -144,7 +142,6 @@ const Page = () => {
   });
 
   let checkContractType = watch('contractType');
-  console.log(activeStep,'2173517')
   const onSubmit: SubmitHandler<ContractSchema> = async (data) => {
     setActiveStep(activeStep + 1);
     let effectiveDateFormat = moment(effectiveDate).toISOString();
@@ -190,7 +187,7 @@ const Page = () => {
     }
   };
 
-  const handleUploadSubmit = () => {
+  const handleUploadSubmit = async() => {
     setActiveStep(activeStep + 1);
   }
 
@@ -204,8 +201,7 @@ const Page = () => {
   }
 
   const renderRedirection = () => {
-    // router.push(contractResGuid)
-    // debugger
+    router.push(contractResGuid?.data?.guid)
   }
 
   const renderStepOne = () => {
@@ -506,7 +502,7 @@ const Page = () => {
           and add later.
         </p>
         <div className="my-4">
-          <FilesUpload />
+          <FilesUpload id={contractResGuid?.data?.guid} />
         </div>
       </Col>
     );
@@ -623,6 +619,12 @@ const Page = () => {
                   ? renderStepTwo()
                   : renderFinalStep()}
 
+                  {/* {activeStep === 1
+                  ? renderStepTwo()
+                  : activeStep === 2
+                  ? renderStepTwo()
+                  : renderFinalStep()} */}
+
                 {activeStep !== 3 && (
                   <div className="mt-5 d-flex justify-content-end gap-4">
                     <Button
@@ -639,6 +641,15 @@ const Page = () => {
                         Next <i className="bi bi-arrow-right-short"></i>
                       </Button>
                     }
+
+                    {/* {activeStep === 1 ?
+                      <Button onClick={() => handleUploadSubmit()}>
+                        Next <i className="bi bi-arrow-right-short"></i>
+                      </Button>:
+                      <Button onClick={() => handleUploadSubmit()}>
+                        Next <i className="bi bi-arrow-right-short"></i>
+                      </Button>
+                    } */}
                   </div>
                 )}
               </Col>

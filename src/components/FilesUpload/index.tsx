@@ -3,17 +3,27 @@
 import { useRef, useState } from "react";
 import styles from "./styles.module.css";
 import Image from "next/image";
+import { useUploadConDocumentsMutation } from "@/store/features/api/apiSlice";
 
-const FilesUpload = () => {
+const FilesUpload = (id:any) => {
+    let contractId = id?.id
     const [uploadedFileName, setUploadedFileName] = useState<string | null>(null);
+    const [uploadConDocuments, { isLoading, isSuccess }] = useUploadConDocumentsMutation();
     const inputRef = useRef<HTMLInputElement>(null);
-
-    const handleUpload = () => {
+    const handleUpload = async(e:any) => {
         inputRef.current?.click();
     };
-    const handleDisplayFileDetails = () => {
+    const handleDisplayFileDetails = async(e:any) => {
+        let formData = new FormData();
+        formData.append("multipartFile ", e.target.files[0]);
         inputRef.current?.files &&
         setUploadedFileName(inputRef.current.files[0].name);
+
+        const response = await uploadConDocuments({
+            formData,
+            contractId,
+          }).unwrap();
+        console.log(response,'response')
     };
 
     return (
