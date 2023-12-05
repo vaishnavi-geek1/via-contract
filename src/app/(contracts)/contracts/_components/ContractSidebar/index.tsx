@@ -56,7 +56,7 @@ const ContractSidebar = ({ contractId }: { contractId: string }) => {
                     {contractData?.data?.contractType?.name}
                   </Badge>
                   <span className={`${styles.status__active} mx-4`}>
-                    <i className="bi bi-circle-fill pe-2"></i>{contractData?.data?.contractType?.name}
+                    <i className="bi bi-circle-fill pe-2"></i>{contractData?.data?.contractStatusDTO?.name}
                   </span>
                 </div>
                 <div className="d-flex flex-column mb-3">
@@ -98,17 +98,18 @@ const ContractSidebar = ({ contractId }: { contractId: string }) => {
           </Card>
           <div className="pt-3 mt-2 px-2">
             <span className={`${nunito.className} ${styles.label}`}>Assigned To</span>
-            <p>
+            {contractData?.data?.assignedTo ?
+             <p>
               <span>{contractData?.data?.assignedTo?.firstName + ' ' +contractData?.data?.assignedTo?.lastName}</span>
-            </p>
+            </p>: ''}
           </div>
         </div>
         <div className="p-4">
           <div>
             <span className={`${nunito.className} ${styles.label}`}>Total Value</span>
-            <p>
+            {contractData?.data && <p>
               {`${contractData?.data?.totalValue}`}
-            </p>
+            </p>}
           </div>
           <div>
             <span className={`${nunito.className} ${styles.label}`}>Created On</span>

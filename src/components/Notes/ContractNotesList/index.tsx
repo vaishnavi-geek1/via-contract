@@ -1,10 +1,10 @@
 import Search from "@/components/common/Forms/Search";
 import { Button, Card, Placeholder } from "react-bootstrap";
 import styles from "./styles.module.css";
-import AddNoteModal from "@/components/Notes/AddNoteModal";
+import AddNote from "@/components/Notes/AddNote";
 import { useState } from "react";
 import {
-  useDeleteOrgNoteMutation,
+  useDeleteConNoteMutation,
   useGetConNotesQuery,
 } from "@/store/features/api/apiSlice";
 import ConfirmDeletion from "@/components/common/ConfirmDeletion";
@@ -18,22 +18,27 @@ type Note = {
 const ContractNotesList = ({ contractId }: { contractId: string }) => {
   const { data: notes } = useGetConNotesQuery(contractId);
 
-  console.log(notes,'notes')
+  const contractsIds = [contractId];
+
   const [deleteNote, { isLoading: isNoteDeleting, isSuccess: isNoteDeleted }] =
-    useDeleteOrgNoteMutation();
+  useDeleteConNoteMutation();
 
   const [searchTerm, setSearchTerm] = useState("");
 
   const [showAddNoteModal, setShowAddNoteModal] = useState(false);
   const handleCloseAddNoteModal = () => setShowAddNoteModal(false);
-  const handleShowAddNoteModal = () => setShowAddNoteModal(true);
 
-  const [orgNoteId, setOrgNoteId] = useState("");
+  const [conNoteId, setConNoteId] = useState("");
   const [showDelete, setShowDelete] = useState(false);
   const handleCloseDelete = () => setShowDelete(false);
   const handleShowDelete = (id: string) => {
-    setOrgNoteId(id);
+    setConNoteId(id);
     setShowDelete(true);
+  };
+
+  const handleShowAddNoteModal = (id: string | null) => {
+    setConNoteId(id!);
+    setShowAddNoteModal(true);
   };
 
   return (
@@ -41,7 +46,7 @@ const ContractNotesList = ({ contractId }: { contractId: string }) => {
       <div className="d-flex align-items-end justify-content-between">
         <Search placeholder="Search Notes"/>
         <div>
-          <Button onClick={handleShowAddNoteModal}>
+          <Button onClick={() => handleShowAddNoteModal(null)}>
             <i className="bi bi-plus pe-1"></i>
             <span>Add Note</span>
           </Button>
@@ -58,19 +63,20 @@ const ContractNotesList = ({ contractId }: { contractId: string }) => {
               return val;
             }
           })
-          .map((note: Note) => {
+          .map((note: any) => {
+            console.log(note,'note')
             return (
               <Card key={note.guid} body className="rounded-4 shadow my-4">
                 <div className="d-flex justify-content-between align-items-start">
                   <div className="d-md-flex">
                     <div>
                       <span className={`${styles.note__header} pe-2`}>
-                        Cheyenne Kenter
+                        {note?.createdBy?.firstName} {note?.createdBy?.lastName}
                       </span>
                     </div>
                     <div>
                       <span className={styles.note__date}>
-                        Nov 2, 2023 | 12:00 PM EST
+                        {note?.createDate}
                       </span>
                     </div>
                   </div>
@@ -90,8 +96,7 @@ const ContractNotesList = ({ contractId }: { contractId: string }) => {
                 </div>
                 <div className="mt-2 mb-4">{note.content}</div>
                 <div className={styles.note__footer}>
-                  <i className="bi bi-file-earmark-text-fill pe-2"></i>Contract
-                  Note | Contract Name
+                  <i className="bi bi-file-earmark-text-fill pe-2"></i>{note?.noteType} | {note?.contractName}
                 </div>
               </Card>
             );
@@ -100,14 +105,15 @@ const ContractNotesList = ({ contractId }: { contractId: string }) => {
       <AddContractNoteModal
         show={showAddNoteModal}
         handleClose={handleCloseAddNoteModal}
-        conResponse={contractId}
+        contractsIds={contractsIds}
+        conNoteId={conNoteId}
       />
       <ConfirmDeletion
         show={showDelete}
         handleClose={handleCloseDelete}
         handleDelete={deleteNote}
         orgId={contractId}
-        id={orgNoteId}
+        id={conNoteId}
         isLoading={isNoteDeleting}
         isSuccess={isNoteDeleted}
         item="note"
