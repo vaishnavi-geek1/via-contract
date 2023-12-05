@@ -64,7 +64,6 @@ const ContractNotesList = ({ contractId }: { contractId: string }) => {
             }
           })
           .map((note: any) => {
-            console.log(note,'note')
             return (
               <Card key={note.guid} body className="rounded-4 shadow my-4">
                 <div className="d-flex justify-content-between align-items-start">

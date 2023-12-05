@@ -24,10 +24,11 @@ import {
 import AddContractNoteModal from "@/components/Notes/AddContractNoteModal";
 
 const StatusName = (params: any) => {
+  const { contractStatus } = params?.data;
+  console.log(contractStatus,'contractStatus')
   return (
     <div className="d-xl-flex d-lg-flex d-sm-flex align-items-center">
-      <div className={`${styles.con_status}`}></div>
-      <span className={`${styles.con_status_text}`}>Active</span>
+      <span className={contractStatus?.name === 'Active' ? `${styles.con_status_text}` : `${styles.exp_status_Text}`}>{contractStatus?.name}</span>
     </div>
   );
 };
@@ -39,7 +40,6 @@ const Page = () => {
   const handleShowAddNoteModal = () => setShowAddNoteModal(true);
   const { data: contracts } = useGetContractsQuery(null);
   const { data: conInsights } = useGetContractsInsightsQuery(null);
-  const [contractResponse, setContractResponse] = useState();
   const [contractsIds, setContractsIds] = useState<string[]>();
 
   const name = (params: any) => {
@@ -57,22 +57,24 @@ const Page = () => {
 
   const OrganizationName = (params: any) => {
     const { partnerOrg } = params.data;
-    return <>{partnerOrg?.name}</>;
+    return <span className={`${styles.fieldStyle}`}>
+      {partnerOrg?.name}
+    </span>
   };
 
   const PrimaryContact = (params: any) => {
     const { primaryContactResponse } = params.data;
-    return <>{primaryContactResponse}</>;
+    return <span className={`${styles.fieldStyle}`}>{primaryContactResponse?.firstName +' '+primaryContactResponse?.lastName}</span>;
   };
 
   const contractType = (params: any) => {
     const { contractType } = params?.data;
-    return <>{contractType?.name}</>;
+    return <span className={`${styles.fieldStyle}`}>{contractType?.name}</span>;
   };
 
   const assignedTo = (params: any) => {
     const { assignedTo } = params?.data;
-    return <>{assignedTo?.firstName + " " + assignedTo?.lastName}</>;
+    return <span className={`${styles.fieldStyle}`}>{assignedTo?.firstName + " " + assignedTo?.lastName}</span>;
   };
 
   const defaultColDef = useMemo(
