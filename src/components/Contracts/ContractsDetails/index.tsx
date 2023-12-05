@@ -5,7 +5,7 @@ import { Controller, useForm } from "react-hook-form";
 import TooltipOverlay from "@/components/common/TooltipOverlay";
 import Image from "next/image";
 import {
-  useDeletePartnerOrgMutation,
+  useDeleteContractMutation,
   useGetAllAssigneesQuery,
   useGetConDetailsQuery,
   useGetContractsTypesQuery,
@@ -86,9 +86,9 @@ const ContractsDetails = ({ contractId }: { contractId: string }) => {
     { isLoading: isLoadingUpate, isSuccess: isSuccessUpdate },
   ] = useUpdatePartnerOrgDetailsMutation();
   const [
-    deletePartnerOrg,
+    deleteContract,
     { isLoading: isLoadingDelete, isSuccess: isSuccessDelete },
-  ] = useDeletePartnerOrgMutation();
+  ] = useDeleteContractMutation();
 
   useEffect(() => {
     const fetchData = async () => {
@@ -100,8 +100,6 @@ const ContractsDetails = ({ contractId }: { contractId: string }) => {
 
     fetchData();
   }, [contractData?.data?.partnerOrg?.guid]);
-
-  console.log(primaryContacts,'primaryContacts')
 
   const {
     control,
@@ -471,14 +469,14 @@ const ContractsDetails = ({ contractId }: { contractId: string }) => {
       <ConfirmDeletion
         show={showDelete}
         handleClose={handleCloseDelete}
-        handleDelete={deletePartnerOrg}
+        handleDelete={deleteContract}
         orgId={contractId}
         isLoading={isLoadingDelete}
         isSuccess={isSuccessDelete}
-        item="organization"
-        title="Partner Organization"
-        message="Organization Deleted"
-        redirectPath="/organizations"
+        item="contract"
+        title="Contract"
+        message="Contract Deleted"
+        redirectPath="/contracts"
       />
       <ToastNotification
         show={showToast}
