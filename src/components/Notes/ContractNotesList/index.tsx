@@ -1,7 +1,7 @@
 import Search from "@/components/common/Forms/Search";
 import { Button, Card, Placeholder } from "react-bootstrap";
 import styles from "./styles.module.css";
-import AddNoteModal from "@/components/Notes/AddNoteModal";
+import AddNote from "@/components/Notes/AddNote";
 import { useState } from "react";
 import {
   useDeleteConNoteMutation,

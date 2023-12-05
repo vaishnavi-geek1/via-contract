@@ -10,6 +10,7 @@ export const apiSlice = createApi({
   }),
   tagTypes: [
     "partnerOrgs",
+    "Contacts",
     "OrgNotes",
     "contractNames",
     "contractsList",
@@ -63,7 +64,7 @@ export const apiSlice = createApi({
         `/cms/contracts/v1/admin-orgs/1/partner-orgs/${partnerOrgId}/all-notes`,
       providesTags: ["OrgNotes"],
     }),
-    getOrgNoteDetails: builder.query({
+    getOrgNote: builder.query({
       query: (arg) =>
         `/cms/contracts/v1/admin-orgs/1/partner-orgs/${arg.partnerOrgId}/user-notes/${arg.orgNoteId}`,
     }),
@@ -72,6 +73,14 @@ export const apiSlice = createApi({
         url: `/cms/contracts/v1/admin-orgs/1/partner-org-notes`,
         method: "POST",
         body: note,
+      }),
+      invalidatesTags: ["OrgNotes"],
+    }),
+    updateOrgNote: builder.mutation({
+      query: (arg) => ({
+        url: `/cms/contracts/v1/admin-orgs/1/partner-orgs/${arg.partnerOrgId}/user-notes`,
+        method: "PUT",
+        body: arg.note,
       }),
       invalidatesTags: ["OrgNotes"],
     }),
@@ -148,6 +157,36 @@ export const apiSlice = createApi({
     getAllTags: builder.query({
       query: () => `/cms/contracts/v1/admin-orgs/1/tags`,
     }),
+    getAllContacts: builder.query({
+      query: (partnerOrgId) => `/cms/contracts/v1/admin-orgs/1/partner-orgs/${partnerOrgId}/contacts`,
+      providesTags: ["Contacts"],
+    }),
+    getContact: builder.query({
+      query: (arg) => `/cms/contracts/v1/admin-orgs/1/partner-orgs/${arg.partnerOrgId}/contacts/${arg.contactId}`,
+    }),
+    addContact: builder.mutation({
+      query: (arg) => ({
+        url: `/cms/contracts/v1/admin-orgs/1/partner-orgs/${arg.partnerOrgId}/contacts`,
+        method: "POST",
+        body: arg.contact,
+      }),
+      invalidatesTags: ["Contacts"],
+    }),
+    updateContact: builder.mutation({
+      query: (arg) => ({
+        url: `/cms/contracts/v1/admin-orgs/1/partner-orgs/${arg.partnerOrgId}/contacts`,
+        method: "PUT",
+        body: arg.contact,
+      }),
+      invalidatesTags: ["Contacts"],
+    }),
+    deleteContact: builder.mutation({
+      query: (arg) => ({
+        url: `/cms/contracts/v1/admin-orgs/1/partner-orgs/${arg.orgId}/contacts/${arg.id}`,
+        method: "DELETE",
+      }),
+      invalidatesTags: ["Contacts"],
+    }),
   }),
 });
 
@@ -160,8 +199,9 @@ export const {
   useDeletePartnerOrgMutation,
   useGetAllOrgContractsQuery,
   useGetOrgNotesQuery,
-  useGetOrgNoteDetailsQuery,
+  useGetOrgNoteQuery,
   useAddOrgNotesMutation,
+  useUpdateOrgNoteMutation,
   useDeleteOrgNoteMutation,
   useAddContractsMutation,
   useGetConDetailsQuery,
@@ -177,4 +217,10 @@ export const {
   useLazyGetPrimaryContractsQuery,
   useGetAllAssigneesQuery,
   useGetAllTagsQuery,
+  useGetAllContactsQuery,
+  useGetContactQuery,
+  useAddContactMutation,
+  useUpdateContactMutation,
+  useDeleteContactMutation,
 } = apiSlice;
+

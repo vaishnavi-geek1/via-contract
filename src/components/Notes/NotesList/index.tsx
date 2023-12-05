@@ -1,7 +1,7 @@
 import Search from "@/components/common/Forms/Search";
 import { Button, Card, Placeholder } from "react-bootstrap";
 import styles from "./styles.module.css";
-import AddNoteModal from "@/components/Notes/AddNoteModal";
+import AddNoteModal from "@/components/Notes/AddNote";
 import { useEffect, useState } from "react";
 import {
   useDeleteOrgNoteMutation,
@@ -32,14 +32,18 @@ const NotesList = ({ partnerOrgId }: { partnerOrgId: string }) => {
     setSearchResults(result);
   };
 
+  const [orgNoteId, setOrgNoteId] = useState<string | null>();
+
   const [showAddNoteModal, setShowAddNoteModal] = useState(false);
-  const handleCloseAddNoteModal = () => setShowAddNoteModal(false);
+  const handleCloseAddNoteModal = () => {
+    setOrgNoteId(null);
+    setShowAddNoteModal(false);
+  };
   const handleShowAddNoteModal = (id: string | null) => {
     setOrgNoteId(id!);
     setShowAddNoteModal(true);
   };
 
-  const [orgNoteId, setOrgNoteId] = useState<string>();
   const [showDelete, setShowDelete] = useState(false);
   const handleCloseDelete = () => setShowDelete(false);
   const handleShowDelete = (id: string) => {
@@ -110,14 +114,14 @@ const NotesList = ({ partnerOrgId }: { partnerOrgId: string }) => {
         show={showAddNoteModal}
         handleClose={handleCloseAddNoteModal}
         partnerOrgIds={partnerOrgIds}
-        orgNoteId={orgNoteId}
+        orgNoteId={orgNoteId!}
       />
       <ConfirmDeletion
         show={showDelete}
         handleClose={handleCloseDelete}
         handleDelete={deleteNote}
         orgId={partnerOrgId}
-        id={orgNoteId}
+        id={orgNoteId!}
         isLoading={isNoteDeleting}
         isSuccess={isNoteDeleted}
         item="note"

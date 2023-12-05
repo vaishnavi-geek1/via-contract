@@ -2,15 +2,36 @@
 
 import { nunito } from "@/app/fonts";
 import styles from "./styles.module.css";
-import { Button, Dropdown, Form, InputGroup,Breadcrumb,OverlayTrigger,Tooltip } from "react-bootstrap";
+import {
+  Button,
+  Dropdown,
+  Form,
+  InputGroup,
+  Breadcrumb,
+  OverlayTrigger,
+  Tooltip,
+} from "react-bootstrap";
 import AgGrid from "@/components/common/AgGrid";
 import { useMemo, useState } from "react";
 import Link from "next/link";
 import Sidebar from "@/components/Sidebar";
 import { useRouter } from "next/navigation";
-import { useGetContractsQuery,useGetContractsInsightsQuery } from "@/store/features/api/apiSlice";
+import AddNoteModal from "@/components/Notes/AddNote";
+import {
+  useGetContractsQuery,
+  useGetContractsInsightsQuery,
+} from "@/store/features/api/apiSlice";
 import AddContractNoteModal from "@/components/Notes/AddContractNoteModal";
 
+const StatusName = (params: any) => {
+  const { contractStatus } = params?.data;
+  console.log(contractStatus,'contractStatus')
+  return (
+    <div className="d-xl-flex d-lg-flex d-sm-flex align-items-center">
+      <span className={contractStatus?.name === 'Active' ? `${styles.con_status_text}` : `${styles.exp_status_Text}`}>{contractStatus?.name}</span>
+    </div>
+  );
+};
 
 const Page = () => {
   const router = useRouter();
@@ -36,46 +57,25 @@ const Page = () => {
 
   const OrganizationName = (params: any) => {
     const { partnerOrg } = params.data;
-    return (
-      <span className={`${styles.fieldStyle}`}>
-        {partnerOrg?.name}
-      </span>
-    );
+    return <span className={`${styles.fieldStyle}`}>
+      {partnerOrg?.name}
+    </span>
   };
 
   const PrimaryContact = (params: any) => {
     const { primaryContactResponse } = params.data;
-    return (
-      <span className={`${styles.fieldStyle}`}>
-        {!primaryContactResponse ? '' : primaryContactResponse?.firstName + ' ' +primaryContactResponse?.lastName}
-      </span>
-    );
+    return <span className={`${styles.fieldStyle}`}>{primaryContactResponse?.firstName +' '+primaryContactResponse?.lastName}</span>;
   };
 
   const contractType = (params: any) => {
     const { contractType } = params?.data;
-    return (
-      <span className={`${styles.fieldStyle}`}>
-        {contractType?.name}
-      </span>
-    );
+    return <span className={`${styles.fieldStyle}`}>{contractType?.name}</span>;
   };
 
   const assignedTo = (params: any) => {
     const { assignedTo } = params?.data;
-    return (
-      <span>
-        {assignedTo?.firstName + ' ' +assignedTo?.lastName}
-      </span>
-    );
+    return <span className={`${styles.fieldStyle}`}>{assignedTo?.firstName + " " + assignedTo?.lastName}</span>;
   };
-
-  const StatusName = (params: any) => {
-    const { contractStatus } = params?.data;
-    return <div className="d-xl-flex d-lg-flex d-sm-flex align-items-center">
-      <span className={contractStatus?.name === 'Active' ? `${styles.con_status_text}` : `${styles.exp_status_Text}`}>{contractStatus?.name}</span>
-    </div>;
-  }
 
   const defaultColDef = useMemo(
     () => ({
@@ -100,10 +100,10 @@ const Page = () => {
       headerCheckboxSelection: true,
       checkboxSelection: true,
       cellStyle: { textAlign: "start", fontWeight: "700" },
-      headerClass: "contractHead"
+      headerClass: "contractHead",
     },
-    { 
-      field: "partnerOrganization", 
+    {
+      field: "partnerOrganization",
       headerName: "Partner Organization",
       cellRenderer: OrganizationName,
       valueGetter: (params: any) => ({
@@ -111,34 +111,52 @@ const Page = () => {
         orgName: params.data,
       }),
       cellStyle: { textAlign: "start", fontWeight: "700" },
-      headerClass: "contractHead"
+      headerClass: "contractHead",
     },
-    { field: "contractType", headerName: "Contract Type",cellStyle: { textAlign: "start" },headerClass: "contractHead",
-      cellRenderer: contractType
+    {
+      field: "contractType",
+      headerName: "Contract Type",
+      cellStyle: { textAlign: "start" },
+      headerClass: "contractHead",
+      cellRenderer: contractType,
     },
-    { 
-      field: "primaryContact", 
+    {
+      field: "primaryContact",
       headerName: "Primary Contact",
       cellRenderer: PrimaryContact,
       cellStyle: { textAlign: "start", fontWeight: "700" },
-      headerClass: "contractHead"
+      headerClass: "contractHead",
     },
-    { field: "assignedTo", headerName: "Assigned To" ,cellStyle: { textAlign: "start"},headerClass: "contractHead",cellRenderer: assignedTo,},
-    { field: "status", headerName: "Contract Status",cellStyle: { textAlign: "start" },headerClass: "contractHead",cellRenderer: StatusName},
+    {
+      field: "assignedTo",
+      headerName: "Assigned To",
+      cellStyle: { textAlign: "start" },
+      headerClass: "contractHead",
+      cellRenderer: assignedTo,
+    },
+    {
+      field: "status",
+      headerName: "Contract Status",
+      cellStyle: { textAlign: "start" },
+      headerClass: "contractHead",
+      cellRenderer: StatusName,
+    },
   ]);
 
   const handleAddContract = (params: any) => {
-    router.push('/contracts/new-contract');
+    router.push("/contracts/new-contract");
   };
 
   const onSelectionChanged = (event: any) => {
-    const selectedCons = event.api.getSelectedRows().map((row: any) => row.guid);
+    const selectedCons = event.api
+      .getSelectedRows()
+      .map((row: any) => row.guid);
     setContractsIds(selectedCons);
   };
 
   return (
     <div className="d-flex">
-      <Sidebar/>
+      <Sidebar />
       <div className="container-fluid px-4 bg-light">
         <Breadcrumb className="pt-3">
           <Breadcrumb.Item href="/">Home</Breadcrumb.Item>
@@ -155,52 +173,57 @@ const Page = () => {
             <span className="text-primary"> Learn More</span>
           </div>
 
-          {conInsights &&
-          <div className="d-xl-flex d-lg-flex d-sm-flex">
-            <div className={`mx-2 ${styles.expire_contract}`}>
-              <h6 className="mb-0">Expiring Contracts
-                <p className="mb-0">Next 90 Days</p>
-              </h6>
-              <div className="d-xl-flex d-lg-flex d-sm-flex justify-content-between align-items-center">
-                <div className="px-0">
-                  <i className="bi bi-graph-up-arrow"></i>
+          {conInsights && (
+            <div className="d-xl-flex d-lg-flex d-sm-flex">
+              <div className={`mx-2 ${styles.expire_contract}`}>
+                <h6 className="mb-0">
+                  Expiring Contracts
+                  <p className="mb-0">Next 90 Days</p>
+                </h6>
+                <div className="d-xl-flex d-lg-flex d-sm-flex justify-content-between align-items-center">
+                  <div className="px-0">
+                    <i className="bi bi-graph-up-arrow"></i>
+                  </div>
+                  <span className={`${styles.con_txt}`}>
+                    {conInsights?.data?.expiringContracts}
+                  </span>
                 </div>
-                <span className={`${styles.con_txt}`}>{conInsights?.data?.expiringContracts}</span>
+              </div>
+              <div className={`mx-2 ${styles.new_contract}`}>
+                <h6 className="mb-0">
+                  New Contracts
+                  <p className="mb-0">Last 30 Days</p>
+                </h6>
+
+                <div className="d-xl-flex d-lg-flex d-sm-flex justify-content-between align-items-center">
+                  <div className="px-0">
+                    <i className="bi bi-graph-up-arrow"></i>
+                  </div>
+                  <span className={`${styles.con_txt}`}>
+                    {conInsights?.data?.newContracts}
+                  </span>
+                </div>
               </div>
             </div>
-            <div className={`mx-2 ${styles.new_contract}`}>
-              <h6 className="mb-0">
-                New Contracts
-                <p className="mb-0">Last 30 Days</p>
-              </h6>
-              
-              <div className="d-xl-flex d-lg-flex d-sm-flex justify-content-between align-items-center">
-                <div className="px-0">
-                  <i className="bi bi-graph-up-arrow"></i>
-                </div>
-                <span className={`${styles.con_txt}`}>{conInsights?.data?.newContracts}</span>
-              </div>
-          
-            </div> 
-          </div>}
+          )}
         </div>
-        
+
         <div className="mt-5">
           <div className="d-xl-flex d-lg-flex  justify-content-between">
             <Form.Group>
-                <Form.Label>Search</Form.Label>
-                <InputGroup>
-                  <Form.Control
-                    className="border-end-0"
-                    placeholder="Search Contracts"
-                  />
-                  <InputGroup.Text
-                    className={`${styles.search__icon} border-start-0 bg-body`}
-                  >
-                    <i className="bi bi-search"></i>
-                  </InputGroup.Text>
-                </InputGroup>
-              </Form.Group>
+              <Form.Label>Search</Form.Label>
+              <InputGroup>
+                <Form.Control
+                  className="border-end-0"
+                  placeholder="Search Contracts"
+                />
+                <InputGroup.Text
+                  className={`${styles.search__icon} border-start-0 bg-body`}
+                >
+                  <i className="bi bi-search"></i>
+                </InputGroup.Text>
+              </InputGroup>
+            </Form.Group>
             <div className="d-flex justify-content-between flex-grow-1">
               <Button variant="link">
                 {/* <span className="fw-bold">
@@ -250,14 +273,12 @@ const Page = () => {
                 </Dropdown>
               </div>
 
-
-
               <div className="mx-2">
                 <Dropdown>
                   <Dropdown.Toggle variant="primary" id="dropdown-toggle">
                     <span className="fw-bold">
                       <i className="bi bi-plus pe-2"></i>
-                        Add Contracts
+                      Add Contracts
                     </span>
                   </Dropdown.Toggle>
                   <Dropdown.Menu className="w-100">
@@ -268,7 +289,6 @@ const Page = () => {
                   </Dropdown.Menu>
                 </Dropdown>
               </div>
-              
             </div>
           </div>
           <div>

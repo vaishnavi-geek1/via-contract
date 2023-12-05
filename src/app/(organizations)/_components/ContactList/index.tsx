@@ -1,0 +1,136 @@
+import Search from "@/components/common/Forms/Search";
+import { useMemo, useState } from "react";
+import { Button } from "react-bootstrap";
+import AddContact from "../AddContact";
+import AgGrid from "@/components/common/AgGrid";
+import {
+  useDeleteContactMutation,
+  useGetAllContactsQuery,
+} from "@/store/features/api/apiSlice";
+import ConfirmDeletion from "@/components/common/ConfirmDeletion";
+
+const Actions = (params: any) => {
+  const { contactId, handleShowAddContact, handleShowDelete } = params.value;
+
+  return (
+    <>
+      <Button variant="" onClick={() => handleShowAddContact(contactId)}>
+        <i className="bi bi-pencil-fill pe-2"></i>
+      </Button>
+      <Button variant="" onClick={() => handleShowDelete(contactId)}>
+        <i className="bi bi-trash-fill"></i>
+      </Button>
+    </>
+  );
+};
+
+const ContactList = ({ partnerOrgId }: { partnerOrgId: string }) => {
+  const { data: contacts } = useGetAllContactsQuery(partnerOrgId);
+  const [
+    deleteContact,
+    { isLoading: isContactDeleting, isSuccess: isContactDeleted },
+  ] = useDeleteContactMutation();
+
+  const [contactId, setContactId] = useState<string | null>();
+
+  const [showAddContact, setShowAddContact] = useState(false);
+  const handleCloseAddContact = () => {
+    setContactId(null);
+    setShowAddContact(false);
+  }
+  const handleShowAddContact = (id: string | null) => {
+    setContactId(id);
+    setShowAddContact(true);
+  }
+
+  const [showDelete, setShowDelete] = useState(false);
+  const handleCloseDelete = () => setShowDelete(false);
+  const handleShowDelete = (id: string) => {
+    setContactId(id);
+    setShowDelete(true);
+  };
+
+  const defaultColDef = useMemo(
+    () => ({
+      flex: 1,
+      sortable: true,
+      filter: true,
+      minWidth: 100,
+      cellStyle: { textAlign: "center" },
+    }),
+    []
+  );
+
+  const [columnDefs] = useState([
+    { field: "firstName", headerName: "First Name" },
+    { field: "lastName", headerName: "Last Name" },
+    { field: "email", headerName: "Email" },
+    { field: "jobTitle", headerName: "Job Title" },
+    { field: "department", headerName: "Department" },
+    {
+      field: "actions",
+      headerName: "Actions",
+      cellRenderer: Actions,
+      valueGetter: (params: any) => ({
+        contactId: params.data?.guid,
+        handleShowAddContact: handleShowAddContact,
+        handleShowDelete: handleShowDelete,
+      }),
+    },
+  ]);
+
+  return (
+    <div className="my-3">
+      <div className="d-xl-flex d-lg-flex align-items-end justify-content-between">
+        <div className="d-xl-flex d-lg-flex d-sm-flex align-items-center justify-content-between">
+          <Search placeholder="Search Contacts" />
+        </div>
+        <div className="d-xl-flex d-lg-flex d-sm-flex align-items-center justify-content-between">
+          <div>
+            <Button variant="link text-decoration-none text-dark">
+              <i className="bi bi-cloud-download-fill"></i>
+            </Button>
+          </div>
+
+          <div className="mx-2">
+            <Button onClick={() => handleShowAddContact(null)}>
+              <span className="fw-bold">
+                <i className="bi bi-plus pe-2"></i>
+                Add Contact
+              </span>
+            </Button>
+          </div>
+        </div>
+      </div>
+      <div>
+        <AgGrid
+          columnDefs={columnDefs}
+          defaultColDef={defaultColDef}
+          rowData={contacts?.data}
+          paginationPageSize={15}
+        />
+      </div>
+      <AddContact
+        show={showAddContact}
+        handleClose={handleCloseAddContact}
+        partnerOrgId={partnerOrgId}
+        contactId={contactId!}
+      />
+      <ConfirmDeletion
+        show={showDelete}
+        handleClose={handleCloseDelete}
+        handleDelete={deleteContact}
+        orgId={partnerOrgId}
+        id={contactId!}
+        isLoading={isContactDeleting}
+        isSuccess={isContactDeleted}
+        item="contact"
+        title="Contacts"
+        message="Contact Deleted"
+      />
+    </div>
+  );
+};
+
+export default ContactList;
+

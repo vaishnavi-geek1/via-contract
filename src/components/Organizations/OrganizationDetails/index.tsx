@@ -28,9 +28,7 @@ const OrganizationDetails = ({ orgId }: { orgId: string }) => {
     { isLoading: isLoadingDelete, isSuccess: isSuccessDelete },
   ] = useDeletePartnerOrgMutation();
 
-  const { data: assignees } = useGetAllAssigneesQuery([]);
-
-  const AssigneeList = assignees?.data.adminContactPersons.map(
+  const AssigneeList = partnerOrg?.data.assignedTo.map(
     (assignee: any) => ({
       value: assignee.guid,
       label: `${assignee.firstName} ${assignee.lastName}`,

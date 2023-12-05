@@ -11,6 +11,7 @@ import OrganizationDetails from "@/components/Organizations/OrganizationDetails"
 import { useGetPartnerOrgDetailsQuery } from "@/store/features/api/apiSlice";
 import { usePathname } from "next/navigation";
 import OrgInfoMobile from "../../_components/OrgInfoMobile";
+import ContactList from "../../_components/ContactList";
 
 const Page = ({
   params,
@@ -48,7 +49,7 @@ const Page = ({
     {
       label: "Contacts",
       eventKey: "contacts",
-      content: "Tab content for Contacts",
+      content: <ContactList partnerOrgId={partnerOrgId} />,
     },
     {
       label: "Organization Details",
@@ -82,9 +83,12 @@ const Page = ({
                   key={tab.eventKey}
                   eventKey={tab.eventKey}
                   title={
-                    <Link replace={true} href={{
-                      query: { tab: tab.eventKey },
-                    }}>
+                    <Link
+                      replace={true}
+                      href={{
+                        query: { tab: tab.eventKey },
+                      }}
+                    >
                       {tab.label}
                     </Link>
                   }
