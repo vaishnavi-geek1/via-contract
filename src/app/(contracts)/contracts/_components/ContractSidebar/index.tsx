@@ -69,8 +69,8 @@ const ContractSidebar = ({ contractId }: { contractId: string }) => {
                   <span className={`${nunito.className} ${styles.label}`}>
                     Partner Organization
                   </span>
-                  <span>
-                    <i className="bi bi-link pe-2"></i>
+                  <span className={`${styles.link}`}>
+                    <i className={`bi bi-link pe-2`}></i>
                     <Link href={`/organizations/${contractData?.data?.partnerOrg?.guid}`}>  
                       {contractData?.data?.partnerOrg?.name}
                     </Link>
@@ -82,7 +82,7 @@ const ContractSidebar = ({ contractId }: { contractId: string }) => {
                   <span className={`${nunito.className} ${styles.label}`}>
                     Effective On - Expires On
                   </span>
-                  <span>
+                  <span className={`${styles.link}`}>
                     <i className="bi bi-calendar3 pe-2"></i>
                     <Link href="#">{`${modifyStart} - ${modifyExpire}`}</Link>
                   </span>
@@ -92,7 +92,7 @@ const ContractSidebar = ({ contractId }: { contractId: string }) => {
                   <span className={`${nunito.className} ${styles.label}`}>Contract Primary Contact</span>
                   <div className="d-flex align-items-start">
                     {contractData?.data?.primaryContactResponse?.firstName && <i className="bi bi-person-circle pe-2"></i>}
-                    <div className="d-flex flex-column">
+                    <div className={`d-flex flex-column ${styles.link}`}>
                       <span>{contractData?.data?.primaryContactResponse?.firstName}</span>
                       <Link href="#">{contractData?.data?.primaryContactResponse?.email}</Link>
                       <span className="mb-3">{contractData?.data?.primaryContactResponse?.contactNumber}</span>
