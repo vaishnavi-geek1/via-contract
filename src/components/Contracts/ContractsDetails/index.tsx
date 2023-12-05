@@ -11,6 +11,7 @@ import {
   useGetContractsTypesQuery,
   useGetPartnerOrgDetailsQuery,
   useGetPartnerOrgsQuery,
+  useLazyGetPrimaryContractsQuery,
   useUpdatePartnerOrgDetailsMutation,
 } from "@/store/features/api/apiSlice";
 import ToastNotification from "@/components/common/ToastNotification";
@@ -26,6 +27,8 @@ const ContractsDetails = ({ contractId }: { contractId: string }) => {
   const { data: contractTypes } = useGetContractsTypesQuery([])
   const { data: assignees } = useGetAllAssigneesQuery([]);
   const { data: orgs } = useGetPartnerOrgsQuery(null);
+  const [ getPrimaryContracts ] = useLazyGetPrimaryContractsQuery();
+  const [ primaryContacts, setPrimaryContacts ] = useState([])
   const ContractTypeList = contractTypes?.data?.map(
     (contractsType: any) => ({
       label: contractsType.name,
@@ -45,6 +48,18 @@ const ContractsDetails = ({ contractId }: { contractId: string }) => {
       label: `${item.orgName}`,
     })
   );
+
+  const contactList = primaryContacts.map(
+    (item: any) => ({
+      value: item.guid,
+      label: `${item.firstName} ${item.lastName}`,
+    })
+  );
+
+  const contactTo = {
+    value: contractData?.data?.primaryContactResponse.guid,
+    label: `${contractData?.data.primaryContactResponse.firstName} ${contractData?.data.primaryContactResponse.lastName}`,
+  }
 
   const orgTo = {
     value: contractData?.data?.partnerOrg.guid,
@@ -74,6 +89,20 @@ const ContractsDetails = ({ contractId }: { contractId: string }) => {
     deletePartnerOrg,
     { isLoading: isLoadingDelete, isSuccess: isSuccessDelete },
   ] = useDeletePartnerOrgMutation();
+
+  useEffect(() => {
+    const fetchData = async () => {
+      if (contractData?.data?.partnerOrg?.guid) {
+        const { data: contacts } = await getPrimaryContracts(contractData?.data?.partnerOrg?.guid).unwrap();
+        setPrimaryContacts(contacts)
+      }
+    };
+
+    fetchData();
+  }, [contractData?.data?.partnerOrg?.guid]);
+
+  console.log(primaryContacts,'primaryContacts')
+
   const {
     control,
     formState: { errors, isSubmitSuccessful },
@@ -291,25 +320,28 @@ const ContractsDetails = ({ contractId }: { contractId: string }) => {
                   </Form.Label>
                   <TooltipOverlay content="Primary contact for this organization." />
                 </div>
-                <Form.Select className="mb-1">
-                  <option selected>
-                    {partnerOrg?.data.primaryContactResponseDTO.firstName}{" "}
-                    {partnerOrg?.data.primaryContactResponseDTO.lastName}
-                  </option>
-                </Form.Select>
-                <Form.Text className="text-danger">
-                  {/* {errors.orgName?.message} */}
-                </Form.Text>
+                <Controller
+                  control={control}
+                  name="primaryContact"
+                  render={({ field }) => (
+                    <Select
+                      ref={field.ref}
+                      placeholder="Select the primary contact"
+                      options={contactList}
+                      value={contactTo}
+                      onChange={(e: any) => field.onChange(e.value)}
+                    />
+                  )}
+                />
               </Form.Group>
             </Col>
           </Row>
           <Row>
             <Form.Group className="mx-4">
               <div className="d-flex">
-                <Form.Label className="required-field">
+                <Form.Label>
                   Contract Settings
                 </Form.Label>
-                <TooltipOverlay content="Primary contact for this organization." />
               </div>
             </Form.Group>
           </Row>
