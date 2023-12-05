@@ -1,12 +1,8 @@
 import React, { useEffect, useState } from "react";
 import { Button, Col, Container, Form, Row, Spinner } from "react-bootstrap";
 import styles from "./styles.module.css";
-import { OrganizationSchema } from "@/schema/OrganizationSchema";
 import { Controller, useForm } from "react-hook-form";
-import { zodResolver } from "@hookform/resolvers/zod";
-import { z } from "zod";
 import TooltipOverlay from "@/components/common/TooltipOverlay";
-import MultiSelect from "@/components/common/Forms/MultiSelect";
 import Image from "next/image";
 import {
   useDeletePartnerOrgMutation,
@@ -14,6 +10,7 @@ import {
   useGetConDetailsQuery,
   useGetContractsTypesQuery,
   useGetPartnerOrgDetailsQuery,
+  useGetPartnerOrgsQuery,
   useUpdatePartnerOrgDetailsMutation,
 } from "@/store/features/api/apiSlice";
 import ToastNotification from "@/components/common/ToastNotification";
@@ -25,9 +22,10 @@ import { open_sans } from "@/app/fonts";
 
 const ContractsDetails = ({ contractId }: { contractId: string }) => {
   const { data: partnerOrg } = useGetPartnerOrgDetailsQuery(contractId);
-   const { data: contractData } = useGetConDetailsQuery(contractId);
+  const { data: contractData } = useGetConDetailsQuery(contractId);
   const { data: contractTypes } = useGetContractsTypesQuery([])
   const { data: assignees } = useGetAllAssigneesQuery([]);
+  const { data: orgs } = useGetPartnerOrgsQuery(null);
   const ContractTypeList = contractTypes?.data?.map(
     (contractsType: any) => ({
       label: contractsType.name,
@@ -41,12 +39,32 @@ const ContractsDetails = ({ contractId }: { contractId: string }) => {
     })
   );
 
-  const AssignedTo = {
-    value: partnerOrg?.data.assignedTo.guid,
-    label: `${partnerOrg?.data.assignedTo.firstName} ${partnerOrg?.data.assignedTo.lastName}`,
-  };
+  const partnerOrgList = orgs?.data.map(
+    (item: any) => ({
+      value: item.guid,
+      label: `${item.orgName}`,
+    })
+  );
 
-  console.log(AssignedTo,'AssignedTo')
+  const orgTo = {
+    value: contractData?.data?.partnerOrg.guid,
+    label: `${contractData?.data.partnerOrg.name}`,
+  }
+
+  const contractTypeTo = {
+    value: contractData?.data?.contractType.id,
+    label: `${contractData?.data.contractType.name}`,
+  }
+
+  const statusTo = {
+    value: contractData?.data?.contractStatusDTO.id,
+    label: `${contractData?.data.contractStatusDTO.name}`,
+  }
+
+  const AssignedTo = {
+    value: contractData?.data?.assignedTo.guid,
+    label: `${contractData?.data.assignedTo.firstName} ${contractData?.data.assignedTo.lastName}`,
+  };
   
   const [
     updateOrgDetails,
@@ -97,14 +115,13 @@ const ContractsDetails = ({ contractId }: { contractId: string }) => {
   useEffect(() => {
     setValue("contractName", contractData?.data?.contractName);
     setValue("totalValue", contractData?.data.totalValue);
-    setValue("address.address1", partnerOrg?.data.addressResponseDTO.address1);
-    setValue("address.address2", partnerOrg?.data.addressResponseDTO.address2);
-    setValue("address.city", partnerOrg?.data.addressResponseDTO.city);
-    setValue("address.state", partnerOrg?.data.addressResponseDTO.state);
-    setValue("address.country", partnerOrg?.data.addressResponseDTO.country);
+    setValue("inComingBalance", contractData?.data?.incomingBalance);
+    setValue("outGoingBalance", contractData?.data?.outgoingBalance);
+    setValue("contractType", contractData?.data?.contractType?.name);
   });
 
-  console.log(contractData,'contractData')
+  console.log(contractData?.data,'contractData')
+
   return (
     <div className="bg-body py-4 my-4 rounded-3 border">
       <Form>
@@ -136,16 +153,19 @@ const ContractsDetails = ({ contractId }: { contractId: string }) => {
                   </Form.Label>
                   <TooltipOverlay content="Select the associated organization" />
                 </div>
-                <Select
-                  defaultValue={{
-                    value: "Jessica Jones",
-                    label: "Jessica Jones",
-                  }}
-                  options={[{ value: "Jessica Jones", label: "Jessica Jones" }]}
+                <Controller
+                  control={control}
+                  name="partnerOrg"
+                  render={({ field }) => (
+                    <Select
+                      ref={field.ref}
+                      placeholder="Type to select partner organization"
+                      options={partnerOrgList}
+                      value={orgTo}
+                      onChange={(e: any) => field.onChange(e.value)}
+                    />
+                  )}
                 />
-                <Form.Text className="text-danger">
-                  {/* {errors.assignedTo?.message} */}
-                </Form.Text>
               </Form.Group>
             </Col>
           </Row>
@@ -166,7 +186,7 @@ const ContractsDetails = ({ contractId }: { contractId: string }) => {
                       ref={field.ref}
                       placeholder="Type to select internal assignee"
                       options={AssigneeList}
-                      value={partnerOrg && AssignedTo}
+                      value={contractData && AssignedTo}
                       onChange={(e: any) => field.onChange(e.value)}
                     />
                   )}
@@ -186,9 +206,6 @@ const ContractsDetails = ({ contractId }: { contractId: string }) => {
                   placeholder="Enter Contract Value"
                   {...register("totalValue")}
                 />
-                <Form.Text className="text-danger">
-                {/* {errors.orgName?.message} */}
-                </Form.Text>
               </Form.Group>
             </Col>
           </Row>
@@ -224,16 +241,19 @@ const ContractsDetails = ({ contractId }: { contractId: string }) => {
                   </Form.Label>
                   <TooltipOverlay content="Select the status." />
                 </div>
-                <Select
-                  defaultValue={{
-                    value: "Jessica Jones",
-                    label: "Jessica Jones",
-                  }}
-                  options={[{ value: "Jessica Jones", label: "Jessica Jones" }]}
+                <Controller
+                  control={control}
+                  name="statusTo"
+                  render={({ field }) => (
+                    <Select
+                      ref={field.ref}
+                      placeholder="Select the status"
+                      options={AssigneeList}
+                      value={statusTo}
+                      onChange={(e: any) => field.onChange(e.value)}
+                    />
+                  )}
                 />
-                <Form.Text className="text-danger">
-                {/* {errors.assignedTo?.message} */}
-                </Form.Text>
               </Form.Group>
             </Col>
           </Row>
@@ -308,6 +328,7 @@ const ContractsDetails = ({ contractId }: { contractId: string }) => {
                     <Select
                       ref={field.ref}
                       placeholder="Select Contract Type"
+                      value={contractTypeTo}
                       options={ContractTypeList}
                       onChange={(e: any) => field.onChange(e.label)}
                     />
