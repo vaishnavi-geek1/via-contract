@@ -135,21 +135,6 @@ const ContractsList = ({ partnerOrgId }: { partnerOrgId: string }) => {
           </ButtonGroup>
         </div>
       </div>
-      {/* <div className="d-none d-sm-flex align-items-center justify-content-between"> */}
-      {/* <div className="d-flex">
-          <Form.Check className="me-3" />
-          <span>Select All | </span>
-          <Button variant="link" className="p-0 ms-1">
-            Deselect All
-          </Button>
-        </div>
-        <div>
-          <Button variant="link-danger">
-            <i className="bi bi-trash-fill pe-2"></i>
-            <span>Delete Contracts</span>
-          </Button>
-        </div> */}
-      {/* </div> */}
       <div>
         {filteredResult?.map((contract: any) => {
           return (
@@ -199,6 +184,7 @@ const ContractsList = ({ partnerOrgId }: { partnerOrgId: string }) => {
                     >
                       <span className={styles.label}>Assigned To:</span>
                       <span>{`${contract.assignedTo.firstName} ${contract.assignedTo.lastName}`}</span>
+      
                     </div>
                   </div>
                 </div>
@@ -233,7 +219,6 @@ const ContractsList = ({ partnerOrgId }: { partnerOrgId: string }) => {
                       replace={true}
                       href={{
                         pathname: `/contracts/${contract.guid}`,
-                        query: { tab: "exchange-balance" },
                       }}
                     >
                       <span>View</span>
