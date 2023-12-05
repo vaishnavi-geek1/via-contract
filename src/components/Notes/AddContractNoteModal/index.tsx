@@ -41,6 +41,8 @@ const AddNoteModal = ({
     conNoteId,
   });
 
+  console.log(note,'note')
+
   const [showToast, setShowToast] = useState(false);
   const toggleShowToast = () => {
     setShowToast(!showToast);
@@ -103,7 +105,7 @@ const AddNoteModal = ({
             <Form.Group className="mb-4">
               <div className="d-flex">
                 <Form.Label>Internal Note</Form.Label>
-                <TooltipOverlay content="Add any relevant notes for internal use about the organization." />
+                <TooltipOverlay content="Add any relevant notes for internal use about the contract." />
               </div>
               <Form.Control
                 className="mb-1"

@@ -19,7 +19,7 @@ const ContractNotesList = ({ contractId }: { contractId: string }) => {
 
   const contractsIds = [contractId];
 
-  const [deleteNote, { isLoading: isNoteDeleting, isSuccess: isNoteDeleted }] =
+  const [deleteConNote, { isLoading: isNoteDeleting, isSuccess: isNoteDeleted }] =
   useDeleteConNoteMutation();
 
   const [searchTerm, setSearchTerm] = useState("");
@@ -42,6 +42,7 @@ const ContractNotesList = ({ contractId }: { contractId: string }) => {
     setShowAddNoteModal(true);
   };
 
+  console.log(conNoteId,'conNoteId')
   return (
     <section>
       <div className="d-flex align-items-end justify-content-between">
@@ -88,7 +89,7 @@ const ContractNotesList = ({ contractId }: { contractId: string }) => {
                       <i className="bi bi-trash-fill pe-2"></i>
                       <span className="d-none d-sm-inline">Delete</span>
                     </Button>
-                    <Button variant="link-primary">
+                    <Button variant="link-primary" onClick={() => handleShowAddNoteModal(note.guid)}>
                       <i className="bi bi-pencil-fill pe-2"></i>
                       <span className="d-none d-sm-inline">Edit</span>
                     </Button>
@@ -111,7 +112,7 @@ const ContractNotesList = ({ contractId }: { contractId: string }) => {
       <ConfirmDeletion
         show={showDelete}
         handleClose={handleCloseDelete}
-        handleDelete={deleteNote}
+        handleDelete={deleteConNote}
         deleteArgs={deleteArgs}
         isLoading={isNoteDeleting}
         isSuccess={isNoteDeleted}

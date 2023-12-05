@@ -136,7 +136,7 @@ export const apiSlice = createApi({
         url: `/cms/contracts/v1/admin-orgs/1/contracts/${arg.contractId}/contract-notes/${arg.conNoteId}`,
         method: "DELETE",
       }),
-      invalidatesTags: ["OrgNotes"],
+      invalidatesTags: ["contractNotes"],
     }),
     getConDetails: builder.query({
       query: (contractId) =>
@@ -221,13 +221,6 @@ export const apiSlice = createApi({
       }),
       invalidatesTags: ["Documents"],
     }),
-    // deleteConDocument: builder.mutation({
-    //   query: (arg) => ({
-    //     url: `/cms/contracts/v1/admin-orgs/1/partner-orgs/${arg.partnerOrgId}/contract/${arg.contractId}/documents/${arg.documentId}`,
-    //     method: "DELETE",
-    //   }),
-    //   invalidatesTags: ["Documents"],
-    // }),
   }),
 });
 
