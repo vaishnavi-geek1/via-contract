@@ -63,7 +63,7 @@ const OrgSidebar = ({ partnerOrgId }: PropType) => {
                     <i className="bi bi-box-arrow-up-right ps-2"></i>
                   </span>
                 </div>
-                {partnerOrg?.data.primaryContactResponseDTO.length > 0 && (
+                {partnerOrg?.data.primaryContactResponseDTO.firstName && (
                   <div>
                     <span className={`${nunito.className} ${styles.label}`}>
                       Organization Primary Contact

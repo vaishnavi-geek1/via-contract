@@ -54,6 +54,7 @@ const OrganizationDetails = ({ orgId }: { orgId: string }) => {
   const [showDelete, setShowDelete] = useState(false);
   const handleCloseDelete = () => setShowDelete(false);
   const handleShowDelete = () => setShowDelete(true);
+  
   const [showToast, setShowToast] = useState(false);
   const toggleShowToast = () => {
     setShowToast(!showToast);
@@ -292,7 +293,7 @@ const OrganizationDetails = ({ orgId }: { orgId: string }) => {
         show={showDelete}
         handleClose={handleCloseDelete}
         handleDelete={deletePartnerOrg}
-        orgId={orgId}
+        deleteArgs={{orgId}}
         isLoading={isLoadingDelete}
         isSuccess={isSuccessDelete}
         item="organization"

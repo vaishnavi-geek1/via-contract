@@ -12,8 +12,7 @@ type PropType = {
   show: boolean;
   handleClose: () => void;
   item?: string;
-  orgId: string;
-  id?: string;
+  deleteArgs: any;
   handleDelete: (orgId: string | { orgId: string; id: string }) => void;
   isLoading: boolean;
   isSuccess: boolean;
@@ -26,8 +25,7 @@ const ConfirmDeletion = ({
   show,
   handleClose,
   item,
-  orgId,
-  id,
+  deleteArgs,
   handleDelete,
   isLoading,
   isSuccess,
@@ -39,17 +37,10 @@ const ConfirmDeletion = ({
   const { register, handleSubmit, reset, setFocus } = useForm();
   const onSubmit = async () => {
     try {
-      if (!id) {
-        await handleDelete(orgId);
-        handleClose();
-        reset();
-        toggleShowToast();
-      } else {
-        await handleDelete({ orgId, id });
-        handleClose();
-        reset();
-        toggleShowToast();
-      }
+      await handleDelete(deleteArgs);
+      handleClose();
+      reset();
+      toggleShowToast();
       if (redirectPath) {
         router.push(redirectPath);
       }

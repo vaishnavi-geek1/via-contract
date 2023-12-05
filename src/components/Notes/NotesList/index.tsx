@@ -33,6 +33,7 @@ const NotesList = ({ partnerOrgId }: { partnerOrgId: string }) => {
   };
 
   const [orgNoteId, setOrgNoteId] = useState<string | null>();
+  const [deleteArgs, setDeleteArgs] = useState({});
 
   const [showAddNoteModal, setShowAddNoteModal] = useState(false);
   const handleCloseAddNoteModal = () => {
@@ -46,8 +47,8 @@ const NotesList = ({ partnerOrgId }: { partnerOrgId: string }) => {
 
   const [showDelete, setShowDelete] = useState(false);
   const handleCloseDelete = () => setShowDelete(false);
-  const handleShowDelete = (id: string) => {
-    setOrgNoteId(id);
+  const handleShowDelete = (noteId: string) => {
+    setDeleteArgs({partnerOrgId, noteId});
     setShowDelete(true);
   };
 
@@ -120,8 +121,7 @@ const NotesList = ({ partnerOrgId }: { partnerOrgId: string }) => {
         show={showDelete}
         handleClose={handleCloseDelete}
         handleDelete={deleteNote}
-        orgId={partnerOrgId}
-        id={orgNoteId!}
+        deleteArgs={deleteArgs}
         isLoading={isNoteDeleting}
         isSuccess={isNoteDeleted}
         item="note"
