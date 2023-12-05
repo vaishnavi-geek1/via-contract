@@ -11,12 +11,12 @@ const FilesUpload = (id:any) => {
     const [uploadConDocuments, { isLoading, isSuccess }] = useUploadConDocumentsMutation();
     const inputRef = useRef<HTMLInputElement>(null);
     const [files, setFiles] = useState<any>([]);
-    console.log(files,'78686876')
+  
     const handleUpload = async(e:any) => {
         inputRef.current?.click();
     };
     const handleDisplayFileDetails = async(e:any) => {
-        console.log(e.target.files,'e.target.files')
+        console.log(e.target.files?.length,'e.target.files')
         console.log(e.target.files?.[0],'0th')
         setFiles([...e.target.files])
         let formData = new FormData();
@@ -28,7 +28,7 @@ const FilesUpload = (id:any) => {
         //     formData.append(`file${index + 1}`, file);
         //   });
         console.log(formData,'formData')
-
+        
         const response = await uploadConDocuments({
             formData,
             contractId,
