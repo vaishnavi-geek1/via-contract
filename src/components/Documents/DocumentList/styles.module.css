@@ -1,0 +1,34 @@
+.label__name {
+  font-size: 14px;
+  font-weight: 600;
+  color: #373737;
+}
+
+.icon__container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: #D2E4ED;
+  border-radius: 6px;
+  width: 47px;
+  height: 48px;
+}
+
+.icon__container span {
+  color: #446372;
+  font-size: 24px;
+}
+
+.file__name {
+  font-size: 12px;
+  font-weight: 700;
+  color: #446372;
+}
+
+.file__size {
+  font-size: 10px;
+}
+
+.contract__name {
+  font-size: 14px;
+}
