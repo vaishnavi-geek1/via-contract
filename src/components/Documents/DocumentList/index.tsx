@@ -46,12 +46,6 @@ const DocumentList = ({ partnerOrgId }: { partnerOrgId: string }) => {
           placeholder="Search Documents"
           handleSearchChange={handleSearchChange}
         />
-        <div>
-          <Button>
-            <i className="bi bi-plus pe-1"></i>
-            <span>Add Documents</span>
-          </Button>
-        </div>
       </div>
       <div className="my-4">
         <ListGroup>

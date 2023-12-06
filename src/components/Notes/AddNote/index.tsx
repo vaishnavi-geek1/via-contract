@@ -144,10 +144,10 @@ const AddNote = ({ show, handleClose, partnerOrgIds, orgNoteId }: PropType) => {
                     role="status"
                     aria-hidden="true"
                   />
-                  <span className="ps-2">Adding...</span>
+                  <span className="ps-2">{isAddMode ? "Adding..." : "Saving..."}</span>
                 </>
               ) : (
-                <span>Add Note</span>
+                  <span>{ isAddMode ? "Add Note" : "Save"}</span>
               )}
             </Button>
           </div>

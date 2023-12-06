@@ -7,7 +7,7 @@ import { Provider } from "react-redux";
 const GlobalProvider = ({ children }: { children: React.ReactNode }) => {
   return (
     <Provider store={store}>
-      <SidebarContextProvider>{children}</SidebarContextProvider>
+      {children}
     </Provider>
   );
 };
