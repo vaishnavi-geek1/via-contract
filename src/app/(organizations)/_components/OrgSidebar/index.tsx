@@ -124,12 +124,6 @@ const OrgSidebar = ({ partnerOrgId }: PropType) => {
               <TooltipOverlay content="Categorize the organization for internal sorting and reference." />
             </div>
             <TagsMultiSelect control={control} />
-            <div className="text-center border mt-2">
-              <Button variant="link">
-                <i className="bi bi-plus-circle-fill pe-2"></i>
-                <span className="fw-bold">Create New Tag</span>
-              </Button>
-            </div>
           </Form.Group>
           <div>
             <span className={`${nunito.className} ${styles.label}`}>
