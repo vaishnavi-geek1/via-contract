@@ -9,7 +9,6 @@ import "react-datepicker/dist/react-datepicker.css";
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import Image from "next/image";
-import Link from "next/link";
 import FilesUpload from "@/components/FilesUpload";
 import TooltipOverlay from "@/components/common/TooltipOverlay";
 import { useAddContractsMutation, useGetAllAssigneesQuery, useGetContractsTypesQuery, useGetPartnerOrgsQuery, useLazyGetPrimaryContractsQuery } from "@/store/features/api/apiSlice";
@@ -54,7 +53,7 @@ const Page = () => {
   const { data: contractTypes } = useGetContractsTypesQuery([]);
   const [ getPrimaryContracts ] = useLazyGetPrimaryContractsQuery();
   let contractResGuid:any = addConRes
-
+  console.log(associateValue,'associateValue')
   const AssigneeList = assignees?.data.adminContactPersons.map(
     (assignee: any) => ({
       value: assignee.guid,
@@ -194,7 +193,6 @@ const Page = () => {
   const resetForm = () => {
     reset();
     setEffectiveDate(null)
-    setAssociateValue(null)
     setAssociateValue(null)
     setEffectiveDateError('')
     setAssociateValueError('')
@@ -450,13 +448,12 @@ const Page = () => {
                   onChange={(e) => onChangeAssociate(e)}
                   // {...register("associatePartnerOrg")}
                 >
-
+                  {(!associateValue || associateValue === null) &&<option>Select Associated Organization</option>}
                   {orgs?.data?.map((item:any,i:any) => {
                     return <>
-                      <option>{item?.orgName}</option>
+                      <option key={i} value={item.orgName}>{item?.orgName}</option>
                     </>
                   })}
-                  <option>Select Associated Organization</option>
                   <option>+ Create a New Organization</option>
                 </Form.Select>
               </div>

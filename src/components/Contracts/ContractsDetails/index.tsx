@@ -320,6 +320,12 @@ const ContractsDetails = ({ contractId }: { contractId: string }) => {
               </Form.Group>
             </Col>
           </Row>
+
+          <Row>
+            <div className="d-flex mx-4">
+              <h5 className={`${styles.heading}`}>Primary Contact</h5>
+            </div>
+          </Row>
           <hr className="mx-3" />
           <Row>
             <Col md={6}>
@@ -347,13 +353,9 @@ const ContractsDetails = ({ contractId }: { contractId: string }) => {
             </Col>
           </Row>
           <Row>
-            <Form.Group className="mx-4">
-              <div className="d-flex">
-                <Form.Label>
-                  Contract Settings
-                </Form.Label>
-              </div>
-            </Form.Group>
+            <div className="d-flex mx-4 mt-2">
+              <h5 className={`${styles.heading}`}>Contract Settings</h5>
+            </div>
           </Row>
           <hr className="mx-3"></hr>
           <Row>
@@ -379,76 +381,85 @@ const ContractsDetails = ({ contractId }: { contractId: string }) => {
               </Form.Group>
             </Col>
           </Row>
+          
+          {contractData?.data?.contractType?.name !== 'General' &&
+            <>
+              <Row className="mx-auto mt-5">
+                <Col md={1} className="px-0">
+                  <Image
+                    src="/track-balance.png"
+                    fill
+                    alt="avatar"
+                    className={`${styles.balanceImg}`}
+                  />
+                </Col>
 
-          <Row className="mx-auto mt-5">
-            <Col md={1} className="px-0">
-              <Image
-                src="/track-balance.png"
-                fill
-                alt="avatar"
-                className={`${styles.balanceImg}`}
-              />
-            </Col>
-
-            <Col md={10} className="px-0">
-              <h6 className={`${open_sans.className}`}>Balance Tracking</h6>
-              <p className={`${open_sans.className}`}>
-                Automatic Tracking: ON
-              </p>
-              
-            </Col>
-          </Row>
-                    
-          <Row className="mt-4 mb-4 mx-3">
-            <Col md={4}>
-              <Form.Label>Incoming Balance</Form.Label>
-              <i className={`bi bi-info-circle ${styles.info}`}></i>
-              <div className={`${styles.input__view}`}>
-                <Form.Control
-                  className="mb-1"
-                  placeholder="2"
-                  {...register("inComingBalance")}
-                />
-              </div>
-            </Col>
-            <Col md={4}>
-              <Form.Label>Outgoing Balance</Form.Label>
-              <i className={`bi bi-info-circle ${styles.info}`}></i>
-              <div className={`${styles.input__view}`}>
-                <input
-                  placeholder="3"
-                  className="form-control"
-                  {...register("outGoingBalance")}
-                />
-              </div>
-            </Col>
-          </Row>
-          <Row>
-            <h6 className="mx-4 mb-2">Track By</h6>
-            <Form.Group
-              className={`mb-3 mx-4 d-flex ${styles.contractRadio} gap-4`}
-              // onChange={(e: any) => handleOptionChange(e, "time")}
-            >
-              <Form.Check
-                id="alltime"
-                type="radio"
-                label="All Time"
-                value="yes"
-                // checked={trackTime === "yes"}
-              />
-              <Form.Check
-                id="yearly"
-                type="radio"
-                label="Yearly"
-                value="no"
-                // checked={trackTime === "no"}
-              />
-            </Form.Group>
-          </Row>
+                <Col md={10} className="px-0">
+                  <h6 className={`${open_sans.className} d-flex`}>Balance Tracking<TooltipOverlay content="Enter the balace track" /></h6>
+                  <p className={`${open_sans.className}`}>
+                    Automatic Tracking: ON
+                  </p>
+                  
+                </Col>
+              </Row>
+                        
+              <Row className="mt-4 mb-4 mx-3">
+                <Col md={3}>
+                  <Form.Label className="d-flex"> 
+                    Incoming Balance
+                    <TooltipOverlay content="Enter the incoming balance" />
+                  </Form.Label>
+                  <div className={`${styles.input__view}`}>
+                    <Form.Control
+                      className="mb-1"
+                      placeholder="2"
+                      {...register("inComingBalance")}
+                    />
+                  </div>
+                </Col>
+                <Col md={3}>
+                  <Form.Label className="d-flex">
+                    Outgoing Balance
+                    <TooltipOverlay content="Enter the outcoming balance" />
+                  </Form.Label>
+                  
+                  <div className={`${styles.input__view}`}>
+                    <input
+                      placeholder="3"
+                      className="form-control"
+                      {...register("outGoingBalance")}
+                    />
+                  </div>
+                </Col>
+              </Row>
+              <Row>
+                <h6 className="mx-4 mb-2">Track By</h6>
+                <Form.Group
+                  className={`mx-4 d-flex ${styles.contractRadio} gap-4`}
+                  // onChange={(e: any) => handleOptionChange(e, "time")}
+                >
+                  <Form.Check
+                    id="alltime"
+                    type="radio"
+                    label="All Time"
+                    value="yes"
+                    // checked={trackTime === "yes"}
+                  />
+                  <Form.Check
+                    id="yearly"
+                    type="radio"
+                    label="Yearly"
+                    value="no"
+                    // checked={trackTime === "no"}
+                  />
+                </Form.Group>
+              </Row>
+            </>
+          }
           
         </Container>
       </Form>
-      <div className="d-flex align-items-center justify-content-between mt-3">
+      <div className="d-flex align-items-center justify-content-between mt-5">
         <Button
           variant="link-danger"
           className="mx-4"
