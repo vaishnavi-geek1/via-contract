@@ -17,8 +17,8 @@ import ConfirmDeletion from "@/components/common/ConfirmDeletion";
 import Select from "react-select";
 import TagsMultiSelect from "@/components/TagsMultiSelect";
 
-const OrganizationDetails = ({ orgId }: { orgId: string }) => {
-  const { data: partnerOrg } = useGetPartnerOrgDetailsQuery(orgId);
+const OrganizationDetails = ({ partnerOrgId }: { partnerOrgId: string }) => {
+  const { data: partnerOrg } = useGetPartnerOrgDetailsQuery(partnerOrgId);
   const [
     updateOrgDetails,
     { isLoading: isLoadingUpate, isSuccess: isSuccessUpdate },
@@ -62,7 +62,7 @@ const OrganizationDetails = ({ orgId }: { orgId: string }) => {
 
   const onSubmit = async (data: any) => {
     try {
-      updateOrgDetails({ orgId, data }).unwrap();
+      updateOrgDetails({ partnerOrgId, data }).unwrap();
       toggleShowToast();
     } catch (error) {
       console.log(error);
@@ -293,7 +293,7 @@ const OrganizationDetails = ({ orgId }: { orgId: string }) => {
         show={showDelete}
         handleClose={handleCloseDelete}
         handleDelete={deletePartnerOrg}
-        deleteArgs={{orgId}}
+        deleteArgs={{partnerOrgId}}
         isLoading={isLoadingDelete}
         isSuccess={isSuccessDelete}
         item="organization"
