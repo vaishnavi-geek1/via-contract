@@ -43,9 +43,8 @@ const FilesUpload = (id:any) => {
                 <button
                     onClick={handleUpload}
                     className={`bg-light border rounded w-100 ${styles.uploadButton}`}
-                  
                 >
-                    <Image src="/icon-wrapper.png" fill alt="avatar" className={`${styles.uploadImg}`} />
+                    <Image src="/icon-wrapper.png" fill alt="avatar" className={`uploadImg`} />
                     <div className="w-100">
                         <p className="mt-3">Click or drag files to this area to upload</p>
                         <h6 className={`${styles.fileuploadTxt}`}>Accepted File Types: .doc, .docx, .pdf, .xls, .xlsx, .csv, .png, .jpeg 

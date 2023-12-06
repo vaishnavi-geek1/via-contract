@@ -1,9 +1,3 @@
-.uploadImg{
-    height: 50px !important;
-    position: relative !important;
-    object-fit: contain;
-}
-
 .fileuploadTxt{
     color: var(--gray-600, #6C757D);
     text-align: center;

@@ -25,7 +25,6 @@ import AddContractNoteModal from "@/components/Notes/AddContractNoteModal";
 
 const StatusName = (params: any) => {
   const { contractStatus } = params?.data;
-  console.log(contractStatus,'contractStatus')
   return (
     <div className="d-xl-flex d-lg-flex d-sm-flex align-items-center">
       <span className={contractStatus?.name === 'Active' ? `${styles.con_status_text}` : `${styles.exp_status_Text}`}>{contractStatus?.name}</span>
@@ -164,13 +163,12 @@ const Page = () => {
         </Breadcrumb>
         <div className="d-xl-flex d-lg-flex d-sm-flex justify-content-between">
           <div>
-            <h1 className={`${nunito.className} ${styles.page__title}`}>
+            <h1 className={`mb-0 ${nunito.className} ${styles.page__title}`}>
               Contracts
             </h1>
-            <span className="">
-              View, filter and manage all of your contracts.
-            </span>
-            <span className="text-primary"> Learn More</span>
+            <p className="mx-1">
+              {conInsights?.data?.newContracts} Total Contracts
+            </p>
           </div>
 
           {conInsights && (
