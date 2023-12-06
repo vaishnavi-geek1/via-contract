@@ -131,6 +131,7 @@ export const apiSlice = createApi({
     getConNoteDetails: builder.query({
       query: (arg) =>
         `/cms/contracts/v1/admin-orgs/1/contracts/${arg.contractId}/contract-notes/${arg.conNoteId}`,
+      providesTags: ["contractNotes"],
     }),
     deleteConNote: builder.mutation({
       query: (arg) => ({

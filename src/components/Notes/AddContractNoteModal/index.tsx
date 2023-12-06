@@ -25,13 +25,12 @@ const NoteSchema = z.object({
 
 type NoteSchema = z.infer<typeof NoteSchema>;
 
-const AddNoteModal = ({
+const AddContractNoteModal = ({
   show,
   handleClose,
   contractsIds,
   conNoteId,
 }: PropType) => {
-
   const contractCount = contractsIds?.length;
 
   const isAddMode = !conNoteId
@@ -93,15 +92,14 @@ const AddNoteModal = ({
     }
   }, [isAddMode, note?.data.content, setValue, reset]);
 
-
-  const onCancle = () => {
-    handleClose();
+  const onCancel = () => {
     reset();
+    handleClose();
   };
 
   return (
     <>
-      <Offcanvas placement="end" show={show} onHide={handleClose}>
+      <Offcanvas placement="end" show={show} onHide={onCancel}>
         <Offcanvas.Header className="border-bottom" closeButton>
           <Offcanvas.Title>{isAddMode ? "Add" : "Edit"} Note</Offcanvas.Title>
         </Offcanvas.Header>
@@ -134,7 +132,7 @@ const AddNoteModal = ({
             </Form.Group>
           </Form>
           <div className="d-flex align-items-center gap-3 justify-content-end">
-            <Button variant="outline-primary" onClick={onCancle}>
+            <Button variant="outline-primary" onClick={onCancel}>
               Cancel
             </Button>
             <Button
@@ -154,7 +152,7 @@ const AddNoteModal = ({
                   <span className="ps-2">Adding...</span>
                 </>
               ) : (
-                <span>{isAddMode ? "Add" : "Edit"} Note</span>
+                <span>{ isAddMode ? "Add Note" : "Save"}</span>
               )}
             </Button>
           </div>
@@ -171,4 +169,4 @@ const AddNoteModal = ({
   );
 };
 
-export default AddNoteModal;
+export default AddContractNoteModal;

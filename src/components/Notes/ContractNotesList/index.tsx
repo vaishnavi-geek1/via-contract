@@ -25,7 +25,6 @@ const ContractNotesList = ({ contractId }: { contractId: string }) => {
   const [searchTerm, setSearchTerm] = useState("");
 
   const [showAddNoteModal, setShowAddNoteModal] = useState(false);
-  const handleCloseAddNoteModal = () => setShowAddNoteModal(false);
 
   const [conNoteId, setConNoteId] = useState("");
   const [deleteArgs, setDeleteArgs] = useState({});
@@ -37,12 +36,16 @@ const ContractNotesList = ({ contractId }: { contractId: string }) => {
     setShowDelete(true);
   };
 
+  const handleCloseAddNoteModal = () => {
+    setConNoteId('');
+    setShowAddNoteModal(false);
+  };
+
   const handleShowAddNoteModal = (id: string | null) => {
     setConNoteId(id!);
     setShowAddNoteModal(true);
   };
 
-  console.log(conNoteId,'conNoteId')
   return (
     <section>
       <div className="d-flex align-items-end justify-content-between">
