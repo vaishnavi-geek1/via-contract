@@ -75,12 +75,12 @@ const ContractNotesList = ({ contractId }: { contractId: string }) => {
                   <div className="d-md-flex">
                     <div>
                       <span className={`${styles.note__header} pe-2`}>
-                        {note?.createdBy?.firstName} {note?.createdBy?.lastName}
+                        {note?.metaData?.createdBy?.firstName} {note?.metaData?.createdBy?.lastName}
                       </span>
                     </div>
                     <div>
                       <span className={styles.note__date}>
-                        {note?.createDate}
+                        {note?.metaData?.createDate}
                       </span>
                     </div>
                   </div>
