@@ -68,6 +68,7 @@ export const apiSlice = createApi({
     getOrgNote: builder.query({
       query: (arg) =>
         `/cms/contracts/v1/admin-orgs/1/partner-orgs/${arg.partnerOrgId}/user-notes/${arg.orgNoteId}`,
+        providesTags: ["OrgNotes"],
     }),
     addOrgNotes: builder.mutation({
       query: (note) => ({

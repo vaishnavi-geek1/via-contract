@@ -97,7 +97,7 @@ const OrgSidebar = ({ partnerOrgId }: PropType) => {
                             }}
                             className="fw-bold"
                           >
-                            {`+ ${partnerOrg?.data.numberOfContacts} more`}
+                            {`+ ${partnerOrg?.data.numberOfContacts - 1} more`}
                           </Link>
                         )}
                       </div>
