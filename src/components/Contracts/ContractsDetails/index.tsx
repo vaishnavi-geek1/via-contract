@@ -161,8 +161,6 @@ const ContractsDetails = ({ contractId }: { contractId: string }) => {
     setValue("contractType", contractData?.data?.contractType?.name);
   });
 
-  console.log(contractData?.data,'contractData')
-
   return (
     <div className="bg-body py-4 my-4 rounded-3 border">
       <Form>

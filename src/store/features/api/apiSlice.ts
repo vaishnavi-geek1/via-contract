@@ -260,6 +260,7 @@ export const {
   useGetConDocumentsQuery,
   useGetPrimaryContractsQuery,
   useLazyGetPrimaryContractsQuery,
+  useLazyGetConDocumentsQuery,
   useGetAllAssigneesQuery,
   useGetAllTagsQuery,
   useGetAllContactsQuery,

@@ -619,12 +619,6 @@ const Page = () => {
                   ? renderStepTwo()
                   : renderFinalStep()}
 
-                  {/* {activeStep === 1
-                  ? renderStepTwo()
-                  : activeStep === 2
-                  ? renderStepTwo()
-                  : renderFinalStep()} */}
-
                 {activeStep !== 3 && (
                   <div className="mt-5 d-flex justify-content-end gap-4">
                     <Button
@@ -641,15 +635,6 @@ const Page = () => {
                         Next <i className="bi bi-arrow-right-short"></i>
                       </Button>
                     }
-
-                    {/* {activeStep === 1 ?
-                      <Button onClick={() => handleUploadSubmit()}>
-                        Next <i className="bi bi-arrow-right-short"></i>
-                      </Button>:
-                      <Button onClick={() => handleUploadSubmit()}>
-                        Next <i className="bi bi-arrow-right-short"></i>
-                      </Button>
-                    } */}
                   </div>
                 )}
               </Col>

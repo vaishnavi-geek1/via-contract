@@ -1,32 +1,36 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import styles from "./styles.module.css";
 import Image from "next/image";
-import { useUploadConDocumentsMutation } from "@/store/features/api/apiSlice";
+import { useLazyGetConDocumentsQuery, useUploadConDocumentsMutation } from "@/store/features/api/apiSlice";
 
 const FilesUpload = (id:any) => {
     let contractId = id?.id
-    const [uploadedFileName, setUploadedFileName] = useState<string | null>(null);
+    const [uploadedFileName, setUploadedFileName] = useState<string | any>(null);
     const [uploadConDocuments, { isLoading, isSuccess }] = useUploadConDocumentsMutation();
+    const [ getPrimaryContracts ] = useLazyGetConDocumentsQuery();
     const inputRef = useRef<HTMLInputElement>(null);
     const [files, setFiles] = useState<any>([]);
+
+    useEffect(() => {
+        const fetchData = async () => {
+            if (uploadedFileName) {
+              const { data: documents } = await getPrimaryContracts(contractId).unwrap();
+            }
+        };
+      
+        fetchData();
+
+    }, [uploadedFileName]);
   
     const handleUpload = async(e:any) => {
         inputRef.current?.click();
     };
     const handleDisplayFileDetails = async(e:any) => {
-        console.log(e.target.files?.length,'e.target.files')
-        console.log(e.target.files?.[0],'0th')
         setFiles([...e.target.files])
         let formData = new FormData();
-
         formData.append("multipartFile ", e.target.files?.[0]);
-        
-        // files.forEach((file:any, index:any) => {
-        //     console.log(file,'0000')
-        //     formData.append(`file${index + 1}`, file);
-        //   });
         console.log(formData,'formData')
         
         const response = await uploadConDocuments({
@@ -35,12 +39,21 @@ const FilesUpload = (id:any) => {
           }).unwrap();
         console.log(response,'response')
         setUploadedFileName(response?.data?.name);
+        localStorage.setItem("uploadDocuments", uploadedFileName)
     };
+
+    const onDelete = () => {
+        setUploadedFileName('')
+    }
+
+    console.log(files,'files')
+    console.log(uploadedFileName,'uploadedFileName')
 
     return (
         <div>
             <>
                 <button
+                    type="button"
                     onClick={handleUpload}
                     className={`bg-light border rounded w-100 ${styles.uploadButton}`}
                 >
@@ -58,7 +71,7 @@ const FilesUpload = (id:any) => {
                     {uploadedFileName && 
                         <div className="border rounded p-3">
                             {uploadedFileName} 
-                            <i className="bi bi-trash-fill px-2 pt-1"></i>
+                            <i className="bi bi-trash-fill px-2 pt-1" onClick={onDelete}></i>
                         </div>
                     } 
                 </div>
@@ -69,7 +82,7 @@ const FilesUpload = (id:any) => {
                 onChange={handleDisplayFileDetails}
                 className="d-none"
                 type="file"
-                multiple
+                // multiple
             />
         </div>
     );

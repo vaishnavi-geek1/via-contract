@@ -1,11 +1,10 @@
 import { Button, Form, Offcanvas, Spinner } from "react-bootstrap";
 import styles from "./styles.module.css";
 import { z } from "zod";
-import { SubmitHandler, useForm } from "react-hook-form";
+import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useEffect, useState } from "react";
 import ToastNotification from "@/components/common/ToastNotification";
-import TooltipOverlay from "@/components/common/TooltipOverlay";
 import { on } from "events";
 import { NoteSchema } from "@/schema/NoteSchema";
 import FilesUpload from "@/components/FilesUpload";
@@ -19,8 +18,6 @@ type PropType = {
 type NoteSchema = z.infer<typeof NoteSchema>;
 
 const AddDocument = ({ show, handleClose , id }: PropType) => {
-
-
   const {
     control,
     formState: { errors, isSubmitSuccessful },
@@ -31,10 +28,6 @@ const AddDocument = ({ show, handleClose , id }: PropType) => {
   } = useForm<NoteSchema>({
     resolver: zodResolver(NoteSchema),
   });
-
-  const onSubmit: SubmitHandler<NoteSchema> = async (content) => {
-   
-  };
 
   const onCancel = () => {
     reset();
@@ -64,15 +57,15 @@ const AddDocument = ({ show, handleClose , id }: PropType) => {
                     </Form.Group>
                 </Form>
                 <div className="d-flex align-items-center gap-3 justify-content-end">
-                    <Button variant="outline-primary" onClick={onCancel}>
-                        Cancel
-                    </Button>
-                    <Button
-                        variant="primary"
-                        onClick={uploadDocuments}
-                    >
-                        Add Documents
-                    </Button>
+                  <Button variant="outline-primary" onClick={onCancel}>
+                    Cancel
+                  </Button>
+                  <Button
+                    variant="primary"
+                    onClick={uploadDocuments}
+                  >
+                    Add Documents
+                  </Button>
                 </div>
             </Offcanvas.Body>
       </Offcanvas>
