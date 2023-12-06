@@ -130,14 +130,22 @@ export const apiSlice = createApi({
     }),
     getConNoteDetails: builder.query({
       query: (arg) =>
-        `/cms/contracts/v1/admin-orgs/1/contracts/${arg.partnerOrgId}/contract-notes/${arg.orgNoteId}`,
+        `/cms/contracts/v1/admin-orgs/1/contracts/${arg.contractId}/contract-notes/${arg.conNoteId}`,
     }),
     deleteConNote: builder.mutation({
       query: (arg) => ({
         url: `/cms/contracts/v1/admin-orgs/1/contracts/${arg.contractId}/contract-notes/${arg.conNoteId}`,
         method: "DELETE",
       }),
-      invalidatesTags: ["OrgNotes"],
+      invalidatesTags: ["contractNotes"],
+    }),
+    updateConNote: builder.mutation({
+      query: (arg) => ({
+        url: `/cms/contracts/v1/admin-orgs/1/contracts/${arg.contractId}/contract-notes`,
+        method: "PUT",
+        body: arg.note,
+      }),
+      invalidatesTags: ["contractNotes"],
     }),
     getConDetails: builder.query({
       query: (contractId) =>
@@ -162,6 +170,11 @@ export const apiSlice = createApi({
         method: "PUT",
         body: contract,
       }),
+    }),
+    getConDocuments: builder.query({
+      query: (conId) =>
+        `/cms/contracts/v1/admin-orgs/1/contracts/${conId}/documents`,
+      providesTags: ["Documents"],
     }),
     getContractsTypes: builder.query({
       query: () => `/cms/contracts/v1/admin-orgs/1/contracts/contract-types`,
@@ -238,12 +251,12 @@ export const {
   useUploadConDocumentsMutation,
   useGetConDetailsQuery,
   useGetConNotesQuery,
-  useGetConNoteDetailsQuery,
   useDeleteConNoteMutation,
   useGetContractsQuery,
   useGetContractsInsightsQuery,
   useGetContractsTypesQuery,
   useAddConNotesMutation,
+  useGetConDocumentsQuery,
   useGetPrimaryContractsQuery,
   useLazyGetPrimaryContractsQuery,
   useGetAllAssigneesQuery,
@@ -252,6 +265,8 @@ export const {
   useUpdateConDetailsMutation,
   useGetContactQuery,
   useAddContactMutation,
+  useUpdateConNoteMutation,
+  useGetConNoteDetailsQuery,
   useUpdateContactMutation,
   useDeleteContactMutation,
   useGetOrgDocumentsQuery,

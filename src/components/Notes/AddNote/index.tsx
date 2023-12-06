@@ -30,6 +30,7 @@ const AddNote = ({ show, handleClose, partnerOrgIds, orgNoteId }: PropType) => {
 
   const [addNote, { isLoading: isAdding, isSuccess: isAdded }] =
     useAddOrgNotesMutation();
+    
   const { data: note } = useGetOrgNoteQuery({
     partnerOrgId: partnerOrgIds?.at(0),
     orgNoteId,
