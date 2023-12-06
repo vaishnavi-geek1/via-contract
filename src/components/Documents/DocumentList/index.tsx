@@ -10,6 +10,7 @@ import React, { useEffect, useState } from "react";
 import { Button, Col, ListGroup, Row } from "react-bootstrap";
 import ConfirmDeletion from "@/components/common/ConfirmDeletion";
 import Link from "next/link";
+import AddDocument from "../AddDocument";
 
 const DocumentList = ({ partnerOrgId,pageType }: { partnerOrgId: string, pageType?: string }) => {
   const { data: documents } = useGetOrgDocumentsQuery(partnerOrgId);
@@ -23,6 +24,7 @@ const DocumentList = ({ partnerOrgId,pageType }: { partnerOrgId: string, pageTyp
   const [deleteArgs, setDeleteArgs] = useState({});
 
   const [showDelete, setShowDelete] = useState(false);
+  const [showAddDocument, setShowAddDocument] = useState(false);
   const handleCloseDelete = () => setShowDelete(false);
   const handleShowDelete = (contractId: string, documentId: string) => {
     setDeleteArgs({ partnerOrgId, contractId, documentId });
@@ -42,6 +44,14 @@ const DocumentList = ({ partnerOrgId,pageType }: { partnerOrgId: string, pageTyp
     );
     setSearchResults(result);
   };
+
+  const handleShowAddDocument = () => {
+    setShowAddDocument(true)
+  }
+
+  const handleCloseDocumentModal = () => {
+    setShowAddDocument(!showAddDocument)
+  }
 
   const renderDocumentsView = (document: any) => {
     return <ListGroup.Item
@@ -96,6 +106,12 @@ const DocumentList = ({ partnerOrgId,pageType }: { partnerOrgId: string, pageTyp
           placeholder="Search Documents"
           handleSearchChange={handleSearchChange}
         />
+        <Button onClick={() => handleShowAddDocument()}>
+          <span className="fw-bold">
+            <i className="bi bi-plus pe-2"></i>
+            Add Documents
+          </span>
+        </Button>
       </div>
       <div className="my-4">
         <ListGroup>
@@ -144,6 +160,10 @@ const DocumentList = ({ partnerOrgId,pageType }: { partnerOrgId: string, pageTyp
         item="document"
         title="Documents"
         message="Document Deleted"
+      />
+      <AddDocument 
+        show={showAddDocument}
+        handleClose={handleCloseDocumentModal}
       />
     </section>
   );

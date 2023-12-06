@@ -25,7 +25,6 @@ import AddContractNoteModal from "@/components/Notes/AddContractNoteModal";
 
 const StatusName = (params: any) => {
   const { contractStatus } = params?.data;
-  console.log(contractStatus,'contractStatus')
   return (
     <div className="d-xl-flex d-lg-flex d-sm-flex align-items-center">
       <span className={contractStatus?.name === 'Active' ? `${styles.con_status_text}` : `${styles.exp_status_Text}`}>{contractStatus?.name}</span>
