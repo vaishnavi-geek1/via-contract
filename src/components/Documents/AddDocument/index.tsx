@@ -13,11 +13,12 @@ import FilesUpload from "@/components/FilesUpload";
 type PropType = {
   show: boolean;
   handleClose: () => void;
+  id: string;
 };
 
 type NoteSchema = z.infer<typeof NoteSchema>;
 
-const AddDocument = ({ show, handleClose }: PropType) => {
+const AddDocument = ({ show, handleClose , id }: PropType) => {
 
 
   const {
@@ -46,7 +47,7 @@ const AddDocument = ({ show, handleClose }: PropType) => {
 
   return (
     <>
-        <Offcanvas className={`${styles.documentModal}`} placement="end" show={show} onHide={onCancel}>
+        <Offcanvas className={`${styles.documentModal}`} placement="end" show={show} onHide={onCancel} backdrop="static">
             <Offcanvas.Header className="border-bottom" closeButton>
                 <Offcanvas.Title>Add Documents</Offcanvas.Title>
             </Offcanvas.Header>
@@ -59,7 +60,7 @@ const AddDocument = ({ show, handleClose }: PropType) => {
                             <h6>Select Your contract documents to add.</h6>
                         </Form.Label>
                     </div>
-                    <FilesUpload />
+                    <FilesUpload id={id}/>
                     </Form.Group>
                 </Form>
                 <div className="d-flex align-items-center gap-3 justify-content-end">
