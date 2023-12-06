@@ -13,13 +13,11 @@ import FilesUpload from "@/components/FilesUpload";
 type PropType = {
   show: boolean;
   handleClose: () => void;
-  partnerOrgIds?: string[];
-  orgNoteId?: string;
 };
 
 type NoteSchema = z.infer<typeof NoteSchema>;
 
-const AddDocument = ({ show, handleClose, partnerOrgIds, orgNoteId }: PropType) => {
+const AddDocument = ({ show, handleClose }: PropType) => {
 
 
   const {

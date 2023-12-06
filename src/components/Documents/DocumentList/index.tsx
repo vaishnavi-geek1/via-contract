@@ -106,12 +106,12 @@ const DocumentList = ({ partnerOrgId,pageType }: { partnerOrgId: string, pageTyp
           placeholder="Search Documents"
           handleSearchChange={handleSearchChange}
         />
-        <Button onClick={() => handleShowAddDocument()}>
+        {pageType === 'contract' && <Button onClick={() => handleShowAddDocument()}>
           <span className="fw-bold">
             <i className="bi bi-plus pe-2"></i>
             Add Documents
           </span>
-        </Button>
+        </Button>}
       </div>
       <div className="my-4">
         <ListGroup>
