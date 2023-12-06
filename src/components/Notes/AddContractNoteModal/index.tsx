@@ -3,6 +3,7 @@ import styles from "./styles.module.css";
 import {
     useAddConNotesMutation,
     useGetConNoteDetailsQuery,
+    useUpdateConNoteMutation,
 } from "@/store/features/api/apiSlice";
 import { z } from "zod";
 import { SubmitHandler, useForm } from "react-hook-form";
@@ -30,16 +31,18 @@ const AddNoteModal = ({
   contractsIds,
   conNoteId,
 }: PropType) => {
+
   const contractCount = contractsIds?.length;
 
-  const isAddMode = conNoteId === undefined
-
-
-  const [addNote, { isLoading, isSuccess }] = useAddConNotesMutation();
+  const isAddMode = !conNoteId
   const { data: note } = useGetConNoteDetailsQuery({
-    partnerOrgId: contractsIds?.at(0),
+    contractId: contractsIds?.at(0),
     conNoteId,
   });
+
+  const [addNote, { isLoading: isAdding, isSuccess: isAdded }] = useAddConNotesMutation();
+  const [updateConNote, { isLoading: isUpdating, isSuccess: isUpdated }] =
+  useUpdateConNoteMutation();
 
   const [showToast, setShowToast] = useState(false);
   const toggleShowToast = () => {
@@ -57,14 +60,26 @@ const AddNoteModal = ({
     resolver: zodResolver(NoteSchema),
   });
 
-  const onSubmit: SubmitHandler<NoteSchema> = async (note) => {
+  const onSubmit: SubmitHandler<NoteSchema> = async (content) => {
     try {
-      // if (isAddMode) {
-        await addNote({...note, contractsIds}).unwrap();
+      if (isAddMode) {
+        await addNote({ ...content, contractsIds }).unwrap();
         toggleShowToast();
         reset();
         handleClose();
-      // }
+      } else {
+        let note = {
+          ...content,
+          guid: conNoteId,
+        };
+        await updateConNote({
+          note,
+          contractId: contractsIds?.at(0),
+        }).unwrap();
+        toggleShowToast();
+        reset();
+        handleClose();
+      }
     } catch (error) {
       console.log("error", error);
     }
@@ -78,6 +93,7 @@ const AddNoteModal = ({
     }
   }, [isAddMode, note?.data.content, setValue, reset]);
 
+
   const onCancle = () => {
     handleClose();
     reset();
@@ -87,7 +103,7 @@ const AddNoteModal = ({
     <>
       <Offcanvas placement="end" show={show} onHide={handleClose}>
         <Offcanvas.Header className="border-bottom" closeButton>
-          <Offcanvas.Title>Add Note</Offcanvas.Title>
+          <Offcanvas.Title>{isAddMode ? "Add" : "Edit"} Note</Offcanvas.Title>
         </Offcanvas.Header>
         <Offcanvas.Body>
           {contractCount! > 1 ? (
@@ -103,7 +119,7 @@ const AddNoteModal = ({
             <Form.Group className="mb-4">
               <div className="d-flex">
                 <Form.Label>Internal Note</Form.Label>
-                <TooltipOverlay content="Add any relevant notes for internal use about the organization." />
+                <TooltipOverlay content="Add any relevant notes for internal use about the contract." />
               </div>
               <Form.Control
                 className="mb-1"
@@ -123,10 +139,10 @@ const AddNoteModal = ({
             </Button>
             <Button
               variant="primary"
-              disabled={isLoading}
+              disabled={isAdding || isUpdating}
               onClick={handleSubmit(onSubmit)}
             >
-              {isLoading ? (
+              {isAdding || isUpdating ? (
                 <>
                   <Spinner
                     as="span"
@@ -138,7 +154,7 @@ const AddNoteModal = ({
                   <span className="ps-2">Adding...</span>
                 </>
               ) : (
-                <span>Add Note</span>
+                <span>{isAddMode ? "Add" : "Edit"} Note</span>
               )}
             </Button>
           </div>
@@ -148,8 +164,8 @@ const AddNoteModal = ({
         show={showToast}
         toggleShow={toggleShowToast}
         title="Internal Note"
-        message={isSuccess ? "Note Added" : "Error Adding"}
-        type={isSuccess ? "success" : "danger"}
+        message={isAdded || isUpdated ? isAdded ? "Note Added" : "Changes Saved" : "Error Adding"}
+        type={isAdded || isUpdated ? "success" : "danger"}
       />
     </>
   );

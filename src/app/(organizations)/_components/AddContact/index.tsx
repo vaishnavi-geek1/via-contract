@@ -213,10 +213,10 @@ const AddContact = ({
                       role="status"
                       aria-hidden="true"
                     />
-                    <span className="ps-2">Adding...</span>
-                  </>
-                ) : (
-                  <span>Add Contact</span>
+                    <span className="ps-2">{isAddMode ? "Adding..." : "Saving..."}</span>
+                </>
+              ) : (
+                  <span>{ isAddMode ? "Add Contact" : "Save"}</span>
                 )}
               </Button>
             </div>

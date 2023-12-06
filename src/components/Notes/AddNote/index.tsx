@@ -30,6 +30,7 @@ const AddNote = ({ show, handleClose, partnerOrgIds, orgNoteId }: PropType) => {
 
   const [addNote, { isLoading: isAdding, isSuccess: isAdded }] =
     useAddOrgNotesMutation();
+    
   const { data: note } = useGetOrgNoteQuery({
     partnerOrgId: partnerOrgIds?.at(0),
     orgNoteId,
@@ -144,10 +145,10 @@ const AddNote = ({ show, handleClose, partnerOrgIds, orgNoteId }: PropType) => {
                     role="status"
                     aria-hidden="true"
                   />
-                  <span className="ps-2">Adding...</span>
+                  <span className="ps-2">{isAddMode ? "Adding..." : "Saving..."}</span>
                 </>
               ) : (
-                <span>Add Note</span>
+                  <span>{ isAddMode ? "Add Note" : "Save"}</span>
               )}
             </Button>
           </div>

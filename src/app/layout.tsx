@@ -5,6 +5,8 @@ import { open_sans } from "./fonts";
 import type { Metadata } from "next";
 import Header from "@/components/Header";
 import GlobalProvider from "@/lib/GlobalProvider";
+import "ag-grid-community/styles/ag-grid.css";
+import "ag-grid-community/styles/ag-theme-alpine.css";
 
 export const metadata: Metadata = {
   title: "Contracts",
