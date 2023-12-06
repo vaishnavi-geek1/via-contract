@@ -83,7 +83,9 @@ const NotesList = ({ partnerOrgId }: { partnerOrgId: string }) => {
                     </span>
                   </div>
                 </div>
-                <div className="d-flex align-items-center">
+                {
+                  note.notesType === "1" && (
+                    <div className="d-flex align-items-center">
                   <Button
                     variant="link-danger"
                     onClick={() => handleShowDelete(note.guid)}
@@ -99,6 +101,8 @@ const NotesList = ({ partnerOrgId }: { partnerOrgId: string }) => {
                     <span className="d-none d-sm-inline">Edit</span>
                   </Button>
                 </div>
+                  )
+                }
               </div>
               <div className="mt-2 mb-4">{note.content}</div>
               <div className={styles.note__footer}>

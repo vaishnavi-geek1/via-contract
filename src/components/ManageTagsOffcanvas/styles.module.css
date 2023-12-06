@@ -1,0 +1,43 @@
+.search__icon {
+  cursor: pointer;
+}
+
+.search__container {
+  max-width: 245px;
+}
+
+.tag__container {
+  max-height: 212px;
+  overflow-y: scroll;
+}
+
+.tag__wrapper {
+  width: "max-content";
+
+  padding: 4px 8px;
+  gap: 4px;
+  border-radius: 4px;
+  display: flex;
+}
+
+.tag__name {
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.tag__desc {
+  font-size: 14px;
+  font-style: italic;
+  color: #373737;
+}
+
+.edit__btn {
+  cursor: pointer;
+}
+
+.new__tag__btn {
+  font-size: 15px;
+  font-weight: 700;
+  text-decoration: underline;
+  color: #446372;
+}
