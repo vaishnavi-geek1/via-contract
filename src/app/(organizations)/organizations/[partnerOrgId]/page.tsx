@@ -55,7 +55,7 @@ const Page = ({
     {
       label: "Organization Details",
       eventKey: "org-details",
-      content: <OrganizationDetails orgId={partnerOrgId} />,
+      content: <OrganizationDetails partnerOrgId={partnerOrgId} />,
     },
   ];
 
