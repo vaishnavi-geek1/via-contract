@@ -41,6 +41,7 @@ const FilesUpload = (id:any) => {
         <div>
             <>
                 <button
+                    type="button"
                     onClick={handleUpload}
                     className={`bg-light border rounded w-100 ${styles.uploadButton}`}
                 >
@@ -69,7 +70,7 @@ const FilesUpload = (id:any) => {
                 onChange={handleDisplayFileDetails}
                 className="d-none"
                 type="file"
-                multiple
+                // multiple
             />
         </div>
     );

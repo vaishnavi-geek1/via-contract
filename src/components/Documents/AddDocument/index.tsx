@@ -64,15 +64,15 @@ const AddDocument = ({ show, handleClose , id }: PropType) => {
                     </Form.Group>
                 </Form>
                 <div className="d-flex align-items-center gap-3 justify-content-end">
-                    <Button variant="outline-primary" onClick={onCancel}>
-                        Cancel
-                    </Button>
-                    <Button
-                        variant="primary"
-                        onClick={uploadDocuments}
-                    >
-                        Add Documents
-                    </Button>
+                  <Button variant="outline-primary" onClick={onCancel}>
+                    Cancel
+                  </Button>
+                  <Button
+                    variant="primary"
+                    onClick={uploadDocuments}
+                  >
+                    Add Documents
+                  </Button>
                 </div>
             </Offcanvas.Body>
       </Offcanvas>
