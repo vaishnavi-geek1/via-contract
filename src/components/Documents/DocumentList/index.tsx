@@ -164,7 +164,7 @@ const DocumentList = ({ partnerOrgId,pageType }: { partnerOrgId: string, pageTyp
       <AddDocument 
         show={showAddDocument}
         handleClose={handleCloseDocumentModal}
-        id={partnerOrgId}
+        contractId={partnerOrgId}
       />
     </section>
   );
