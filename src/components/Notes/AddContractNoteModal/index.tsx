@@ -34,6 +34,7 @@ const AddContractNoteModal = ({
   const contractCount = contractsIds?.length;
 
   const isAddMode = !conNoteId
+
   const { data: note } = useGetConNoteDetailsQuery({
     contractId: contractsIds?.at(0),
     conNoteId,
