@@ -2,15 +2,17 @@ import { useEffect, useState } from "react";
 import styles from "./styles.module.css";
 import { Button, Form, InputGroup, Offcanvas } from "react-bootstrap";
 import { Controller, useForm } from "react-hook-form";
-import Picker from "emoji-picker-react";
+import Picker, { EmojiStyle } from "emoji-picker-react";
 import { nunito } from "@/app/fonts";
+import ConfirmDeletion from "../common/ConfirmDeletion";
 
 type PropType = {
   show: boolean;
   handleClose: any;
+  handleShow: any;
 };
 
-const ManageTagsOffcanvas = ({ show, handleClose }: PropType) => {
+const ManageTagsOffcanvas = ({ show, handleClose, handleShow }: PropType) => {
   const tagList = [
     {
       id: "1",
@@ -82,11 +84,17 @@ const ManageTagsOffcanvas = ({ show, handleClose }: PropType) => {
   const tagNameLength = 30;
   const tagDescriptionLength = 50;
   const [showCreateForm, setShowCreateForm] = useState(false);
-  const [isEdit, setIsEdit] = useState(false);
+  const [tagID, setTagID] = useState("");
   const [tagName, setTagName] = useState("");
   const [tagDescription, setTagDescription] = useState("");
-  const [showPicker, setShowPicker] = useState(false);
+  const [selectedEmojis, setSelectedEmojis] = useState("");
+  const [showEmojiPicker, setShowEmojiPicker] = useState(false);
   const [submissionTagColor, setSubmissionTagColor] = useState(8);
+  const [isEdit, setIsEdit] = useState(false);
+  const [showCreateButton, setShowCreateButton] = useState(true);
+  const [showDelete, setShowDelete] = useState(false);
+  const handleCloseDelete = () => setShowDelete(false);
+  const handleShowDelete = () => setShowDelete(true);
 
   const {
     control,
@@ -99,12 +107,53 @@ const ManageTagsOffcanvas = ({ show, handleClose }: PropType) => {
   } = useForm();
 
   const handleCreateTag = () => {
+    reset();
+
+    setValue("tag_name", "");
+    setValue("tag_description", "");
+    setTagID("");
+    setIsEdit(false);
     setShowCreateForm(true);
+    setTagName("");
+    setSubmissionTagColor(8);
+    setSelectedEmojis("");
+    setTagID("");
+    setTagDescription("");
+    document.getElementById("tag_name")?.focus();
   };
 
-  const onEmojiClick = (event: any, emojiObject: any) => {
-    setTagName((prevInput) => prevInput + emojiObject.emoji);
-    setShowPicker(false);
+  const showEditForm = (tag: any) => {
+    reset();
+    setShowCreateForm(true);
+    setIsEdit(true);
+    setTagDescription("");
+    setTagName(tag.name);
+    setValue("tag_name", tag.name);
+    setSubmissionTagColor(tag.id);
+    setSelectedEmojis(tag.emoji);
+    setTagID(tag.id);
+    if (tag.description !== null && tag.description !== undefined) {
+      setTagDescription(tag.description);
+      setValue("tag_desc", tag.description);
+    } else {
+      setTagDescription("");
+      setValue("tag_des", "");
+    }
+    document.getElementById("tag_name")?.focus();
+  };
+
+  const onEmojiClick = (emoji: any) => {
+    setShowEmojiPicker(false);
+    toggleEmojiPicker();
+    setSelectedEmojis(emoji.emoji);
+  };
+
+  const toggleEmojiPicker = () => {
+    setShowEmojiPicker(!showEmojiPicker);
+  };
+
+  const handleEmojiDelete = (emoji: any) => {
+    setSelectedEmojis("");
   };
 
   const onClose = () => {
@@ -171,7 +220,10 @@ const ManageTagsOffcanvas = ({ show, handleClose }: PropType) => {
                       <div className={styles.tag__name}>{tag.name}</div>
                     </div>
                   </div>
-                  <div className={styles.edit__btn}>
+                  <div
+                    className={styles.edit__btn}
+                    onClick={() => showEditForm(tag)}
+                  >
                     <i className="bi bi-pencil"></i>
                   </div>
                 </div>
@@ -180,20 +232,38 @@ const ManageTagsOffcanvas = ({ show, handleClose }: PropType) => {
             );
           })}
         </div>
+
         <div className="d-flex justify-content-end">
-          <Button
-            variant=""
-            className={`${styles.new__tag__btn} ${nunito.className}`}
-            onClick={handleCreateTag}
-          >
-            <i className="bi bi-plus pe-1"></i>
-            <span>New Tag</span>
-          </Button>
+          {isEdit || (showCreateButton && !showCreateForm) ? (
+            <Button
+              variant=""
+              className={`${styles.new__tag__btn} ${nunito.className}`}
+              onClick={handleCreateTag}
+            >
+              <i className="bi bi-plus pe-1"></i>
+              <span>New Tag</span>
+            </Button>
+          ) : (
+            ""
+          )}
         </div>
+
         {showCreateForm && (
-          <div className="p-2 my-2 border">
-            <div className={styles.create__title}>
-              <span>Create Organization Tag</span>
+          <div className="p-2 my-3 border">
+            <div className="d-flex justify-content-between align-items-center">
+              <div className={styles.create__title}>
+                <span>{isEdit ? "Edit" : "Create"} Organization Tag</span>
+              </div>
+              {isEdit && (
+                <Button
+                  variant="link-danger"
+                  className={styles.delete__tag__btn}
+                  onClick={handleShowDelete}
+                >
+                  <i className="bi bi-trash-fill pe-2"></i>
+                  <span>Delete Tag</span>
+                </Button>
+              )}
             </div>
             <div className="p-2">
               <Form.Group className="mb-3">
@@ -228,15 +298,37 @@ const ManageTagsOffcanvas = ({ show, handleClose }: PropType) => {
                 </Form.Text>
               </Form.Group>
               <Form.Label className={styles.form__label}>Emoji</Form.Label>
-              <div
-                className={`${styles.emoji__btn} px-2 py-1 mb-3`}
-                onClick={() => setShowPicker((prev) => !prev)}
-              >
-                <i className="bi bi-emoji-smile"></i>
-              </div>
-              {showPicker && (
+              {!selectedEmojis && (
+                <div
+                  className={`${styles.emoji__btn} mb-3`}
+                  onClick={toggleEmojiPicker}
+                >
+                  <i className="bi bi-emoji-smile"></i>
+                </div>
+              )}
+
+              {showEmojiPicker && (
                 <div className="w-100 mb-3">
-                  <Picker width={310} onEmojiClick={onEmojiClick} />
+                  <Picker
+                    width={360}
+                    onEmojiClick={onEmojiClick}
+                    autoFocusSearch={false}
+                    emojiStyle={EmojiStyle.NATIVE}
+                  />
+                </div>
+              )}
+              {selectedEmojis && (
+                <div className="d-flex mb-3 align-items-center gap-3">
+                  <div className={styles.emoji__btn}>{selectedEmojis}</div>
+                  {selectedEmojis.trim() && (
+                    <Button
+                      variant="link"
+                      className={styles.form__label}
+                      onClick={() => handleEmojiDelete(selectedEmojis)}
+                    >
+                      Remove Emoji
+                    </Button>
+                  )}
                 </div>
               )}
               <Form.Group className="mb-3">
@@ -281,7 +373,11 @@ const ManageTagsOffcanvas = ({ show, handleClose }: PropType) => {
                 <div className={styles.color__container}>{colorInput}</div>
               </Form.Group>
               <div className="d-flex justify-content-end gap-3">
-                <Button variant="outline-primary" className={styles.cancel__btn}>
+                <Button
+                  variant="outline-primary"
+                  className={styles.cancel__btn}
+                  onClick={() => handleShow(false)}
+                >
                   <span>Cancel</span>
                 </Button>
                 <Button variant="primary" className={styles.save__tag__btn}>
@@ -291,6 +387,17 @@ const ManageTagsOffcanvas = ({ show, handleClose }: PropType) => {
             </div>
           </div>
         )}
+        {/* <ConfirmDeletion
+          show={showDelete}
+          handleClose={handleCloseDelete}
+          handleDelete={deleteNote}
+          deleteArgs={deleteArgs}
+          isLoading={isNoteDeleting}
+          isSuccess={isNoteDeleted}
+          item="note"
+          title="Internal Note"
+          message="Note Deleted"
+        /> */}
       </Offcanvas.Body>
     </Offcanvas>
   );
