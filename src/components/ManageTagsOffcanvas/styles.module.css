@@ -57,10 +57,15 @@
 }
 
 .emoji__btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
   border: 1px solid #d7d7d7;
   border-radius: 3px;
   background-color: #eee;
-  width: fit-content;
+  width: 28px;
+  height: 28px;
+  cursor: pointer;
 }
 
 .color__container {
@@ -75,4 +80,8 @@
 
 .cancel__btn {
   background-color: #EEEEEE !important;
+}
+
+.delete__tag__btn span {
+  font-size: 14px;
 }

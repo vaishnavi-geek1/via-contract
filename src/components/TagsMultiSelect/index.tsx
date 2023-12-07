@@ -16,7 +16,9 @@ const TagsMultiSelect = ({ placeholder, control, value }: PropType) => {
   const { data: tags } = useGetAllTagsQuery([]);
 
   const [showManageTags, setShowManageTags] = useState(false);
-  const handleShowManageTags = () => setShowManageTags(true);
+  const handleShowManageTags = (val: boolean) => {
+    setShowManageTags(val);
+  };
   const handleCloseManageTags = () => setShowManageTags(false);
 
   // const TagList = tags?.data.tags.map((tag: any) => ({
@@ -250,7 +252,7 @@ const TagsMultiSelect = ({ placeholder, control, value }: PropType) => {
         // }}
       />
       <div className="text-center border mt-2">
-        <Button variant="link" onClick={handleShowManageTags}>
+        <Button variant="link" onClick={() => handleShowManageTags(true)}>
           {/* <i className="bi bi-plus-circle-fill pe-2"></i> */}
           <span className="fw-bold">Manage Tags</span>
         </Button>
@@ -258,6 +260,7 @@ const TagsMultiSelect = ({ placeholder, control, value }: PropType) => {
       <ManageTagsOffcanvas
         show={showManageTags}
         handleClose={handleCloseManageTags}
+        handleShow={handleShowManageTags}
       />
     </>
   );
