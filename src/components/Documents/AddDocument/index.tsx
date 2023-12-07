@@ -53,8 +53,9 @@ const AddDocument = ({ show, handleClose , contractId }: PropType) => {
   };
 
   const uploadDocuments = async () => {
+    let uploadData:any = file
     let formData = new FormData();
-    formData.append("multipartFile ", file);
+    formData.append("multipartFile ", uploadData);
     
     const response = await uploadConDocuments({
       formData,
