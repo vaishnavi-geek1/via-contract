@@ -10,13 +10,14 @@ import {
   Tooltip,
 } from "react-bootstrap";
 import AgGrid from "@/components/common/AgGrid";
-import { useMemo, useState } from "react";
+import { useCallback, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import Sidebar from "@/components/Sidebar";
 import CreateOrganization from "@/components/Organizations/CreateOrganization";
 import AddNoteModal from "@/components/Notes/AddNote";
 import { useGetPartnerOrgsQuery } from "@/store/features/api/apiSlice";
 import Search from "@/components/common/Forms/Search";
+import { AgGridReact } from "ag-grid-react";
 
 const PartnerOrganization = (params: any) => {
   const { orgId, orgName } = params.value;
@@ -44,6 +45,8 @@ const Page = () => {
   const handleShowAddNoteModal = () => setShowAddNoteModal(true);
 
   const [rowData, setRowData] = useState([{}]);
+
+  const gridRef = useRef<AgGridReact>(null);
 
   const defaultColDef = useMemo(
     () => ({
@@ -116,6 +119,10 @@ const Page = () => {
     setSearchText(e.target.value);
   };
 
+  const onExport = useCallback(() => {
+    gridRef.current!.api.exportDataAsCsv();
+  }, []);
+
   useMemo(() => {
     if (orgs) {
       setRowData(orgs?.data.map((data: any) => _mapOrgs(data)));
@@ -154,7 +161,7 @@ const Page = () => {
             </div>
             <div className="d-xl-flex d-lg-flex d-sm-flex align-items-center justify-content-between">
               <div>
-                <Button variant="link text-decoration-none text-dark">
+                <Button variant="link text-decoration-none text-dark" onClick={onExport}>
                   <i className="bi bi-cloud-download-fill"></i>
                 </Button>
               </div>
@@ -227,6 +234,7 @@ const Page = () => {
           </div>
           <div>
             <AgGrid
+              gridRef={gridRef}
               columnDefs={columnDefs}
               defaultColDef={defaultColDef}
               rowData={rowData}

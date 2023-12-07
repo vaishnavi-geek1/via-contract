@@ -8,11 +8,12 @@ import {
   Form,
 } from "react-bootstrap";
 import styles from "./styles.module.css";
-import { useState ,useMemo} from "react";
+import { useState ,useMemo, useRef} from "react";
 import AgGrid from "../common/AgGrid";
 import Link from "next/link";
 import { useGetConDetailsQuery } from "@/store/features/api/apiSlice";
 import AddStudent from "../Students/AddStudent";
+import { AgGridReact } from "ag-grid-react";
 
 const ExchangeBalance = ({ contractId }: { contractId: string }) => {
   const { data: contractData } = useGetConDetailsQuery(contractId);
@@ -42,6 +43,9 @@ const ExchangeBalance = ({ contractId }: { contractId: string }) => {
       { field: "status", headerName: "Date Added",cellStyle: { textAlign: "start" },headerClass: "contractHead",cellRenderer: 'test'},
       { field: "status", headerName: "Added By",cellStyle: { textAlign: "start" },headerClass: "contractHead",cellRenderer: 'test1'}
   ]);
+
+  const gridRef = useRef<AgGridReact>(null);
+
 
   const defaultColDef = useMemo(
     () => ({
@@ -294,6 +298,7 @@ const ExchangeBalance = ({ contractId }: { contractId: string }) => {
           </div>
       </div>
       <AgGrid
+        gridRef={gridRef}
         columnDefs={columnDefs}
         defaultColDef={defaultColDef}
         rowData={rowData}
