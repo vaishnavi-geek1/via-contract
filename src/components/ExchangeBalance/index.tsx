@@ -12,9 +12,13 @@ import { useState ,useMemo} from "react";
 import AgGrid from "../common/AgGrid";
 import Link from "next/link";
 import { useGetConDetailsQuery } from "@/store/features/api/apiSlice";
+import AddStudent from "../Students/AddStudent";
 
 const ExchangeBalance = ({ contractId }: { contractId: string }) => {
   const { data: contractData } = useGetConDetailsQuery(contractId);
+  const [showAddStudent, setAddStudent] = useState(false);
+  const handleCloseStudentSec = () => setAddStudent(false);
+  const handleShowStudentSec = () => setAddStudent(true);
 
   const [columnDefs, setColumnDefs] = useState([
       {
@@ -266,23 +270,28 @@ const ExchangeBalance = ({ contractId }: { contractId: string }) => {
               </Dropdown.Menu>
             </Dropdown>
             </div>
-            <div className="mx-2">
-              <Dropdown>
-                <Dropdown.Toggle variant="primary" id="dropdown-toggle">
-                  <span className="fw-bold">
-                    <i className="bi bi-plus pe-2"></i>
+
+            <AddStudent
+              show={showAddStudent}
+              handleClose={handleCloseStudentSec}
+            />
+              <div className="mx-2">
+                <Dropdown>
+                  <Dropdown.Toggle variant="primary" id="dropdown-toggle">
+                    <span className="fw-bold">
+                      <i className="bi bi-plus pe-2"></i>
+                        Add Students
+                    </span>
+                  </Dropdown.Toggle>
+                  <Dropdown.Menu className="w-100">
+                    <Dropdown.Item onClick={() => handleShowStudentSec()}>
                       Add Students
-                  </span>
-                </Dropdown.Toggle>
-                <Dropdown.Menu className="w-100">
-                  <Dropdown.Item onClick={handleAddContract}>
-                    Add Students
-                  </Dropdown.Item>
-                  <Dropdown.Item href="#">Bulk Add</Dropdown.Item>
-                </Dropdown.Menu>
-              </Dropdown>
-            </div>
-        </div>
+                    </Dropdown.Item>
+                    <Dropdown.Item href="#">Bulk Add</Dropdown.Item>
+                  </Dropdown.Menu>
+                </Dropdown>
+              </div>
+          </div>
       </div>
       <AgGrid
         columnDefs={columnDefs}
