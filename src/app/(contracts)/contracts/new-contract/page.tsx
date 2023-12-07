@@ -54,6 +54,7 @@ const Page = () => {
   const [ getPrimaryContracts ] = useLazyGetPrimaryContractsQuery();
   let contractResGuid:any = addConRes
   console.log(associateValue,'associateValue')
+  console.log(contact,'contact')
   const AssigneeList = assignees?.data.adminContactPersons.map(
     (assignee: any) => ({
       value: assignee.guid,
@@ -97,9 +98,13 @@ const Page = () => {
     let getContactId = filterContactList?.[0]?.guid
     if(createNewOrg){
       setShowCreateOrg(true);
+      setContact(null)
+      setAssociateValue(null)
+      setContactId(null)
+    }else{
+      setAssociateValue(e.target.value)
+      setContactId(getContactId)
     }
-    setAssociateValue(e.target.value)
-    setContactId(getContactId)
   };
 
   const handleCloseCreateOrg = () => {
@@ -142,6 +147,9 @@ const Page = () => {
 
   let checkContractType = watch('contractType');
   const onSubmit: SubmitHandler<ContractSchema> = async (data) => {
+    if(!setAssociateValue || !contact){
+      return
+    }
     setActiveStep(activeStep + 1);
     let effectiveDateFormat = moment(effectiveDate).toISOString();
     let expiryDateFormat = moment(expiryDate).toISOString();
@@ -181,7 +189,7 @@ const Page = () => {
         } catch (error) {
           resetForm()
           console.log("error", error);
-        }
+        } 
       }
     }
   };
@@ -193,7 +201,9 @@ const Page = () => {
   const resetForm = () => {
     reset();
     setEffectiveDate(null)
+    setExpiryDate(null)
     setAssociateValue(null)
+    setContact(null)
     setEffectiveDateError('')
     setAssociateValueError('')
   }
@@ -472,10 +482,10 @@ const Page = () => {
                 <Form.Select
                   onChange={(e) => onChangeContact(e)}
                 >
+                  {!contact && <option>Select Primary Contract Contact</option>}
                   {primaryContacts?.map((item:any,i:any) => {
                     return <option key={i}>{item?.firstName + ' '+ item?.lastName}</option>
                   })}
-                  <option>Select Primary Contract Contact</option>
                 </Form.Select>
               </div>
 

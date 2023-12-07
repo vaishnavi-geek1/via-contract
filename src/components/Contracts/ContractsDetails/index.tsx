@@ -30,7 +30,7 @@ const ContractsDetails = ({ contractId }: { contractId: string }) => {
   const ContractTypeList = contractTypes?.data?.map(
     (contractsType: any) => ({
       label: contractsType.name,
-      id: contractsType.id,
+      value: contractsType.id,
     })
   )
   const AssigneeList = assignees?.data.adminContactPersons.map(
@@ -78,6 +78,8 @@ const ContractsDetails = ({ contractId }: { contractId: string }) => {
     value: contractData?.data?.assignedTo.guid,
     label: `${contractData?.data.assignedTo.firstName} ${contractData?.data.assignedTo.lastName}`,
   };
+
+  console.log(contractTypeTo,'contractTypeTo')
   
   const [
     updateConDetails,
@@ -368,14 +370,18 @@ const ContractsDetails = ({ contractId }: { contractId: string }) => {
                 <Controller
                   control={control}
                   name="contractType"
-                  render={({ field }) => (
-                    <Select
-                      ref={field.ref}
-                      placeholder="Select Contract Type"
-                      value={contractTypeTo}
-                      options={ContractTypeList}
-                      onChange={(e: any) => field.onChange(e.label)}
-                    />
+                  render={({ field: { onChange, value, ref }}) => (
+                    <>
+                    {/* {JSON.stringify(value)} */}
+                      <Select
+                        ref={ref}
+                        placeholder="Select Contract Type"
+                        //defaultValue={contractTypeTo}
+                        value={contractTypeTo}
+                        options={ContractTypeList}
+                        onChange={onChange}
+                      />
+                    </>
                   )}
                 />
               </Form.Group>
