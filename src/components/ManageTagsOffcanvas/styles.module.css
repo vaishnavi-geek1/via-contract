@@ -57,8 +57,22 @@
 }
 
 .emoji__btn {
-  border: 1px solid #D7D7D7;
+  border: 1px solid #d7d7d7;
   border-radius: 3px;
-  background-color: #EEE;
+  background-color: #eee;
   width: fit-content;
+}
+
+.color__container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 0px;
+}
+
+.save__tag__btn {
+  background-color: #D74B73 !important;
+}
+
+.cancel__btn {
+  background-color: #EEEEEE !important;
 }
