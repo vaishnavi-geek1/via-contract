@@ -4,10 +4,8 @@ import { z } from "zod";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useEffect, useRef, useState } from "react";
-import ToastNotification from "@/components/common/ToastNotification";
 import { on } from "events";
 import { NoteSchema } from "@/schema/NoteSchema";
-import FilesUpload from "@/components/FilesUpload";
 import Image from "next/image";
 import { useLazyGetConDocumentsQuery, useUploadConDocumentsMutation } from "@/store/features/api/apiSlice";
 
@@ -21,6 +19,7 @@ type NoteSchema = z.infer<typeof NoteSchema>;
 
 const AddDocument = ({ show, handleClose , contractId }: PropType) => {
   const [file, setFile] = useState<File | null>(null);
+  const [fileArr, setFileArr] = useState<string | any>([])
   const [documentList, setDocumentList] = useState<string | any>(null);
   const inputRef = useRef<HTMLInputElement>(null);
   const [uploadConDocuments, { isLoading, isSuccess }] = useUploadConDocumentsMutation();
@@ -39,23 +38,29 @@ const AddDocument = ({ show, handleClose , contractId }: PropType) => {
   
   useEffect(() => {
     const fetchData = async () => {
-        if (documentList) {
-          const { data: documents } = await getPrimaryContracts(contractId).unwrap();
-        }
+      if (documentList) {
+        const { data: documents } = await getPrimaryContracts(contractId).unwrap();
+      }
     };
     fetchData();
 }, [documentList]);
 
   const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     if (e.target.files) {
+      let images = e.target.files;
+      const files = e.target.files;
       setFile(e.target.files[0]);
+      for (let i = 0; i < files.length; i++) {
+        fileArr.push(images[i].name)
+      }
+      setFileArr(fileArr)
     }
   };
 
   const uploadDocuments = async () => {
     let uploadData:any = file
     let formData = new FormData();
-    formData.append("multipartFile ", uploadData);
+    formData.append("document ", uploadData);
     
     const response = await uploadConDocuments({
       formData,
@@ -71,8 +76,13 @@ const AddDocument = ({ show, handleClose , contractId }: PropType) => {
     inputRef.current?.click();
   };
 
+  const onDelete = (item:any,i:any) => {
+    setFileArr([...fileArr.filter((data:any) => data !== item)]);
+  }
+
   const onCancel = () => {
     reset();
+    setFileArr([])
     handleClose();
   };
 
@@ -91,7 +101,6 @@ const AddDocument = ({ show, handleClose , contractId }: PropType) => {
                     <h6>Select Your contract documents to add.</h6>
                   </Form.Label>
                 </div>
-                {/* <FilesUpload id={id} /> */}
                 <>
                   <button
                       type="button"
@@ -108,18 +117,19 @@ const AddDocument = ({ show, handleClose , contractId }: PropType) => {
                   </button>
                   
                   <div className="d-flex mt-2">
-                    {file && (
-                      <div className="border rounded p-3">
-                        {file.name} 
-                        <i className="bi bi-trash-fill px-2 pt-1"></i>
+                    {fileArr?.map((item:any,i:any) => {
+                      return <div className="border rounded p-3" key={i}>
+                        {item} 
+                        <i className={`bi bi-trash-fill px-2 pt-1 ${styles.deleteIcon}`} onClick={() => onDelete(item,i)}></i>
                       </div>
-                    )}
+                    })}
                   </div>
                   <input
-                      ref={inputRef}
-                      onChange={handleFileChange}
-                      className="d-none"
-                      type="file"
+                    ref={inputRef}
+                    onChange={handleFileChange}
+                    className="d-none"
+                    type="file"
+                    multiple
                   />
                 </>
               </Form.Group>
