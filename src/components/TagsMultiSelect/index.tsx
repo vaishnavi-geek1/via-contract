@@ -96,9 +96,9 @@ const TagsMultiSelect = ({ placeholder, control, value }: PropType) => {
     };
   });
 
-  const customStyles: StylesConfig = {
-    control: (styles) => ({ ...styles, backgroundColor: "white" }),
-    option: (styles, { data }: any) => ({
+  const customStyles = {
+    control: (styles: any) => ({ ...styles, backgroundColor: "white" }),
+    option: (styles: any, { data }: any) => ({
       ...styles,
       width: "max-content",
       marginTop: "7px",
@@ -112,17 +112,17 @@ const TagsMultiSelect = ({ placeholder, control, value }: PropType) => {
       color: data.textColor,
       backgroundColor: data.bgColor,
     }),
-    multiValue: (styles, { data }: any) => ({
+    multiValue: (styles: any, { data }: any) => ({
       ...styles,
       backgroundColor: data.bgColor,
     }),
-    multiValueLabel: (styles, { data }: any) => ({
+    multiValueLabel: (styles: any, { data }: any) => ({
       ...styles,
       color: data.textColor,
       fontWeight: "700",
       fontSize: "14px",
     }),
-    multiValueRemove: (styles, { data }: any) => ({
+    multiValueRemove: (styles: any, { data }: any) => ({
       ...styles,
       padding: "4px 6px",
       color: data.textColor,
