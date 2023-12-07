@@ -60,6 +60,25 @@ const ManageTagsOffcanvas = ({ show, handleClose }: PropType) => {
     },
   ];
 
+  const tagColors = [
+    { id: 1, color: "#FFD0C9" },
+    { id: 2, color: "#FFDDB3" },
+    { id: 3, color: "#FFE673" },
+    { id: 4, color: "#99F5D4" },
+    { id: 5, color: "#99F0F6" },
+    { id: 6, color: "#E0D8FF" },
+    { id: 7, color: "#FFCEED" },
+    { id: 8, color: "#DAE3E9" },
+    { id: 9, color: "#E10500" },
+    { id: 10, color: "#C65500" },
+    { id: 11, color: "#806613" },
+    { id: 12, color: "#007F52" },
+    { id: 13, color: "#00818E" },
+    { id: 14, color: "#705CCD" },
+    { id: 15, color: "#C74368" },
+    { id: 16, color: "#5E7088" },
+  ];
+
   const tagNameLength = 30;
   const tagDescriptionLength = 50;
   const [showCreateForm, setShowCreateForm] = useState(false);
@@ -67,6 +86,7 @@ const ManageTagsOffcanvas = ({ show, handleClose }: PropType) => {
   const [tagName, setTagName] = useState("");
   const [tagDescription, setTagDescription] = useState("");
   const [showPicker, setShowPicker] = useState(false);
+  const [submissionTagColor, setSubmissionTagColor] = useState(8);
 
   const {
     control,
@@ -91,6 +111,33 @@ const ManageTagsOffcanvas = ({ show, handleClose }: PropType) => {
     setShowCreateForm(false);
     handleClose();
   };
+
+  const colorInput = tagColors?.map((tagColor) => {
+    const bgColor = tagColor.color;
+    const isChecked = tagColor.id == submissionTagColor ? true : false;
+    const labelStyle = {
+      background: bgColor,
+      borderColor: bgColor,
+      border: "2px solid transparent",
+    };
+    if (isChecked) {
+      labelStyle.borderColor = "black";
+      labelStyle.border = "2px solid";
+    }
+    return (
+      <div className="color-input-check" key={tagColor.id}>
+        <label tabIndex={0} style={labelStyle}>
+          <input
+            type="radio"
+            name="tag_color"
+            value={tagColor.id}
+            checked={isChecked}
+            onChange={() => setSubmissionTagColor(tagColor.id)}
+          />
+        </label>
+      </div>
+    );
+  });
 
   return (
     <Offcanvas backdrop="static" placement="end" show={show} onHide={onClose}>
@@ -192,35 +239,55 @@ const ManageTagsOffcanvas = ({ show, handleClose }: PropType) => {
                   <Picker width={310} onEmojiClick={onEmojiClick} />
                 </div>
               )}
-              <Form.Label
-                className={`${nunito.className} ${styles.form__label}`}
-              >
-                Tag Description
-              </Form.Label>
-              <Controller
-                control={control}
-                name="tag_desc"
-                render={({ field: { onChange, value } }) => (
-                  <Form.Control
-                    placeholder="Enter an internal description"
-                    value={value}
-                    onChange={(value) => {
-                      if (value.target.value.length <= tagDescriptionLength) {
-                        setValue("tag_desc", value, {
-                          shouldValidate: true,
-                          shouldDirty: true,
-                          shouldTouch: true,
-                        });
-                        onChange(value);
-                        setTagDescription(value.target.value);
-                      }
-                    }}
-                  ></Form.Control>
-                )}
-              />
-              <Form.Text className={styles.form__text}>
-                {tagDescriptionLength - (tagDescription ? tagDescription.length : 0)} Characters Remaining
-              </Form.Text>
+              <Form.Group className="mb-3">
+                <Form.Label
+                  className={`${nunito.className} ${styles.form__label}`}
+                >
+                  Tag Description
+                </Form.Label>
+                <Controller
+                  control={control}
+                  name="tag_desc"
+                  render={({ field: { onChange, value } }) => (
+                    <Form.Control
+                      placeholder="Enter an internal description"
+                      value={value}
+                      onChange={(value) => {
+                        if (value.target.value.length <= tagDescriptionLength) {
+                          setValue("tag_desc", value, {
+                            shouldValidate: true,
+                            shouldDirty: true,
+                            shouldTouch: true,
+                          });
+                          onChange(value);
+                          setTagDescription(value.target.value);
+                        }
+                      }}
+                    ></Form.Control>
+                  )}
+                />
+                <Form.Text className={styles.form__text}>
+                  {tagDescriptionLength -
+                    (tagDescription ? tagDescription.length : 0)}{" "}
+                  Characters Remaining
+                </Form.Text>
+              </Form.Group>
+              <Form.Group className="mb-3">
+                <Form.Label
+                  className={`${nunito.className} ${styles.form__label} mb-2`}
+                >
+                  Tag Color
+                </Form.Label>
+                <div className={styles.color__container}>{colorInput}</div>
+              </Form.Group>
+              <div className="d-flex justify-content-end gap-3">
+                <Button variant="outline-primary" className={styles.cancel__btn}>
+                  <span>Cancel</span>
+                </Button>
+                <Button variant="primary" className={styles.save__tag__btn}>
+                  <span>Save Tag</span>
+                </Button>
+              </div>
             </div>
           </div>
         )}
