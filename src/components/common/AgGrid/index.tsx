@@ -20,6 +20,7 @@ type GridType = {
   paginationPageSize?: number;
   enableRangeSelection?: boolean;
   onSelectionChanged?: any;
+  quickFilterText?: string;
 };
 
 const AgGrid = (props: GridType) => {
@@ -31,6 +32,7 @@ const AgGrid = (props: GridType) => {
     paginationPageSize,
     enableRangeSelection,
     onSelectionChanged,
+    quickFilterText
   } = props;
 
   const sideBar = useMemo<
@@ -95,6 +97,7 @@ const AgGrid = (props: GridType) => {
         paginationPageSize={paginationPageSize}
         sideBar={sideBar}
         statusBar={statusBar}
+        quickFilterText={quickFilterText}
       />
     </div>
   );

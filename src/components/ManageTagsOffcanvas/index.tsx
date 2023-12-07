@@ -1,7 +1,8 @@
 import { useEffect, useState } from "react";
 import styles from "./styles.module.css";
 import { Button, Form, InputGroup, Offcanvas } from "react-bootstrap";
-import { useForm } from "react-hook-form";
+import { Controller, useForm } from "react-hook-form";
+import Picker from "emoji-picker-react";
 import { nunito } from "@/app/fonts";
 
 type PropType = {
@@ -59,6 +60,14 @@ const ManageTagsOffcanvas = ({ show, handleClose }: PropType) => {
     },
   ];
 
+  const tagNameLength = 30;
+  const tagDescriptionLength = 50;
+  const [showCreateForm, setShowCreateForm] = useState(false);
+  const [isEdit, setIsEdit] = useState(false);
+  const [tagName, setTagName] = useState("");
+  const [tagDescription, setTagDescription] = useState("");
+  const [showPicker, setShowPicker] = useState(false);
+
   const {
     control,
     handleSubmit,
@@ -69,8 +78,22 @@ const ManageTagsOffcanvas = ({ show, handleClose }: PropType) => {
     reset,
   } = useForm();
 
+  const handleCreateTag = () => {
+    setShowCreateForm(true);
+  };
+
+  const onEmojiClick = (event: any, emojiObject: any) => {
+    setTagName((prevInput) => prevInput + emojiObject.emoji);
+    setShowPicker(false);
+  };
+
+  const onClose = () => {
+    setShowCreateForm(false);
+    handleClose();
+  };
+
   return (
-    <Offcanvas backdrop="static" show={show} onHide={handleClose}>
+    <Offcanvas backdrop="static" placement="end" show={show} onHide={onClose}>
       <Offcanvas.Header closeButton>
         <Offcanvas.Title>Organization Tags</Offcanvas.Title>
       </Offcanvas.Header>
@@ -114,11 +137,93 @@ const ManageTagsOffcanvas = ({ show, handleClose }: PropType) => {
           <Button
             variant=""
             className={`${styles.new__tag__btn} ${nunito.className}`}
+            onClick={handleCreateTag}
           >
             <i className="bi bi-plus pe-1"></i>
             <span>New Tag</span>
           </Button>
         </div>
+        {showCreateForm && (
+          <div className="p-2 my-2 border">
+            <div className={styles.create__title}>
+              <span>Create Organization Tag</span>
+            </div>
+            <div className="p-2">
+              <Form.Group className="mb-3">
+                <Form.Label
+                  className={`${nunito.className} ${styles.form__label} required-field`}
+                >
+                  Organization Tag Name
+                </Form.Label>
+                <Controller
+                  control={control}
+                  name="tag_name"
+                  render={({ field: { onChange, value } }) => (
+                    <Form.Control
+                      placeholder="Enter tag name"
+                      value={value}
+                      onChange={(value) => {
+                        if (value.target.value.length <= tagNameLength) {
+                          setValue("tag_name", value, {
+                            shouldValidate: true,
+                            shouldDirty: true,
+                            shouldTouch: true,
+                          });
+                          onChange(value);
+                          setTagName(value.target.value);
+                        }
+                      }}
+                    ></Form.Control>
+                  )}
+                />
+                <Form.Text className={styles.form__text}>
+                  {tagNameLength - tagName?.length} Characters Remaining
+                </Form.Text>
+              </Form.Group>
+              <Form.Label className={styles.form__label}>Emoji</Form.Label>
+              <div
+                className={`${styles.emoji__btn} px-2 py-1 mb-3`}
+                onClick={() => setShowPicker((prev) => !prev)}
+              >
+                <i className="bi bi-emoji-smile"></i>
+              </div>
+              {showPicker && (
+                <div className="w-100 mb-3">
+                  <Picker width={310} onEmojiClick={onEmojiClick} />
+                </div>
+              )}
+              <Form.Label
+                className={`${nunito.className} ${styles.form__label}`}
+              >
+                Tag Description
+              </Form.Label>
+              <Controller
+                control={control}
+                name="tag_desc"
+                render={({ field: { onChange, value } }) => (
+                  <Form.Control
+                    placeholder="Enter an internal description"
+                    value={value}
+                    onChange={(value) => {
+                      if (value.target.value.length <= tagDescriptionLength) {
+                        setValue("tag_desc", value, {
+                          shouldValidate: true,
+                          shouldDirty: true,
+                          shouldTouch: true,
+                        });
+                        onChange(value);
+                        setTagDescription(value.target.value);
+                      }
+                    }}
+                  ></Form.Control>
+                )}
+              />
+              <Form.Text className={styles.form__text}>
+                {tagDescriptionLength - (tagDescription ? tagDescription.length : 0)} Characters Remaining
+              </Form.Text>
+            </div>
+          </div>
+        )}
       </Offcanvas.Body>
     </Offcanvas>
   );

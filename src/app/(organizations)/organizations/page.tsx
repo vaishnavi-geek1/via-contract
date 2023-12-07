@@ -28,6 +28,8 @@ const Page = () => {
 
   const [partnerOrgIds, setPartnerOrgIds] = useState<string[]>();
 
+  const [searchText, setSearchText] = useState("");
+
   const [showCreateOrg, setShowCreateOrg] = useState(false);
   const handleCloseCreateOrg = () => setShowCreateOrg(false);
   const handleShowCreateOrg = () => setShowCreateOrg(true);
@@ -47,7 +49,9 @@ const Page = () => {
     () => ({
       flex: 1,
       sortable: true,
-      filter: true,
+      filter: 'agTextColumnFilter',
+      floatingFilter: true,
+      suppressMenu: true,
       minWidth: 100,
       cellStyle: { textAlign: "center" },
     }),
@@ -108,6 +112,10 @@ const Page = () => {
     setPartnerOrgIds(selectedOrgs);
   };
 
+  const handleSearchChange = (e: any) => {
+    setSearchText(e.target.value);
+  };
+
   useMemo(() => {
     if (orgs) {
       setRowData(orgs?.data.map((data: any) => _mapOrgs(data)));
@@ -133,7 +141,10 @@ const Page = () => {
         <div className="my-3">
           <div className="d-xl-flex d-lg-flex align-items-end justify-content-between">
             <div className="d-xl-flex d-lg-flex d-sm-flex align-items-center justify-content-between">
-              <Search placeholder="Search Organizations" />
+              <Search
+                placeholder="Search Organizations"
+                handleSearchChange={handleSearchChange}
+              />
               <Form.Group className="ms-lg-3">
                 <Form.Label>Quick Views</Form.Label>
                 <Form.Select>
@@ -221,6 +232,7 @@ const Page = () => {
               rowData={rowData}
               onSelectionChanged={onSelectionChanged}
               paginationPageSize={15}
+              quickFilterText={searchText}
             />
           </div>
           <AddNoteModal
