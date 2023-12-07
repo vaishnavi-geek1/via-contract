@@ -16,6 +16,7 @@ export const apiSlice = createApi({
     "contractNames",
     "contractsList",
     "contractNotes",
+    "Students"
   ],
 
   endpoints: (builder) => ({
@@ -231,6 +232,19 @@ export const apiSlice = createApi({
       }),
       invalidatesTags: ["Documents"],
     }),
+    addStudents: builder.mutation({
+      query: (arg) => ({
+        url: `/cms/contracts/v1/admin-orgs/1/contracts/${arg?.contractId}/exchange-balance/student`,
+        method: "POST",
+        body: arg?.studentData,
+      }),
+      invalidatesTags: ["Students"],
+    }),
+    getStudents: builder.query({
+      query: (contractId) =>
+        `/cms/contracts/v1/admin-orgs/1/contracts/${contractId}/exchange-balance/student`,
+      providesTags: ["Students"],
+    }),
   }),
 });
 
@@ -273,4 +287,6 @@ export const {
   useDeleteContactMutation,
   useGetOrgDocumentsQuery,
   useDeleteOrgDocumentMutation,
+  useAddStudentsMutation,
+  useGetStudentsQuery,
 } = apiSlice;
