@@ -108,6 +108,7 @@ export const apiSlice = createApi({
         method: "POST",
         body: arg.formData,
       }),
+      invalidatesTags: ["Documents"],
     }),
     addConNotes: builder.mutation({
       query: (note) => ({
