@@ -101,11 +101,11 @@ const AddStudent = ({ show, handleClose,contractId }: PropType) => {
             <Form.Control
                 className="mb-1"
                 placeholder="Enter First Name"
-                {...register("firstName")}
+                {...register("studentInfo.firstName")}
             />
-            <Form.Text className="text-danger">
+            {/* <Form.Text className="text-danger">
                 {errors.firstName?.message}
-            </Form.Text>
+            </Form.Text> */}
             </Form.Group>
 
             <Form.Group className="mb-3">
@@ -113,11 +113,11 @@ const AddStudent = ({ show, handleClose,contractId }: PropType) => {
               <Form.Control
                 className="mb-1"
                 placeholder="Enter Last Name"
-                {...register("lastName")}
+                {...register("studentInfo.lastName")}
               />
-              <Form.Text className="text-danger">
+              {/* <Form.Text className="text-danger">
                 {errors?.lastName?.message}
-              </Form.Text>
+              </Form.Text> */}
             </Form.Group>
 
             <Form.Group className="mb-3">
@@ -125,14 +125,14 @@ const AddStudent = ({ show, handleClose,contractId }: PropType) => {
               <Form.Control
                 className="mb-1"
                 placeholder="Enter Email Address"
-                {...register("email")}
+                {...register("studentInfo.email")}
               />
-              <Form.Text className="text-danger">
+              {/* <Form.Text className="text-danger">
                 {errors?.email?.message}
-              </Form.Text>
+              </Form.Text> */}
             </Form.Group>
 
-            <Form.Group className="mb-3">
+            {/* <Form.Group className="mb-3">
               <div className="d-flex">
                 <Form.Label className="required-field">Balance Type</Form.Label>
               </div>
@@ -151,7 +151,7 @@ const AddStudent = ({ show, handleClose,contractId }: PropType) => {
               <Form.Text className="text-danger">
                 {errors.assignedTo?.message}
               </Form.Text>
-            </Form.Group>
+            </Form.Group> */}
         
             <FormDivider label="Additional Information" />
        
@@ -160,11 +160,8 @@ const AddStudent = ({ show, handleClose,contractId }: PropType) => {
               <Form.Control
                 className="mb-1"
                 placeholder="Enter Student Id"
-                {...register("primaryContactDTO.contactNumber")}
+                {...register("studentInfo.studentId")}
               />
-              <Form.Text className="text-danger">
-                {errors.primaryContactDTO?.contactNumber?.message}
-              </Form.Text>
             </Form.Group>
 
             <Form.Group className="mb-3">
@@ -172,11 +169,8 @@ const AddStudent = ({ show, handleClose,contractId }: PropType) => {
               <Form.Control
                 className="mb-1"
                 placeholder="Enter Student's Major"
-                {...register("primaryContactDTO.contactNumber")}
+                {...register("studentInfo.primaryMajor")}
               />
-              <Form.Text className="text-danger">
-                {errors.primaryContactDTO?.contactNumber?.message}
-              </Form.Text>
             </Form.Group>
 
             <Form.Group className="mb-3">
@@ -184,11 +178,8 @@ const AddStudent = ({ show, handleClose,contractId }: PropType) => {
               <Form.Control
                 className="mb-1"
                 placeholder="Enter Student's Minor"
-                {...register("primaryContactDTO.contactNumber")}
+                {...register("studentInfo.primaryMinor")}
               />
-              <Form.Text className="text-danger">
-                {errors.primaryContactDTO?.contactNumber?.message}
-              </Form.Text>
             </Form.Group>
 
             <Form.Group className="mb-3">
@@ -196,11 +187,8 @@ const AddStudent = ({ show, handleClose,contractId }: PropType) => {
               <Form.Control
                 className="mb-1"
                 placeholder="Enter Student's Major"
-                {...register("primaryContactDTO.contactNumber")}
+                {...register("studentInfo.gpa")}
               />
-              <Form.Text className="text-danger">
-                {errors.primaryContactDTO?.contactNumber?.message}
-              </Form.Text>
             </Form.Group>
 
             <Form.Group className="mb-3">
@@ -208,11 +196,8 @@ const AddStudent = ({ show, handleClose,contractId }: PropType) => {
               <Form.Control
                 className="mb-1"
                 placeholder="Enter Student's Major"
-                {...register("primaryContactDTO.contactNumber")}
+                {...register("studentInfo.homeCampus")}
               />
-              <Form.Text className="text-danger">
-                {errors.primaryContactDTO?.contactNumber?.message}
-              </Form.Text>
             </Form.Group>
             
            
