@@ -1,46 +1,71 @@
 import Search from "@/components/common/Forms/Search";
 import {
-  Badge,
   Button,
-  ButtonGroup,
-  Card,
   Dropdown,
   Form,
 } from "react-bootstrap";
 import styles from "./styles.module.css";
 import { useState ,useMemo} from "react";
 import AgGrid from "../common/AgGrid";
-import Link from "next/link";
-import { useGetConDetailsQuery } from "@/store/features/api/apiSlice";
+import { useGetStudentsQuery } from "@/store/features/api/apiSlice";
 import AddStudent from "../Students/AddStudent";
 
 const ExchangeBalance = ({ contractId }: { contractId: string }) => {
-  const { data: contractData } = useGetConDetailsQuery(contractId);
+  const { data: studentsData } = useGetStudentsQuery(contractId);
   const [showAddStudent, setAddStudent] = useState(false);
   const handleCloseStudentSec = () => setAddStudent(false);
   const handleShowStudentSec = () => setAddStudent(true);
+  const [rowData, setRowData] = useState([{}]);
+
+  const _mapOrgs = (data: any) => {
+    let studentName =
+      data?.studentInfo?.firstName +
+      " " +
+      data?.studentInfo?.lastName;
+    let studentId =
+      data?.studentInfo?.studentId
+    let email = data?.studentInfo?.email;
+    let date = data?.metaData?.createDate;
+    let addedBy = data?.studentEntrySource?.sourceName
+    let balanceType = data?.balanceType
+    let exchange = {
+      studentName,
+      studentId,
+      email,
+      balanceType,
+      date,
+      addedBy
+    };
+
+    return exchange;
+  };
+
+  useMemo(() => {
+    if (studentsData?.data) {
+      setRowData(studentsData?.data?.exchangeStudentList.map((data: any) => _mapOrgs(data)));
+    }
+  }, [studentsData?.data]);
 
   const [columnDefs, setColumnDefs] = useState([
       {
-        field: "contractName",
+        field: "studentName",
         headerName: "Student Name",
         cellRenderer: 'First Last',
         headerCheckboxSelection: true,
         checkboxSelection: true,
-        cellStyle: { textAlign: "start", fontWeight: "700" },
+        cellStyle: { textAlign: "start" },
         headerClass: "contractHead"
       },
       { 
-        field: "partnerOrganization", 
+        field: "studentId", 
         headerName: "Student ID",
-        cellRenderer: '2132',
-        cellStyle: { textAlign: "start", fontWeight: "700" },
+        cellStyle: { textAlign: "start" },
         headerClass: "contractHead"
       },
-      { field: "contactType", headerName: "Email",cellStyle: { textAlign: "start" },headerClass: "contractHead"},
-      { field: "assignedTo", headerName: "Balance Type" ,cellStyle: { textAlign: "start"},headerClass: "contractHead"},
-      { field: "status", headerName: "Date Added",cellStyle: { textAlign: "start" },headerClass: "contractHead",cellRenderer: 'test'},
-      { field: "status", headerName: "Added By",cellStyle: { textAlign: "start" },headerClass: "contractHead",cellRenderer: 'test1'}
+      { field: "email", headerName: "Email",cellStyle: { textAlign: "start" },headerClass: "contractHead"},
+      { field: "balanceType", headerName: "Balance Type" ,cellStyle: { textAlign: "start"},headerClass: "contractHead"},
+      { field: "date", headerName: "Date Added",cellStyle: { textAlign: "start" },headerClass: "contractHead",cellRenderer: 'test'},
+      { field: "addedBy", headerName: "Added By",cellStyle: { textAlign: "start" },headerClass: "contractHead",cellRenderer: 'test1'}
   ]);
 
   const defaultColDef = useMemo(
@@ -53,157 +78,6 @@ const ExchangeBalance = ({ contractId }: { contractId: string }) => {
     }),
     []
   );
-
-  const [rowData, setRowData] = useState([
-    {
-      contactType: "Exchange",
-      primaryContact: "Full Name",
-      assignedTo: "Full Name",
-      activeCotracts: "1",
-      status:"Active"
-    },
-    {
-      contactType: "General",
-      primaryContact: "Full Name",
-      assignedTo: "Full Name",
-      activeCotracts: "1",
-      status:"Expired"
-    },
-    {
-      contactType: "Exchange",
-      primaryContact: "Full Name",
-      assignedTo: "Full Name",
-      activeCotracts: "1",
-      status:"Active"
-    },
-    {
-      contactType: "General",
-      primaryContact: "Full Name",
-      assignedTo: "Full Name",
-      activeCotracts: "1",
-      status:"Expired"
-    },
-    {
-      contactType: "Exchange",
-      primaryContact: "Full Name",
-      assignedTo: "Full Name",
-      activeCotracts: "1",
-      status:"Active"
-    },
-    {
-      contactType: "General",
-      primaryContact: "Full Name",
-      assignedTo: "Full Name",
-      activeCotracts: "1",
-      status:"Expired"
-    },
-    {
-      contactType: "General",
-      primaryContact: "Full Name",
-      assignedTo: "Full Name",
-      activeCotracts: "1",
-      status:"Active"
-    },
-    {
-      contactType: "Exchange",
-      primaryContact: "Full Name",
-      assignedTo: "Full Name",
-      activeCotracts: "1",
-      status:"Expired"
-    },
-    {
-      contactType: "General",
-      primaryContact: "Full Name",
-      assignedTo: "Full Name",
-      activeCotracts: "1",
-      status:"Active"
-    },
-    {
-      contactType: "Exchange",
-      primaryContact: "Full Name",
-      assignedTo: "Full Name",
-      activeCotracts: "1",
-      status:"Expired"
-    },
-    {
-      contactType: "General",
-      primaryContact: "Full Name",
-      assignedTo: "Full Name",
-      activeCotracts: "1",
-      status:"Active"
-    },
-    {
-      contactType: "Exchange",
-      primaryContact: "Full Name",
-      assignedTo: "Full Name",
-      activeCotracts: "1",
-      status:"Active"
-    },
-    {
-      contactType: "General",
-      primaryContact: "Full Name",
-      assignedTo: "Full Name",
-      activeCotracts: "1",
-      status:"Expired"
-    },
-    {
-      contactType: "Exchange",
-      primaryContact: "Full Name",
-      assignedTo: "Full Name",
-      activeCotracts: "1",
-      status:"Active"
-    },
-    {
-      contactType: "General",
-      primaryContact: "Full Name",
-      assignedTo: "Full Name",
-      activeCotracts: "1",
-      status:"Active"
-    },
-    {
-      contactType: "Exchange",
-      primaryContact: "Full Name",
-      assignedTo: "Full Name",
-      activeCotracts: "1",
-      status:"Expired"
-    },
-    {
-      contactType: "General",
-      primaryContact: "Full Name",
-      assignedTo: "Full Name",
-      activeCotracts: "1",
-      status:"Active"
-    },
-    {
-      contactType: "Exchange",
-      primaryContact: "Full Name",
-      assignedTo: "Full Name",
-      activeCotracts: "1",
-      status:"Expired"
-    },
-    {
-      contactType: "General",
-      primaryContact: "Full Name",
-      assignedTo: "Full Name",
-      activeCotracts: "1",
-      status:"Active"
-    },
-    {
-      contactType: "Exchange",
-      primaryContact: "Full Name",
-      assignedTo: "Full Name",
-      activeCotracts: "1",
-      status:"Expired"
-    },
-    {
-      contactType: "General",
-      primaryContact: "Full Name",
-      assignedTo: "Full Name",
-      activeCotracts: "1",
-      status:"Active"
-    },
-  ]);
-
   
   const handleSearchChange = (e: any) => {
     console.log('213')
@@ -214,10 +88,6 @@ const ExchangeBalance = ({ contractId }: { contractId: string }) => {
   };
 
   const handleShowAddNoteModal = () => {
-
-  }
-
-  const handleAddContract = () => {
 
   }
 
@@ -274,6 +144,7 @@ const ExchangeBalance = ({ contractId }: { contractId: string }) => {
             <AddStudent
               show={showAddStudent}
               handleClose={handleCloseStudentSec}
+              contractId={contractId}
             />
               <div className="mx-2">
                 <Dropdown>

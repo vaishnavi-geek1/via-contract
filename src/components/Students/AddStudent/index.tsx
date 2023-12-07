@@ -4,30 +4,30 @@ import { Button, Form, Offcanvas, Spinner } from "react-bootstrap";
 import FormDivider from "@/components/common/Forms/FormDivider";
 import TooltipOverlay from "@/components/common/TooltipOverlay";
 import {
-  useAddOrganizationMutation,
+  useAddStudentsMutation,
   useGetAllAssigneesQuery,
   useGetAllTagsQuery,
 } from "@/store/features/api/apiSlice";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Controller, SubmitHandler, useForm } from "react-hook-form";
-import { OrganizationSchema } from "@/schema/OrganizationSchema";
 import { z } from "zod";
 import { useState } from "react";
 import ToastNotification from "@/components/common/ToastNotification";
+import styles from "./styles.module.css";
 import Select from "react-select";
-import TagsMultiSelect from "@/components/TagsMultiSelect";
+import { StudentSchema } from "@/schema/StudentSchema";
 
 type PropType = {
   show: boolean;
   handleClose: () => void;
+  contractId: string;
 };
 
-type OrganizationSchema = z.infer<typeof OrganizationSchema>;
+type StudentSchema = z.infer<typeof StudentSchema>;
 
-const AddStudent = ({ show, handleClose }: PropType) => {
-  const [addOrg, { isLoading, isSuccess }] = useAddOrganizationMutation();
+const AddStudent = ({ show, handleClose,contractId }: PropType) => {
+  const [addStudent, { isLoading, isSuccess }] = useAddStudentsMutation();
   const { data: assignees } = useGetAllAssigneesQuery([]);
-  const { data: tags } = useGetAllTagsQuery([]);
 
   const AssigneeList = assignees?.data.adminContactPersons.map(
     (assignee: any) => ({
@@ -36,12 +36,7 @@ const AddStudent = ({ show, handleClose }: PropType) => {
     })
   );
 
-  const TagList = tags?.data.tags.map((tag: any) => ({
-    value: tag.guid,
-    label: tag.name,
-  }));
-
-  const [orgResponse, setOrgResponse] = useState({
+  const [studengtResponse, setStudentResponse] = useState({
     data: {
       guid: "",
       name: "",
@@ -60,21 +55,23 @@ const AddStudent = ({ show, handleClose }: PropType) => {
     handleSubmit,
     register,
     reset,
-  } = useForm<OrganizationSchema>({
-    resolver: zodResolver(OrganizationSchema),
+  } = useForm<StudentSchema>({
+    resolver: zodResolver(StudentSchema),
   });
 
-  const onSubmit: SubmitHandler<OrganizationSchema> = async (data) => {
+  const onSubmit: SubmitHandler<StudentSchema> = async (data) => {
+    let dataObj = {
+        // studentData: [
+        //     addExchangeStudentRequests: {
+
+        //     }
+        // ],
+        contractId
+    }
     try {
-      let tags = getValues("tags").map((tag: any) => {
-        return {
-          guid: tag.value,
-        };
-      });
-      data.tags = tags;
-      const response = await addOrg(data).unwrap();
+      const response = await addStudent(dataObj).unwrap();
       toggleShowToast();
-      setOrgResponse(response?.data);
+      setStudentResponse(response?.data);
       reset();
       handleClose();
     } catch (error) {
@@ -94,40 +91,65 @@ const AddStudent = ({ show, handleClose }: PropType) => {
           <Offcanvas.Title>Add Student Balance</Offcanvas.Title>
         </Offcanvas.Header>
         <Offcanvas.Body>
-          <Form>
-          <Form.Group className="mb-3">
-              <div className="d-flex">
+            <Form>
+            <h6 className={`${styles.studentHead}`}>Enter the required information below to add a student to this contact balance.<span>Adding a student will not notify them.</span></h6>
+
+            <Form.Group className="mb-3">
+            <div className="d-flex">
                 <Form.Label className="required-field">First Name</Form.Label>
-              </div>
-              <Form.Control
+            </div>
+            <Form.Control
                 className="mb-1"
                 placeholder="Enter First Name"
-                {...register("primaryContactDTO.firstName")}
-              />
-              <Form.Text className="text-danger">
-                {errors.primaryContactDTO?.firstName?.message}
-              </Form.Text>
+                {...register("firstName")}
+            />
+            <Form.Text className="text-danger">
+                {errors.firstName?.message}
+            </Form.Text>
             </Form.Group>
+
             <Form.Group className="mb-3">
               <Form.Label className="required-field">Last Name</Form.Label>
               <Form.Control
                 className="mb-1"
                 placeholder="Enter Last Name"
-                {...register("primaryContactDTO.lastName")}
+                {...register("lastName")}
               />
               <Form.Text className="text-danger">
-                {errors.primaryContactDTO?.lastName?.message}
+                {errors?.lastName?.message}
               </Form.Text>
             </Form.Group>
+
             <Form.Group className="mb-3">
               <Form.Label className="required-field">Email</Form.Label>
               <Form.Control
                 className="mb-1"
                 placeholder="Enter Email Address"
-                {...register("primaryContactDTO.email")}
+                {...register("email")}
               />
               <Form.Text className="text-danger">
-                {errors.primaryContactDTO?.email?.message}
+                {errors?.email?.message}
+              </Form.Text>
+            </Form.Group>
+
+            <Form.Group className="mb-3">
+              <div className="d-flex">
+                <Form.Label className="required-field">Balance Type</Form.Label>
+              </div>
+              <Controller
+                control={control}
+                name="assignedTo"
+                render={({ field }) => (
+                  <Select
+                    ref={field.ref}
+                    placeholder="Type to select internal assignee"
+                    options={AssigneeList}
+                    onChange={(e: any) => field.onChange(e.value)}
+                  />
+                )}
+              />
+              <Form.Text className="text-danger">
+                {errors.assignedTo?.message}
               </Form.Text>
             </Form.Group>
         
@@ -144,6 +166,7 @@ const AddStudent = ({ show, handleClose }: PropType) => {
                 {errors.primaryContactDTO?.contactNumber?.message}
               </Form.Text>
             </Form.Group>
+
             <Form.Group className="mb-3">
               <Form.Label>Primary Major</Form.Label>
               <Form.Control
@@ -224,8 +247,8 @@ const AddStudent = ({ show, handleClose }: PropType) => {
       <ToastNotification
         show={showToast}
         toggleShow={toggleShowToast}
-        title="Partner Organization"
-        message={isSuccess ? "Organization Created" : "Error Creating"}
+        title="Add Student"
+        message={isSuccess ? "Student Created" : "Error Creating"}
         type={isSuccess ? "success" : "danger"}
       />
     </>
