@@ -1,5 +1,5 @@
 import Search from "@/components/common/Forms/Search";
-import { useMemo, useState } from "react";
+import { useCallback, useMemo, useRef, useState } from "react";
 import { Button } from "react-bootstrap";
 import AddContact from "../AddContact";
 import AgGrid from "@/components/common/AgGrid";
@@ -8,6 +8,7 @@ import {
   useGetAllContactsQuery,
 } from "@/store/features/api/apiSlice";
 import ConfirmDeletion from "@/components/common/ConfirmDeletion";
+import { AgGridReact } from "ag-grid-react";
 
 const Actions = (params: any) => {
   const { contactId, handleShowAddContact, handleShowDelete } = params.value;
@@ -53,6 +54,8 @@ const ContactList = ({ partnerOrgId }: { partnerOrgId: string }) => {
     setShowDelete(true);
   };
 
+  const gridRef = useRef<AgGridReact>(null);
+
   const defaultColDef = useMemo(
     () => ({
       flex: 1,
@@ -88,6 +91,10 @@ const ContactList = ({ partnerOrgId }: { partnerOrgId: string }) => {
     setSearchText(e.target.value);
   };
 
+  const onExport = useCallback(() => {
+    gridRef.current!.api.exportDataAsCsv();
+  }, []);
+
   return (
     <div className="my-3">
       <div className="d-xl-flex d-lg-flex align-items-end justify-content-between">
@@ -99,7 +106,10 @@ const ContactList = ({ partnerOrgId }: { partnerOrgId: string }) => {
         </div>
         <div className="d-xl-flex d-lg-flex d-sm-flex align-items-center justify-content-between">
           <div>
-            <Button variant="link text-decoration-none text-dark">
+            <Button
+              variant="link text-decoration-none text-dark"
+              onClick={onExport}
+            >
               <i className="bi bi-cloud-download-fill"></i>
             </Button>
           </div>
@@ -116,6 +126,7 @@ const ContactList = ({ partnerOrgId }: { partnerOrgId: string }) => {
       </div>
       <div>
         <AgGrid
+          gridRef={gridRef}
           columnDefs={columnDefs}
           defaultColDef={defaultColDef}
           rowData={contacts?.data}

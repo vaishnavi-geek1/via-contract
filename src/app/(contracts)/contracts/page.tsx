@@ -12,7 +12,7 @@ import {
   Tooltip,
 } from "react-bootstrap";
 import AgGrid from "@/components/common/AgGrid";
-import { useMemo, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import Sidebar from "@/components/Sidebar";
 import { useRouter } from "next/navigation";
@@ -22,6 +22,7 @@ import {
   useGetContractsInsightsQuery,
 } from "@/store/features/api/apiSlice";
 import AddContractNoteModal from "@/components/Notes/AddContractNoteModal";
+import { AgGridReact } from "ag-grid-react";
 
 const StatusName = (params: any) => {
   const { contractStatus } = params?.data;
@@ -75,6 +76,8 @@ const Page = () => {
     const { assignedTo } = params?.data;
     return <span className={`${styles.fieldStyle}`}>{assignedTo?.firstName + " " + assignedTo?.lastName}</span>;
   };
+
+  const gridRef = useRef<AgGridReact>(null);
 
   const defaultColDef = useMemo(
     () => ({
@@ -291,6 +294,7 @@ const Page = () => {
           </div>
           <div>
             <AgGrid
+              gridRef={gridRef}
               columnDefs={columnDefs}
               defaultColDef={defaultColDef}
               rowData={contracts?.data?.contractsList}

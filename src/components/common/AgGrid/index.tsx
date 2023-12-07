@@ -1,4 +1,4 @@
-import React, { useMemo } from "react";
+import React, { useCallback, useMemo } from "react";
 import { AgGridReact } from "ag-grid-react";
 import "ag-grid-enterprise";
 
@@ -14,6 +14,7 @@ import {
 import { useRef } from "react";
 
 type GridType = {
+  gridRef:any
   columnDefs: any;
   defaultColDef?: any;
   rowData: any;
@@ -24,15 +25,15 @@ type GridType = {
 };
 
 const AgGrid = (props: GridType) => {
-  const gridRef = useRef<AgGridReact>(null);
   const {
+    gridRef,
     defaultColDef,
     columnDefs,
     rowData,
     paginationPageSize,
     enableRangeSelection,
     onSelectionChanged,
-    quickFilterText
+    quickFilterText,
   } = props;
 
   const sideBar = useMemo<
@@ -81,6 +82,8 @@ const AgGrid = (props: GridType) => {
       ],
     };
   }, []);
+
+  
 
   return (
     <div className="pt-4 mb-4 ag-theme-alpine" style={{ height: 753 }}>

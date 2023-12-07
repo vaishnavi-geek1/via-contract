@@ -89,7 +89,7 @@ const ManageTagsOffcanvas = ({ show, handleClose, handleShow }: PropType) => {
   const [tagDescription, setTagDescription] = useState("");
   const [selectedEmojis, setSelectedEmojis] = useState("");
   const [showEmojiPicker, setShowEmojiPicker] = useState(false);
-  const [submissionTagColor, setSubmissionTagColor] = useState(8);
+  const [submissionTagColor, setSubmissionTagColor] = useState(0);
   const [isEdit, setIsEdit] = useState(false);
   const [showCreateButton, setShowCreateButton] = useState(true);
   const [showDelete, setShowDelete] = useState(false);
@@ -108,14 +108,13 @@ const ManageTagsOffcanvas = ({ show, handleClose, handleShow }: PropType) => {
 
   const handleCreateTag = () => {
     reset();
-
     setValue("tag_name", "");
-    setValue("tag_description", "");
+    setValue("tag_desc", "");
     setTagID("");
     setIsEdit(false);
     setShowCreateForm(true);
     setTagName("");
-    setSubmissionTagColor(8);
+    setSubmissionTagColor(0);
     setSelectedEmojis("");
     setTagID("");
     setTagDescription("");
@@ -260,8 +259,10 @@ const ManageTagsOffcanvas = ({ show, handleClose, handleShow }: PropType) => {
                   className={styles.delete__tag__btn}
                   onClick={handleShowDelete}
                 >
-                  <i className="bi bi-trash-fill pe-2"></i>
-                  <span>Delete Tag</span>
+                  <span>
+                    <i className="bi bi-trash-fill pe-2"></i>
+                    Delete Tag
+                  </span>
                 </Button>
               )}
             </div>
