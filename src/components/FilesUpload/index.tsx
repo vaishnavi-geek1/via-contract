@@ -46,7 +46,7 @@ const FilesUpload = (id:any) => {
         setUploadedFileName('')
     }
 
-    console.log(files,'files')
+    console.log(files?.name,'files')
     console.log(uploadedFileName,'uploadedFileName')
 
     return (
