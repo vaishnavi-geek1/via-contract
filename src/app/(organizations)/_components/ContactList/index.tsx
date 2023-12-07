@@ -34,15 +34,17 @@ const ContactList = ({ partnerOrgId }: { partnerOrgId: string }) => {
   const [contactId, setContactId] = useState<string | null>();
   const [deleteArgs, setDeleteArgs] = useState({});
 
+  const [searchText, setSearchText] = useState("");
+
   const [showAddContact, setShowAddContact] = useState(false);
   const handleCloseAddContact = () => {
     setContactId(null);
     setShowAddContact(false);
-  }
+  };
   const handleShowAddContact = (id: string | null) => {
     setContactId(id);
     setShowAddContact(true);
-  }
+  };
 
   const [showDelete, setShowDelete] = useState(false);
   const handleCloseDelete = () => setShowDelete(false);
@@ -55,7 +57,9 @@ const ContactList = ({ partnerOrgId }: { partnerOrgId: string }) => {
     () => ({
       flex: 1,
       sortable: true,
-      filter: true,
+      filter: "agTextColumnFilter",
+      floatingFilter: true,
+      suppressMenu: true,
       minWidth: 100,
       cellStyle: { textAlign: "center" },
     }),
@@ -80,11 +84,18 @@ const ContactList = ({ partnerOrgId }: { partnerOrgId: string }) => {
     },
   ]);
 
+  const handleSearchChange = (e: any) => {
+    setSearchText(e.target.value);
+  };
+
   return (
     <div className="my-3">
       <div className="d-xl-flex d-lg-flex align-items-end justify-content-between">
         <div className="d-xl-flex d-lg-flex d-sm-flex align-items-center justify-content-between">
-          <Search placeholder="Search Contacts" />
+          <Search
+            placeholder="Search Contacts"
+            handleSearchChange={handleSearchChange}
+          />
         </div>
         <div className="d-xl-flex d-lg-flex d-sm-flex align-items-center justify-content-between">
           <div>
@@ -109,6 +120,7 @@ const ContactList = ({ partnerOrgId }: { partnerOrgId: string }) => {
           defaultColDef={defaultColDef}
           rowData={contacts?.data}
           paginationPageSize={15}
+          quickFilterText={searchText}
         />
       </div>
       <AddContact
@@ -133,4 +145,3 @@ const ContactList = ({ partnerOrgId }: { partnerOrgId: string }) => {
 };
 
 export default ContactList;
-

@@ -57,7 +57,6 @@ const AddContact = ({
           ...data,
         };
         await addContact({ partnerOrgId, contact }).unwrap();
-        console.log('added')
         toggleShowToast();
         reset();
         handleClose();
@@ -67,7 +66,6 @@ const AddContact = ({
           guid: contactId,
         };
         await updateContact({ partnerOrgId, contact }).unwrap();
-        console.log('updated')
         toggleShowToast();
         reset();
         handleClose();
