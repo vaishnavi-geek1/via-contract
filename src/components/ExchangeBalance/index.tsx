@@ -5,7 +5,7 @@ import {
   Form,
 } from "react-bootstrap";
 import styles from "./styles.module.css";
-import { useState ,useMemo, useRef} from "react";
+import { useState ,useMemo, useRef, useCallback} from "react";
 import AgGrid from "../common/AgGrid";
 import { useGetStudentsQuery } from "@/store/features/api/apiSlice";
 import AddStudent from "../Students/AddStudent";
@@ -95,6 +95,10 @@ const ExchangeBalance = ({ contractId }: { contractId: string }) => {
 
   }
 
+  const onExport = useCallback(() => {
+    gridRef.current!.api.exportDataAsCsv();
+  }, []);
+
   return (
     <section>
       <div className="d-xl-flex d-lg-flex align-items-end justify-content-between">
@@ -119,7 +123,7 @@ const ExchangeBalance = ({ contractId }: { contractId: string }) => {
                 <i className="bi bi-plus"></i> Save View
               </span> */}
             </Button>
-            <Button variant="link text-decoration-none text-dark">
+            <Button variant="link text-decoration-none text-dark" onClick={onExport}>
               <i className="bi bi-cloud-download-fill"></i>
             </Button>
           </div>

@@ -12,7 +12,7 @@ import {
   Tooltip,
 } from "react-bootstrap";
 import AgGrid from "@/components/common/AgGrid";
-import { useMemo, useRef, useState } from "react";
+import { useCallback, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import Sidebar from "@/components/Sidebar";
 import { useRouter } from "next/navigation";
@@ -145,6 +145,10 @@ const Page = () => {
     },
   ]);
 
+  const onExport = useCallback(() => {
+    gridRef.current!.api.exportDataAsCsv();
+  }, []);
+
   const handleAddContract = (params: any) => {
     router.push("/contracts/new-contract");
   };
@@ -231,7 +235,7 @@ const Page = () => {
                   <i className="bi bi-plus"></i> Save View
                 </span> */}
               </Button>
-              <Button variant="link text-decoration-none text-dark">
+              <Button variant="link text-decoration-none text-dark" onClick={onExport}>
                 <i className="bi bi-cloud-download-fill"></i>
               </Button>
             </div>
