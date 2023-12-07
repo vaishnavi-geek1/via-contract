@@ -30,7 +30,7 @@ const FilesUpload = (id:any) => {
     const handleDisplayFileDetails = async(e:any) => {
         setFiles([...e.target.files])
         let formData = new FormData();
-        formData.append("multipartFile ", e.target.files?.[0]);
+        formData.append("document ", e.target.files?.[0]);
         console.log(formData,'formData')
         
         const response = await uploadConDocuments({
