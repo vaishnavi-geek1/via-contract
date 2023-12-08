@@ -56,10 +56,8 @@ const Page = () => {
   const [ getPrimaryContracts ] = useLazyGetPrimaryContractsQuery();
   const [uploadConDocuments] = useUploadConDocumentsMutation();
   let contractResGuid:any = addConRes;
-  let contractId:any = addConRes?.data?.guid;
+  let contractId:any = contractResGuid?.data?.guid;
 
-  console.log(contractId,'contractId')
-  
   const AssigneeList = assignees?.data.adminContactPersons.map(
     (assignee: any) => ({
       value: assignee.guid,
@@ -494,7 +492,6 @@ const Page = () => {
               <div className={`${styles.input__view}`}>
                 <Form.Select 
                   onChange={(e) => onChangeAssociate(e)}
-                  // {...register("associatePartnerOrg")}
                 >
                   {(!associateValue || associateValue === null) &&<option>Select Associated Organization</option>}
                   {orgs?.data?.map((item:any,i:any) => {
