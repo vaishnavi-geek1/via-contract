@@ -36,7 +36,11 @@ const ExchangeBalance = ({ contractId }: { contractId: string }) => {
   const gridRef = useRef<AgGridReact>(null);
   const { data: studentsData } = useGetStudentsQuery(contractId);
   const { data: student } = useGetStudentQuery({ contractId, studentId });
-  console.log(student,'student')
+  console.log(studentId,'studentId23123')
+  let data = {
+    guid:studentId,
+    contractId
+  }
   const [
     deleteStudent,
     { isLoading: isStudentDeleting, isSuccess: isStudentDeleted },
@@ -133,7 +137,11 @@ const ExchangeBalance = ({ contractId }: { contractId: string }) => {
   }
 
   const handleShowDelete = (studentId: string) => {
-    setDeleteArgs({ contractId, studentId });
+    console.log(studentId,'studentId')
+    setStudentId(studentId)
+    if(studentId){
+      setDeleteArgs({ data });
+    }
     setShowDelete(true);
   };
 
