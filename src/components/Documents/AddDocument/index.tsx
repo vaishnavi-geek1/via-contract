@@ -7,6 +7,7 @@ import { useEffect, useRef, useState } from "react";
 import { on } from "events";
 import { NoteSchema } from "@/schema/NoteSchema";
 import Image from "next/image";
+import ToastNotification from "@/components/common/ToastNotification";
 import { useLazyGetConDocumentsQuery, useUploadConDocumentsMutation } from "@/store/features/api/apiSlice";
 
 type PropType = {
@@ -22,6 +23,7 @@ const AddDocument = ({ show, handleClose , contractId }: PropType) => {
   const [fileArr, setFileArr] = useState<string | any>([])
   const [documentList, setDocumentList] = useState<string | any>(null);
   const inputRef = useRef<HTMLInputElement>(null);
+  const [showToast, setShowToast] = useState(false);
   const [uploadConDocuments, { isLoading, isSuccess }] = useUploadConDocumentsMutation();
   const [ getPrimaryContracts ] = useLazyGetConDocumentsQuery();
   const {
@@ -68,8 +70,13 @@ const AddDocument = ({ show, handleClose , contractId }: PropType) => {
     }).unwrap();
     if(response?.status === 'Success'){
       setDocumentList(response?.data)
+      toggleShowToast();
       onCancel()
     }
+  };
+
+  const toggleShowToast = () => {
+    setShowToast(!showToast);
   };
 
   const handleUpload = async(e:any) => {
@@ -147,6 +154,13 @@ const AddDocument = ({ show, handleClose , contractId }: PropType) => {
             </div>
           </Offcanvas.Body>
       </Offcanvas>
+      <ToastNotification
+        show={showToast}
+        toggleShow={toggleShowToast}
+        title="Documents"
+        message={isSuccess ? "Contract document uploaded" : "Error Creating"}
+        type={isSuccess ? "success" : "danger"}
+      />
     </>
   );
 };

@@ -5,7 +5,7 @@ import {
   Form,
 } from "react-bootstrap";
 import styles from "./styles.module.css";
-import { useState ,useMemo, useRef} from "react";
+import { useState ,useMemo, useRef, useCallback} from "react";
 import AgGrid from "../common/AgGrid";
 import { useGetStudentsQuery } from "@/store/features/api/apiSlice";
 import AddStudent from "../Students/AddStudent";
@@ -87,13 +87,13 @@ const ExchangeBalance = ({ contractId }: { contractId: string }) => {
     console.log('213')
   };
 
-  const handleFilterChange = (e: any) => {
-    console.log('select')
-  };
-
   const handleShowAddNoteModal = () => {
 
   }
+
+  const onExport = useCallback(() => {
+    gridRef.current!.api.exportDataAsCsv();
+  }, []);
 
   return (
     <section>
@@ -103,14 +103,6 @@ const ExchangeBalance = ({ contractId }: { contractId: string }) => {
             placeholder="Search Balances"
             handleSearchChange={handleSearchChange}
           />
-          <Form.Group
-            className={`${styles.contract__type__container} mb-0 d-none d-sm-block`}
-          >
-            <Form.Label>Quick Views</Form.Label>
-            <Form.Select defaultValue={"all"} onChange={handleFilterChange}>
-              <option value="all">Current Tracking Period</option>
-            </Form.Select>
-          </Form.Group>
         </div>
         <div className="d-xl-flex d-lg-flex d-sm-flex align-items-center justify-content-between">
           <div>
@@ -119,7 +111,7 @@ const ExchangeBalance = ({ contractId }: { contractId: string }) => {
                 <i className="bi bi-plus"></i> Save View
               </span> */}
             </Button>
-            <Button variant="link text-decoration-none text-dark">
+            <Button variant="link text-decoration-none text-dark" onClick={onExport}>
               <i className="bi bi-cloud-download-fill"></i>
             </Button>
           </div>
@@ -162,7 +154,6 @@ const ExchangeBalance = ({ contractId }: { contractId: string }) => {
                     <Dropdown.Item onClick={() => handleShowStudentSec()}>
                       Add Students
                     </Dropdown.Item>
-                    <Dropdown.Item href="#">Bulk Add</Dropdown.Item>
                   </Dropdown.Menu>
                 </Dropdown>
               </div>

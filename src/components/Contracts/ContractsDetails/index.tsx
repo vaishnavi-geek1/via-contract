@@ -54,32 +54,10 @@ const ContractsDetails = ({ contractId }: { contractId: string }) => {
     })
   );
 
-  const contactTo = {
-    value: contractData?.data?.primaryContactResponse.guid,
-    label: `${contractData?.data.primaryContactResponse.firstName} ${contractData?.data.primaryContactResponse.lastName}`,
-  }
-
-  const orgTo = {
-    value: contractData?.data?.partnerOrg.guid,
-    label: `${contractData?.data.partnerOrg.name}`,
-  }
-
-  const contractTypeTo = {
-    value: contractData?.data?.contractType.id,
-    label: `${contractData?.data.contractType.name}`,
-  }
-
   const statusTo = {
     value: contractData?.data?.contractStatusDTO.id,
     label: `${contractData?.data.contractStatusDTO.name}`,
   }
-
-  const AssignedTo = {
-    value: contractData?.data?.assignedTo.guid,
-    label: `${contractData?.data.assignedTo.firstName} ${contractData?.data.assignedTo.lastName}`,
-  };
-
-  console.log(contractTypeTo,'contractTypeTo')
   
   const [
     updateConDetails,
@@ -156,12 +134,32 @@ const ContractsDetails = ({ contractId }: { contractId: string }) => {
   };
 
   useEffect(() => {
+    const contractTypeSelectedValue = {
+      value: contractData?.data?.contractType.id,
+      label: `${contractData?.data.contractType.name}`,
+    }
+    const partnerOrgSelectedValue = {
+      value: contractData?.data?.partnerOrg.guid,
+      label: `${contractData?.data.partnerOrg.name}`,
+    }
+    const assignedToSelectedValue = {
+      value: contractData?.data?.assignedTo.guid,
+      label: `${contractData?.data.assignedTo.firstName} ${contractData?.data.assignedTo.lastName}`,
+    };
+
+    const contactToSelectedValue = {
+      value: contractData?.data?.primaryContactResponse.guid,
+      label: `${contractData?.data.primaryContactResponse.firstName} ${contractData?.data.primaryContactResponse.lastName}`,
+    }
     setValue("contractName", contractData?.data?.contractName);
     setValue("totalValue", contractData?.data.totalValue);
     setValue("inComingBalance", contractData?.data?.incomingBalance);
     setValue("outGoingBalance", contractData?.data?.outgoingBalance);
-    setValue("contractType", contractData?.data?.contractType?.name);
-  });
+    setValue("contractType", contractTypeSelectedValue);
+    setValue("partnerOrg", partnerOrgSelectedValue);
+    setValue("assignedTo", assignedToSelectedValue);
+    setValue("primaryContact", contactToSelectedValue);
+  },[contractData]);
 
   return (
     <div className="bg-body py-4 my-4 rounded-3 border">
@@ -197,13 +195,13 @@ const ContractsDetails = ({ contractId }: { contractId: string }) => {
                 <Controller
                   control={control}
                   name="partnerOrg"
-                  render={({ field }) => (
+                  render={({ field: { onChange, value, ref }}) => (
                     <Select
-                      ref={field.ref}
+                      ref={ref}
                       placeholder="Type to select partner organization"
                       options={partnerOrgList}
-                      value={orgTo}
-                      onChange={(e: any) => field.onChange(e.value)}
+                      value={value}
+                      onChange={onChange}
                     />
                   )}
                 />
@@ -222,13 +220,13 @@ const ContractsDetails = ({ contractId }: { contractId: string }) => {
                 <Controller
                   control={control}
                   name="assignedTo"
-                  render={({ field }) => (
+                  render={({ field: { onChange, value, ref }}) => (
                     <Select
-                      ref={field.ref}
-                      placeholder="Type to select internal assignee"
+                      ref={ref}
+                      placeholder="Type to select partner organization"
                       options={AssigneeList}
-                      value={contractData && AssignedTo}
-                      onChange={(e: any) => field.onChange(e.value)}
+                      value={value}
+                      onChange={onChange}
                     />
                   )}
                 />
@@ -341,13 +339,13 @@ const ContractsDetails = ({ contractId }: { contractId: string }) => {
                 <Controller
                   control={control}
                   name="primaryContact"
-                  render={({ field }) => (
+                  render={({ field: { onChange, value, ref }}) => (
                     <Select
-                      ref={field.ref}
+                      ref={ref}
                       placeholder="Select the primary contact"
                       options={contactList}
-                      value={contactTo}
-                      onChange={(e: any) => field.onChange(e.value)}
+                      value={value}
+                      onChange={onChange}
                     />
                   )}
                 />
@@ -367,17 +365,16 @@ const ContractsDetails = ({ contractId }: { contractId: string }) => {
                   <Form.Label className="required-field">Contract Type</Form.Label>
                   <TooltipOverlay content="Enter the contract type" />
                 </div>
+
                 <Controller
                   control={control}
                   name="contractType"
                   render={({ field: { onChange, value, ref }}) => (
                     <>
-                    {/* {JSON.stringify(value)} */}
                       <Select
                         ref={ref}
                         placeholder="Select Contract Type"
-                        //defaultValue={contractTypeTo}
-                        value={contractTypeTo}
+                        value={value}
                         options={ContractTypeList}
                         onChange={onChange}
                       />

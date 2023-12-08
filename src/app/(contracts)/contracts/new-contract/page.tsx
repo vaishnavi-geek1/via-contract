@@ -6,12 +6,11 @@ import Sidebar from "@/components/Sidebar";
 import { Col, Row, Form, Button,Breadcrumb } from "react-bootstrap";
 import DatePicker from "react-datepicker";
 import "react-datepicker/dist/react-datepicker.css";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import Image from "next/image";
-import FilesUpload from "@/components/FilesUpload";
 import TooltipOverlay from "@/components/common/TooltipOverlay";
-import { useAddContractsMutation, useGetAllAssigneesQuery, useGetContractsTypesQuery, useGetPartnerOrgsQuery, useLazyGetPrimaryContractsQuery } from "@/store/features/api/apiSlice";
+import { useAddContractsMutation, useGetAllAssigneesQuery, useGetContractsTypesQuery, useGetPartnerOrgsQuery, useLazyGetPrimaryContractsQuery, useUploadConDocumentsMutation } from "@/store/features/api/apiSlice";
 import { SubmitHandler, useForm,Controller } from "react-hook-form";
 import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -33,6 +32,7 @@ type ContractSchema = z.infer<typeof ContractSchema>;
 
 const Page = () => {
   const router = useRouter();
+  const inputRef = useRef<HTMLInputElement>(null);
   const [showCreateOrg, setShowCreateOrg] = useState(false);
   const [expiryDate, setExpiryDate] = useState(null);
   const [effectiveDate, setEffectiveDate] = useState(null);
@@ -49,12 +49,15 @@ const Page = () => {
   const [ addConRes, setAddConRes ] = useState('')
   const { data: orgs } = useGetPartnerOrgsQuery(null);
   const [showToast, setShowToast] = useState(false);
+  const [file, setFile] = useState<File | null>(null);
+  const [fileArr, setFileArr] = useState<string | any>([])
   const { data: assignees } = useGetAllAssigneesQuery([]);
   const { data: contractTypes } = useGetContractsTypesQuery([]);
   const [ getPrimaryContracts ] = useLazyGetPrimaryContractsQuery();
-  let contractResGuid:any = addConRes
-  console.log(associateValue,'associateValue')
-  console.log(contact,'contact')
+  const [uploadConDocuments] = useUploadConDocumentsMutation();
+  let contractResGuid:any = addConRes;
+  let contractId:any = contractResGuid?.data?.guid;
+
   const AssigneeList = assignees?.data.adminContactPersons.map(
     (assignee: any) => ({
       value: assignee.guid,
@@ -195,8 +198,25 @@ const Page = () => {
   };
 
   const handleUploadSubmit = async() => {
+    uploadDocuments()
     setActiveStep(activeStep + 1);
   }
+
+  const uploadDocuments = async () => {
+    let uploadData:any = file
+    let formData = new FormData();
+    formData.append("document ", uploadData);
+    
+    const response = await uploadConDocuments({
+      formData,
+      contractId,
+    }).unwrap();
+    console.log(response,'responseresponse')
+  };
+
+  const handleUpload = async(e:any) => {
+    inputRef.current?.click();
+  };
 
   const resetForm = () => {
     reset();
@@ -211,6 +231,22 @@ const Page = () => {
   const renderRedirection = () => {
     router.push(contractResGuid?.data?.guid)
   }
+
+  const onDelete = (item:any,i:any) => {
+    setFileArr([...fileArr.filter((data:any) => data !== item)]);
+  }
+
+  const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    if (e.target.files) {
+      let images = e.target.files;
+      const files = e.target.files;
+      setFile(e.target.files[0]);
+      for (let i = 0; i < files.length; i++) {
+        fileArr.push(images[i].name)
+      }
+      setFileArr(fileArr)
+    }
+  };
 
   const renderStepOne = () => {
     return (
@@ -456,7 +492,6 @@ const Page = () => {
               <div className={`${styles.input__view}`}>
                 <Form.Select 
                   onChange={(e) => onChangeAssociate(e)}
-                  // {...register("associatePartnerOrg")}
                 >
                   {(!associateValue || associateValue === null) &&<option>Select Associated Organization</option>}
                   {orgs?.data?.map((item:any,i:any) => {
@@ -509,7 +544,38 @@ const Page = () => {
           and add later.
         </p>
         <div className="my-4">
-          <FilesUpload id={contractResGuid?.data?.guid} />
+          <>
+            <button
+                type="button"
+                onClick={handleUpload}
+                className={`bg-light border rounded w-100 ${styles.uploadButton}`}
+            >
+              <Image src="/icon-wrapper.png" fill alt="avatar" className={`uploadImg`} />
+              <div className="w-100">
+                <p className="mt-3">Click or drag files to this area to upload</p>
+                <h6 className={`${styles.fileuploadTxt}`}>Accepted File Types: .doc, .docx, .pdf, .xls, .xlsx, .csv, .png, .jpeg 
+                  <p className={`${styles.fileuploadTxt} mt-1`}>Maximum file size 10MB.</p>
+                </h6>
+              </div>
+            </button>
+                  
+            <div className="d-flex mt-2">
+              {fileArr?.map((item:any,i:any) => {
+                return <div className="border rounded p-3" key={i}>
+                  {item} 
+                  <i className={`bi bi-trash-fill px-2 pt-1 ${styles.deleteIcon}`} onClick={() => onDelete(item,i)}></i>
+                </div>
+              })}
+            </div>
+
+            <input
+              ref={inputRef}
+              onChange={handleFileChange}
+              className="d-none"
+              type="file"
+              multiple
+            />
+          </>
         </div>
       </Col>
     );
