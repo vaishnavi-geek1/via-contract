@@ -8,6 +8,7 @@
   display: flex;
   justify-content: center;
   align-items: center;
+  flex-shrink: 0;
   background-color: #D2E4ED;
   border-radius: 6px;
   width: 47px;

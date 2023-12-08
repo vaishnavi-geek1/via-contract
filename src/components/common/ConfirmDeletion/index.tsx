@@ -33,7 +33,6 @@ const ConfirmDeletion = ({
   message,
   redirectPath,
 }: PropType) => {
-  console.log("deleteArgs", deleteArgs);
   const router = useRouter();
   const { register, handleSubmit, reset, setFocus } = useForm();
   const onSubmit = async () => {
