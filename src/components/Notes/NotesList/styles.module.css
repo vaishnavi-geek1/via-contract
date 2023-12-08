@@ -15,3 +15,7 @@
   font-size: 14px;
   color: #666;
 }
+
+.add__note__btn span {
+ text-wrap: nowrap;
+}

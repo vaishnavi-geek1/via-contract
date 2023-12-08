@@ -27,7 +27,7 @@ const NotesList = ({ partnerOrgId }: { partnerOrgId: string }) => {
   const handleSearchChange = (e: any) => {
     if (!e.target.value) return setSearchResults(notes?.data.consolidatedList);
     const result = notes?.data.consolidatedList.filter((note: any) =>
-      note.content.includes(e.target.value)
+      note.content.toLowerCase().includes(e.target.value.toLowerCase())
     );
     setSearchResults(result);
   };
@@ -60,9 +60,14 @@ const NotesList = ({ partnerOrgId }: { partnerOrgId: string }) => {
           handleSearchChange={handleSearchChange}
         />
         <div>
-          <Button onClick={() => handleShowAddNoteModal(null)}>
-            <i className="bi bi-plus pe-1"></i>
-            <span>Add Note</span>
+          <Button
+            className={styles.add__note__btn}
+            onClick={() => handleShowAddNoteModal(null)}
+          >
+            <span>
+              <i className="bi bi-plus pe-1"></i>
+              Add Note
+            </span>
           </Button>
         </div>
       </div>
