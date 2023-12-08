@@ -109,7 +109,9 @@ const ExchangeBalance = ({ contractId }: { contractId: string }) => {
     () => ({
       flex: 1,
       sortable: true,
-      filter: true,
+      filter: "agTextColumnFilter",
+      floatingFilter: true,
+      suppressMenu: true,
       minWidth: 100,
       cellStyle: { textAlign: "center" },
     }),
