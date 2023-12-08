@@ -2,11 +2,9 @@
 
 import { Button, Form, Offcanvas, Spinner } from "react-bootstrap";
 import FormDivider from "@/components/common/Forms/FormDivider";
-import TooltipOverlay from "@/components/common/TooltipOverlay";
 import {
   useAddStudentsMutation,
-  useGetAllAssigneesQuery,
-  useGetAllTagsQuery,
+  useGetAllAssigneesQuery
 } from "@/store/features/api/apiSlice";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Controller, SubmitHandler, useForm } from "react-hook-form";
@@ -61,12 +59,14 @@ const AddStudent = ({ show, handleClose,contractId }: PropType) => {
 
   const onSubmit: SubmitHandler<StudentSchema> = async (data) => {
     let dataObj = {
-        // studentData: [
-        //     addExchangeStudentRequests: {
-
-        //     }
-        // ],
-        contractId
+      data: {
+        addExchangeStudentRequests: [{
+          balanceType: "Incoming",
+          studentEntrySourceId: '',
+          ...data
+        }],
+      },
+      contractId
     }
     try {
       const response = await addStudent(dataObj).unwrap();
@@ -103,9 +103,9 @@ const AddStudent = ({ show, handleClose,contractId }: PropType) => {
                 placeholder="Enter First Name"
                 {...register("studentInfo.firstName")}
             />
-            {/* <Form.Text className="text-danger">
-                {errors.firstName?.message}
-            </Form.Text> */}
+              <Form.Text className="text-danger">
+                {errors?.studentInfo?.firstName?.message}
+              </Form.Text>
             </Form.Group>
 
             <Form.Group className="mb-3">
@@ -115,9 +115,9 @@ const AddStudent = ({ show, handleClose,contractId }: PropType) => {
                 placeholder="Enter Last Name"
                 {...register("studentInfo.lastName")}
               />
-              {/* <Form.Text className="text-danger">
-                {errors?.lastName?.message}
-              </Form.Text> */}
+              <Form.Text className="text-danger">
+                {errors?.studentInfo?.lastName?.message}
+              </Form.Text>
             </Form.Group>
 
             <Form.Group className="mb-3">
@@ -127,9 +127,9 @@ const AddStudent = ({ show, handleClose,contractId }: PropType) => {
                 placeholder="Enter Email Address"
                 {...register("studentInfo.email")}
               />
-              {/* <Form.Text className="text-danger">
-                {errors?.email?.message}
-              </Form.Text> */}
+              <Form.Text className="text-danger">
+                {errors?.studentInfo?.email?.message}
+              </Form.Text>
             </Form.Group>
 
             {/* <Form.Group className="mb-3">
@@ -138,7 +138,7 @@ const AddStudent = ({ show, handleClose,contractId }: PropType) => {
               </div>
               <Controller
                 control={control}
-                name="assignedTo"
+                name="balanceType"
                 render={({ field }) => (
                   <Select
                     ref={field.ref}
@@ -149,7 +149,7 @@ const AddStudent = ({ show, handleClose,contractId }: PropType) => {
                 )}
               />
               <Form.Text className="text-danger">
-                {errors.assignedTo?.message}
+                {errors?.balanceType?.message}
               </Form.Text>
             </Form.Group> */}
         
