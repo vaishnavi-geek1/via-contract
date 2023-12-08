@@ -9,6 +9,7 @@ import {
 } from "@/store/features/api/apiSlice";
 import ConfirmDeletion from "@/components/common/ConfirmDeletion";
 import { AgGridReact } from "ag-grid-react";
+import { ProcessCellForExportParams } from "ag-grid-community";
 
 const Actions = (params: any) => {
   const { contactId, handleShowAddContact, handleShowDelete } = params.value;
@@ -92,7 +93,10 @@ const ContactList = ({ partnerOrgId }: { partnerOrgId: string }) => {
   };
 
   const onExport = useCallback(() => {
-    gridRef.current!.api.exportDataAsCsv();
+    const params = {
+      columnKeys: ["firstName", "lastName", "email", "jobTitle", "department"],
+    };
+    gridRef.current!.api.exportDataAsCsv(params);
   }, []);
 
   return (

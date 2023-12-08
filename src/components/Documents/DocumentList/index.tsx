@@ -60,13 +60,13 @@ const DocumentList = ({ partnerOrgId,pageType }: { partnerOrgId: string, pageTyp
     >
       <Row className="bg-body px-2 py-1 mb-1">
         <Col className="d-flex align-items-center justify-content-start">
-          <div className={styles.icon__container}>
+          <div className={`${styles.icon__container} me-2`}>
             <span>
               <i className="bi bi-file-earmark-text-fill"></i>
             </span>
           </div>
           <div>
-            <Link href="" className={`${styles.file__name} mx-2 my-1`}>
+            <Link href="" className={`${styles.file__name} me-2 my-1`}>
               <span className="">{document.name}</span>
               <i className="bi bi-file-earmark-arrow-down-fill ps-2"></i>
             </Link>

@@ -18,6 +18,7 @@ import AddNoteModal from "@/components/Notes/AddNote";
 import { useGetPartnerOrgsQuery } from "@/store/features/api/apiSlice";
 import Search from "@/components/common/Forms/Search";
 import { AgGridReact } from "ag-grid-react";
+import { ProcessCellForExportParams } from "ag-grid-community";
 
 const PartnerOrganization = (params: any) => {
   const { orgId, orgName } = params.value;
@@ -120,7 +121,16 @@ const Page = () => {
   };
 
   const onExport = useCallback(() => {
-    gridRef.current!.api.exportDataAsCsv();
+    gridRef.current!.api.exportDataAsCsv({
+      processCellCallback: (params: ProcessCellForExportParams) => {
+        const { value, column } = params;
+        const finalValue =
+          column.getColDef().headerName === "Partner Organization"
+            ? value.orgName
+            : value;
+        return finalValue === undefined || null ? "" : finalValue;
+      },
+    });
   }, []);
 
   useMemo(() => {
@@ -152,12 +162,6 @@ const Page = () => {
                 placeholder="Search Organizations"
                 handleSearchChange={handleSearchChange}
               />
-              <Form.Group className="ms-lg-3">
-                <Form.Label>Quick Views</Form.Label>
-                <Form.Select>
-                  <option>All Partner Organizations</option>
-                </Form.Select>
-              </Form.Group>
             </div>
             <div className="d-xl-flex d-lg-flex d-sm-flex align-items-center justify-content-between">
               <div>

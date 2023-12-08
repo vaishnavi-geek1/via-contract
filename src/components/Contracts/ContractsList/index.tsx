@@ -71,7 +71,8 @@ const ContractsList = ({ partnerOrgId }: { partnerOrgId: string }) => {
         contracts?.data.listOfPartnerOrganizationContracts
       );
     const result = contracts?.data.listOfPartnerOrganizationContracts.filter(
-      (contract: any) => contract.contractType.name.toLowerCase() === e.target.value
+      (contract: any) =>
+        contract.contractType.name.toLowerCase() === e.target.value
     );
     setFilteredResult(result);
   };
@@ -142,9 +143,9 @@ const ContractsList = ({ partnerOrgId }: { partnerOrgId: string }) => {
               <div className="d-xl-flex justify-content-between">
                 <div className="d-md-flex">
                   <div className="mx-4">
-                    <span className={styles.contract__title}>
-                      {contract.contractName}
-                    </span>
+                    <div className={styles.contract__title}>
+                      <span>{contract.contractName}</span>
+                    </div>
                     <div className="d-flex my-2">
                       {contract.contractType.id === 1 ? (
                         <Badge className={styles.type__general}>General</Badge>
@@ -153,7 +154,7 @@ const ContractsList = ({ partnerOrgId }: { partnerOrgId: string }) => {
                           Exchange
                         </Badge>
                       )}
-                      {contract.trackBalance ? (
+                      {contract.contractStatusDTO.id === 1 ? (
                         <span className={`${styles.status__active} mx-4`}>
                           <i className="bi bi-circle-fill pe-2"></i>Active
                         </span>
@@ -169,13 +170,13 @@ const ContractsList = ({ partnerOrgId }: { partnerOrgId: string }) => {
                       className={`${styles.label__container} mx-4 d-flex flex-column`}
                     >
                       <span className={styles.label}>Effective:</span>
-                      <span>{contract.startDate?.slice(0, 10)}</span>
+                      <span>{contract.startDate}</span>
                     </div>
                     <div
                       className={`${styles.label__container} mx-4 d-flex flex-column`}
                     >
                       <span className={styles.label}>Expires On:</span>
-                      <span>{contract.expiryDate?.slice(0, 10)}</span>
+                      <span>{contract.expiryDate}</span>
                     </div>
                   </div>
                   <div className="mx-4 mb-2 mb-sm-0">
@@ -184,23 +185,22 @@ const ContractsList = ({ partnerOrgId }: { partnerOrgId: string }) => {
                     >
                       <span className={styles.label}>Assigned To:</span>
                       <span>{`${contract.assignedTo.firstName} ${contract.assignedTo.lastName}`}</span>
-      
                     </div>
                   </div>
                 </div>
                 <div className="mx-4 d-flex align-items-center gap-4">
-                  {contract.contractType.id === !1 && (
+                  {contract.contractType.id === 2 && (
                     <>
                       <div>
                         <span className={styles.label}>Incoming</span>
                         <div className={styles.in__out__status}>
-                          <span>{contract.balance.incomingBalance}</span>
+                          <span>{contract.incomingBalance}</span>
                         </div>
                       </div>
                       <div>
                         <span className={styles.label}>Outgoing</span>
                         <div className={styles.in__out__status}>
-                          <span>{contract.balance.outgoingBalance}</span>
+                          <span>{contract.outgoingBalance}</span>
                         </div>
                       </div>
                     </>
