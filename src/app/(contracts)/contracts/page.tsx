@@ -94,7 +94,7 @@ const Page = () => {
 
   const [columnDefs, setColumnDefs] = useState([
     {
-      field: "name",
+      field: "contractName",
       headerName: "Contract Name",
       cellRenderer: name,
       valueGetter: (params: any) => ({

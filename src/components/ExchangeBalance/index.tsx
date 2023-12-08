@@ -7,17 +7,39 @@ import {
 import styles from "./styles.module.css";
 import { useState ,useMemo, useRef, useCallback} from "react";
 import AgGrid from "../common/AgGrid";
-import { useGetStudentsQuery } from "@/store/features/api/apiSlice";
+import { useDeleteStudentMutation, useGetStudentsQuery } from "@/store/features/api/apiSlice";
 import AddStudent from "../Students/AddStudent";
 import { AgGridReact } from "ag-grid-react";
+import ConfirmDeletion from "../common/ConfirmDeletion";
+
+const Actions = (params: any) => {
+  const { studentId, handleShowStudentSec, handleShowDelete } = params.value;
+  return (
+    <>
+      <Button variant="" onClick={() => handleShowStudentSec(studentId)}>
+        <i className="bi bi-pencil-fill pe-2"></i>
+      </Button>
+      <Button variant="" onClick={() => handleShowDelete(studentId)}>
+        <i className="bi bi-trash-fill"></i>
+      </Button>
+    </>
+  );
+};
 
 const ExchangeBalance = ({ contractId }: { contractId: string }) => {
-  const { data: studentsData } = useGetStudentsQuery(contractId);
   const [showAddStudent, setAddStudent] = useState(false);
-  const handleCloseStudentSec = () => setAddStudent(false);
-  const handleShowStudentSec = () => setAddStudent(true);
+  const [studentId, setStudentId] = useState<string | null>();
+  const [showDelete, setShowDelete] = useState(false);
+  const handleCloseDelete = () => setShowDelete(false);
   const [rowData, setRowData] = useState([{}]);
   const [searchText, setSearchText] = useState("");
+  const gridRef = useRef<AgGridReact>(null);
+  const { data: studentsData } = useGetStudentsQuery(contractId);
+  const [
+    deleteStudent,
+    { isLoading: isStudentDeleting, isSuccess: isStudentDeleted },
+  ] = useDeleteStudentMutation();
+  const [deleteArgs, setDeleteArgs] = useState({});
 
   const _mapOrgs = (data: any) => {
     let studentName =
@@ -41,13 +63,6 @@ const ExchangeBalance = ({ contractId }: { contractId: string }) => {
 
     return exchange;
   };
-
-  useMemo(() => {
-    if (studentsData?.data) {
-      setRowData(studentsData?.data?.exchangeStudentList.map((data: any) => _mapOrgs(data)));
-    }
-  }, [studentsData?.data]);
-
   const [columnDefs, setColumnDefs] = useState([
       {
         field: "studentName",
@@ -67,11 +82,24 @@ const ExchangeBalance = ({ contractId }: { contractId: string }) => {
       { field: "email", headerName: "Email",cellStyle: { textAlign: "start" },headerClass: "contractHead"},
       { field: "balanceType", headerName: "Balance Type" ,cellStyle: { textAlign: "start"},headerClass: "contractHead"},
       { field: "date", headerName: "Date Added",cellStyle: { textAlign: "start" },headerClass: "contractHead",cellRenderer: 'test'},
-      { field: "addedBy", headerName: "Added By",cellStyle: { textAlign: "start" },headerClass: "contractHead",cellRenderer: 'test1'}
-  ]);
+      { field: "addedBy", headerName: "Added By",cellStyle: { textAlign: "start" },headerClass: "contractHead",cellRenderer: 'test1'},
+      {
+        field: "actions",
+        headerName: "Actions",
+        cellRenderer: Actions,
+        valueGetter: (params: any) => ({
+          studentId: params.data?.guid,
+          handleShowStudentSec: handleShowStudentSec,
+          handleShowDelete: handleShowDelete,
+        }),
+      },
+    ]);
 
-  const gridRef = useRef<AgGridReact>(null);
-
+  useMemo(() => {
+    if (studentsData?.data) {
+      setRowData(studentsData?.data?.exchangeStudentList.map((data: any) => _mapOrgs(data)));
+    }
+  }, [studentsData?.data]);
 
   const defaultColDef = useMemo(
     () => ({
@@ -88,9 +116,20 @@ const ExchangeBalance = ({ contractId }: { contractId: string }) => {
     setSearchText(e.target.value);
   };
 
-  const handleShowAddNoteModal = () => {
-
+  const handleShowStudentSec = (id: string | null) => {
+    setStudentId(id)
+    setAddStudent(true);
   }
+
+  const handleCloseStudentSec = () => {
+    setStudentId(null)
+    setAddStudent(false);
+  }
+
+  const handleShowDelete = (studentId: string) => {
+    setDeleteArgs({ contractId, studentId });
+    setShowDelete(true);
+  };
 
   const onExport = useCallback(() => {
     gridRef.current!.api.exportDataAsCsv();
@@ -116,7 +155,7 @@ const ExchangeBalance = ({ contractId }: { contractId: string }) => {
               <i className="bi bi-cloud-download-fill"></i>
             </Button>
           </div>
-          <div className="mx-2">
+          {/* <div className="mx-2">
             <Dropdown className="mb-2 mb-sm-0 mb-xxl-0">
               <Dropdown.Toggle
                 variant="outline-primary"
@@ -136,7 +175,7 @@ const ExchangeBalance = ({ contractId }: { contractId: string }) => {
                   </Dropdown.Item>
               </Dropdown.Menu>
             </Dropdown>
-            </div>
+          </div> */}
 
             <AddStudent
               show={showAddStudent}
@@ -152,7 +191,7 @@ const ExchangeBalance = ({ contractId }: { contractId: string }) => {
                     </span>
                   </Dropdown.Toggle>
                   <Dropdown.Menu className="w-100">
-                    <Dropdown.Item onClick={() => handleShowStudentSec()}>
+                    <Dropdown.Item onClick={() => handleShowStudentSec(null)}>
                       Add Students
                     </Dropdown.Item>
                   </Dropdown.Menu>
@@ -168,6 +207,18 @@ const ExchangeBalance = ({ contractId }: { contractId: string }) => {
         enableRangeSelection={true}
         paginationPageSize={15}
         quickFilterText={searchText}
+      />
+
+      <ConfirmDeletion
+        show={showDelete}
+        handleClose={handleCloseDelete}
+        handleDelete={deleteStudent}
+        deleteArgs={deleteArgs}
+        isLoading={isStudentDeleting}
+        isSuccess={isStudentDeleted}
+        item="student"
+        title="student"
+        message="Student Deleted"
       />
     </section>
   );
