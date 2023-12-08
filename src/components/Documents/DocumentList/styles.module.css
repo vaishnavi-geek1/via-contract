@@ -1,3 +1,10 @@
+.fetch__message {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 64vh;
+}
+
 .label__name {
   font-size: 14px;
   font-weight: 600;

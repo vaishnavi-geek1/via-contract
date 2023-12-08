@@ -18,6 +18,7 @@ type GridType = {
   columnDefs: any;
   defaultColDef?: any;
   rowData: any;
+  gridHeight?: any
   paginationPageSize?: number;
   enableRangeSelection?: boolean;
   onSelectionChanged?: any;
@@ -30,6 +31,7 @@ const AgGrid = (props: GridType) => {
     defaultColDef,
     columnDefs,
     rowData,
+    gridHeight,
     paginationPageSize,
     enableRangeSelection,
     onSelectionChanged,
@@ -86,7 +88,7 @@ const AgGrid = (props: GridType) => {
   
 
   return (
-    <div className="pt-4 mb-4 ag-theme-alpine" style={{ height: 753 }}>
+    <div className="pt-4 mb-4 ag-theme-alpine" style={{ height: gridHeight ? gridHeight : 802 }}>
       <AgGridReact
         ref={gridRef}
         rowData={rowData}

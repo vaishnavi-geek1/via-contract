@@ -26,7 +26,7 @@ const PartnerOrganization = (params: any) => {
 };
 
 const Page = () => {
-  const { data: orgs } = useGetPartnerOrgsQuery(null);
+  const { data: orgs, isLoading, isError } = useGetPartnerOrgsQuery(null);
 
   const [partnerOrgIds, setPartnerOrgIds] = useState<string[]>();
 
@@ -240,15 +240,30 @@ const Page = () => {
             </div>
           </div>
           <div>
-            <AgGrid
-              gridRef={gridRef}
-              columnDefs={columnDefs}
-              defaultColDef={defaultColDef}
-              rowData={rowData}
-              onSelectionChanged={onSelectionChanged}
-              paginationPageSize={15}
-              quickFilterText={searchText}
-            />
+            {isLoading ? (
+              <div className={styles.fetch__message}>
+                Loading. Please wait...
+              </div>
+            ) : isError ? (
+              <div className={styles.fetch__message}>
+                Error fetching organizations. Please try again later.
+              </div>
+              ) : orgs?.data.length === 0 ? (
+                  <div className={styles.fetch__message}>
+                    No organizations found.
+                </div>
+            ) : (
+              <AgGrid
+                gridRef={gridRef}
+                columnDefs={columnDefs}
+                defaultColDef={defaultColDef}
+                rowData={rowData}
+                gridHeight={802}
+                onSelectionChanged={onSelectionChanged}
+                paginationPageSize={15}
+                quickFilterText={searchText}
+              />
+            )}
           </div>
           <AddNoteModal
             show={showAddNoteModal}
