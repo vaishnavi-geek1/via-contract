@@ -43,18 +43,19 @@ const Page = () => {
   const { data: conInsights } = useGetContractsInsightsQuery(null);
   const [contractsIds, setContractsIds] = useState<string[]>();
   const [searchText, setSearchText] = useState("");
+  const [rowData, setRowData] = useState([{}]);
 
-  const name = (params: any) => {
-    const { contractName, guid } = params.data;
-    return (
-      <Link
-        href={{
-          pathname: `/contracts/${guid}`,
-        }}
-      >
-        {contractName}
-      </Link>
-    );
+  const contractName = (params: any) => {
+    // const { contractName, guid } = params.data;
+    // return (
+    //   <Link
+    //     href={{
+    //       pathname: `/contracts/${guid}`,
+    //     }}
+    //   >
+    //     {contractName}
+    //   </Link>
+    // );
   };
 
   const OrganizationName = (params: any) => {
@@ -79,6 +80,7 @@ const Page = () => {
     return <span className={`${styles.fieldStyle}`}>{assignedTo?.firstName + " " + assignedTo?.lastName}</span>;
   };
 
+
   const gridRef = useRef<AgGridReact>(null);
 
   const defaultColDef = useMemo(
@@ -94,11 +96,37 @@ const Page = () => {
     []
   );
 
+  const _mapOrgs = (data: any) => {
+    console.log(data,'data')
+    let contractName = data?.contractName
+    let contractType = data?.contractType?.name
+    let primaryContact =
+      data?.primaryContactResponse?.firstName +
+      " " +
+      data?.primaryContactResponse?.lastName;
+    let assignedTo =
+      data?.assignedTo?.firstName +
+      " " +
+      data?.assignedTo?.lastName;
+    let status = data?.contractStatus?.name;
+    let partnerOrganization = data?.partnerOrg?.name
+    let contract = {
+      contractName,
+      contractType,
+      partnerOrganization,
+      primaryContact,
+      assignedTo,
+      status
+    };
+
+    return contract;
+  };
+
   const [columnDefs, setColumnDefs] = useState([
     {
-      field: "contractName",
+      field:"contractName",
       headerName: "Contract Name",
-      cellRenderer: name,
+      cellRenderer: contractName,
       valueGetter: (params: any) => ({
         orgId: params.data?.guid,
         orgName: params.data,
@@ -107,47 +135,76 @@ const Page = () => {
       checkboxSelection: true,
       cellStyle: { textAlign: "start", fontWeight: "700" },
       headerClass: "contractHead",
+      getQuickFilterText: (params: any) => params.data?.contractName,
     },
-    {
-      field: "partnerOrganization",
-      headerName: "Partner Organization",
-      cellRenderer: OrganizationName,
-      valueGetter: (params: any) => ({
-        orgId: params.data?.guid,
-        orgName: params.data,
-      }),
-      cellStyle: { textAlign: "start", fontWeight: "700" },
-      headerClass: "contractHead",
-    },
-    {
-      field: "contractType",
-      headerName: "Contract Type",
-      cellStyle: { textAlign: "start" },
-      headerClass: "contractHead",
-      cellRenderer: contractType,
-    },
-    {
-      field: "primaryContact",
-      headerName: "Primary Contact",
-      cellRenderer: PrimaryContact,
-      cellStyle: { textAlign: "start", fontWeight: "700" },
-      headerClass: "contractHead",
-    },
-    {
-      field: "assignedTo",
-      headerName: "Assigned To",
-      cellStyle: { textAlign: "start" },
-      headerClass: "contractHead",
-      cellRenderer: assignedTo,
-    },
-    {
-      field: "status",
-      headerName: "Contract Status",
-      cellStyle: { textAlign: "start" },
-      headerClass: "contractHead",
-      cellRenderer: StatusName,
-    },
+    { field: "partnerOrganization", headerName: "Partner Organization",headerClass: "contractHead",cellStyle: { textAlign: "start", fontWeight: "700" }},
+    { field: "contractType", headerName: "Contract Type" },
+    { field: "primaryContact", headerName: "Primary Contact" },
+    { field: "assignedTo", headerName: "Assigned To" },
+    { field: "status", headerName: "Contract Status" },
   ]);
+
+  useMemo(() => {
+    if (conInsights) {
+      setRowData(contracts?.data?.contractsList.map((data: any) => _mapOrgs(data)));
+    }
+  }, [conInsights]);
+
+  // const [columnDefs, setColumnDefs] = useState([
+  //   {
+  //     field: "contractName",
+  //     headerName: "Contract Name",
+  //     cellRenderer: name,
+  //     valueGetter: (params: any) => ({
+  //       orgId: params.data?.guid,
+  //       orgName: params.data,
+  //     }),
+  //     headerCheckboxSelection: true,
+  //     checkboxSelection: true,
+  //     cellStyle: { textAlign: "start", fontWeight: "700" },
+  //     headerClass: "contractHead",
+  //     getQuickFilterText: (params: any) => params.data?.orgName,
+  //   },
+  //   {
+  //     field: "partnerOrganization",
+  //     headerName: "Partner Organization",
+  //     cellRenderer: OrganizationName,
+  //     valueGetter: (params: any) => ({
+  //       orgId: params.data?.guid,
+  //       orgName: params.data,
+  //     }),
+  //     cellStyle: { textAlign: "start", fontWeight: "700" },
+  //     headerClass: "contractHead",
+  //   },
+  //   {
+  //     field: "contractType",
+  //     headerName: "Contract Type",
+  //     cellStyle: { textAlign: "start" },
+  //     headerClass: "contractHead",
+  //     cellRenderer: contractType,
+  //   },
+  //   {
+  //     field: "primaryContact",
+  //     headerName: "Primary Contact",
+  //     cellRenderer: PrimaryContact,
+  //     cellStyle: { textAlign: "start", fontWeight: "700" },
+  //     headerClass: "contractHead",
+  //   },
+  //   {
+  //     field: "assignedTo",
+  //     headerName: "Assigned To",
+  //     cellStyle: { textAlign: "start" },
+  //     headerClass: "contractHead",
+  //     cellRenderer: assignedTo,
+  //   },
+  //   {
+  //     field: "status",
+  //     headerName: "Contract Status",
+  //     cellStyle: { textAlign: "start" },
+  //     headerClass: "contractHead",
+  //     cellRenderer: StatusName,
+  //   },
+  // ]);
 
   const onExport = useCallback(() => {
     gridRef.current!.api.exportDataAsCsv();
@@ -299,7 +356,7 @@ const Page = () => {
               gridRef={gridRef}
               columnDefs={columnDefs}
               defaultColDef={defaultColDef}
-              rowData={contracts?.data?.contractsList}
+              rowData={rowData}
               gridHeight={754}
               enableRangeSelection={true}
               paginationPageSize={15}
