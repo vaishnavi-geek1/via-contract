@@ -1,6 +1,6 @@
 import { nunito } from "@/app/fonts";
 import React, { useEffect, useState } from "react";
-import Group from "public/Group.png";
+import Group from "@/images/Group.png";
 import Image from "next/image";
 import { Button, Col, Form, Modal, Row, Spinner } from "react-bootstrap";
 import styles from "./styles.module.css";
