@@ -281,9 +281,9 @@ const AddStudent = ({ show, handleClose,contractId,studentId }: PropType) => {
       <ToastNotification
         show={showToast}
         toggleShow={toggleShowToast}
-        title="Add Student"
-        message={isSuccess ? "Student Created" : "Error Creating"}
-        type={isSuccess ? "success" : "danger"}
+        title="Student"
+        message={isSuccess || isUpdated ? isSuccess ? "Student Created" : "Changes Saved" : "Error Adding"}
+        type={isSuccess || isUpdated ? "success" : "danger"}
       />
     </>
   );
