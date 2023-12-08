@@ -14,7 +14,6 @@ import ExportGridButton from "@/components/common/ExportGridButton";
 
 const Actions = (params: any) => {
   const { contactId, handleShowAddContact, handleShowDelete } = params.value;
-
   return (
     <>
       <Button variant="" onClick={() => handleShowAddContact(contactId)}>

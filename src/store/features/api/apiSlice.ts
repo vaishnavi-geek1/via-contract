@@ -246,6 +246,27 @@ export const apiSlice = createApi({
         `/cms/contracts/v1/admin-orgs/1/contracts/${contractId}/exchange-balance/student`,
       providesTags: ["Students"],
     }),
+    getStudent: builder.query({
+      query: (arg) =>
+        `/cms/contracts/v1/admin-orgs/1/contracts/${arg.contractId}/exchange-balance/student/${arg.studentId}`,
+      providesTags: ["Students"],
+    }),
+    updateStudent: builder.mutation({
+      query: (arg) => ({
+        url: `/cms/contracts/v1/admin-orgs/1/contracts/${arg?.contractId}/exchange-balance/student`,
+        method: "PUT",
+        body: arg?.data,
+      }),
+      invalidatesTags: ["Students"],
+    }),
+    deleteStudent: builder.mutation({
+      query: (arg) => ({
+        url: `/cms/contracts/v1/admin-orgs/1/contracts/${arg.contractId}/exchange-balance/student`,
+        method: "DELETE",
+        body: arg?.studentId,
+      }),
+      invalidatesTags: ["Students"],
+    }),
   }),
 });
 
@@ -290,4 +311,7 @@ export const {
   useDeleteOrgDocumentMutation,
   useAddStudentsMutation,
   useGetStudentsQuery,
+  useDeleteStudentMutation,
+  useGetStudentQuery,
+  useUpdateStudentMutation
 } = apiSlice;

@@ -4,12 +4,14 @@ import { Button, Form, Offcanvas, Spinner } from "react-bootstrap";
 import FormDivider from "@/components/common/Forms/FormDivider";
 import {
   useAddStudentsMutation,
-  useGetAllAssigneesQuery
+  useGetAllAssigneesQuery,
+  useGetStudentQuery,
+  useUpdateStudentMutation
 } from "@/store/features/api/apiSlice";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Controller, SubmitHandler, useForm } from "react-hook-form";
 import { z } from "zod";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import ToastNotification from "@/components/common/ToastNotification";
 import styles from "./styles.module.css";
 import Select from "react-select";
@@ -19,12 +21,17 @@ type PropType = {
   show: boolean;
   handleClose: () => void;
   contractId: string;
+  studentId: string | null;
 };
 
 type StudentSchema = z.infer<typeof StudentSchema>;
 
-const AddStudent = ({ show, handleClose,contractId }: PropType) => {
+const AddStudent = ({ show, handleClose,contractId,studentId }: PropType) => {
+  const isAddMode = !studentId;
   const [addStudent, { isLoading, isSuccess }] = useAddStudentsMutation();
+  const [updateStudent, { isLoading: isUpdating, isSuccess: isUpdated }] =
+    useUpdateStudentMutation();
+  const { data: student } = useGetStudentQuery({ contractId, studentId });
   const { data: assignees } = useGetAllAssigneesQuery([]);
 
   const AssigneeList = assignees?.data.adminContactPersons.map(
@@ -53,31 +60,73 @@ const AddStudent = ({ show, handleClose,contractId }: PropType) => {
     handleSubmit,
     register,
     reset,
+    setValue,
   } = useForm<StudentSchema>({
     resolver: zodResolver(StudentSchema),
   });
 
   const onSubmit: SubmitHandler<StudentSchema> = async (data) => {
-    let dataObj = {
-      data: {
-        addExchangeStudentRequests: [{
-          balanceType: "Incoming",
-          studentEntrySourceId: '',
-          ...data
-        }],
-      },
-      contractId
-    }
     try {
-      const response = await addStudent(dataObj).unwrap();
-      toggleShowToast();
-      setStudentResponse(response?.data);
-      reset();
-      handleClose();
+      if(isAddMode){
+        let dataObj = {
+          data: {
+            addExchangeStudentRequests: [{
+              balanceType: "Incoming",
+              studentEntrySourceId: '',
+              ...data
+            }],
+          },
+          contractId
+        }
+        const response = await addStudent(dataObj).unwrap();
+        toggleShowToast();
+        setStudentResponse(response?.data);
+        reset();
+        handleClose();
+      }else {
+        let dataObj = {
+          data: {
+            guid: studentId,
+            balanceType: "Incoming",
+            studentEntrySourceId: student?.data?.studentEntrySource?.sourceName,
+            ...data
+          },
+          contractId
+        }
+        const response = await updateStudent(dataObj).unwrap();
+        setStudentResponse(response?.data);
+        toggleShowToast();
+        reset();
+        handleClose();
+      }
     } catch (error) {
       console.log("error", error);
     }
   };
+
+  useEffect(() => {
+    if (!isAddMode) {
+      setValue("studentInfo.firstName", student?.data?.studentInfo.firstName);
+      setValue("studentInfo.lastName", student?.data?.studentInfo?.lastName);
+      setValue("studentInfo.email", student?.data?.studentInfo?.email);
+      setValue("studentInfo.studentId", student?.data?.studentInfo.studentId);
+      setValue("studentInfo.primaryMajor", student?.data?.studentInfo.primaryMajor);
+      setValue("studentInfo.primaryMinor", student?.data?.studentInfo.primaryMinor);
+      setValue("studentInfo.gpa", student?.data?.studentInfo.gpa);
+      setValue("studentInfo.homeCampus", student?.data?.studentInfo.homeCampus);
+    }
+  }, [
+    student?.data?.studentInfo?.firstName,
+    student?.data?.studentInfo?.lastName,
+    student?.data?.studentInfo?.email,
+    student?.data?.studentInfo.studentId,
+    student?.data?.studentInfo.primaryMajor,
+    student?.data?.studentInfo.primaryMinor,
+    student?.data?.studentInfo.gpa,
+    student?.data?.studentInfo.homeCampus,
+    isAddMode,
+    setValue,
+  ]);
 
   const onCancel = () => {
     reset();
@@ -88,7 +137,7 @@ const AddStudent = ({ show, handleClose,contractId }: PropType) => {
     <>
       <Offcanvas placement="end" show={show} onHide={onCancel}>
         <Offcanvas.Header className="border-bottom" closeButton>
-          <Offcanvas.Title>Add Student Balance</Offcanvas.Title>
+          <Offcanvas.Title>{isAddMode ? 'Add' : 'Edit'} Student Balance</Offcanvas.Title>
         </Offcanvas.Header>
         <Offcanvas.Body>
             <Form>
@@ -222,7 +271,7 @@ const AddStudent = ({ show, handleClose,contractId }: PropType) => {
                     <span className="ps-2">Creating...</span>
                   </>
                 ) : (
-                  <span>Add Student</span>
+                  <span>{isAddMode ? 'Add Student' : 'Save'}</span>
                 )}
               </Button>
             </div>
@@ -232,9 +281,9 @@ const AddStudent = ({ show, handleClose,contractId }: PropType) => {
       <ToastNotification
         show={showToast}
         toggleShow={toggleShowToast}
-        title="Add Student"
-        message={isSuccess ? "Student Created" : "Error Creating"}
-        type={isSuccess ? "success" : "danger"}
+        title="Student"
+        message={isSuccess || isUpdated ? isSuccess ? "Student Created" : "Changes Saved" : "Error Adding"}
+        type={isSuccess || isUpdated ? "success" : "danger"}
       />
     </>
   );
