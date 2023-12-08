@@ -11,8 +11,9 @@ import Link from "next/link";
 import ConfirmDeletion from "@/components/common/ConfirmDeletion";
 
 const ContractsList = ({ partnerOrgId }: { partnerOrgId: string }) => {
-  const { data: contracts } = useGetAllOrgContractsQuery(partnerOrgId);
-  const [deleteContract, { isLoading, isSuccess }] =
+  const { data: contracts, isLoading, isError } =
+    useGetAllOrgContractsQuery(partnerOrgId);
+  const [deleteContract, { isLoading: isDeleting, isSuccess: isDeleted }] =
     useDeleteContractMutation();
   const [filteredResult, setFilteredResult] = useState([]);
 
@@ -137,106 +138,120 @@ const ContractsList = ({ partnerOrgId }: { partnerOrgId: string }) => {
         </div>
       </div>
       <div>
-        {filteredResult?.map((contract: any) => {
-          return (
-            <Card body className="my-4 shadow" key={contract.guid}>
-              <div className="d-xl-flex justify-content-between">
-                <div className="d-md-flex">
-                  <div className="mx-4">
-                    <div className={styles.contract__title}>
-                      <span>{contract.contractName}</span>
-                    </div>
-                    <div className="d-flex my-2">
-                      {contract.contractType.id === 1 ? (
-                        <Badge className={styles.type__general}>General</Badge>
-                      ) : (
-                        <Badge className={styles.type__exchange}>
-                          Exchange
-                        </Badge>
-                      )}
-                      {contract.contractStatusDTO.id === 1 ? (
-                        <span className={`${styles.status__active} mx-4`}>
-                          <i className="bi bi-circle-fill pe-2"></i>Active
-                        </span>
-                      ) : (
-                        <span className={`${styles.status__expired} mx-4`}>
-                          <i className="bi bi-circle-fill pe-2"></i>Expired
-                        </span>
-                      )}
-                    </div>
-                  </div>
-                  <div className="d-flex d-md-block mb-2 mb-md-0">
-                    <div
-                      className={`${styles.label__container} mx-4 d-flex flex-column`}
-                    >
-                      <span className={styles.label}>Effective:</span>
-                      <span>{contract.startDate}</span>
-                    </div>
-                    <div
-                      className={`${styles.label__container} mx-4 d-flex flex-column`}
-                    >
-                      <span className={styles.label}>Expires On:</span>
-                      <span>{contract.expiryDate}</span>
-                    </div>
-                  </div>
-                  <div className="mx-4 mb-2 mb-sm-0">
-                    <div
-                      className={`${styles.label__container} d-flex flex-column`}
-                    >
-                      <span className={styles.label}>Assigned To:</span>
-                      <span>{`${contract.assignedTo.firstName} ${contract.assignedTo.lastName}`}</span>
-                    </div>
-                  </div>
-                </div>
-                <div className="mx-4 d-flex align-items-center gap-4">
-                  {contract.contractType.id === 2 && (
-                    <>
-                      <div>
-                        <span className={styles.label}>Incoming</span>
-                        <div className={styles.in__out__status}>
-                          <span>{contract.incomingBalance}</span>
+        {isLoading ? (
+          <div className={styles.fetch__message}>Loading. Please wait...</div>
+        ) : isError ? (
+          <div className={styles.fetch__message}>
+            Error fetching contracts. Please try again later.
+          </div>
+        ) : contracts?.data.listOfPartnerOrganizationContracts.length === 0 ? (
+          <div className={styles.fetch__message}>No contracts found.</div>
+        ) : (
+          <div>
+            {filteredResult?.map((contract: any) => {
+              return (
+                <Card body className="my-4 shadow" key={contract.guid}>
+                  <div className="d-xl-flex justify-content-between">
+                    <div className="d-md-flex">
+                      <div className="mx-4">
+                        <div className={styles.contract__title}>
+                          <span>{contract.contractName}</span>
+                        </div>
+                        <div className="d-flex my-2">
+                          {contract.contractType.id === 1 ? (
+                            <Badge className={styles.type__general}>
+                              General
+                            </Badge>
+                          ) : (
+                            <Badge className={styles.type__exchange}>
+                              Exchange
+                            </Badge>
+                          )}
+                          {contract.contractStatusDTO.id === 1 ? (
+                            <span className={`${styles.status__active} mx-4`}>
+                              <i className="bi bi-circle-fill pe-2"></i>Active
+                            </span>
+                          ) : (
+                            <span className={`${styles.status__expired} mx-4`}>
+                              <i className="bi bi-circle-fill pe-2"></i>Expired
+                            </span>
+                          )}
                         </div>
                       </div>
-                      <div>
-                        <span className={styles.label}>Outgoing</span>
-                        <div className={styles.in__out__status}>
-                          <span>{contract.outgoingBalance}</span>
+                      <div className="d-flex d-md-block mb-2 mb-md-0">
+                        <div
+                          className={`${styles.label__container} mx-4 d-flex flex-column`}
+                        >
+                          <span className={styles.label}>Effective:</span>
+                          <span>{contract.startDate}</span>
+                        </div>
+                        <div
+                          className={`${styles.label__container} mx-4 d-flex flex-column`}
+                        >
+                          <span className={styles.label}>Expires On:</span>
+                          <span>{contract.expiryDate}</span>
                         </div>
                       </div>
-                    </>
-                  )}
-                  <div className="d-flex">
-                    <Button
-                      variant="outline-danger"
-                      className="ms-4 me-3"
-                      onClick={() => handleShowDelete(contract.guid)}
-                    >
-                      <i className="bi bi-trash-fill"></i>
-                    </Button>
-                    <Link
-                      className={styles.view__btn}
-                      target="_blank"
-                      replace={true}
-                      href={{
-                        pathname: `/contracts/${contract.guid}`,
-                      }}
-                    >
-                      <span>View</span>
-                    </Link>
+                      <div className="mx-4 mb-2 mb-sm-0">
+                        <div
+                          className={`${styles.label__container} d-flex flex-column`}
+                        >
+                          <span className={styles.label}>Assigned To:</span>
+                          <span>{`${contract.assignedTo.firstName} ${contract.assignedTo.lastName}`}</span>
+                        </div>
+                      </div>
+                    </div>
+                    <div className="mx-4 d-flex align-items-center gap-4">
+                      {contract.contractType.id === 2 && (
+                        <>
+                          <div>
+                            <span className={styles.label}>Incoming</span>
+                            <div className={styles.in__out__status}>
+                              <span>{contract.incomingBalance}</span>
+                            </div>
+                          </div>
+                          <div>
+                            <span className={styles.label}>Outgoing</span>
+                            <div className={styles.in__out__status}>
+                              <span>{contract.outgoingBalance}</span>
+                            </div>
+                          </div>
+                        </>
+                      )}
+                      <div className="d-flex">
+                        <Button
+                          variant="outline-danger"
+                          className="ms-4 me-3"
+                          onClick={() => handleShowDelete(contract.guid)}
+                        >
+                          <i className="bi bi-trash-fill"></i>
+                        </Button>
+                        <Link
+                          className={styles.view__btn}
+                          target="_blank"
+                          replace={true}
+                          href={{
+                            pathname: `/contracts/${contract.guid}`,
+                          }}
+                        >
+                          <span>View</span>
+                        </Link>
+                      </div>
+                    </div>
                   </div>
-                </div>
-              </div>
-            </Card>
-          );
-        })}
+                </Card>
+              );
+            })}
+          </div>
+        )}
       </div>
       <ConfirmDeletion
         show={showDelete}
         handleClose={handleCloseDelete}
         handleDelete={deleteContract}
         deleteArgs={deleteArgs}
-        isLoading={isLoading}
-        isSuccess={isSuccess}
+        isLoading={isDeleting}
+        isSuccess={isDeleted}
         item="contract"
         title="Contracts"
         message="Contract Deleted"

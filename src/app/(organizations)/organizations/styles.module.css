@@ -4,6 +4,13 @@
   color: var(--theme-dark);
 }
 
+.fetch__message {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 64vh;
+}
+
 /* 
 .input__view {
   width: 400px;

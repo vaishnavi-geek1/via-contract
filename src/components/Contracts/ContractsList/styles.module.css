@@ -1,3 +1,10 @@
+.fetch__message {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 64vh;
+}
+
 .contract__title {
   width: 225px;
   font-size: 18px;
