@@ -162,12 +162,6 @@ const Page = () => {
                 placeholder="Search Organizations"
                 handleSearchChange={handleSearchChange}
               />
-              <Form.Group className="ms-lg-3">
-                <Form.Label>Quick Views</Form.Label>
-                <Form.Select>
-                  <option>All Partner Organizations</option>
-                </Form.Select>
-              </Form.Group>
             </div>
             <div className="d-xl-flex d-lg-flex d-sm-flex align-items-center justify-content-between">
               <div>
