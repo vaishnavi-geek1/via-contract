@@ -9,6 +9,7 @@ import MultiSelect from "@/components/common/Forms/MultiSelect";
 import {
   useDeletePartnerOrgMutation,
   useGetAllAssigneesQuery,
+  useGetAllTagsQuery,
   useGetPartnerOrgDetailsQuery,
   useUpdatePartnerOrgDetailsMutation,
 } from "@/store/features/api/apiSlice";
@@ -17,8 +18,8 @@ import ConfirmDeletion from "@/components/common/ConfirmDeletion";
 import Select from "react-select";
 import TagsMultiSelect from "@/components/TagsMultiSelect";
 
-const OrganizationDetails = ({ orgId }: { orgId: string }) => {
-  const { data: partnerOrg } = useGetPartnerOrgDetailsQuery(orgId);
+const OrganizationDetails = ({ partnerOrgId }: { partnerOrgId: string }) => {
+  const { data: partnerOrg } = useGetPartnerOrgDetailsQuery(partnerOrgId);
   const [
     updateOrgDetails,
     { isLoading: isLoadingUpate, isSuccess: isSuccessUpdate },
@@ -27,15 +28,18 @@ const OrganizationDetails = ({ orgId }: { orgId: string }) => {
     deletePartnerOrg,
     { isLoading: isLoadingDelete, isSuccess: isSuccessDelete },
   ] = useDeletePartnerOrgMutation();
+  const { data: tags } = useGetAllTagsQuery([]);
 
-  const { data: assignees } = useGetAllAssigneesQuery([]);
+  const TagList = tags?.data.tags.map((tag: any) => ({
+    value: tag.guid,
+    label: tag.name,
+  }));
 
-  const AssigneeList = assignees?.data.adminContactPersons.map(
-    (assignee: any) => ({
-      value: assignee.guid,
-      label: `${assignee.firstName} ${assignee.lastName}`,
-    })
-  );
+
+  const AssigneeList = partnerOrg?.data.assignedTo.map((assignee: any) => ({
+    value: assignee.guid,
+    label: `${assignee.firstName} ${assignee.lastName}`,
+  }));
 
   const AssignedTo = {
     value: partnerOrg?.data.assignedTo.guid,
@@ -56,6 +60,7 @@ const OrganizationDetails = ({ orgId }: { orgId: string }) => {
   const [showDelete, setShowDelete] = useState(false);
   const handleCloseDelete = () => setShowDelete(false);
   const handleShowDelete = () => setShowDelete(true);
+
   const [showToast, setShowToast] = useState(false);
   const toggleShowToast = () => {
     setShowToast(!showToast);
@@ -63,7 +68,7 @@ const OrganizationDetails = ({ orgId }: { orgId: string }) => {
 
   const onSubmit = async (data: any) => {
     try {
-      updateOrgDetails({ orgId, data }).unwrap();
+      updateOrgDetails({ partnerOrgId, data }).unwrap();
       toggleShowToast();
     } catch (error) {
       console.log(error);
@@ -235,7 +240,25 @@ const OrganizationDetails = ({ orgId }: { orgId: string }) => {
                   <Form.Label>Organization Tags</Form.Label>
                   <TooltipOverlay content="Categorize the organization for internal sorting and reference." />
                 </div>
-                <TagsMultiSelect control={control} />
+                <Controller
+                  control={control}
+                  name="tags"
+                  render={({ field: { onChange, value, ref } }) => (
+                    <>
+                      <Select
+                        isMulti
+                        name="tags"
+                        ref={ref}
+                        options={TagList}
+                        value={value}
+                        onChange={onChange}
+                      />
+                    </>
+                  )}
+                />
+                <Form.Text className="text-danger">
+                  {/* {errors.tags?.message} */}
+                </Form.Text>
               </Form.Group>
             </Col>
           </Row>
@@ -294,7 +317,7 @@ const OrganizationDetails = ({ orgId }: { orgId: string }) => {
         show={showDelete}
         handleClose={handleCloseDelete}
         handleDelete={deletePartnerOrg}
-        orgId={orgId}
+        deleteArgs={{ partnerOrgId }}
         isLoading={isLoadingDelete}
         isSuccess={isSuccessDelete}
         item="organization"

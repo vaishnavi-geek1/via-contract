@@ -8,11 +8,6 @@ type PropType = {
 };
 
 const Search = ({ placeholder, handleSearchChange }: PropType) => {
-  // const handleSearchChange = (e: any) => {
-  //   if (!e.target.value) return setSearchResults(data);
-  //   const result = data.filter((item: any) => item.content.includes(e.target.value));
-  //   setSearchResults(result);
-  // };
   return (
     <Form.Group className={`${styles.search__container} pe-3`}>
       <Form.Label>Search</Form.Label>

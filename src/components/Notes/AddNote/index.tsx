@@ -2,7 +2,8 @@ import { Button, Form, Offcanvas, Spinner } from "react-bootstrap";
 import styles from "./styles.module.css";
 import {
   useAddOrgNotesMutation,
-  useGetOrgNoteDetailsQuery,
+  useGetOrgNoteQuery,
+  useUpdateOrgNoteMutation,
 } from "@/store/features/api/apiSlice";
 import { z } from "zod";
 import { SubmitHandler, useForm } from "react-hook-form";
@@ -10,6 +11,8 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { useEffect, useState } from "react";
 import ToastNotification from "@/components/common/ToastNotification";
 import TooltipOverlay from "@/components/common/TooltipOverlay";
+import { on } from "events";
+import { NoteSchema } from "@/schema/NoteSchema";
 
 type PropType = {
   show: boolean;
@@ -18,27 +21,23 @@ type PropType = {
   orgNoteId?: string;
 };
 
-const NoteSchema = z.object({
-  content: z.string().min(1, "Note cannot be empty"),
-});
-
 type NoteSchema = z.infer<typeof NoteSchema>;
 
-const AddNoteModal = ({
-  show,
-  handleClose,
-  partnerOrgIds,
-  orgNoteId,
-}: PropType) => {
+const AddNote = ({ show, handleClose, partnerOrgIds, orgNoteId }: PropType) => {
   const partnerOrgCount = partnerOrgIds?.length;
 
-  const isAddMode = orgNoteId === undefined;
+  const isAddMode = !orgNoteId;
 
-  const [addNote, { isLoading, isSuccess }] = useAddOrgNotesMutation();
-  const { data: note } = useGetOrgNoteDetailsQuery({
+  const [addNote, { isLoading: isAdding, isSuccess: isAdded }] =
+    useAddOrgNotesMutation();
+    
+  const { data: note } = useGetOrgNoteQuery({
     partnerOrgId: partnerOrgIds?.at(0),
     orgNoteId,
   });
+
+  const [updateNote, { isLoading: isUpdating, isSuccess: isUpdated }] =
+    useUpdateOrgNoteMutation();
 
   const [showToast, setShowToast] = useState(false);
   const toggleShowToast = () => {
@@ -56,10 +55,22 @@ const AddNoteModal = ({
     resolver: zodResolver(NoteSchema),
   });
 
-  const onSubmit: SubmitHandler<NoteSchema> = async (note) => {
+  const onSubmit: SubmitHandler<NoteSchema> = async (content) => {
     try {
       if (isAddMode) {
-        await addNote({...note, partnerOrgIds}).unwrap();
+        await addNote({ ...content, partnerOrgIds }).unwrap();
+        toggleShowToast();
+        reset();
+        handleClose();
+      } else {
+        let note = {
+          ...content,
+          guid: orgNoteId,
+        };
+        await updateNote({
+          note,
+          partnerOrgId: partnerOrgIds?.at(0),
+        }).unwrap();
         toggleShowToast();
         reset();
         handleClose();
@@ -77,16 +88,16 @@ const AddNoteModal = ({
     }
   }, [isAddMode, note?.data.content, setValue, reset]);
 
-  const onCancle = () => {
-    handleClose();
+  const onCancel = () => {
     reset();
+    handleClose();
   };
 
   return (
     <>
-      <Offcanvas placement="end" show={show} onHide={handleClose}>
+      <Offcanvas placement="end" show={show} onHide={onCancel}>
         <Offcanvas.Header className="border-bottom" closeButton>
-          <Offcanvas.Title>Add Note</Offcanvas.Title>
+          <Offcanvas.Title>{isAddMode ? "Add" : "Edit"} Note</Offcanvas.Title>
         </Offcanvas.Header>
         <Offcanvas.Body>
           {partnerOrgCount! > 1 ? (
@@ -117,15 +128,15 @@ const AddNoteModal = ({
             </Form.Group>
           </Form>
           <div className="d-flex align-items-center gap-3 justify-content-end">
-            <Button variant="outline-primary" onClick={onCancle}>
+            <Button variant="outline-primary" onClick={onCancel}>
               Cancel
             </Button>
             <Button
               variant="primary"
-              disabled={isLoading}
+              disabled={isAdding || isUpdating}
               onClick={handleSubmit(onSubmit)}
             >
-              {isLoading ? (
+              {isAdding || isUpdating ? (
                 <>
                   <Spinner
                     as="span"
@@ -134,10 +145,10 @@ const AddNoteModal = ({
                     role="status"
                     aria-hidden="true"
                   />
-                  <span className="ps-2">Adding...</span>
+                  <span className="ps-2">{isAddMode ? "Adding..." : "Saving..."}</span>
                 </>
               ) : (
-                <span>Add Note</span>
+                  <span>{ isAddMode ? "Add Note" : "Save"}</span>
               )}
             </Button>
           </div>
@@ -147,11 +158,11 @@ const AddNoteModal = ({
         show={showToast}
         toggleShow={toggleShowToast}
         title="Internal Note"
-        message={isSuccess ? "Note Added" : "Error Adding"}
-        type={isSuccess ? "success" : "danger"}
+        message={isAdded || isUpdated ? isAdded ? "Note Added" : "Changes Saved" : "Error Adding"}
+        type={isAdded || isUpdated ? "success" : "danger"}
       />
     </>
   );
 };
 
-export default AddNoteModal;
+export default AddNote;

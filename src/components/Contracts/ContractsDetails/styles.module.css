@@ -11,3 +11,24 @@
     right: 5px;
     top: 2px;
 }
+
+.balanceImg{
+    height: 50px !important;
+    position: relative !important;
+    object-fit: contain;
+}
+
+.star_Icon{
+    color: var(--theme-danger);
+    font-size: 16px;
+    position: relative;
+    bottom: 6px;
+    left: 3px;
+    height: 22px;
+    font-weight: 600;
+}
+
+.heading{
+    font-size: 18px;
+    font-weight: 500;
+}

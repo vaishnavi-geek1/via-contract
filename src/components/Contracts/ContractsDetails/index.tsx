@@ -1,46 +1,84 @@
 import React, { useEffect, useState } from "react";
 import { Button, Col, Container, Form, Row, Spinner } from "react-bootstrap";
 import styles from "./styles.module.css";
-import { OrganizationSchema } from "@/schema/OrganizationSchema";
 import { Controller, useForm } from "react-hook-form";
-import { zodResolver } from "@hookform/resolvers/zod";
-import { z } from "zod";
 import TooltipOverlay from "@/components/common/TooltipOverlay";
-import MultiSelect from "@/components/common/Forms/MultiSelect";
+import Image from "next/image";
 import {
-  useDeletePartnerOrgMutation,
+  useDeleteContractMutation,
+  useGetAllAssigneesQuery,
+  useGetConDetailsQuery,
   useGetContractsTypesQuery,
-  useGetPartnerOrgDetailsQuery,
-  useUpdatePartnerOrgDetailsMutation,
+  useGetPartnerOrgsQuery,
+  useLazyGetPrimaryContractsQuery,
+  useUpdateConDetailsMutation,
 } from "@/store/features/api/apiSlice";
 import ToastNotification from "@/components/common/ToastNotification";
 import ConfirmDeletion from "@/components/common/ConfirmDeletion";
 import Select from 'react-select';
 import DatePicker from "react-datepicker";
 import "react-datepicker/dist/react-datepicker.css";
-
-const tags = [
-  { value: "Tag 1", label: "Tag 1" },
-  { value: "Tag 2", label: "Tag 2" },
-];
+import { open_sans } from "@/app/fonts";
 
 const ContractsDetails = ({ contractId }: { contractId: string }) => {
-  const { data: partnerOrg } = useGetPartnerOrgDetailsQuery(contractId);
+  const { data: contractData } = useGetConDetailsQuery(contractId);
   const { data: contractTypes } = useGetContractsTypesQuery([])
+  const { data: assignees } = useGetAllAssigneesQuery([]);
+  const { data: orgs } = useGetPartnerOrgsQuery(null);
+  const [ getPrimaryContracts ] = useLazyGetPrimaryContractsQuery();
+  const [ primaryContacts, setPrimaryContacts ] = useState([])
   const ContractTypeList = contractTypes?.data?.map(
     (contractsType: any) => ({
       label: contractsType.name,
-      id: contractsType.id,
+      value: contractsType.id,
     })
   )
+  const AssigneeList = assignees?.data.adminContactPersons.map(
+    (assignee: any) => ({
+      value: assignee.guid,
+      label: `${assignee.firstName} ${assignee.lastName}`,
+    })
+  );
+
+  const partnerOrgList = orgs?.data.map(
+    (item: any) => ({
+      value: item.guid,
+      label: `${item.orgName}`,
+    })
+  );
+
+  const contactList = primaryContacts.map(
+    (item: any) => ({
+      value: item.guid,
+      label: `${item.firstName} ${item.lastName}`,
+    })
+  );
+
+  const statusTo = {
+    value: contractData?.data?.contractStatusDTO.id,
+    label: `${contractData?.data.contractStatusDTO.name}`,
+  }
+  
   const [
-    updateOrgDetails,
+    updateConDetails,
     { isLoading: isLoadingUpate, isSuccess: isSuccessUpdate },
-  ] = useUpdatePartnerOrgDetailsMutation();
+  ] = useUpdateConDetailsMutation();
   const [
-    deletePartnerOrg,
+    deleteContract,
     { isLoading: isLoadingDelete, isSuccess: isSuccessDelete },
-  ] = useDeletePartnerOrgMutation();
+  ] = useDeleteContractMutation();
+
+  useEffect(() => {
+    const fetchData = async () => {
+      if (contractData?.data?.partnerOrg?.guid) {
+        const { data: contacts } = await getPrimaryContracts(contractData?.data?.partnerOrg?.guid).unwrap();
+        setPrimaryContacts(contacts)
+      }
+    };
+
+    fetchData();
+  }, [contractData?.data?.partnerOrg?.guid]);
+
   const {
     control,
     formState: { errors, isSubmitSuccessful },
@@ -71,8 +109,24 @@ const ContractsDetails = ({ contractId }: { contractId: string }) => {
   };
 
   const onSubmit = async (data: any) => {
+    let dataObj = {
+      effectiveDate: effectiveDate ? effectiveDate : contractData?.data?.startDate,
+      expiryDate: expiryDate ? expiryDate : contractData?.data?.expiryDate,
+      assignedToGuid: '',
+      partnerOrganizationDetails: {
+        partnerOrgId: '',
+        primaryContactPersonId: ''
+      },
+      trackBalances: true,
+      balance:{
+        incomingBalance: data?.inComingBalance,
+        outgoingBalance: data?.outGoingBalance
+      },
+      ...data
+    }
+    console.log(dataObj,'dataObj')
     try {
-      updateOrgDetails({ contractId, data }).unwrap();
+      updateConDetails({ contractId, dataObj }).unwrap();
       toggleShowToast();
     } catch (error) {
       console.log(error);
@@ -80,14 +134,32 @@ const ContractsDetails = ({ contractId }: { contractId: string }) => {
   };
 
   useEffect(() => {
-    setValue("orgName", partnerOrg?.data.orgName);
-    setValue("website", partnerOrg?.data.website);
-    setValue("address.address1", partnerOrg?.data.addressResponseDTO.address1);
-    setValue("address.address2", partnerOrg?.data.addressResponseDTO.address2);
-    setValue("address.city", partnerOrg?.data.addressResponseDTO.city);
-    setValue("address.state", partnerOrg?.data.addressResponseDTO.state);
-    setValue("address.country", partnerOrg?.data.addressResponseDTO.country);
-  });
+    const contractTypeSelectedValue = {
+      value: contractData?.data?.contractType.id,
+      label: `${contractData?.data.contractType.name}`,
+    }
+    const partnerOrgSelectedValue = {
+      value: contractData?.data?.partnerOrg.guid,
+      label: `${contractData?.data.partnerOrg.name}`,
+    }
+    const assignedToSelectedValue = {
+      value: contractData?.data?.assignedTo.guid,
+      label: `${contractData?.data.assignedTo.firstName} ${contractData?.data.assignedTo.lastName}`,
+    };
+
+    const contactToSelectedValue = {
+      value: contractData?.data?.primaryContactResponse.guid,
+      label: `${contractData?.data.primaryContactResponse.firstName} ${contractData?.data.primaryContactResponse.lastName}`,
+    }
+    setValue("contractName", contractData?.data?.contractName);
+    setValue("totalValue", contractData?.data.totalValue);
+    setValue("inComingBalance", contractData?.data?.incomingBalance);
+    setValue("outGoingBalance", contractData?.data?.outgoingBalance);
+    setValue("contractType", contractTypeSelectedValue);
+    setValue("partnerOrg", partnerOrgSelectedValue);
+    setValue("assignedTo", assignedToSelectedValue);
+    setValue("primaryContact", contactToSelectedValue);
+  },[contractData]);
 
   return (
     <div className="bg-body py-4 my-4 rounded-3 border">
@@ -105,7 +177,7 @@ const ContractsDetails = ({ contractId }: { contractId: string }) => {
                 <Form.Control
                   className="mb-1"
                   placeholder="Enter Contract Name"
-                  {...register("orgName")}
+                  {...register("contractName")}
                 />
                 <Form.Text className="text-danger">
                   {/* {errors.orgName?.message} */}
@@ -120,16 +192,19 @@ const ContractsDetails = ({ contractId }: { contractId: string }) => {
                   </Form.Label>
                   <TooltipOverlay content="Select the associated organization" />
                 </div>
-                <Select
-                  defaultValue={{
-                    value: "Jessica Jones",
-                    label: "Jessica Jones",
-                  }}
-                  options={[{ value: "Jessica Jones", label: "Jessica Jones" }]}
+                <Controller
+                  control={control}
+                  name="partnerOrg"
+                  render={({ field: { onChange, value, ref }}) => (
+                    <Select
+                      ref={ref}
+                      placeholder="Type to select partner organization"
+                      options={partnerOrgList}
+                      value={value}
+                      onChange={onChange}
+                    />
+                  )}
                 />
-                <Form.Text className="text-danger">
-                  {/* {errors.assignedTo?.message} */}
-                </Form.Text>
               </Form.Group>
             </Col>
           </Row>
@@ -142,16 +217,19 @@ const ContractsDetails = ({ contractId }: { contractId: string }) => {
                   </Form.Label>
                   <TooltipOverlay content="Select the internal team member responsible for overseeing this contract." />
                 </div>
-                <Select
-                  defaultValue={{
-                    value: "Jessica Jones",
-                    label: "Jessica Jones",
-                  }}
-                  options={[{ value: "Jessica Jones", label: "Jessica Jones" }]}
+                <Controller
+                  control={control}
+                  name="assignedTo"
+                  render={({ field: { onChange, value, ref }}) => (
+                    <Select
+                      ref={ref}
+                      placeholder="Type to select partner organization"
+                      options={AssigneeList}
+                      value={value}
+                      onChange={onChange}
+                    />
+                  )}
                 />
-                <Form.Text className="text-danger">
-                {/* {errors.assignedTo?.message} */}
-                </Form.Text>
               </Form.Group>
             </Col>
             <Col md>
@@ -165,11 +243,8 @@ const ContractsDetails = ({ contractId }: { contractId: string }) => {
                 <Form.Control
                   className="mb-1"
                   placeholder="Enter Contract Value"
-                  {...register("orgName")}
+                  {...register("totalValue")}
                 />
-                <Form.Text className="text-danger">
-                {/* {errors.orgName?.message} */}
-                </Form.Text>
               </Form.Group>
             </Col>
           </Row>
@@ -205,16 +280,19 @@ const ContractsDetails = ({ contractId }: { contractId: string }) => {
                   </Form.Label>
                   <TooltipOverlay content="Select the status." />
                 </div>
-                <Select
-                  defaultValue={{
-                    value: "Jessica Jones",
-                    label: "Jessica Jones",
-                  }}
-                  options={[{ value: "Jessica Jones", label: "Jessica Jones" }]}
+                <Controller
+                  control={control}
+                  name="statusTo"
+                  render={({ field }) => (
+                    <Select
+                      ref={field.ref}
+                      placeholder="Select the status"
+                      options={AssigneeList}
+                      value={statusTo}
+                      onChange={(e: any) => field.onChange(e.value)}
+                    />
+                  )}
                 />
-                <Form.Text className="text-danger">
-                {/* {errors.assignedTo?.message} */}
-                </Form.Text>
               </Form.Group>
             </Col>
           </Row>
@@ -242,6 +320,12 @@ const ContractsDetails = ({ contractId }: { contractId: string }) => {
               </Form.Group>
             </Col>
           </Row>
+
+          <Row>
+            <div className="d-flex mx-4">
+              <h5 className={`${styles.heading}`}>Primary Contact</h5>
+            </div>
+          </Row>
           <hr className="mx-3" />
           <Row>
             <Col md={6}>
@@ -252,53 +336,133 @@ const ContractsDetails = ({ contractId }: { contractId: string }) => {
                   </Form.Label>
                   <TooltipOverlay content="Primary contact for this organization." />
                 </div>
-                <Form.Select className="mb-1">
-                  <option selected>
-                    {partnerOrg?.data.primaryContactResponseDTO.firstName}{" "}
-                    {partnerOrg?.data.primaryContactResponseDTO.lastName}
-                  </option>
-                </Form.Select>
-                <Form.Text className="text-danger">
-                  {/* {errors.orgName?.message} */}
-                </Form.Text>
-              </Form.Group>
-            </Col>
-          </Row>
-
-          <hr className="mx-3" />
-          <Row>
-            <Col md={6}>
-              <Form.Group className="mb-4 mx-4">
-                <div className="d-flex">
-                  <Form.Label className="required-field">
-                    Contract Settings
-                  </Form.Label>
-                  <TooltipOverlay content="Primary contact for this organization." />
-                </div>
-              </Form.Group>
-              <Form.Group className="mt-1 mx-4">
-                <div className="d-flex">
-                  <Form.Label className="required-field">Contract Type</Form.Label>
-                  <TooltipOverlay content="Enter the contract type" />
-                </div>
                 <Controller
                   control={control}
-                  name="contractType"
-                  render={({ field }) => (
+                  name="primaryContact"
+                  render={({ field: { onChange, value, ref }}) => (
                     <Select
-                      ref={field.ref}
-                      placeholder="Select Contract Type"
-                      options={ContractTypeList}
-                      onChange={(e: any) => field.onChange(e.label)}
+                      ref={ref}
+                      placeholder="Select the primary contact"
+                      options={contactList}
+                      value={value}
+                      onChange={onChange}
                     />
                   )}
                 />
               </Form.Group>
             </Col>
           </Row>
+          <Row>
+            <div className="d-flex mx-4 mt-2">
+              <h5 className={`${styles.heading}`}>Contract Settings</h5>
+            </div>
+          </Row>
+          <hr className="mx-3"></hr>
+          <Row>
+            <Col md={6}>
+              <Form.Group className="mt-1 mx-4">
+                <div className="d-flex">
+                  <Form.Label className="required-field">Contract Type</Form.Label>
+                  <TooltipOverlay content="Enter the contract type" />
+                </div>
+
+                <Controller
+                  control={control}
+                  name="contractType"
+                  render={({ field: { onChange, value, ref }}) => (
+                    <>
+                      <Select
+                        ref={ref}
+                        placeholder="Select Contract Type"
+                        value={value}
+                        options={ContractTypeList}
+                        onChange={onChange}
+                      />
+                    </>
+                  )}
+                />
+              </Form.Group>
+            </Col>
+          </Row>
+          
+          {contractData?.data?.contractType?.name !== 'General' &&
+            <>
+              <Row className="mx-auto mt-5">
+                <Col md={1} className="px-0">
+                  <Image
+                    src="/track-balance.png"
+                    fill
+                    alt="avatar"
+                    className={`${styles.balanceImg}`}
+                  />
+                </Col>
+
+                <Col md={10} className="px-0">
+                  <h6 className={`${open_sans.className} d-flex`}>Balance Tracking<TooltipOverlay content="Enter the balace track" /></h6>
+                  <p className={`${open_sans.className}`}>
+                    Automatic Tracking: ON
+                  </p>
+                  
+                </Col>
+              </Row>
+                        
+              <Row className="mt-4 mb-4 mx-3">
+                <Col md={3}>
+                  <Form.Label className="d-flex"> 
+                    Incoming Balance
+                    <TooltipOverlay content="Enter the incoming balance" />
+                  </Form.Label>
+                  <div className={`${styles.input__view}`}>
+                    <Form.Control
+                      className="mb-1"
+                      placeholder="2"
+                      {...register("inComingBalance")}
+                    />
+                  </div>
+                </Col>
+                <Col md={3}>
+                  <Form.Label className="d-flex">
+                    Outgoing Balance
+                    <TooltipOverlay content="Enter the outcoming balance" />
+                  </Form.Label>
+                  
+                  <div className={`${styles.input__view}`}>
+                    <input
+                      placeholder="3"
+                      className="form-control"
+                      {...register("outGoingBalance")}
+                    />
+                  </div>
+                </Col>
+              </Row>
+              <Row>
+                <h6 className="mx-4 mb-2">Track By</h6>
+                <Form.Group
+                  className={`mx-4 d-flex ${styles.contractRadio} gap-4`}
+                  // onChange={(e: any) => handleOptionChange(e, "time")}
+                >
+                  <Form.Check
+                    id="alltime"
+                    type="radio"
+                    label="All Time"
+                    value="yes"
+                    // checked={trackTime === "yes"}
+                  />
+                  <Form.Check
+                    id="yearly"
+                    type="radio"
+                    label="Yearly"
+                    value="no"
+                    // checked={trackTime === "no"}
+                  />
+                </Form.Group>
+              </Row>
+            </>
+          }
+          
         </Container>
       </Form>
-      <div className="d-flex align-items-center justify-content-between">
+      <div className="d-flex align-items-center justify-content-between mt-5">
         <Button
           variant="link-danger"
           className="mx-4"
@@ -331,14 +495,14 @@ const ContractsDetails = ({ contractId }: { contractId: string }) => {
       <ConfirmDeletion
         show={showDelete}
         handleClose={handleCloseDelete}
-        handleDelete={deletePartnerOrg}
-        orgId={contractId}
+        handleDelete={deleteContract}
+        deleteArgs={contractId}
         isLoading={isLoadingDelete}
         isSuccess={isSuccessDelete}
-        item="organization"
-        title="Partner Organization"
-        message="Organization Deleted"
-        redirectPath="/organizations"
+        item="contract"
+        title="Contract"
+        message="Contract Deleted"
+        redirectPath="/contracts"
       />
       <ToastNotification
         show={showToast}

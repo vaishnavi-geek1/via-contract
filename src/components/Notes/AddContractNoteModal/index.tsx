@@ -1,6 +1,10 @@
 import { Button, Form, Offcanvas, Spinner } from "react-bootstrap";
 import styles from "./styles.module.css";
-import { useAddConNotesMutation } from "@/store/features/api/apiSlice";
+import {
+    useAddConNotesMutation,
+    useGetConNoteDetailsQuery,
+    useUpdateConNoteMutation,
+} from "@/store/features/api/apiSlice";
 import { z } from "zod";
 import { SubmitHandler, useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -11,8 +15,8 @@ import TooltipOverlay from "@/components/common/TooltipOverlay";
 type PropType = {
   show: boolean;
   handleClose: () => void;
-  conResponse?: any;
-  conId?: any;
+  contractsIds?: string[];
+  conNoteId?: string;
 };
 
 const NoteSchema = z.object({
@@ -21,123 +25,149 @@ const NoteSchema = z.object({
 
 type NoteSchema = z.infer<typeof NoteSchema>;
 
-const AddContractNoteModal = ({ show, handleClose, conResponse, conId }: PropType) => {
-    const [conIds, setConIds] = useState();
-    const contractsCount = conResponse?.length;
-    useEffect(() => {
-        if (conResponse) {
-            const contractId = conResponse?.at(0)?.guid;;
-                setConIds(contractId);
-            } else if (conId) {
-                setConIds(conId);
-            }
-    }, [conResponse, conId]);
+const AddContractNoteModal = ({
+  show,
+  handleClose,
+  contractsIds,
+  conNoteId,
+}: PropType) => {
+  const contractCount = contractsIds?.length;
 
-    const [addNote, { isLoading, isSuccess }] = useAddConNotesMutation();
+  const isAddMode = !conNoteId
 
-    const [showToast, setShowToast] = useState(false);
-    const toggleShowToast = () => {
-        setShowToast(!showToast);
-    };
+  const { data: note } = useGetConNoteDetailsQuery({
+    contractId: contractsIds?.at(0),
+    conNoteId,
+  });
 
-    const {
-        control,
-        formState: { errors, isSubmitSuccessful },
-        handleSubmit,
-        register,
-        reset,
-    } = useForm<NoteSchema>({
-        resolver: zodResolver(NoteSchema),
-    });
+  const [addNote, { isLoading: isAdding, isSuccess: isAdded }] = useAddConNotesMutation();
+  const [updateConNote, { isLoading: isUpdating, isSuccess: isUpdated }] =
+  useUpdateConNoteMutation();
 
-    const onSubmit: SubmitHandler<NoteSchema> = async (note) => {
-        try {
-            await addNote({ conIds, note }).unwrap();
-                toggleShowToast();
-                reset();
-                handleClose()
-            } catch (error) {
-                reset();
-                toggleShowToast();
-                console.log("error", error);
-        }
-    };
+  const [showToast, setShowToast] = useState(false);
+  const toggleShowToast = () => {
+    setShowToast(!showToast);
+  };
 
-    const onCancle = () => {
-        handleClose();
+  const {
+    control,
+    formState: { errors, isSubmitSuccessful },
+    handleSubmit,
+    register,
+    reset,
+    setValue,
+  } = useForm<NoteSchema>({
+    resolver: zodResolver(NoteSchema),
+  });
+
+  const onSubmit: SubmitHandler<NoteSchema> = async (content) => {
+    try {
+      if (isAddMode) {
+        await addNote({ ...content, contractsIds }).unwrap();
+        toggleShowToast();
         reset();
-    };
+        handleClose();
+      } else {
+        let note = {
+          ...content,
+          guid: conNoteId,
+        };
+        await updateConNote({
+          note,
+          contractId: contractsIds?.at(0),
+        }).unwrap();
+        toggleShowToast();
+        reset();
+        handleClose();
+      }
+    } catch (error) {
+      console.log("error", error);
+    }
+  };
 
-    return (
-        <>
-        <Offcanvas placement="end" show={show} onHide={handleClose}>
-            <Offcanvas.Header className="border-bottom" closeButton>
-            <Offcanvas.Title>Add Note</Offcanvas.Title>
-            </Offcanvas.Header>
-            <Offcanvas.Body>
-            {contractsCount > 1 ? (
-                <div className="text-center py-2 mb-3">
-                <span className={styles.org__count}>
-                    Adding note to {contractsCount} Contracts
-                </span>
-                </div>
-            ) : (
-                ""
-            )}
-            <Form>
-                <Form.Group className="mb-4">
-                <div className="d-flex">
-                    <Form.Label>Internal Note</Form.Label>
-                    <TooltipOverlay content="Add any relevant notes for internal use about the organization." />
-                </div>
-                <Form.Control
-                    className="mb-1"
-                    as="textarea"
-                    rows={8}
-                    placeholder="Enter Internal Note"
-                    {...register("content")}
-                />
-                <Form.Text className="text-danger">
-                    {errors.content?.message}
-                </Form.Text>
-                </Form.Group>
-            </Form>
-            <div className="d-flex align-items-center gap-3 justify-content-end">
-                <Button variant="outline-primary" onClick={onCancle}>
-                Cancel
-                </Button>
-                <Button
-                variant="primary"
-                disabled={isLoading}
-                onClick={handleSubmit(onSubmit)}
-                >
-                {isLoading ? (
-                    <>
-                    <Spinner
-                        as="span"
-                        animation="border"
-                        size="sm"
-                        role="status"
-                        aria-hidden="true"
-                    />
-                    <span className="ps-2">Adding...</span>
-                    </>
-                ) : (
-                    <span>Add Note</span>
-                )}
-                </Button>
+  useEffect(() => {
+    if (!isAddMode) {
+      setValue("content", note?.data.content);
+    } else {
+      reset();
+    }
+  }, [isAddMode, note?.data.content, setValue, reset]);
+
+  const onCancel = () => {
+    reset();
+    handleClose();
+  };
+
+  return (
+    <>
+      <Offcanvas placement="end" show={show} onHide={onCancel}>
+        <Offcanvas.Header className="border-bottom" closeButton>
+          <Offcanvas.Title>{isAddMode ? "Add" : "Edit"} Note</Offcanvas.Title>
+        </Offcanvas.Header>
+        <Offcanvas.Body>
+          {contractCount! > 1 ? (
+            <div className="text-center py-2 mb-3">
+              <span className={styles.org__count}>
+                Adding note to {contractCount} contracts
+              </span>
             </div>
-            </Offcanvas.Body>
-        </Offcanvas>
-        <ToastNotification
-            show={showToast}
-            toggleShow={toggleShowToast}
-            title="Internal Note"
-            message={isSuccess ? "Note Added" : "Error Adding"}
-            type={isSuccess ? "success" : "danger"}
-        />
-        </>
-    );
+          ) : (
+            ""
+          )}
+          <Form>
+            <Form.Group className="mb-4">
+              <div className="d-flex">
+                <Form.Label>Internal Note</Form.Label>
+                <TooltipOverlay content="Add any relevant notes for internal use about the contract." />
+              </div>
+              <Form.Control
+                className="mb-1"
+                as="textarea"
+                rows={8}
+                placeholder="Enter Internal Note"
+                {...register("content")}
+              />
+              <Form.Text className="text-danger">
+                {errors.content?.message}
+              </Form.Text>
+            </Form.Group>
+          </Form>
+          <div className="d-flex align-items-center gap-3 justify-content-end">
+            <Button variant="outline-primary" onClick={onCancel}>
+              Cancel
+            </Button>
+            <Button
+              variant="primary"
+              disabled={isAdding || isUpdating}
+              onClick={handleSubmit(onSubmit)}
+            >
+              {isAdding || isUpdating ? (
+                <>
+                  <Spinner
+                    as="span"
+                    animation="border"
+                    size="sm"
+                    role="status"
+                    aria-hidden="true"
+                  />
+                  <span className="ps-2">Adding...</span>
+                </>
+              ) : (
+                <span>{ isAddMode ? "Add Note" : "Save"}</span>
+              )}
+            </Button>
+          </div>
+        </Offcanvas.Body>
+      </Offcanvas>
+      <ToastNotification
+        show={showToast}
+        toggleShow={toggleShowToast}
+        title="Internal Note"
+        message={isAdded || isUpdated ? isAdded ? "Note Added" : "Changes Saved" : "Error Adding"}
+        type={isAdded || isUpdated ? "success" : "danger"}
+      />
+    </>
+  );
 };
 
 export default AddContractNoteModal;

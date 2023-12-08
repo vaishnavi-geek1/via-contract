@@ -1,5 +1,5 @@
 .toast__container {
-  position: absolute;
+  position: fixed;
   z-index: 1;
   min-width: 70px;
   margin-bottom: 60px;

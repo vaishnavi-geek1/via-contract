@@ -1,0 +1,18 @@
+.documentModal{
+    width:auto !important;
+}
+
+.label h5{
+    font-size: 21px;
+    font-weight: 600;
+}
+
+.label h6{
+    font-size: 14px;
+    font-weight: 400;
+    margin-bottom: 20px;
+}
+
+.deleteIcon{
+    cursor: pointer;
+}

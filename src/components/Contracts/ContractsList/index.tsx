@@ -17,10 +17,12 @@ const ContractsList = ({ partnerOrgId }: { partnerOrgId: string }) => {
   const [filteredResult, setFilteredResult] = useState([]);
 
   const [contractId, setContractId] = useState<string>();
+  const [deleteArgs, setDeleteArgs] = useState({});
+
   const [showDelete, setShowDelete] = useState(false);
   const handleCloseDelete = () => setShowDelete(false);
-  const handleShowDelete = (id: string) => {
-    setContractId(id);
+  const handleShowDelete = (contractId: string) => {
+    setDeleteArgs({ contractId });
     setShowDelete(true);
   };
 
@@ -69,7 +71,8 @@ const ContractsList = ({ partnerOrgId }: { partnerOrgId: string }) => {
         contracts?.data.listOfPartnerOrganizationContracts
       );
     const result = contracts?.data.listOfPartnerOrganizationContracts.filter(
-      (contract: any) => contract.contractType.toLowerCase() === e.target.value
+      (contract: any) =>
+        contract.contractType.name.toLowerCase() === e.target.value
     );
     setFilteredResult(result);
   };
@@ -133,32 +136,16 @@ const ContractsList = ({ partnerOrgId }: { partnerOrgId: string }) => {
           </ButtonGroup>
         </div>
       </div>
-      {/* <div className="d-none d-sm-flex align-items-center justify-content-between"> */}
-      {/* <div className="d-flex">
-          <Form.Check className="me-3" />
-          <span>Select All | </span>
-          <Button variant="link" className="p-0 ms-1">
-            Deselect All
-          </Button>
-        </div>
-        <div>
-          <Button variant="link-danger">
-            <i className="bi bi-trash-fill pe-2"></i>
-            <span>Delete Contracts</span>
-          </Button>
-        </div> */}
-      {/* </div> */}
       <div>
         {filteredResult?.map((contract: any) => {
           return (
             <Card body className="my-4 shadow" key={contract.guid}>
               <div className="d-xl-flex justify-content-between">
                 <div className="d-md-flex">
-                  {/* <Form.Check className="d-none d-md-block" /> */}
                   <div className="mx-4">
-                    <span className={styles.contract__title}>
-                      {contract.contractName}
-                    </span>
+                    <div className={styles.contract__title}>
+                      <span>{contract.contractName}</span>
+                    </div>
                     <div className="d-flex my-2">
                       {contract.contractType.id === 1 ? (
                         <Badge className={styles.type__general}>General</Badge>
@@ -167,7 +154,7 @@ const ContractsList = ({ partnerOrgId }: { partnerOrgId: string }) => {
                           Exchange
                         </Badge>
                       )}
-                      {contract.trackBalance ? (
+                      {contract.contractStatusDTO.id === 1 ? (
                         <span className={`${styles.status__active} mx-4`}>
                           <i className="bi bi-circle-fill pe-2"></i>Active
                         </span>
@@ -183,13 +170,13 @@ const ContractsList = ({ partnerOrgId }: { partnerOrgId: string }) => {
                       className={`${styles.label__container} mx-4 d-flex flex-column`}
                     >
                       <span className={styles.label}>Effective:</span>
-                      <span>{contract.startDate?.slice(0, 10)}</span>
+                      <span>{contract.startDate}</span>
                     </div>
                     <div
                       className={`${styles.label__container} mx-4 d-flex flex-column`}
                     >
                       <span className={styles.label}>Expires On:</span>
-                      <span>{contract.expiryDate?.slice(0, 10)}</span>
+                      <span>{contract.expiryDate}</span>
                     </div>
                   </div>
                   <div className="mx-4 mb-2 mb-sm-0">
@@ -202,18 +189,18 @@ const ContractsList = ({ partnerOrgId }: { partnerOrgId: string }) => {
                   </div>
                 </div>
                 <div className="mx-4 d-flex align-items-center gap-4">
-                  {contract.contractType.id === !1 && (
+                  {contract.contractType.id === 2 && (
                     <>
                       <div>
                         <span className={styles.label}>Incoming</span>
                         <div className={styles.in__out__status}>
-                          <span>{contract.balance.incomingBalance}</span>
+                          <span>{contract.incomingBalance}</span>
                         </div>
                       </div>
                       <div>
                         <span className={styles.label}>Outgoing</span>
                         <div className={styles.in__out__status}>
-                          <span>{contract.balance.outgoingBalance}</span>
+                          <span>{contract.outgoingBalance}</span>
                         </div>
                       </div>
                     </>
@@ -232,17 +219,10 @@ const ContractsList = ({ partnerOrgId }: { partnerOrgId: string }) => {
                       replace={true}
                       href={{
                         pathname: `/contracts/${contract.guid}`,
-                        query: { tab: "exchange-balance" },
                       }}
                     >
                       <span>View</span>
                     </Link>
-                    {/* <Button
-                      variant="outline-primary"
-                      className="d-block d-sm-none"
-                    >
-                      <i className="bi bi-eye-fill"></i>
-                    </Button> */}
                   </div>
                 </div>
               </div>
@@ -254,7 +234,7 @@ const ContractsList = ({ partnerOrgId }: { partnerOrgId: string }) => {
         show={showDelete}
         handleClose={handleCloseDelete}
         handleDelete={deleteContract}
-        orgId={contractId!}
+        deleteArgs={deleteArgs}
         isLoading={isLoading}
         isSuccess={isSuccess}
         item="contract"

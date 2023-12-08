@@ -9,6 +9,7 @@ import ExchangeBalance from "@/components/ExchangeBalance";
 import ContractNotesList from "@/components/Notes/ContractNotesList";
 import ContractsDetails from "@/components/Contracts/ContractsDetails";
 import { useGetConDetailsQuery } from "@/store/features/api/apiSlice";
+import DocumentList from "@/components/Documents/DocumentList";
 
 const Page = ({
   params,
@@ -21,8 +22,6 @@ const Page = ({
   const { contractId } = params;
   const { data: contractData } = useGetConDetailsQuery(contractId);
 
-  console.log(contractData?.data?.contractType?.id,'id')
-
   const tabs = [
     { 
       label: "Exchange Balance",
@@ -32,7 +31,7 @@ const Page = ({
     {
       label: "Documents",
       eventKey: "documents",
-      content: "Tab content for Documents",
+      content: <DocumentList partnerOrgId={contractId} pageType="contract" />,
     },
     {
       label: "Activity Log",
@@ -46,11 +45,10 @@ const Page = ({
     },
     {
       label: "Contract Details",
-      eventKey: "org-details",
+      eventKey: "con-details",
       content: <ContractsDetails contractId={contractId} />,
     },
   ];
-
 
   return (
     <main className="d-flex">

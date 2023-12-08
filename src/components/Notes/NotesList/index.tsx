@@ -1,8 +1,8 @@
 import Search from "@/components/common/Forms/Search";
 import { Button, Card, Placeholder } from "react-bootstrap";
 import styles from "./styles.module.css";
-import AddNoteModal from "@/components/Notes/AddNoteModal";
-import { use, useEffect, useState } from "react";
+import AddNoteModal from "@/components/Notes/AddNote";
+import { useEffect, useState } from "react";
 import {
   useDeleteOrgNoteMutation,
   useGetOrgNotesQuery,
@@ -11,6 +11,7 @@ import ConfirmDeletion from "@/components/common/ConfirmDeletion";
 
 const NotesList = ({ partnerOrgId }: { partnerOrgId: string }) => {
   const partnerOrgIds = [partnerOrgId];
+
   const { data: notes } = useGetOrgNotesQuery(partnerOrgId);
   const [deleteNote, { isLoading: isNoteDeleting, isSuccess: isNoteDeleted }] =
     useDeleteOrgNoteMutation();
@@ -18,10 +19,10 @@ const NotesList = ({ partnerOrgId }: { partnerOrgId: string }) => {
   const [searchResults, setSearchResults] = useState([]);
 
   useEffect(() => {
-    if (notes?.data.consolidatedList) {
+    if (notes) {
       setSearchResults(notes?.data.consolidatedList);
     }
-  }, [notes?.data.consolidatedList]);
+  }, [notes]);
 
   const handleSearchChange = (e: any) => {
     if (!e.target.value) return setSearchResults(notes?.data.consolidatedList);
@@ -31,18 +32,23 @@ const NotesList = ({ partnerOrgId }: { partnerOrgId: string }) => {
     setSearchResults(result);
   };
 
+  const [orgNoteId, setOrgNoteId] = useState<string | null>();
+  const [deleteArgs, setDeleteArgs] = useState({});
+
   const [showAddNoteModal, setShowAddNoteModal] = useState(false);
-  const handleCloseAddNoteModal = () => setShowAddNoteModal(false);
+  const handleCloseAddNoteModal = () => {
+    setOrgNoteId(null);
+    setShowAddNoteModal(false);
+  };
   const handleShowAddNoteModal = (id: string | null) => {
     setOrgNoteId(id!);
     setShowAddNoteModal(true);
   };
 
-  const [orgNoteId, setOrgNoteId] = useState<string>();
   const [showDelete, setShowDelete] = useState(false);
   const handleCloseDelete = () => setShowDelete(false);
-  const handleShowDelete = (id: string) => {
-    setOrgNoteId(id);
+  const handleShowDelete = (noteId: string) => {
+    setDeleteArgs({partnerOrgId, noteId});
     setShowDelete(true);
   };
 
@@ -68,16 +74,18 @@ const NotesList = ({ partnerOrgId }: { partnerOrgId: string }) => {
                 <div className="d-md-flex">
                   <div>
                     <span className={`${styles.note__header} pe-2`}>
-                      {note.createdBy}
+                      {note.createdBy.firstName} {note.createdBy.lastName}
                     </span>
                   </div>
                   <div>
                     <span className={styles.note__date}>
-                      {note.modifiedDate}
+                      {note.createdDate}
                     </span>
                   </div>
                 </div>
-                <div className="d-flex align-items-center">
+                {
+                  note.notesType === "1" && (
+                    <div className="d-flex align-items-center">
                   <Button
                     variant="link-danger"
                     onClick={() => handleShowDelete(note.guid)}
@@ -93,6 +101,8 @@ const NotesList = ({ partnerOrgId }: { partnerOrgId: string }) => {
                     <span className="d-none d-sm-inline">Edit</span>
                   </Button>
                 </div>
+                  )
+                }
               </div>
               <div className="mt-2 mb-4">{note.content}</div>
               <div className={styles.note__footer}>
@@ -109,14 +119,13 @@ const NotesList = ({ partnerOrgId }: { partnerOrgId: string }) => {
         show={showAddNoteModal}
         handleClose={handleCloseAddNoteModal}
         partnerOrgIds={partnerOrgIds}
-        orgNoteId={orgNoteId}
+        orgNoteId={orgNoteId!}
       />
       <ConfirmDeletion
         show={showDelete}
         handleClose={handleCloseDelete}
         handleDelete={deleteNote}
-        orgId={partnerOrgId}
-        id={orgNoteId}
+        deleteArgs={deleteArgs}
         isLoading={isNoteDeleting}
         isSuccess={isNoteDeleted}
         item="note"

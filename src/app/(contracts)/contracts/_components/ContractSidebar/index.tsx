@@ -4,7 +4,6 @@ import { Button, Card, Form, Badge } from "react-bootstrap";
 import styles from "./styles.module.css";
 import { nunito } from "@/app/fonts";
 import Link from "next/link";
-import TooltipOverlay from "@/components/common/TooltipOverlay";
 import { Controller, useForm } from "react-hook-form";
 import Select from "react-select";
 import { useGetConDetailsQuery } from "@/store/features/api/apiSlice";
@@ -26,7 +25,8 @@ const ContractSidebar = ({ contractId }: { contractId: string }) => {
   let modifyDateModification = moment(lastModifiedDate?.[0]).format('MM/DD/YYYY')
   let startDate = contractData?.data?.startDate?.split('T')
   let expiryDate =  contractData?.data?.expiryDate?.split('T')
-  console.log(contractData?.data,startDate,'contractData?.data')
+  let modifyStart = moment(startDate?.[0]).format('MM/DD/YYYY')
+  let modifyExpire =  moment(expiryDate?.[0]).format('MM/DD/YYYY')
 
   return (
     <aside className={`${styles.sidebar} d-none d-lg-block h-100`}>
@@ -41,11 +41,18 @@ const ContractSidebar = ({ contractId }: { contractId: string }) => {
           <Card className="shadow rounded-4 border-0">
             <Card.Body className="p-4">
               <div className="d-flex align-items-start justify-content-end mb-3">
-                <Button variant="outline-primary" size="sm" className={styles.edit__details__btn}>
+                <Link
+                  className={styles.edit__details__btn}
+                  href={{
+                    pathname: `/contracts/${contractId}`,
+                    query: { tab: "con-details" },
+                  }}
+                >
                   <i className="bi bi-pencil-fill pe-2"></i>
                   <span>Edit Details</span>
-                </Button>
+                </Link>
               </div>
+  
               <div>
                 <div className={`${nunito.className} mb-2`}>
                   <h4 className="mx-0 px-0">{contractData?.data?.contractName}</h4>
@@ -55,16 +62,16 @@ const ContractSidebar = ({ contractId }: { contractId: string }) => {
                     {contractData?.data?.contractType?.name}
                   </Badge>
                   <span className={`${styles.status__active} mx-4`}>
-                    <i className="bi bi-circle-fill pe-2"></i>Active
+                    <i className="bi bi-circle-fill pe-2"></i>{contractData?.data?.contractStatusDTO?.name}
                   </span>
                 </div>
                 <div className="d-flex flex-column mb-3">
                   <span className={`${nunito.className} ${styles.label}`}>
                     Partner Organization
                   </span>
-                  <span>
-                    <i className="bi bi-link pe-2"></i>
-                    <Link href={contractData?.data?.partnerOrg?.links ? contractData?.data?.partnerOrg?.links : '#'}>  
+                  <span className={`${styles.link}`}>
+                    <i className={`bi bi-link pe-2`}></i>
+                    <Link href={`/organizations/${contractData?.data?.partnerOrg?.guid}`}>  
                       {contractData?.data?.partnerOrg?.name}
                     </Link>
                     <i className="bi bi-box-arrow-up-right ps-2"></i>
@@ -75,9 +82,9 @@ const ContractSidebar = ({ contractId }: { contractId: string }) => {
                   <span className={`${nunito.className} ${styles.label}`}>
                     Effective On - Expires On
                   </span>
-                  <span>
+                  <span className={`${styles.link}`}>
                     <i className="bi bi-calendar3 pe-2"></i>
-                    <Link href="#">{`${startDate?.[0]}`}</Link>
+                    <Link href="#">{`${modifyStart} - ${modifyExpire}`}</Link>
                   </span>
                 </div>
 
@@ -85,7 +92,7 @@ const ContractSidebar = ({ contractId }: { contractId: string }) => {
                   <span className={`${nunito.className} ${styles.label}`}>Contract Primary Contact</span>
                   <div className="d-flex align-items-start">
                     {contractData?.data?.primaryContactResponse?.firstName && <i className="bi bi-person-circle pe-2"></i>}
-                    <div className="d-flex flex-column">
+                    <div className={`d-flex flex-column ${styles.link}`}>
                       <span>{contractData?.data?.primaryContactResponse?.firstName}</span>
                       <Link href="#">{contractData?.data?.primaryContactResponse?.email}</Link>
                       <span className="mb-3">{contractData?.data?.primaryContactResponse?.contactNumber}</span>
@@ -95,24 +102,21 @@ const ContractSidebar = ({ contractId }: { contractId: string }) => {
               </div>
             </Card.Body>
           </Card>
-          <Form.Group className="pt-3 mt-2">
-            <div className="d-flex">
-              <Form.Label className="required-field">Assigned To</Form.Label>
-              <TooltipOverlay content="Categorize the organization for internal sorting and reference." />
-            </div>
-            <Select
-              defaultValue={{ value: "Jessica Jones", label: "Jessica Jones" }}
-              options={[{ value: "Jessica Jones", label: "Jessica Jones" }]}
-            />
-          </Form.Group>
+          <div className="pt-3 mt-2 px-2">
+            <span className={`${nunito.className} ${styles.label}`}>Assigned To</span>
+            {contractData?.data?.assignedTo ?
+             <p>
+              <span>{contractData?.data?.assignedTo?.[0]?.firstName + ' ' +contractData?.data?.assignedTo?.[0]?.lastName}</span>
+            </p>: ''}
+          </div>
         </div>
         <div className="p-4">
-          {contractData?.data?.totalValue && <div>
+          <div>
             <span className={`${nunito.className} ${styles.label}`}>Total Value</span>
-            <p>
-              {`$${contractData?.data?.totalValue}`}
-            </p>
-          </div>}
+            {contractData?.data && <p>
+              {`${contractData?.data?.totalValue}`}
+            </p>}
+          </div>
           <div>
             <span className={`${nunito.className} ${styles.label}`}>Created On</span>
             <p>

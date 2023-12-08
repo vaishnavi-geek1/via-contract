@@ -1,0 +1,173 @@
+import { nunito } from "@/app/fonts";
+import styles from "./styles.module.css";
+import Search from "@/components/common/Forms/Search";
+import {
+  useDeleteOrgDocumentMutation,
+  useGetConDocumentsQuery,
+  useGetOrgDocumentsQuery,
+} from "@/store/features/api/apiSlice";
+import React, { useEffect, useState } from "react";
+import { Button, Col, ListGroup, Row } from "react-bootstrap";
+import ConfirmDeletion from "@/components/common/ConfirmDeletion";
+import Link from "next/link";
+import AddDocument from "../AddDocument";
+
+const DocumentList = ({ partnerOrgId,pageType }: { partnerOrgId: string, pageType?: string }) => {
+  const { data: documents } = useGetOrgDocumentsQuery(partnerOrgId);
+  const { data: contractDocuments } = useGetConDocumentsQuery(partnerOrgId);
+  
+  const [deleteDocument, { isLoading: isDeleting, isSuccess: isDeleted }] =
+    useDeleteOrgDocumentMutation();
+
+  const [searchResults, setSearchResults] = useState([]);
+
+  const [deleteArgs, setDeleteArgs] = useState({});
+
+  const [showDelete, setShowDelete] = useState(false);
+  const [showAddDocument, setShowAddDocument] = useState(false);
+  const handleCloseDelete = () => setShowDelete(false);
+  const handleShowDelete = (contractId: string, documentId: string) => {
+    setDeleteArgs({ partnerOrgId, contractId, documentId });
+    setShowDelete(true);
+  };
+
+  useEffect(() => {
+    if (documents) {
+      setSearchResults(documents?.data.documents);
+    }
+  }, [documents]);
+
+  const handleSearchChange = (e: any) => {
+    if (!e.target.value) return setSearchResults(documents?.data.documents);
+    const result = documents?.data.documents.filter((document: any) =>
+      document.name.toLowerCase().includes(e.target.value.toLowerCase())
+    );
+    setSearchResults(result);
+  };
+
+  const handleShowAddDocument = () => {
+    setShowAddDocument(true)
+  }
+
+  const handleCloseDocumentModal = () => {
+    setShowAddDocument(!showAddDocument)
+  }
+
+  const renderDocumentsView = (document: any) => {
+    return <ListGroup.Item
+      className="border-start-0 border-end-0"
+      key={document.guid}
+    >
+      <Row className="bg-body px-2 py-1 mb-1">
+        <Col className="d-flex align-items-center justify-content-start">
+          <div className={`${styles.icon__container} me-2`}>
+            <span>
+              <i className="bi bi-file-earmark-text-fill"></i>
+            </span>
+          </div>
+          <div>
+            <Link href="" className={`${styles.file__name} me-2 my-1`}>
+              <span className="">{document.name}</span>
+              <i className="bi bi-file-earmark-arrow-down-fill ps-2"></i>
+            </Link>
+            <div className={`${styles.file__size} mx-2 my-1`}>
+              <span>0.00 MB</span>
+            </div>
+          </div>
+        </Col>
+        <Col
+          className={`${styles.contract__name} d-flex align-items-center justify-content-center`}
+        >
+          <span>{document.contract.name}</span>
+        </Col>
+        <Col
+          className={`${styles.contract__name} d-flex align-items-center justify-content-center`}
+        >
+          <span>{document.metaData.createDate}</span>
+        </Col>
+        <Col className="d-flex align-items-center justify-content-end">
+          <Button
+            variant="outline-danger"
+            onClick={() =>
+              handleShowDelete(document.contract.guid, document.guid)
+            }
+          >
+            <i className="bi bi-trash-fill"></i>
+          </Button>
+        </Col>
+      </Row>
+    </ListGroup.Item>
+  }
+
+  return (
+    <section>
+      <div className="d-flex align-items-end justify-content-between">
+        <Search
+          placeholder="Search Documents"
+          handleSearchChange={handleSearchChange}
+        />
+        {pageType === 'contract' && <Button onClick={() => handleShowAddDocument()}>
+          <span className="fw-bold">
+            <i className="bi bi-plus pe-2"></i>
+            Add Documents
+          </span>
+        </Button>}
+      </div>
+      <div className="my-4">
+        <ListGroup>
+          <ListGroup.Item className="border-top-0 border-start-0 border-end-0">
+            <Row
+              className={`${nunito.className} ${styles.label__name} bg-body px-2 py-2`}
+            >
+              <Col className="d-flex align-items-center justify-content-start">
+                <span>File Download</span>
+              </Col>
+              <Col className="d-flex align-items-center justify-content-center">
+                <span>Associated Contract</span>
+              </Col>
+              <Col className="d-flex align-items-center justify-content-center">
+                <span>Date Uploaded</span>
+              </Col>
+              <Col className="d-flex align-items-center justify-content-end">
+                <span>Delete</span>
+              </Col>
+            </Row>
+          </ListGroup.Item>
+          {pageType === 'contract' ?
+            contractDocuments?.data?.documents?.map((document: any) => {
+              return ( <>
+                {renderDocumentsView(document)}
+              </>
+              );
+            })
+          :
+            searchResults?.map((document: any) => {
+              return ( <>
+                {renderDocumentsView(document)}
+              </>
+              );
+            })
+          }
+        </ListGroup>
+      </div>
+      <ConfirmDeletion
+        show={showDelete}
+        handleClose={handleCloseDelete}
+        handleDelete={deleteDocument}
+        deleteArgs={deleteArgs}
+        isLoading={isDeleting}
+        isSuccess={isDeleted}
+        item="document"
+        title="Documents"
+        message="Document Deleted"
+      />
+      <AddDocument 
+        show={showAddDocument}
+        handleClose={handleCloseDocumentModal}
+        contractId={partnerOrgId}
+      />
+    </section>
+  );
+};
+
+export default DocumentList;

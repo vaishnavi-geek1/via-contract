@@ -10,13 +10,15 @@ import {
   Tooltip,
 } from "react-bootstrap";
 import AgGrid from "@/components/common/AgGrid";
-import { useMemo, useState } from "react";
+import { useCallback, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import Sidebar from "@/components/Sidebar";
 import CreateOrganization from "@/components/Organizations/CreateOrganization";
-import AddNoteModal from "@/components/Notes/AddNoteModal";
+import AddNoteModal from "@/components/Notes/AddNote";
 import { useGetPartnerOrgsQuery } from "@/store/features/api/apiSlice";
 import Search from "@/components/common/Forms/Search";
+import { AgGridReact } from "ag-grid-react";
+import { ProcessCellForExportParams } from "ag-grid-community";
 
 const PartnerOrganization = (params: any) => {
   const { orgId, orgName } = params.value;
@@ -28,19 +30,32 @@ const Page = () => {
 
   const [partnerOrgIds, setPartnerOrgIds] = useState<string[]>();
 
+  const [searchText, setSearchText] = useState("");
+
   const [showCreateOrg, setShowCreateOrg] = useState(false);
   const handleCloseCreateOrg = () => setShowCreateOrg(false);
   const handleShowCreateOrg = () => setShowCreateOrg(true);
 
   const [showAddNoteModal, setShowAddNoteModal] = useState(false);
-  const handleCloseAddNoteModal = () => setShowAddNoteModal(false);
+  const handleCloseAddNoteModal = () => {
+    setPartnerOrgIds(() => {
+      return [];
+    });
+    setShowAddNoteModal(false);
+  };
   const handleShowAddNoteModal = () => setShowAddNoteModal(true);
+
+  const [rowData, setRowData] = useState([{}]);
+
+  const gridRef = useRef<AgGridReact>(null);
 
   const defaultColDef = useMemo(
     () => ({
       flex: 1,
       sortable: true,
-      filter: true,
+      filter: "agTextColumnFilter",
+      floatingFilter: true,
+      suppressMenu: true,
       minWidth: 100,
       cellStyle: { textAlign: "center" },
     }),
@@ -77,13 +92,13 @@ const Page = () => {
 
   const [columnDefs, setColumnDefs] = useState([
     {
-      field: "orgName",
       headerName: "Partner Organization",
       cellRenderer: PartnerOrganization,
       valueGetter: (params: any) => ({
         orgId: params.data?.orgId,
         orgName: params.data?.orgName,
       }),
+      getQuickFilterText: (params: any) => params.data?.orgName,
       headerCheckboxSelection: true,
       checkboxSelection: true,
       cellStyle: { textAlign: "start", fontWeight: "700" },
@@ -95,10 +110,34 @@ const Page = () => {
   ]);
 
   const onSelectionChanged = (event: any) => {
-    const selectedOrgs = event.api.getSelectedRows().map((row: any) => row.orgId);
-    console.log(selectedOrgs);
+    const selectedOrgs = event.api
+      .getSelectedRows()
+      .map((row: any) => row.orgId);
     setPartnerOrgIds(selectedOrgs);
   };
+
+  const handleSearchChange = (e: any) => {
+    setSearchText(e.target.value);
+  };
+
+  const onExport = useCallback(() => {
+    gridRef.current!.api.exportDataAsCsv({
+      processCellCallback: (params: ProcessCellForExportParams) => {
+        const { value, column } = params;
+        const finalValue =
+          column.getColDef().headerName === "Partner Organization"
+            ? value.orgName
+            : value;
+        return finalValue === undefined || null ? "" : finalValue;
+      },
+    });
+  }, []);
+
+  useMemo(() => {
+    if (orgs) {
+      setRowData(orgs?.data.map((data: any) => _mapOrgs(data)));
+    }
+  }, [orgs]);
 
   return (
     <main className="d-flex">
@@ -119,17 +158,17 @@ const Page = () => {
         <div className="my-3">
           <div className="d-xl-flex d-lg-flex align-items-end justify-content-between">
             <div className="d-xl-flex d-lg-flex d-sm-flex align-items-center justify-content-between">
-              <Search placeholder="Search Organizations" />
-              <Form.Group className="ms-lg-3">
-                <Form.Label>Quick Views</Form.Label>
-                <Form.Select>
-                  <option>All Partner Organizations</option>
-                </Form.Select>
-              </Form.Group>
+              <Search
+                placeholder="Search Organizations"
+                handleSearchChange={handleSearchChange}
+              />
             </div>
             <div className="d-xl-flex d-lg-flex d-sm-flex align-items-center justify-content-between">
               <div>
-                <Button variant="link text-decoration-none text-dark">
+                <Button
+                  variant="link text-decoration-none text-dark"
+                  onClick={onExport}
+                >
                   <i className="bi bi-cloud-download-fill"></i>
                 </Button>
               </div>
@@ -144,10 +183,10 @@ const Page = () => {
                     </span>
                   </Dropdown.Toggle>
                   <Dropdown.Menu className="w-100">
-                    {partnerOrgIds ? (
+                    {partnerOrgIds?.length! > 0 ? (
                       <Dropdown.Item
                         onClick={handleShowAddNoteModal}
-                        disabled={!partnerOrgIds}
+                        disabled={partnerOrgIds?.length! === 0}
                       >
                         <i className="bi bi-file-text pe-2"></i>Add Note
                       </Dropdown.Item>
@@ -202,11 +241,13 @@ const Page = () => {
           </div>
           <div>
             <AgGrid
+              gridRef={gridRef}
               columnDefs={columnDefs}
               defaultColDef={defaultColDef}
-              rowData={orgs?.data.map((data: any) => _mapOrgs(data))}
+              rowData={rowData}
               onSelectionChanged={onSelectionChanged}
               paginationPageSize={15}
+              quickFilterText={searchText}
             />
           </div>
           <AddNoteModal

@@ -67,13 +67,11 @@ const CreateOrganization = ({ show, handleClose }: PropType) => {
   const onSubmit: SubmitHandler<OrganizationSchema> = async (data) => {
     try {
       let tags = getValues("tags").map((tag: any) => {
-        console.log(tag.value);
         return {
           guid: tag.value,
         };
       });
       data.tags = tags;
-      console.log(data);
       const response = await addOrg(data).unwrap();
       toggleShowToast();
       setOrgResponse(response?.data);
@@ -85,21 +83,13 @@ const CreateOrganization = ({ show, handleClose }: PropType) => {
   };
 
   const onCancel = () => {
-    handleClose();
     reset();
+    handleClose();
   };
-  // console.log("errors", errors);
 
   return (
     <>
-      <Offcanvas
-        placement="end"
-        show={show}
-        onHide={() => {
-          reset();
-          handleClose();
-        }}
-      >
+      <Offcanvas placement="end" show={show} onHide={onCancel}>
         <Offcanvas.Header className="border-bottom" closeButton>
           <Offcanvas.Title>Create Organization</Offcanvas.Title>
         </Offcanvas.Header>
@@ -110,7 +100,7 @@ const CreateOrganization = ({ show, handleClose }: PropType) => {
                 <Form.Label className="required-field">
                   Partner Organization Name
                 </Form.Label>
-                <TooltipOverlay content="Enter the full legal name of the organization" />
+                <TooltipOverlay placement="top" content="Enter the full legal name of the organization" />
               </div>
               <Form.Control
                 className="mb-1"
@@ -279,7 +269,7 @@ const CreateOrganization = ({ show, handleClose }: PropType) => {
             </Form.Group>
             <Form.Group className="mb-3">
               <Form.Label>Job Title</Form.Label>
-              <Form.Control placeholder="Enter Job Title" />
+              <Form.Control placeholder="Enter Job Title" {...register("primaryContactDTO.jobTitle")} />
             </Form.Group>
             <FormDivider label="Additional Information" />
             <Form.Group className="mb-3">
@@ -292,7 +282,6 @@ const CreateOrganization = ({ show, handleClose }: PropType) => {
                 name="tags"
                 render={({ field: { onChange, value, ref } }) => (
                   <>
-                    {JSON.stringify(value)}
                     <Select
                       isMulti
                       name="tags"

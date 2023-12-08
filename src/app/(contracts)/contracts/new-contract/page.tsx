@@ -6,13 +6,11 @@ import Sidebar from "@/components/Sidebar";
 import { Col, Row, Form, Button,Breadcrumb } from "react-bootstrap";
 import DatePicker from "react-datepicker";
 import "react-datepicker/dist/react-datepicker.css";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import Image from "next/image";
-import Link from "next/link";
-import FilesUpload from "@/components/FilesUpload";
 import TooltipOverlay from "@/components/common/TooltipOverlay";
-import { useAddContractsMutation, useGetAllAssigneesQuery, useGetContractsTypesQuery, useGetPartnerOrgsQuery, useLazyGetPrimaryContractsQuery, useGetPrimaryContractsQuery } from "@/store/features/api/apiSlice";
+import { useAddContractsMutation, useGetAllAssigneesQuery, useGetContractsTypesQuery, useGetPartnerOrgsQuery, useLazyGetPrimaryContractsQuery, useUploadConDocumentsMutation } from "@/store/features/api/apiSlice";
 import { SubmitHandler, useForm,Controller } from "react-hook-form";
 import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -34,10 +32,12 @@ type ContractSchema = z.infer<typeof ContractSchema>;
 
 const Page = () => {
   const router = useRouter();
+  const inputRef = useRef<HTMLInputElement>(null);
   const [showCreateOrg, setShowCreateOrg] = useState(false);
   const [expiryDate, setExpiryDate] = useState(null);
   const [effectiveDate, setEffectiveDate] = useState(null);
-  const [associateValue, setAssociateValue] = useState(null)
+  const [associateValue, setAssociateValue] = useState(null);
+  let [contact, setContact] = useState(null);
   const [trackBalance, setTrackBalance] = useState("yes");
   const [trackTime, setTrackTime] = useState("yes");
   const [contactId, setContactId] = useState(null);
@@ -46,12 +46,18 @@ const Page = () => {
   const [associateValueError, setAssociateValueError] = useState('')
   const [primaryContacts , setPrimaryContacts] = useState([])
   const [addContract, { isLoading, isSuccess }] = useAddContractsMutation();
+  const [ addConRes, setAddConRes ] = useState('')
   const { data: orgs } = useGetPartnerOrgsQuery(null);
   const [showToast, setShowToast] = useState(false);
+  const [file, setFile] = useState<File | null>(null);
+  const [fileArr, setFileArr] = useState<string | any>([])
   const { data: assignees } = useGetAllAssigneesQuery([]);
   const { data: contractTypes } = useGetContractsTypesQuery([]);
   const [ getPrimaryContracts ] = useLazyGetPrimaryContractsQuery();
-  
+  const [uploadConDocuments] = useUploadConDocumentsMutation();
+  let contractResGuid:any = addConRes;
+  let contractId:any = contractResGuid?.data?.guid;
+
   const AssigneeList = assignees?.data.adminContactPersons.map(
     (assignee: any) => ({
       value: assignee.guid,
@@ -77,8 +83,6 @@ const Page = () => {
     fetchData();
   }, [associateValue,contactId]);
 
-  console.log(primaryContacts,'primaryContacts')
-
   const toggleShowToast = () => {
     setShowToast(!showToast);
   };
@@ -97,9 +101,13 @@ const Page = () => {
     let getContactId = filterContactList?.[0]?.guid
     if(createNewOrg){
       setShowCreateOrg(true);
+      setContact(null)
+      setAssociateValue(null)
+      setContactId(null)
+    }else{
+      setAssociateValue(e.target.value)
+      setContactId(getContactId)
     }
-    setAssociateValue(e.target.value)
-    setContactId(getContactId)
   };
 
   const handleCloseCreateOrg = () => {
@@ -111,6 +119,7 @@ const Page = () => {
       router.push("/contracts");
     }
     setActiveStep(activeStep - 1);
+    resetForm()
   };
 
   const handleOptionChange = (e: any, type: string) => {
@@ -121,6 +130,10 @@ const Page = () => {
       setTrackTime(e.target.value);
     }
   };
+
+  const onChangeContact = (e: any) => {
+    setContact(e.target.value)
+  }
 
   const {
     control,
@@ -134,8 +147,13 @@ const Page = () => {
   } = useForm<ContractSchema>({
     resolver: zodResolver(ContractSchema),
   });
+
   let checkContractType = watch('contractType');
   const onSubmit: SubmitHandler<ContractSchema> = async (data) => {
+    if(!setAssociateValue || !contact){
+      return
+    }
+    setActiveStep(activeStep + 1);
     let effectiveDateFormat = moment(effectiveDate).toISOString();
     let expiryDateFormat = moment(expiryDate).toISOString();
     if(!effectiveDate || effectiveDate === null){
@@ -145,7 +163,8 @@ const Page = () => {
       setAssociateValueError('required')
     }
     else{
-      setActiveStep(activeStep + 1);
+      let checkSelectedPartnerDetail:any[] = primaryContacts?.filter((item:any) => item?.firstName + ' '+ item?.lastName === contact)
+      const contactGuid = checkSelectedPartnerDetail?.[0]?.guid
       let dataObj = {
         contractName: data?.contractName,
         effectiveDate: effectiveDateFormat,
@@ -160,23 +179,72 @@ const Page = () => {
         assignedTo: data?.assignedTo === 'Exchange' ? 2 : 1,
         partnerOrganizationDetails: {
           partnerOrgId: orgs?.data?.[0]?.guid,
-          primaryContactPersonId: orgs?.data?.[0]?.primaryContactResponse?.guid
+          primaryContactPersonId: contactGuid
         },
       }
 
       if(activeStep === 1){
         try {
           const response = await addContract(dataObj).unwrap();
-          reset();
-          setEffectiveDate(null)
-          setAssociateValue(null)
-          setEffectiveDateError('')
-          setAssociateValueError('')
+          setAddConRes(response)
+          resetForm()
           toggleShowToast();
         } catch (error) {
+          resetForm()
           console.log("error", error);
-        }
+        } 
       }
+    }
+  };
+
+  const handleUploadSubmit = async() => {
+    uploadDocuments()
+    setActiveStep(activeStep + 1);
+  }
+
+  const uploadDocuments = async () => {
+    let uploadData:any = file
+    let formData = new FormData();
+    formData.append("document ", uploadData);
+    
+    const response = await uploadConDocuments({
+      formData,
+      contractId,
+    }).unwrap();
+    console.log(response,'responseresponse')
+  };
+
+  const handleUpload = async(e:any) => {
+    inputRef.current?.click();
+  };
+
+  const resetForm = () => {
+    reset();
+    setEffectiveDate(null)
+    setExpiryDate(null)
+    setAssociateValue(null)
+    setContact(null)
+    setEffectiveDateError('')
+    setAssociateValueError('')
+  }
+
+  const renderRedirection = () => {
+    router.push(contractResGuid?.data?.guid)
+  }
+
+  const onDelete = (item:any,i:any) => {
+    setFileArr([...fileArr.filter((data:any) => data !== item)]);
+  }
+
+  const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    if (e.target.files) {
+      let images = e.target.files;
+      const files = e.target.files;
+      setFile(e.target.files[0]);
+      for (let i = 0; i < files.length; i++) {
+        fileArr.push(images[i].name)
+      }
+      setFileArr(fileArr)
     }
   };
 
@@ -424,15 +492,13 @@ const Page = () => {
               <div className={`${styles.input__view}`}>
                 <Form.Select 
                   onChange={(e) => onChangeAssociate(e)}
-                  // {...register("associatePartnerOrg")}
                 >
-
+                  {(!associateValue || associateValue === null) &&<option>Select Associated Organization</option>}
                   {orgs?.data?.map((item:any,i:any) => {
                     return <>
-                      <option>{item?.orgName}</option>
+                      <option key={i} value={item.orgName}>{item?.orgName}</option>
                     </>
                   })}
-                  <option>Select Associated Organization</option>
                   <option>+ Create a New Organization</option>
                 </Form.Select>
               </div>
@@ -448,8 +514,13 @@ const Page = () => {
                 <TooltipOverlay content="Enter the contract primary contact" />
               </Form.Label>
               <div className={`${styles.input__view}`}>
-                <Form.Select>
-                  <option>Select Primary Contract Contact</option>
+                <Form.Select
+                  onChange={(e) => onChangeContact(e)}
+                >
+                  {!contact && <option>Select Primary Contract Contact</option>}
+                  {primaryContacts?.map((item:any,i:any) => {
+                    return <option key={i}>{item?.firstName + ' '+ item?.lastName}</option>
+                  })}
                 </Form.Select>
               </div>
 
@@ -473,7 +544,38 @@ const Page = () => {
           and add later.
         </p>
         <div className="my-4">
-          <FilesUpload />
+          <>
+            <button
+                type="button"
+                onClick={handleUpload}
+                className={`bg-light border rounded w-100 ${styles.uploadButton}`}
+            >
+              <Image src="/icon-wrapper.png" fill alt="avatar" className={`uploadImg`} />
+              <div className="w-100">
+                <p className="mt-3">Click or drag files to this area to upload</p>
+                <h6 className={`${styles.fileuploadTxt}`}>Accepted File Types: .doc, .docx, .pdf, .xls, .xlsx, .csv, .png, .jpeg 
+                  <p className={`${styles.fileuploadTxt} mt-1`}>Maximum file size 10MB.</p>
+                </h6>
+              </div>
+            </button>
+                  
+            <div className="d-flex mt-2">
+              {fileArr?.map((item:any,i:any) => {
+                return <div className="border rounded p-3" key={i}>
+                  {item} 
+                  <i className={`bi bi-trash-fill px-2 pt-1 ${styles.deleteIcon}`} onClick={() => onDelete(item,i)}></i>
+                </div>
+              })}
+            </div>
+
+            <input
+              ref={inputRef}
+              onChange={handleFileChange}
+              className="d-none"
+              type="file"
+              multiple
+            />
+          </>
         </div>
       </Col>
     );
@@ -507,7 +609,7 @@ const Page = () => {
           >
             Go Back to Contracts
           </Button>
-          <Button>
+          <Button onClick={() => renderRedirection()}>
             Go to Contracts <i className="bi bi-arrow-right-short"></i>
           </Button>
         </div>
@@ -598,9 +700,14 @@ const Page = () => {
                     >
                       Cancel
                     </Button>
-                    <Button onClick={handleSubmit(onSubmit)}>
-                      Next <i className="bi bi-arrow-right-short"></i>
-                    </Button>
+                    {activeStep === 1 ?
+                      <Button onClick={handleSubmit(onSubmit)}>
+                        Next <i className="bi bi-arrow-right-short"></i>
+                      </Button>:
+                      <Button onClick={() => handleUploadSubmit()}>
+                        Next <i className="bi bi-arrow-right-short"></i>
+                      </Button>
+                    }
                   </div>
                 )}
               </Col>

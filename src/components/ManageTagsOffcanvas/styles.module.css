@@ -1,0 +1,87 @@
+.search__icon {
+  cursor: pointer;
+}
+
+.search__container {
+  max-width: 245px;
+}
+
+.tag__container {
+  max-height: 212px;
+  overflow-y: scroll;
+}
+
+.tag__wrapper {
+  width: "max-content";
+
+  padding: 4px 8px;
+  gap: 4px;
+  border-radius: 4px;
+  display: flex;
+}
+
+.tag__name {
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.tag__desc {
+  font-size: 14px;
+  font-style: italic;
+  color: #373737;
+}
+
+.edit__btn {
+  cursor: pointer;
+}
+
+.new__tag__btn {
+  font-size: 15px;
+  font-weight: 700;
+  text-decoration: underline;
+  color: #446372;
+}
+
+.create__title {
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.form__label {
+  font-size: 14px;
+  font-size: 600;
+}
+
+.form__text {
+  font-size: 14px;
+}
+
+.emoji__btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #d7d7d7;
+  border-radius: 3px;
+  background-color: #eee;
+  width: 28px;
+  height: 28px;
+  cursor: pointer;
+}
+
+.color__container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 0px;
+}
+
+.save__tag__btn {
+  background-color: #D74B73 !important;
+}
+
+.cancel__btn {
+  background-color: #EEEEEE !important;
+}
+
+.delete__tag__btn span {
+  font-size: 14px;
+}

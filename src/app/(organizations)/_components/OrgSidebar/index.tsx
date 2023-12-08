@@ -4,17 +4,9 @@ import { Button, Card, Form } from "react-bootstrap";
 import styles from "./styles.module.css";
 import { nunito } from "@/app/fonts";
 import Link from "next/link";
-import Image from "next/image";
-import PartnerOrgLogo from "public/via-logo.png";
 import TooltipOverlay from "@/components/common/TooltipOverlay";
-import { Controller, useForm } from "react-hook-form";
-import MultiSelect from "@/components/common/Forms/MultiSelect";
-import {
-  useGetAllAssigneesQuery,
-  useGetAllTagsQuery,
-  useGetPartnerOrgDetailsQuery,
-} from "@/store/features/api/apiSlice";
-import Select from "react-select";
+import { useForm } from "react-hook-form";
+import { useGetPartnerOrgDetailsQuery } from "@/store/features/api/apiSlice";
 import TagsMultiSelect from "@/components/TagsMultiSelect";
 
 type PropType = {
@@ -23,8 +15,6 @@ type PropType = {
 
 const OrgSidebar = ({ partnerOrgId }: PropType) => {
   const { data: partnerOrg } = useGetPartnerOrgDetailsQuery(partnerOrgId);
-  const { data: tags } = useGetAllTagsQuery([]);
-  const { data: assignees } = useGetAllAssigneesQuery([]);
 
   const {
     control,
@@ -73,56 +63,59 @@ const OrgSidebar = ({ partnerOrgId }: PropType) => {
                     <i className="bi bi-box-arrow-up-right ps-2"></i>
                   </span>
                 </div>
-                <div>
-                  <span className={`${nunito.className} ${styles.label}`}>
-                    Organization Primary Contact
-                  </span>
-                  <div className="d-flex align-items-start">
-                    <i className="bi bi-person-circle pe-2"></i>
-                    <div
-                      className={`${styles.contact__name} d-flex flex-column`}
-                    >
-                      <Link href="#">
-                        {partnerOrg?.data.primaryContactResponseDTO.firstName}{" "}
-                        {partnerOrg?.data.primaryContactResponseDTO.lastName}
-                      </Link>
-                      <span>Study Abroad Coordinator</span>
-                      <Link href="#">
-                        {partnerOrg?.data.primaryContactResponseDTO.email}
-                      </Link>
-                      <span className="mb-3">
-                        {
-                          partnerOrg?.data.primaryContactResponseDTO
-                            .contactNumber
-                        }
-                      </span>
-                      {partnerOrg?.data.numberOfContacts > 1 && (
-                        <Link
-                          href={{
-                            pathname: `/organizations/${partnerOrgId}`,
-                            query: { tab: "contacts" },
-                          }}
-                          className="fw-bold"
-                        >
-                          {`+ ${partnerOrg?.data.numberOfContacts - 1} more`}
+                {partnerOrg?.data.primaryContactResponseDTO.firstName && (
+                  <div>
+                    <span className={`${nunito.className} ${styles.label}`}>
+                      Organization Primary Contact
+                    </span>
+                    <div className="d-flex align-items-start">
+                      <i className="bi bi-person-circle pe-2"></i>
+                      <div
+                        className={`${styles.contact__name} d-flex flex-column`}
+                      >
+                        <Link href="#">
+                          {partnerOrg?.data.primaryContactResponseDTO.firstName}{" "}
+                          {partnerOrg?.data.primaryContactResponseDTO.lastName}
                         </Link>
-                      )}
+                        <span>
+                          {partnerOrg?.data.primaryContactResponseDTO.jobTitle}
+                        </span>
+                        <Link href="#">
+                          {partnerOrg?.data.primaryContactResponseDTO.email}
+                        </Link>
+                        <span className="mb-3">
+                          {
+                            partnerOrg?.data.primaryContactResponseDTO
+                              .contactNumber
+                          }
+                        </span>
+                        {partnerOrg?.data.numberOfContacts > 1 && (
+                          <Link
+                            href={{
+                              pathname: `/organizations/${partnerOrgId}`,
+                              query: { tab: "contacts" },
+                            }}
+                            className="fw-bold"
+                          >
+                            {`+ ${partnerOrg?.data.numberOfContacts - 1} more`}
+                          </Link>
+                        )}
+                      </div>
                     </div>
                   </div>
-                </div>
+                )}
               </div>
             </Card.Body>
           </Card>
-          <Form.Group className="px-2 pt-4 mt-2">
+          <div className="px-2 pt-4 mt-2">
             <div className="d-flex">
-              <Form.Label>Assigned To:</Form.Label>
-              {/* <TooltipOverlay content="Select the internal team member responsible for overseeing this contract." /> */}
+              <span>Assigned To:</span>
             </div>
             <span>
               {partnerOrg &&
-                `${partnerOrg?.data.assignedTo.firstName} ${partnerOrg?.data.assignedTo.lastName}`}
+                `${partnerOrg?.data.assignedTo.at(0).firstName} ${partnerOrg?.data.assignedTo.at(0).lastName}`}
             </span>
-          </Form.Group>
+          </div>
         </div>
         <div className="p-4">
           <Form.Group className="mb-3">
@@ -131,12 +124,6 @@ const OrgSidebar = ({ partnerOrgId }: PropType) => {
               <TooltipOverlay content="Categorize the organization for internal sorting and reference." />
             </div>
             <TagsMultiSelect control={control} />
-            <div className="text-center border mt-2">
-              <Button variant="link">
-                <i className="bi bi-plus-circle-fill pe-2"></i>
-                <span className="fw-bold">Create New Tag</span>
-              </Button>
-            </div>
           </Form.Group>
           <div>
             <span className={`${nunito.className} ${styles.label}`}>

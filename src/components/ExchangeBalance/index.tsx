@@ -1,43 +1,77 @@
 import Search from "@/components/common/Forms/Search";
 import {
-  Badge,
   Button,
-  ButtonGroup,
-  Card,
   Dropdown,
   Form,
 } from "react-bootstrap";
 import styles from "./styles.module.css";
-import { useState ,useMemo} from "react";
+import { useState ,useMemo, useRef, useCallback} from "react";
 import AgGrid from "../common/AgGrid";
-import Link from "next/link";
-import { useGetConDetailsQuery } from "@/store/features/api/apiSlice";
+import { useGetStudentsQuery } from "@/store/features/api/apiSlice";
+import AddStudent from "../Students/AddStudent";
+import { AgGridReact } from "ag-grid-react";
 
 const ExchangeBalance = ({ contractId }: { contractId: string }) => {
-  const { data: contractData } = useGetConDetailsQuery(contractId);
+  const { data: studentsData } = useGetStudentsQuery(contractId);
+  const [showAddStudent, setAddStudent] = useState(false);
+  const handleCloseStudentSec = () => setAddStudent(false);
+  const handleShowStudentSec = () => setAddStudent(true);
+  const [rowData, setRowData] = useState([{}]);
+  const [searchText, setSearchText] = useState("");
+
+  const _mapOrgs = (data: any) => {
+    let studentName =
+      data?.studentInfo?.firstName +
+      " " +
+      data?.studentInfo?.lastName;
+    let studentId =
+      data?.studentInfo?.studentId
+    let email = data?.studentInfo?.email;
+    let date = data?.metaData?.createDate;
+    let addedBy = data?.studentEntrySource?.sourceName
+    let balanceType = data?.balanceType
+    let exchange = {
+      studentName,
+      studentId,
+      email,
+      balanceType,
+      date,
+      addedBy
+    };
+
+    return exchange;
+  };
+
+  useMemo(() => {
+    if (studentsData?.data) {
+      setRowData(studentsData?.data?.exchangeStudentList.map((data: any) => _mapOrgs(data)));
+    }
+  }, [studentsData?.data]);
 
   const [columnDefs, setColumnDefs] = useState([
       {
-        field: "contractName",
+        field: "studentName",
         headerName: "Student Name",
         cellRenderer: 'First Last',
         headerCheckboxSelection: true,
         checkboxSelection: true,
-        cellStyle: { textAlign: "start", fontWeight: "700" },
+        cellStyle: { textAlign: "start" },
         headerClass: "contractHead"
       },
       { 
-        field: "partnerOrganization", 
+        field: "studentId", 
         headerName: "Student ID",
-        cellRenderer: '2132',
-        cellStyle: { textAlign: "start", fontWeight: "700" },
+        cellStyle: { textAlign: "start" },
         headerClass: "contractHead"
       },
-      { field: "contactType", headerName: "Email",cellStyle: { textAlign: "start" },headerClass: "contractHead"},
-      { field: "assignedTo", headerName: "Balance Type" ,cellStyle: { textAlign: "start"},headerClass: "contractHead"},
-      { field: "status", headerName: "Date Added",cellStyle: { textAlign: "start" },headerClass: "contractHead",cellRenderer: 'test'},
-      { field: "status", headerName: "Added By",cellStyle: { textAlign: "start" },headerClass: "contractHead",cellRenderer: 'test1'}
+      { field: "email", headerName: "Email",cellStyle: { textAlign: "start" },headerClass: "contractHead"},
+      { field: "balanceType", headerName: "Balance Type" ,cellStyle: { textAlign: "start"},headerClass: "contractHead"},
+      { field: "date", headerName: "Date Added",cellStyle: { textAlign: "start" },headerClass: "contractHead",cellRenderer: 'test'},
+      { field: "addedBy", headerName: "Added By",cellStyle: { textAlign: "start" },headerClass: "contractHead",cellRenderer: 'test1'}
   ]);
+
+  const gridRef = useRef<AgGridReact>(null);
+
 
   const defaultColDef = useMemo(
     () => ({
@@ -49,173 +83,18 @@ const ExchangeBalance = ({ contractId }: { contractId: string }) => {
     }),
     []
   );
-
-  const [rowData, setRowData] = useState([
-    {
-      contactType: "Exchange",
-      primaryContact: "Full Name",
-      assignedTo: "Full Name",
-      activeCotracts: "1",
-      status:"Active"
-    },
-    {
-      contactType: "General",
-      primaryContact: "Full Name",
-      assignedTo: "Full Name",
-      activeCotracts: "1",
-      status:"Expired"
-    },
-    {
-      contactType: "Exchange",
-      primaryContact: "Full Name",
-      assignedTo: "Full Name",
-      activeCotracts: "1",
-      status:"Active"
-    },
-    {
-      contactType: "General",
-      primaryContact: "Full Name",
-      assignedTo: "Full Name",
-      activeCotracts: "1",
-      status:"Expired"
-    },
-    {
-      contactType: "Exchange",
-      primaryContact: "Full Name",
-      assignedTo: "Full Name",
-      activeCotracts: "1",
-      status:"Active"
-    },
-    {
-      contactType: "General",
-      primaryContact: "Full Name",
-      assignedTo: "Full Name",
-      activeCotracts: "1",
-      status:"Expired"
-    },
-    {
-      contactType: "General",
-      primaryContact: "Full Name",
-      assignedTo: "Full Name",
-      activeCotracts: "1",
-      status:"Active"
-    },
-    {
-      contactType: "Exchange",
-      primaryContact: "Full Name",
-      assignedTo: "Full Name",
-      activeCotracts: "1",
-      status:"Expired"
-    },
-    {
-      contactType: "General",
-      primaryContact: "Full Name",
-      assignedTo: "Full Name",
-      activeCotracts: "1",
-      status:"Active"
-    },
-    {
-      contactType: "Exchange",
-      primaryContact: "Full Name",
-      assignedTo: "Full Name",
-      activeCotracts: "1",
-      status:"Expired"
-    },
-    {
-      contactType: "General",
-      primaryContact: "Full Name",
-      assignedTo: "Full Name",
-      activeCotracts: "1",
-      status:"Active"
-    },
-    {
-      contactType: "Exchange",
-      primaryContact: "Full Name",
-      assignedTo: "Full Name",
-      activeCotracts: "1",
-      status:"Active"
-    },
-    {
-      contactType: "General",
-      primaryContact: "Full Name",
-      assignedTo: "Full Name",
-      activeCotracts: "1",
-      status:"Expired"
-    },
-    {
-      contactType: "Exchange",
-      primaryContact: "Full Name",
-      assignedTo: "Full Name",
-      activeCotracts: "1",
-      status:"Active"
-    },
-    {
-      contactType: "General",
-      primaryContact: "Full Name",
-      assignedTo: "Full Name",
-      activeCotracts: "1",
-      status:"Active"
-    },
-    {
-      contactType: "Exchange",
-      primaryContact: "Full Name",
-      assignedTo: "Full Name",
-      activeCotracts: "1",
-      status:"Expired"
-    },
-    {
-      contactType: "General",
-      primaryContact: "Full Name",
-      assignedTo: "Full Name",
-      activeCotracts: "1",
-      status:"Active"
-    },
-    {
-      contactType: "Exchange",
-      primaryContact: "Full Name",
-      assignedTo: "Full Name",
-      activeCotracts: "1",
-      status:"Expired"
-    },
-    {
-      contactType: "General",
-      primaryContact: "Full Name",
-      assignedTo: "Full Name",
-      activeCotracts: "1",
-      status:"Active"
-    },
-    {
-      contactType: "Exchange",
-      primaryContact: "Full Name",
-      assignedTo: "Full Name",
-      activeCotracts: "1",
-      status:"Expired"
-    },
-    {
-      contactType: "General",
-      primaryContact: "Full Name",
-      assignedTo: "Full Name",
-      activeCotracts: "1",
-      status:"Active"
-    },
-  ]);
-
   
   const handleSearchChange = (e: any) => {
-    console.log('213')
-  };
-
-  const handleFilterChange = (e: any) => {
-    console.log('select')
+    setSearchText(e.target.value);
   };
 
   const handleShowAddNoteModal = () => {
 
   }
 
-  const handleAddContract = () => {
-
-  }
+  const onExport = useCallback(() => {
+    gridRef.current!.api.exportDataAsCsv();
+  }, []);
 
   return (
     <section>
@@ -225,14 +104,6 @@ const ExchangeBalance = ({ contractId }: { contractId: string }) => {
             placeholder="Search Balances"
             handleSearchChange={handleSearchChange}
           />
-          <Form.Group
-            className={`${styles.contract__type__container} mb-0 d-none d-sm-block`}
-          >
-            <Form.Label>Quick Views</Form.Label>
-            <Form.Select defaultValue={"all"} onChange={handleFilterChange}>
-              <option value="all">Current Tracking Period</option>
-            </Form.Select>
-          </Form.Group>
         </div>
         <div className="d-xl-flex d-lg-flex d-sm-flex align-items-center justify-content-between">
           <div>
@@ -241,7 +112,7 @@ const ExchangeBalance = ({ contractId }: { contractId: string }) => {
                 <i className="bi bi-plus"></i> Save View
               </span> */}
             </Button>
-            <Button variant="link text-decoration-none text-dark">
+            <Button variant="link text-decoration-none text-dark" onClick={onExport}>
               <i className="bi bi-cloud-download-fill"></i>
             </Button>
           </div>
@@ -266,30 +137,37 @@ const ExchangeBalance = ({ contractId }: { contractId: string }) => {
               </Dropdown.Menu>
             </Dropdown>
             </div>
-            <div className="mx-2">
-              <Dropdown>
-                <Dropdown.Toggle variant="primary" id="dropdown-toggle">
-                  <span className="fw-bold">
-                    <i className="bi bi-plus pe-2"></i>
+
+            <AddStudent
+              show={showAddStudent}
+              handleClose={handleCloseStudentSec}
+              contractId={contractId}
+            />
+              <div className="mx-2">
+                <Dropdown>
+                  <Dropdown.Toggle variant="primary" id="dropdown-toggle">
+                    <span className="fw-bold">
+                      <i className="bi bi-plus pe-2"></i>
+                        Add Students
+                    </span>
+                  </Dropdown.Toggle>
+                  <Dropdown.Menu className="w-100">
+                    <Dropdown.Item onClick={() => handleShowStudentSec()}>
                       Add Students
-                  </span>
-                </Dropdown.Toggle>
-                <Dropdown.Menu className="w-100">
-                  <Dropdown.Item onClick={handleAddContract}>
-                    Add Students
-                  </Dropdown.Item>
-                  <Dropdown.Item href="#">Bulk Add</Dropdown.Item>
-                </Dropdown.Menu>
-              </Dropdown>
-            </div>
-        </div>
+                    </Dropdown.Item>
+                  </Dropdown.Menu>
+                </Dropdown>
+              </div>
+          </div>
       </div>
       <AgGrid
+        gridRef={gridRef}
         columnDefs={columnDefs}
         defaultColDef={defaultColDef}
         rowData={rowData}
         enableRangeSelection={true}
         paginationPageSize={15}
+        quickFilterText={searchText}
       />
     </section>
   );
