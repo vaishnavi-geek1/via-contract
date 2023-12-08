@@ -23,6 +23,7 @@ import {
 } from "@/store/features/api/apiSlice";
 import AddContractNoteModal from "@/components/Notes/AddContractNoteModal";
 import { AgGridReact } from "ag-grid-react";
+import Search from "@/components/common/Forms/Search";
 
 const StatusName = (params: any) => {
   const { contractStatus } = params?.data;
@@ -41,6 +42,7 @@ const Page = () => {
   const { data: contracts } = useGetContractsQuery(null);
   const { data: conInsights } = useGetContractsInsightsQuery(null);
   const [contractsIds, setContractsIds] = useState<string[]>();
+  const [searchText, setSearchText] = useState("");
 
   const name = (params: any) => {
     const { contractName, guid } = params.data;
@@ -153,6 +155,10 @@ const Page = () => {
     router.push("/contracts/new-contract");
   };
 
+  const handleSearchChange = (e: any) => {
+    setSearchText(e.target.value);
+  };
+
   const onSelectionChanged = (event: any) => {
     const selectedCons = event.api
       .getSelectedRows()
@@ -215,20 +221,10 @@ const Page = () => {
 
         <div className="mt-5">
           <div className="d-xl-flex d-lg-flex  justify-content-between">
-            <Form.Group>
-              <Form.Label>Search</Form.Label>
-              <InputGroup>
-                <Form.Control
-                  className="border-end-0"
-                  placeholder="Search Contracts"
-                />
-                <InputGroup.Text
-                  className={`${styles.search__icon} border-start-0 bg-body`}
-                >
-                  <i className="bi bi-search"></i>
-                </InputGroup.Text>
-              </InputGroup>
-            </Form.Group>
+            <Search
+              placeholder="Search Balances"
+              handleSearchChange={handleSearchChange}
+            />
             <div className="d-flex justify-content-between flex-grow-1">
               <Button variant="link">
                 {/* <span className="fw-bold">
@@ -305,6 +301,7 @@ const Page = () => {
               enableRangeSelection={true}
               paginationPageSize={15}
               onSelectionChanged={onSelectionChanged}
+              quickFilterText={searchText}
             />
             <AddContractNoteModal
               show={showAddNoteModal}
