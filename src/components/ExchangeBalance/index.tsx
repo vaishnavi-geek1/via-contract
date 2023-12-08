@@ -161,28 +161,6 @@ const ExchangeBalance = ({ contractId }: { contractId: string }) => {
               <i className="bi bi-cloud-download-fill"></i>
             </Button>
           </div>
-          {/* <div className="mx-2">
-            <Dropdown className="mb-2 mb-sm-0 mb-xxl-0">
-              <Dropdown.Toggle
-                variant="outline-primary"
-                id="dropdown-toggle"
-              >
-                <span className="fw-bold mx-4">
-                  <i className="bi bi-chevron-down pe-2"></i>Actions
-                </span>
-              </Dropdown.Toggle>
-
-              <Dropdown.Menu className="w-100">
-                  <Dropdown.Item
-                    onClick={handleShowAddNoteModal}
-                    
-                  >
-                    <i className="bi bi-file-text pe-2"></i>Add Note
-                  </Dropdown.Item>
-              </Dropdown.Menu>
-            </Dropdown>
-          </div> */}
-
             <AddStudent
               show={showAddStudent}
               handleClose={handleCloseStudentSec}
