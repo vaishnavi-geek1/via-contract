@@ -10,6 +10,7 @@ import {
 } from "@/store/features/api/apiSlice";
 import ConfirmDeletion from "@/components/common/ConfirmDeletion";
 import { AgGridReact } from "ag-grid-react";
+import ExportGridButton from "@/components/common/ExportGridButton";
 
 const Actions = (params: any) => {
   const { contactId, handleShowAddContact, handleShowDelete } = params.value;
@@ -94,11 +95,18 @@ const ContactList = ({ partnerOrgId }: { partnerOrgId: string }) => {
     setSearchText(e.target.value);
   };
 
-  const onExport = useCallback(() => {
+  const onCSVExport = useCallback(() => {
     const params = {
       columnKeys: ["firstName", "lastName", "email", "jobTitle", "department"],
     };
     gridRef.current!.api.exportDataAsCsv(params);
+  }, []);
+
+  const onExcelExport = useCallback(() => {
+    const params = {
+      columnKeys: ["firstName", "lastName", "email", "jobTitle", "department"],
+    };
+    gridRef.current!.api.exportDataAsExcel(params);
   }, []);
 
   return (
@@ -112,12 +120,10 @@ const ContactList = ({ partnerOrgId }: { partnerOrgId: string }) => {
         </div>
         <div className="d-xl-flex d-lg-flex d-sm-flex align-items-center justify-content-between">
           <div>
-            <Button
-              variant="link text-decoration-none text-dark"
-              onClick={onExport}
-            >
-              <i className="bi bi-cloud-download-fill"></i>
-            </Button>
+            <ExportGridButton
+              onCSVExport={onCSVExport}
+              onExcelExport={onExcelExport}
+            />
           </div>
 
           <div className="mx-2">
