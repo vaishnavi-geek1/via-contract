@@ -35,7 +35,7 @@ const AddStudent = ({ show, handleClose,contractId,studentId }: PropType) => {
   const { data: student } = useGetStudentQuery({ contractId, studentId });
   const { data: assignees } = useGetAllAssigneesQuery([]);
   const { data: balanceType } = useGetBalanceTypeQuery(contractId);
-  console.log(balanceType,'balanceType')
+  //console.log(balanceType,'balanceType')
   const AssigneeList = assignees?.data.adminContactPersons.map(
     (assignee: any) => ({
       value: assignee.guid,

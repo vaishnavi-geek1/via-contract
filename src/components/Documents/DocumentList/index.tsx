@@ -24,7 +24,7 @@ const DocumentList = ({
     isLoading,
     isError,
   } = useGetOrgDocumentsQuery(partnerOrgId);
-  const { data: contractDocuments } = useGetConDocumentsQuery(partnerOrgId);
+  const { data: contractDocuments , isLoading: isConLoading , isError: isConError } = useGetConDocumentsQuery(partnerOrgId);
 
   const [deleteDocument, { isLoading: isDeleting, isSuccess: isDeleted }] =
     useDeleteOrgDocumentMutation();
@@ -64,6 +64,7 @@ const DocumentList = ({
   };
 
   const renderDocumentsView = (document: any) => {
+
     return (
       <ListGroup.Item
         className="border-start-0 border-end-0"
@@ -127,9 +128,9 @@ const DocumentList = ({
           </Button>
         )}
       </div>
-      {isLoading ? (
+      {(isLoading && isConLoading) ? (
         <div className={styles.fetch__message}>Loading. Please wait...</div>
-      ) : isError ? (
+      ) : (isError && isConError) ? (
         <div className={styles.fetch__message}>
           Error fetching documents. Please try again later.
         </div>
@@ -158,6 +159,7 @@ const DocumentList = ({
             </ListGroup.Item>
             {pageType === "contract"
               ? contractDocuments?.data?.documents?.map((document: any) => {
+                console.log(document,'document')
                   return <>{renderDocumentsView(document)}</>;
                 })
               : searchResults?.map((document: any) => {
