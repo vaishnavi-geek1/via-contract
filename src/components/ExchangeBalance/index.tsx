@@ -7,7 +7,7 @@ import {
 import styles from "./styles.module.css";
 import { useState ,useMemo, useRef, useCallback} from "react";
 import AgGrid from "../common/AgGrid";
-import { useDeleteStudentMutation, useGetStudentsQuery } from "@/store/features/api/apiSlice";
+import { useDeleteStudentMutation, useGetStudentQuery, useGetStudentsQuery } from "@/store/features/api/apiSlice";
 import AddStudent from "../Students/AddStudent";
 import { AgGridReact } from "ag-grid-react";
 import ConfirmDeletion from "../common/ConfirmDeletion";
@@ -35,6 +35,8 @@ const ExchangeBalance = ({ contractId }: { contractId: string }) => {
   const [searchText, setSearchText] = useState("");
   const gridRef = useRef<AgGridReact>(null);
   const { data: studentsData } = useGetStudentsQuery(contractId);
+  const { data: student } = useGetStudentQuery({ contractId, studentId });
+  console.log(student,'student')
   const [
     deleteStudent,
     { isLoading: isStudentDeleting, isSuccess: isStudentDeleted },
@@ -52,13 +54,15 @@ const ExchangeBalance = ({ contractId }: { contractId: string }) => {
     let date = data?.metaData?.createDate;
     let addedBy = data?.studentEntrySource?.sourceName
     let balanceType = data?.balanceType
+    let guid = data?.guid
     let exchange = {
       studentName,
       studentId,
       email,
       balanceType,
       date,
-      addedBy
+      addedBy,
+      guid
     };
 
     return exchange;
@@ -181,6 +185,7 @@ const ExchangeBalance = ({ contractId }: { contractId: string }) => {
               show={showAddStudent}
               handleClose={handleCloseStudentSec}
               contractId={contractId}
+              studentId={studentId!}
             />
               <div className="mx-2">
                 <Dropdown>

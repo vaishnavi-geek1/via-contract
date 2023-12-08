@@ -13,7 +13,6 @@ import { ProcessCellForExportParams } from "ag-grid-community";
 
 const Actions = (params: any) => {
   const { contactId, handleShowAddContact, handleShowDelete } = params.value;
-
   return (
     <>
       <Button variant="" onClick={() => handleShowAddContact(contactId)}>
