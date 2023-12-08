@@ -17,6 +17,7 @@ const ExchangeBalance = ({ contractId }: { contractId: string }) => {
   const handleCloseStudentSec = () => setAddStudent(false);
   const handleShowStudentSec = () => setAddStudent(true);
   const [rowData, setRowData] = useState([{}]);
+  const [searchText, setSearchText] = useState("");
 
   const _mapOrgs = (data: any) => {
     let studentName =
@@ -84,7 +85,7 @@ const ExchangeBalance = ({ contractId }: { contractId: string }) => {
   );
   
   const handleSearchChange = (e: any) => {
-    console.log('213')
+    setSearchText(e.target.value);
   };
 
   const handleShowAddNoteModal = () => {
@@ -166,6 +167,7 @@ const ExchangeBalance = ({ contractId }: { contractId: string }) => {
         rowData={rowData}
         enableRangeSelection={true}
         paginationPageSize={15}
+        quickFilterText={searchText}
       />
     </section>
   );
