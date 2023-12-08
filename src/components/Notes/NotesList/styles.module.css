@@ -1,3 +1,10 @@
+.fetch__message {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 64vh;
+}
+
 .note__header {
   color: #666;
   font-weight: 600;
@@ -7,4 +14,8 @@
 .note__footer {
   font-size: 14px;
   color: #666;
+}
+
+.add__note__btn span {
+ text-wrap: nowrap;
 }

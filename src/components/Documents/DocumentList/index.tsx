@@ -12,10 +12,20 @@ import ConfirmDeletion from "@/components/common/ConfirmDeletion";
 import Link from "next/link";
 import AddDocument from "../AddDocument";
 
-const DocumentList = ({ partnerOrgId,pageType }: { partnerOrgId: string, pageType?: string }) => {
-  const { data: documents } = useGetOrgDocumentsQuery(partnerOrgId);
+const DocumentList = ({
+  partnerOrgId,
+  pageType,
+}: {
+  partnerOrgId: string;
+  pageType?: string;
+}) => {
+  const {
+    data: documents,
+    isLoading,
+    isError,
+  } = useGetOrgDocumentsQuery(partnerOrgId);
   const { data: contractDocuments } = useGetConDocumentsQuery(partnerOrgId);
-  
+
   const [deleteDocument, { isLoading: isDeleting, isSuccess: isDeleted }] =
     useDeleteOrgDocumentMutation();
 
@@ -46,58 +56,60 @@ const DocumentList = ({ partnerOrgId,pageType }: { partnerOrgId: string, pageTyp
   };
 
   const handleShowAddDocument = () => {
-    setShowAddDocument(true)
-  }
+    setShowAddDocument(true);
+  };
 
   const handleCloseDocumentModal = () => {
-    setShowAddDocument(!showAddDocument)
-  }
+    setShowAddDocument(!showAddDocument);
+  };
 
   const renderDocumentsView = (document: any) => {
-    return <ListGroup.Item
-      className="border-start-0 border-end-0"
-      key={document.guid}
-    >
-      <Row className="bg-body px-2 py-1 mb-1">
-        <Col className="d-flex align-items-center justify-content-start">
-          <div className={`${styles.icon__container} me-2`}>
-            <span>
-              <i className="bi bi-file-earmark-text-fill"></i>
-            </span>
-          </div>
-          <div>
-            <Link href="" className={`${styles.file__name} me-2 my-1`}>
-              <span className="">{document.name}</span>
-              <i className="bi bi-file-earmark-arrow-down-fill ps-2"></i>
-            </Link>
-            <div className={`${styles.file__size} mx-2 my-1`}>
-              <span>0.00 MB</span>
+    return (
+      <ListGroup.Item
+        className="border-start-0 border-end-0"
+        key={document.guid}
+      >
+        <Row className="bg-body px-2 py-1 mb-1">
+          <Col className="d-flex align-items-center justify-content-start">
+            <div className={`${styles.icon__container} me-2`}>
+              <span>
+                <i className="bi bi-file-earmark-text-fill"></i>
+              </span>
             </div>
-          </div>
-        </Col>
-        <Col
-          className={`${styles.contract__name} d-flex align-items-center justify-content-center`}
-        >
-          <span>{document.contract.name}</span>
-        </Col>
-        <Col
-          className={`${styles.contract__name} d-flex align-items-center justify-content-center`}
-        >
-          <span>{document.metaData.createDate}</span>
-        </Col>
-        <Col className="d-flex align-items-center justify-content-end">
-          <Button
-            variant="outline-danger"
-            onClick={() =>
-              handleShowDelete(document.contract.guid, document.guid)
-            }
+            <div>
+              <Link href="" className={`${styles.file__name} me-2 my-1`}>
+                <span className="">{document.name}</span>
+                <i className="bi bi-file-earmark-arrow-down-fill ps-2"></i>
+              </Link>
+              <div className={`${styles.file__size} mx-2 my-1`}>
+                <span>0.00 MB</span>
+              </div>
+            </div>
+          </Col>
+          <Col
+            className={`${styles.contract__name} d-flex align-items-center justify-content-center`}
           >
-            <i className="bi bi-trash-fill"></i>
-          </Button>
-        </Col>
-      </Row>
-    </ListGroup.Item>
-  }
+            <span>{document.contract.name}</span>
+          </Col>
+          <Col
+            className={`${styles.contract__name} d-flex align-items-center justify-content-center`}
+          >
+            <span>{document.metaData.createDate}</span>
+          </Col>
+          <Col className="d-flex align-items-center justify-content-end">
+            <Button
+              variant="outline-danger"
+              onClick={() =>
+                handleShowDelete(document.contract.guid, document.guid)
+              }
+            >
+              <i className="bi bi-trash-fill"></i>
+            </Button>
+          </Col>
+        </Row>
+      </ListGroup.Item>
+    );
+  };
 
   return (
     <section>
@@ -106,50 +118,54 @@ const DocumentList = ({ partnerOrgId,pageType }: { partnerOrgId: string, pageTyp
           placeholder="Search Documents"
           handleSearchChange={handleSearchChange}
         />
-        {pageType === 'contract' && <Button onClick={() => handleShowAddDocument()}>
-          <span className="fw-bold">
-            <i className="bi bi-plus pe-2"></i>
-            Add Documents
-          </span>
-        </Button>}
+        {pageType === "contract" && (
+          <Button onClick={() => handleShowAddDocument()}>
+            <span className="fw-bold">
+              <i className="bi bi-plus pe-2"></i>
+              Add Documents
+            </span>
+          </Button>
+        )}
       </div>
-      <div className="my-4">
-        <ListGroup>
-          <ListGroup.Item className="border-top-0 border-start-0 border-end-0">
-            <Row
-              className={`${nunito.className} ${styles.label__name} bg-body px-2 py-2`}
-            >
-              <Col className="d-flex align-items-center justify-content-start">
-                <span>File Download</span>
-              </Col>
-              <Col className="d-flex align-items-center justify-content-center">
-                <span>Associated Contract</span>
-              </Col>
-              <Col className="d-flex align-items-center justify-content-center">
-                <span>Date Uploaded</span>
-              </Col>
-              <Col className="d-flex align-items-center justify-content-end">
-                <span>Delete</span>
-              </Col>
-            </Row>
-          </ListGroup.Item>
-          {pageType === 'contract' ?
-            contractDocuments?.data?.documents?.map((document: any) => {
-              return ( <>
-                {renderDocumentsView(document)}
-              </>
-              );
-            })
-          :
-            searchResults?.map((document: any) => {
-              return ( <>
-                {renderDocumentsView(document)}
-              </>
-              );
-            })
-          }
-        </ListGroup>
-      </div>
+      {isLoading ? (
+        <div className={styles.fetch__message}>Loading. Please wait...</div>
+      ) : isError ? (
+        <div className={styles.fetch__message}>
+          Error fetching documents. Please try again later.
+        </div>
+      ) : documents?.data.documents.length === 0 ? (
+        <div className={styles.fetch__message}>No documents found.</div>
+      ) : (
+        <div className="my-4">
+          <ListGroup>
+            <ListGroup.Item className="border-top-0 border-start-0 border-end-0">
+              <Row
+                className={`${nunito.className} ${styles.label__name} bg-body px-2 py-2`}
+              >
+                <Col className="d-flex align-items-center justify-content-start">
+                  <span>File Download</span>
+                </Col>
+                <Col className="d-flex align-items-center justify-content-center">
+                  <span>Associated Contract</span>
+                </Col>
+                <Col className="d-flex align-items-center justify-content-center">
+                  <span>Date Uploaded</span>
+                </Col>
+                <Col className="d-flex align-items-center justify-content-end">
+                  <span>Delete</span>
+                </Col>
+              </Row>
+            </ListGroup.Item>
+            {pageType === "contract"
+              ? contractDocuments?.data?.documents?.map((document: any) => {
+                  return <>{renderDocumentsView(document)}</>;
+                })
+              : searchResults?.map((document: any) => {
+                  return <>{renderDocumentsView(document)}</>;
+                })}
+          </ListGroup>
+        </div>
+      )}
       <ConfirmDeletion
         show={showDelete}
         handleClose={handleCloseDelete}
@@ -161,7 +177,7 @@ const DocumentList = ({ partnerOrgId,pageType }: { partnerOrgId: string, pageTyp
         title="Documents"
         message="Document Deleted"
       />
-      <AddDocument 
+      <AddDocument
         show={showAddDocument}
         handleClose={handleCloseDocumentModal}
         contractId={partnerOrgId}

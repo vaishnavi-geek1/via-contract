@@ -80,11 +80,11 @@ const ConfirmDeletion = ({
           </Modal.Title>
         </Modal.Header>
         <Modal.Body>
-          <Row className="d-flex justify-content-center ">
-            <Col md={4} className="p-4">
+          <div className="d-flex justify-content-center gap-5 p-4">
+            <div >
               <Image src={Group} alt="Delete_logo" />
-            </Col>
-            <Col md={8} className="pe-4">
+            </div>
+            <div >
               <p>
                 Are you sure you want to delete this {item ? item : "item"}?
                 <br />
@@ -95,11 +95,11 @@ const ConfirmDeletion = ({
                 <br />
                 <b>Deleted data can not be recovered.</b>
               </p>
-            </Col>
-          </Row>
+            </div>
+          </div>
         </Modal.Body>
         <Modal.Footer className="px-5" style={{ backgroundColor: "#EBEBEB" }}>
-          <div className=" w-100 px-4">
+          <div className="w-100 px-4">
             {" "}
             <Form
               onSubmit={handleSubmit(onSubmit)}
@@ -123,14 +123,13 @@ const ConfirmDeletion = ({
               {deleteMessage !== "DELETE" && (
                 <Form.Text className={styles.errorLogo}>Required</Form.Text>
               )}
-              <div className="py-4 px-5">
+              <div className="py-4 px-5 d-flex align-items-center justify-content-center gap-5">
                 <Button variant="" onClick={handleClose}>
                   Cancel
                 </Button>
                 <Button
                   type="submit"
                   variant="danger"
-                  className="ms-5"
                   disabled={isButtonDisabled || isLoading}
                 >
                   {isLoading ? (

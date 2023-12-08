@@ -5,6 +5,7 @@ import {
   Breadcrumb,
   Button,
   Dropdown,
+  DropdownButton,
   Form,
   OverlayTrigger,
   Tooltip,
@@ -19,6 +20,7 @@ import { useGetPartnerOrgsQuery } from "@/store/features/api/apiSlice";
 import Search from "@/components/common/Forms/Search";
 import { AgGridReact } from "ag-grid-react";
 import { ProcessCellForExportParams } from "ag-grid-community";
+import ExportGridButton from "@/components/common/ExportGridButton";
 
 const PartnerOrganization = (params: any) => {
   const { orgId, orgName } = params.value;
@@ -26,7 +28,7 @@ const PartnerOrganization = (params: any) => {
 };
 
 const Page = () => {
-  const { data: orgs } = useGetPartnerOrgsQuery(null);
+  const { data: orgs, isLoading, isError } = useGetPartnerOrgsQuery(null);
 
   const [partnerOrgIds, setPartnerOrgIds] = useState<string[]>();
 
@@ -120,8 +122,21 @@ const Page = () => {
     setSearchText(e.target.value);
   };
 
-  const onExport = useCallback(() => {
+  const onCSVExport = useCallback(() => {
     gridRef.current!.api.exportDataAsCsv({
+      processCellCallback: (params: ProcessCellForExportParams) => {
+        const { value, column } = params;
+        const finalValue =
+          column.getColDef().headerName === "Partner Organization"
+            ? value.orgName
+            : value;
+        return finalValue === undefined || null ? "" : finalValue;
+      },
+    });
+  }, []);
+
+  const onExcelExport = useCallback(() => {
+    gridRef.current!.api.exportDataAsExcel({
       processCellCallback: (params: ProcessCellForExportParams) => {
         const { value, column } = params;
         const finalValue =
@@ -165,12 +180,10 @@ const Page = () => {
             </div>
             <div className="d-xl-flex d-lg-flex d-sm-flex align-items-center justify-content-between">
               <div>
-                <Button
-                  variant="link text-decoration-none text-dark"
-                  onClick={onExport}
-                >
-                  <i className="bi bi-cloud-download-fill"></i>
-                </Button>
+                <ExportGridButton
+                  onCSVExport={onCSVExport}
+                  onExcelExport={onExcelExport}
+                />
               </div>
               <div className="mx-2">
                 <Dropdown className="mb-2 mb-sm-0 mb-xxl-0">
@@ -240,15 +253,30 @@ const Page = () => {
             </div>
           </div>
           <div>
-            <AgGrid
-              gridRef={gridRef}
-              columnDefs={columnDefs}
-              defaultColDef={defaultColDef}
-              rowData={rowData}
-              onSelectionChanged={onSelectionChanged}
-              paginationPageSize={15}
-              quickFilterText={searchText}
-            />
+            {isLoading ? (
+              <div className={styles.fetch__message}>
+                Loading. Please wait...
+              </div>
+            ) : isError ? (
+              <div className={styles.fetch__message}>
+                Error fetching organizations. Please try again later.
+              </div>
+            ) : orgs?.data.length === 0 ? (
+              <div className={styles.fetch__message}>
+                No organizations found.
+              </div>
+            ) : (
+              <AgGrid
+                gridRef={gridRef}
+                columnDefs={columnDefs}
+                defaultColDef={defaultColDef}
+                rowData={rowData}
+                gridHeight={802}
+                onSelectionChanged={onSelectionChanged}
+                paginationPageSize={15}
+                quickFilterText={searchText}
+              />
+            )}
           </div>
           <AddNoteModal
             show={showAddNoteModal}

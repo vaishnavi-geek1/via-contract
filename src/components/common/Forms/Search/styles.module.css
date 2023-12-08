@@ -1,7 +1,10 @@
 .search__icon {
-  cursor: pointer;
+  position: absolute;
+  right: 30px;
+  top: 40px;
 }
 
 .search__container {
   max-width: 245px;
+  position: relative;
 }

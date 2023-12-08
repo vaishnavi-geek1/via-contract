@@ -298,6 +298,7 @@ const Page = () => {
               columnDefs={columnDefs}
               defaultColDef={defaultColDef}
               rowData={contracts?.data?.contractsList}
+              gridHeight={754}
               enableRangeSelection={true}
               paginationPageSize={15}
               onSelectionChanged={onSelectionChanged}

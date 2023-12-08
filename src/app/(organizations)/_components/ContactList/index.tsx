@@ -1,4 +1,5 @@
 import Search from "@/components/common/Forms/Search";
+import styles from "./styles.module.css";
 import { useCallback, useMemo, useRef, useState } from "react";
 import { Button } from "react-bootstrap";
 import AddContact from "../AddContact";
@@ -9,7 +10,7 @@ import {
 } from "@/store/features/api/apiSlice";
 import ConfirmDeletion from "@/components/common/ConfirmDeletion";
 import { AgGridReact } from "ag-grid-react";
-import { ProcessCellForExportParams } from "ag-grid-community";
+import ExportGridButton from "@/components/common/ExportGridButton";
 
 const Actions = (params: any) => {
   const { contactId, handleShowAddContact, handleShowDelete } = params.value;
@@ -26,11 +27,13 @@ const Actions = (params: any) => {
 };
 
 const ContactList = ({ partnerOrgId }: { partnerOrgId: string }) => {
-  const { data: contacts } = useGetAllContactsQuery(partnerOrgId);
-  const [
-    deleteContact,
-    { isLoading: isContactDeleting, isSuccess: isContactDeleted },
-  ] = useDeleteContactMutation();
+  const {
+    data: contacts,
+    isLoading,
+    isError,
+  } = useGetAllContactsQuery(partnerOrgId);
+  const [deleteContact, { isLoading: isDeleting, isSuccess: isDeleted }] =
+    useDeleteContactMutation();
 
   const [contactId, setContactId] = useState<string | null>();
   const [deleteArgs, setDeleteArgs] = useState({});
@@ -91,11 +94,18 @@ const ContactList = ({ partnerOrgId }: { partnerOrgId: string }) => {
     setSearchText(e.target.value);
   };
 
-  const onExport = useCallback(() => {
+  const onCSVExport = useCallback(() => {
     const params = {
       columnKeys: ["firstName", "lastName", "email", "jobTitle", "department"],
     };
     gridRef.current!.api.exportDataAsCsv(params);
+  }, []);
+
+  const onExcelExport = useCallback(() => {
+    const params = {
+      columnKeys: ["firstName", "lastName", "email", "jobTitle", "department"],
+    };
+    gridRef.current!.api.exportDataAsExcel(params);
   }, []);
 
   return (
@@ -109,12 +119,10 @@ const ContactList = ({ partnerOrgId }: { partnerOrgId: string }) => {
         </div>
         <div className="d-xl-flex d-lg-flex d-sm-flex align-items-center justify-content-between">
           <div>
-            <Button
-              variant="link text-decoration-none text-dark"
-              onClick={onExport}
-            >
-              <i className="bi bi-cloud-download-fill"></i>
-            </Button>
+            <ExportGridButton
+              onCSVExport={onCSVExport}
+              onExcelExport={onExcelExport}
+            />
           </div>
 
           <div className="mx-2">
@@ -128,14 +136,24 @@ const ContactList = ({ partnerOrgId }: { partnerOrgId: string }) => {
         </div>
       </div>
       <div>
-        <AgGrid
-          gridRef={gridRef}
-          columnDefs={columnDefs}
-          defaultColDef={defaultColDef}
-          rowData={contacts?.data}
-          paginationPageSize={15}
-          quickFilterText={searchText}
-        />
+        {isLoading ? (
+          <div className={styles.fetch__message}>Loading. Please wait...</div>
+        ) : isError ? (
+          <div className={styles.fetch__message}>
+            Error fetching contacts. Please try again later.
+          </div>
+        ) : contacts?.data.length === 0 ? (
+          <div className={styles.fetch__message}>No contacts found.</div>
+        ) : (
+          <AgGrid
+            gridRef={gridRef}
+            columnDefs={columnDefs}
+            defaultColDef={defaultColDef}
+            rowData={contacts?.data}
+            paginationPageSize={15}
+            quickFilterText={searchText}
+          />
+        )}
       </div>
       <AddContact
         show={showAddContact}
@@ -148,8 +166,8 @@ const ContactList = ({ partnerOrgId }: { partnerOrgId: string }) => {
         handleClose={handleCloseDelete}
         handleDelete={deleteContact}
         deleteArgs={deleteArgs}
-        isLoading={isContactDeleting}
-        isSuccess={isContactDeleted}
+        isLoading={isDeleting}
+        isSuccess={isDeleted}
         item="contact"
         title="Contacts"
         message="Contact Deleted"
