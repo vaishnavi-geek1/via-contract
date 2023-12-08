@@ -52,7 +52,7 @@ const Page = () => {
     () => ({
       flex: 1,
       sortable: true,
-      filter: 'agTextColumnFilter',
+      filter: "agTextColumnFilter",
       floatingFilter: true,
       suppressMenu: true,
       minWidth: 100,
@@ -91,13 +91,13 @@ const Page = () => {
 
   const [columnDefs, setColumnDefs] = useState([
     {
-      field: "orgName",
       headerName: "Partner Organization",
       cellRenderer: PartnerOrganization,
       valueGetter: (params: any) => ({
         orgId: params.data?.orgId,
         orgName: params.data?.orgName,
       }),
+      getQuickFilterText: (params: any) => params.data?.orgName,
       headerCheckboxSelection: true,
       checkboxSelection: true,
       cellStyle: { textAlign: "start", fontWeight: "700" },
@@ -161,7 +161,10 @@ const Page = () => {
             </div>
             <div className="d-xl-flex d-lg-flex d-sm-flex align-items-center justify-content-between">
               <div>
-                <Button variant="link text-decoration-none text-dark" onClick={onExport}>
+                <Button
+                  variant="link text-decoration-none text-dark"
+                  onClick={onExport}
+                >
                   <i className="bi bi-cloud-download-fill"></i>
                 </Button>
               </div>
