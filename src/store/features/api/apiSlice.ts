@@ -119,8 +119,8 @@ export const apiSlice = createApi({
       invalidatesTags: ["contractNotes"],
     }),
     deleteContract: builder.mutation({
-      query: (contractId) => ({
-        url: `/cms/contracts/v1/admin-orgs/1/contracts/${contractId}`,
+      query: (arg) => ({
+        url: `/cms/contracts/v1/admin-orgs/1/contracts/${arg.contractId}`,
         method: "DELETE",
       }),
       invalidatesTags: ["contractsList"],

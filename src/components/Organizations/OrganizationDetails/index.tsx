@@ -9,6 +9,7 @@ import MultiSelect from "@/components/common/Forms/MultiSelect";
 import {
   useDeletePartnerOrgMutation,
   useGetAllAssigneesQuery,
+  useGetAllTagsQuery,
   useGetPartnerOrgDetailsQuery,
   useUpdatePartnerOrgDetailsMutation,
 } from "@/store/features/api/apiSlice";
@@ -27,13 +28,18 @@ const OrganizationDetails = ({ partnerOrgId }: { partnerOrgId: string }) => {
     deletePartnerOrg,
     { isLoading: isLoadingDelete, isSuccess: isSuccessDelete },
   ] = useDeletePartnerOrgMutation();
+  const { data: tags } = useGetAllTagsQuery([]);
 
-  const AssigneeList = partnerOrg?.data.assignedTo.map(
-    (assignee: any) => ({
-      value: assignee.guid,
-      label: `${assignee.firstName} ${assignee.lastName}`,
-    })
-  );
+  const TagList = tags?.data.tags.map((tag: any) => ({
+    value: tag.guid,
+    label: tag.name,
+  }));
+
+
+  const AssigneeList = partnerOrg?.data.assignedTo.map((assignee: any) => ({
+    value: assignee.guid,
+    label: `${assignee.firstName} ${assignee.lastName}`,
+  }));
 
   const AssignedTo = {
     value: partnerOrg?.data.assignedTo.guid,
@@ -54,7 +60,7 @@ const OrganizationDetails = ({ partnerOrgId }: { partnerOrgId: string }) => {
   const [showDelete, setShowDelete] = useState(false);
   const handleCloseDelete = () => setShowDelete(false);
   const handleShowDelete = () => setShowDelete(true);
-  
+
   const [showToast, setShowToast] = useState(false);
   const toggleShowToast = () => {
     setShowToast(!showToast);
@@ -234,7 +240,25 @@ const OrganizationDetails = ({ partnerOrgId }: { partnerOrgId: string }) => {
                   <Form.Label>Organization Tags</Form.Label>
                   <TooltipOverlay content="Categorize the organization for internal sorting and reference." />
                 </div>
-                <TagsMultiSelect control={control} />
+                <Controller
+                  control={control}
+                  name="tags"
+                  render={({ field: { onChange, value, ref } }) => (
+                    <>
+                      <Select
+                        isMulti
+                        name="tags"
+                        ref={ref}
+                        options={TagList}
+                        value={value}
+                        onChange={onChange}
+                      />
+                    </>
+                  )}
+                />
+                <Form.Text className="text-danger">
+                  {/* {errors.tags?.message} */}
+                </Form.Text>
               </Form.Group>
             </Col>
           </Row>
@@ -293,7 +317,7 @@ const OrganizationDetails = ({ partnerOrgId }: { partnerOrgId: string }) => {
         show={showDelete}
         handleClose={handleCloseDelete}
         handleDelete={deletePartnerOrg}
-        deleteArgs={{partnerOrgId}}
+        deleteArgs={{ partnerOrgId }}
         isLoading={isLoadingDelete}
         isSuccess={isSuccessDelete}
         item="organization"
