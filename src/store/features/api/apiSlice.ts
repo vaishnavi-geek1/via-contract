@@ -273,7 +273,7 @@ export const apiSlice = createApi({
       query: (arg) => ({
         url: `/cms/contracts/v1/admin-orgs/1/contracts/${arg.contractId}/exchange-balance/student`,
         method: "DELETE",
-        body: arg.dataObj,
+        body: arg.data,
       }),
       invalidatesTags: ["Students"],
     }),
