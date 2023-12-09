@@ -8,3 +8,10 @@
 font-size: 14px;
 color: #666;
 }
+
+.fetch__message {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 64vh;
+}

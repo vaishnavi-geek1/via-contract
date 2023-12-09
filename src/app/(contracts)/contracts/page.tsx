@@ -27,7 +27,6 @@ import Search from "@/components/common/Forms/Search";
 
 const StatusName = (params: any) => {
   const { status } = params?.data;
-  console.log(status,'paramsparamsparams')
   return (
     <div className="d-xl-flex d-lg-flex d-sm-flex align-items-center">
       <span className={status === 'Active' ? `${styles.con_status_text}` : `${styles.exp_status_Text}`}>{status}</span>
