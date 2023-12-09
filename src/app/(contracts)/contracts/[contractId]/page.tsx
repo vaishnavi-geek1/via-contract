@@ -9,7 +9,7 @@ import ExchangeBalance from "@/components/ExchangeBalance";
 import ContractNotesList from "@/components/Notes/ContractNotesList";
 import ContractsDetails from "@/components/Contracts/ContractsDetails";
 import { useGetConDetailsQuery, useGetExchangeBalanceQuery } from "@/store/features/api/apiSlice";
-import DocumentList from "@/components/Documents/DocumentList";
+import ContractDocumentList from "@/components/Documents/ContractDocumentList";
 
 const Page = ({
   params,
@@ -32,7 +32,7 @@ const Page = ({
     {
       label: "Documents",
       eventKey: "documents",
-      content: <DocumentList partnerOrgId={contractId} pageType="contract" />,
+      content: <ContractDocumentList contractId={contractId} />,
     },
     {
       label: "Activity Log",

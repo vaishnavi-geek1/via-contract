@@ -35,7 +35,7 @@ const Page = ({
     {
       label: "Documents",
       eventKey: "documents",
-      content: <DocumentList partnerOrgId={partnerOrgId} pageType="partner" />,
+      content: <DocumentList partnerOrgId={partnerOrgId} />,
     },
     {
       label: "Activity Log",

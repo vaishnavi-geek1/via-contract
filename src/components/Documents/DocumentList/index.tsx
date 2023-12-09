@@ -14,17 +14,14 @@ import AddDocument from "../AddDocument";
 
 const DocumentList = ({
   partnerOrgId,
-  pageType,
 }: {
   partnerOrgId: string;
-  pageType?: string;
 }) => {
   const {
     data: documents,
     isLoading,
     isError,
   } = useGetOrgDocumentsQuery(partnerOrgId);
-  const { data: contractDocuments , isLoading: isConLoading , isError: isConError } = useGetConDocumentsQuery(partnerOrgId);
 
   const [deleteDocument, { isLoading: isDeleting, isSuccess: isDeleted }] =
     useDeleteOrgDocumentMutation();
@@ -53,10 +50,6 @@ const DocumentList = ({
       document.name.toLowerCase().includes(e.target.value.toLowerCase())
     );
     setSearchResults(result);
-  };
-
-  const handleShowAddDocument = () => {
-    setShowAddDocument(true);
   };
 
   const handleCloseDocumentModal = () => {
@@ -119,18 +112,10 @@ const DocumentList = ({
           placeholder="Search Documents"
           handleSearchChange={handleSearchChange}
         />
-        {pageType === "contract" && (
-          <Button onClick={() => handleShowAddDocument()}>
-            <span className="fw-bold">
-              <i className="bi bi-plus pe-2"></i>
-              Add Documents
-            </span>
-          </Button>
-        )}
       </div>
-      {(isLoading && isConLoading) ? (
+      {isLoading ? (
         <div className={styles.fetch__message}>Loading. Please wait...</div>
-      ) : (isError && isConError) ? (
+      ) : isError ? (
         <div className={styles.fetch__message}>
           Error fetching documents. Please try again later.
         </div>
@@ -157,14 +142,9 @@ const DocumentList = ({
                 </Col>
               </Row>
             </ListGroup.Item>
-            {pageType === "contract"
-              ? contractDocuments?.data?.documents?.map((document: any) => {
-                console.log(document,'document')
-                  return <>{renderDocumentsView(document)}</>;
-                })
-              : searchResults?.map((document: any) => {
-                  return <>{renderDocumentsView(document)}</>;
-                })}
+            {searchResults?.map((document: any) => {
+              return <>{renderDocumentsView(document)}</>;
+            })}
           </ListGroup>
         </div>
       )}
