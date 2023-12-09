@@ -1,7 +1,7 @@
 import Search from "@/components/common/Forms/Search";
 import { Button, Card, Placeholder } from "react-bootstrap";
 import styles from "./styles.module.css";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import {
   useDeleteConNoteMutation,
   useGetConNotesQuery,
@@ -15,15 +15,11 @@ type Note = {
 };
 
 const ContractNotesList = ({ contractId }: { contractId: string }) => {
-  const { data: notes } = useGetConNotesQuery(contractId);
-
+  const { data: notes, isLoading, isError } = useGetConNotesQuery(contractId);
   const contractsIds = [contractId];
-
   const [deleteConNote, { isLoading: isNoteDeleting, isSuccess: isNoteDeleted }] =
   useDeleteConNoteMutation();
-
-  const [searchTerm, setSearchTerm] = useState("");
-
+  const [searchResults, setSearchResults] = useState([]);
   const [showAddNoteModal, setShowAddNoteModal] = useState(false);
 
   const [conNoteId, setConNoteId] = useState("");
@@ -34,6 +30,20 @@ const ContractNotesList = ({ contractId }: { contractId: string }) => {
   const handleShowDelete = (conNoteId: string) => {
     setDeleteArgs({contractId, conNoteId});
     setShowDelete(true);
+  };
+
+  useEffect(() => {
+    if (notes) {
+      setSearchResults(notes?.data.loadContractList);
+    }
+  }, [notes]);
+
+  const handleSearchChange = (e: any) => {
+    if (!e.target.value) return setSearchResults(notes?.data.loadContractList);
+    const result = notes?.data.loadContractList.filter((note: any) =>
+      note.content.toLowerCase().includes(e.target.value.toLowerCase())
+    );
+    setSearchResults(result);
   };
 
   const handleCloseAddNoteModal = () => {
@@ -49,7 +59,10 @@ const ContractNotesList = ({ contractId }: { contractId: string }) => {
   return (
     <section>
       <div className="d-flex align-items-end justify-content-between">
-        <Search placeholder="Search Notes"/>
+        <Search 
+          placeholder="Search Notes"
+          handleSearchChange={handleSearchChange}
+        />
         <div>
           <Button onClick={() => handleShowAddNoteModal(null)}>
             <i className="bi bi-plus pe-1"></i>
@@ -57,55 +70,56 @@ const ContractNotesList = ({ contractId }: { contractId: string }) => {
           </Button>
         </div>
       </div>
-      <div className="bg-body px-4 my-4 rounded-3 border">
-        {notes?.data?.loadContractList
-          .filter((val: any) => {
-            if (searchTerm === "") {
-              return val;
-            } else if (
-              val.content.toLowerCase().includes(searchTerm.toLowerCase())
-            ) {
-              return val;
-            }
-          })
-          .map((note: any) => {
-            return (
-              <Card key={note.guid} body className="rounded-4 shadow my-4">
-                <div className="d-flex justify-content-between align-items-start">
-                  <div className="d-md-flex">
-                    <div>
-                      <span className={`${styles.note__header} pe-2`}>
-                        {note?.metaData?.createdBy?.firstName} {note?.metaData?.createdBy?.lastName}
-                      </span>
+      {isLoading ? (
+        <div className={styles.fetch__message}>Loading. Please wait...</div>
+      ) : isError ? (
+        <div className={styles.fetch__message}>
+          Error fetching notes. Please try again later.
+        </div>
+      ) : notes?.data.loadContractList.length === 0 ? (
+        <div className={styles.fetch__message}>No notes found.</div>
+      ) : (
+        <div className="bg-body px-4 my-4 rounded-3 border">
+          {searchResults.map((note: any) => {
+              return (
+                <Card key={note.guid} body className="rounded-4 shadow my-4">
+                  <div className="d-flex justify-content-between align-items-start">
+                    <div className="d-md-flex">
+                      <div>
+                        <span className={`${styles.note__header} pe-2`}>
+                          {note?.metaData?.createdBy?.firstName} {note?.metaData?.createdBy?.lastName}
+                        </span>
+                      </div>
+                      <div>
+                        <span className={styles.note__date}>
+                          {note?.metaData?.createDate}
+                        </span>
+                      </div>
                     </div>
-                    <div>
-                      <span className={styles.note__date}>
-                        {note?.metaData?.createDate}
-                      </span>
+                    <div className="d-flex align-items-center">
+                      <Button
+                        variant="link-danger"
+                        onClick={() => handleShowDelete(note.guid)}
+                      >
+                        <i className="bi bi-trash-fill pe-2"></i>
+                        <span className="d-none d-sm-inline">Delete</span>
+                      </Button>
+                      <Button variant="link-primary" onClick={() => handleShowAddNoteModal(note.guid)}>
+                        <i className="bi bi-pencil-fill pe-2"></i>
+                        <span className="d-none d-sm-inline">Edit</span>
+                      </Button>
                     </div>
                   </div>
-                  <div className="d-flex align-items-center">
-                    <Button
-                      variant="link-danger"
-                      onClick={() => handleShowDelete(note.guid)}
-                    >
-                      <i className="bi bi-trash-fill pe-2"></i>
-                      <span className="d-none d-sm-inline">Delete</span>
-                    </Button>
-                    <Button variant="link-primary" onClick={() => handleShowAddNoteModal(note.guid)}>
-                      <i className="bi bi-pencil-fill pe-2"></i>
-                      <span className="d-none d-sm-inline">Edit</span>
-                    </Button>
+                  <div className="mt-2 mb-4">{note.content}</div>
+                  <div className={styles.note__footer}>
+                    <i className="bi bi-file-earmark-text-fill pe-2"></i>{note?.noteType} | {note?.contractName}
                   </div>
-                </div>
-                <div className="mt-2 mb-4">{note.content}</div>
-                <div className={styles.note__footer}>
-                  <i className="bi bi-file-earmark-text-fill pe-2"></i>{note?.noteType} | {note?.contractName}
-                </div>
-              </Card>
-            );
-          })}
-      </div>
+                </Card>
+              );
+            })}
+        </div>
+      )}
+
       <AddContractNoteModal
         show={showAddNoteModal}
         handleClose={handleCloseAddNoteModal}

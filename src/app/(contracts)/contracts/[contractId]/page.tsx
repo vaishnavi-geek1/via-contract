@@ -8,7 +8,7 @@ import ContractSidebar from "../_components/ContractSidebar";
 import ExchangeBalance from "@/components/ExchangeBalance";
 import ContractNotesList from "@/components/Notes/ContractNotesList";
 import ContractsDetails from "@/components/Contracts/ContractsDetails";
-import { useGetConDetailsQuery } from "@/store/features/api/apiSlice";
+import { useGetConDetailsQuery, useGetExchangeBalanceQuery } from "@/store/features/api/apiSlice";
 import DocumentList from "@/components/Documents/DocumentList";
 
 const Page = ({
@@ -21,6 +21,7 @@ const Page = ({
   const selectedTab = searchParams.tab;
   const { contractId } = params;
   const { data: contractData } = useGetConDetailsQuery(contractId);
+  const { data: exchangeBalance } = useGetExchangeBalanceQuery(contractId);
 
   const tabs = [
     { 
@@ -73,19 +74,19 @@ const Page = ({
                 <div className="d-xl-flex d-lg-flex d-sm-flex">
                   <div className={`mx-2 ${styles.incomingBalance}`}>
                     <h6 className="mb-0">Incoming Balance
-                      <p className="mb-3 mt-2">8  of 10</p>
+                      <p className="mb-3 mt-2">{exchangeBalance?.data?.incomingBalance}</p>
                     </h6>
                     <div className={`d-xl-flex d-lg-flex d-sm-flex justify-content-between align-items-center ${styles.progress}`}>
-                      <ProgressBar now={60} label={`${60}%`} />
+                      <ProgressBar now={exchangeBalance?.data?.incomingBalance} label={`${exchangeBalance?.data?.incomingBalance}%`} />
                     </div>
                   </div>
                   <div className={`mx-2 ${styles.outgoingBalance}`}>
                     <h6 className="mb-0">
                       Outgoing Balance
-                      <p className="mb-3 mt-2">4 of 8</p>
+                      <p className="mb-3 mt-2">{exchangeBalance?.data?.outgoingBalance}</p>
                     </h6>
                     <div className={`d-xl-flex d-lg-flex d-sm-flex justify-content-between align-items-center ${styles.progress} ${styles.outgoing}`}>
-                      <ProgressBar now={60} label={`${60}%`} />
+                      <ProgressBar now={exchangeBalance?.data?.outgoingBalance} label={`${exchangeBalance?.data?.outgoingBalance}%`} />
                     </div>
                   </div> 
                 </div>

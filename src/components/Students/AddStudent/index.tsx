@@ -5,6 +5,7 @@ import FormDivider from "@/components/common/Forms/FormDivider";
 import {
   useAddStudentsMutation,
   useGetAllAssigneesQuery,
+  useGetBalanceTypeQuery,
   useGetStudentQuery,
   useUpdateStudentMutation
 } from "@/store/features/api/apiSlice";
@@ -33,13 +34,15 @@ const AddStudent = ({ show, handleClose,contractId,studentId }: PropType) => {
     useUpdateStudentMutation();
   const { data: student } = useGetStudentQuery({ contractId, studentId });
   const { data: assignees } = useGetAllAssigneesQuery([]);
-
+  const { data: balanceType } = useGetBalanceTypeQuery(contractId);
+  //console.log(balanceType,'balanceType')
   const AssigneeList = assignees?.data.adminContactPersons.map(
     (assignee: any) => ({
       value: assignee.guid,
       label: `${assignee.firstName} ${assignee.lastName}`,
     })
   );
+  
 
   const [studengtResponse, setStudentResponse] = useState({
     data: {
@@ -188,12 +191,12 @@ const AddStudent = ({ show, handleClose,contractId,studentId }: PropType) => {
               <Controller
                 control={control}
                 name="balanceType"
-                render={({ field }) => (
+                render={({ field: { onChange, value, ref }}) => (
                   <Select
-                    ref={field.ref}
+                    ref={ref}
                     placeholder="Type to select internal assignee"
                     options={AssigneeList}
-                    onChange={(e: any) => field.onChange(e.value)}
+                    onChange={onChange}
                   />
                 )}
               />
