@@ -1,7 +1,6 @@
 'use client' // Error components must be Client Components
  
 import { TravelBag } from '@/components/svgs'
-import Link from 'next/link'
 import { useEffect } from 'react'
  
 export default function Error({
@@ -19,9 +18,9 @@ export default function Error({
   return (
     <div className="not-found-container">
       <div className="travel-bag-container">
-        <div className="not-found-title">Oops!</div>
+        <div className="not-found-title">Stand by!</div>
         <div className="not-found-sub">
-          Something went wrong! Please try again later
+          {error.message || 'Something went wrong'}
         </div>
         <div className="travel-bag">
           <TravelBag />

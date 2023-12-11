@@ -1,0 +1,93 @@
+import { nunito } from "@/app/fonts";
+import styles from "./styles.module.css";
+import { Button } from "react-bootstrap";
+import ExportGridButton from "@/components/common/ExportGridButton";
+import { ExpContracts } from "@/components/svgs";
+import { AgGridReact } from "ag-grid-react";
+import "ag-grid-enterprise";
+import { useMemo, useRef, useState } from "react";
+
+const ExpiringContracts = () => {
+  const gridRef = useRef<AgGridReact>(null);
+
+  const defaultColDef = useMemo(
+    () => ({
+      flex: 1,
+      minWidth: 100,
+    }),
+    []
+  );
+
+  const [columnDefs, setColumnDefs] = useState([
+    { field: "primaryContact", headerName: "Contract Name" },
+    { field: "assignedTo", headerName: "Expiry Date" },
+    { field: "activeContracts", headerName: "Contract Type" },
+  ]);
+
+  const [rowData, setRowData] = useState([
+    {
+      primaryContact: "John Doe",
+      assignedTo: "12/12/2021",
+      activeContracts: "Contract Type",
+    },
+    {
+      primaryContact: "John Doe",
+      assignedTo: "12/12/2021",
+      activeContracts: "Contract Type",
+    },
+    {
+      primaryContact: "John Doe",
+      assignedTo: "12/12/2021",
+      activeContracts: "Contract Type",
+    },
+    {
+      primaryContact: "John Doe",
+      assignedTo: "12/12/2021",
+      activeContracts: "Contract Type",
+    },
+  ]);
+
+  return (
+    <div className="bg-body rounded-4 shadow mt-4">
+      <div className="border-bottom px-3 py-2 d-flex justify-content-between align-items-center">
+        <div className="d-flex align-items-center gap-2">
+          <div className={styles.icon__container}>
+            <ExpContracts />
+          </div>
+          <h6 className={`${nunito.className} ${styles.card__heading} mt-2`}>
+            Contracts Expiring Soon (7)
+          </h6>
+        </div>
+        <div className="d-flex align-items-center">
+          <span className={styles.card__subhead}>Next 30 Days</span>
+          <ExportGridButton
+            onCSVExport={function (): void {
+              throw new Error("Function not implemented.");
+            }}
+            onExcelExport={function (): void {
+              throw new Error("Function not implemented.");
+            }}
+          />
+        </div>
+      </div>
+      <div className="px-3 py-2 ag-theme-alpine" style={{ height: 235 }}>
+        <AgGridReact
+          ref={gridRef}
+          rowData={rowData}
+          defaultColDef={defaultColDef}
+          columnDefs={columnDefs}
+          animateRows={true}
+        />
+      </div>
+      <div>
+        <Button href="/contracts" variant="link" className="px-4 pb-2">
+          <span className={nunito.className}>
+            View All<i className="bi bi-chevron-right ps-2"></i>
+          </span>
+        </Button>
+      </div>
+    </div>
+  );
+};
+
+export default ExpiringContracts;
