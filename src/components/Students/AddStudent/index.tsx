@@ -4,7 +4,6 @@ import { Button, Form, Offcanvas, Spinner } from "react-bootstrap";
 import FormDivider from "@/components/common/Forms/FormDivider";
 import {
   useAddStudentsMutation,
-  useGetAllAssigneesQuery,
   useGetBalanceTypeQuery,
   useGetStudentQuery,
   useUpdateStudentMutation
@@ -33,17 +32,15 @@ const AddStudent = ({ show, handleClose,contractId,studentId }: PropType) => {
   const [updateStudent, { isLoading: isUpdating, isSuccess: isUpdated }] =
     useUpdateStudentMutation();
   const { data: student } = useGetStudentQuery({ contractId, studentId });
-  const { data: assignees } = useGetAllAssigneesQuery([]);
-  const { data: balanceType } = useGetBalanceTypeQuery(contractId);
-  //console.log(balanceType,'balanceType')
-  const AssigneeList = assignees?.data.adminContactPersons.map(
-    (assignee: any) => ({
-      value: assignee.guid,
-      label: `${assignee.firstName} ${assignee.lastName}`,
+  const { data: list } = useGetBalanceTypeQuery(contractId);
+
+  const balanceList = list?.data.balanceTypeList.map(
+    (balance: any) => ({
+      value: balance.id,
+      label: balance.name,
     })
   );
   
-
   const [studengtResponse, setStudentResponse] = useState({
     data: {
       guid: "",
@@ -70,11 +67,12 @@ const AddStudent = ({ show, handleClose,contractId,studentId }: PropType) => {
 
   const onSubmit: SubmitHandler<StudentSchema> = async (data) => {
     try {
+      data.balanceType = balanceList?.find((item:any) => Number(item?.value) === Number(data?.balanceType)).label as unknown as string 
+   
       if(isAddMode){
         let dataObj = {
           data: {
             addExchangeStudentRequests: [{
-              balanceType: "Incoming",
               studentEntrySourceId: '',
               ...data
             }],
@@ -90,7 +88,6 @@ const AddStudent = ({ show, handleClose,contractId,studentId }: PropType) => {
         let dataObj = {
           data: {
             guid: studentId,
-            balanceType: "Incoming",
             studentEntrySourceId: student?.data?.studentEntrySource?.sourceName,
             ...data
           },
@@ -108,6 +105,7 @@ const AddStudent = ({ show, handleClose,contractId,studentId }: PropType) => {
   };
 
   useEffect(() => {
+   
     if (!isAddMode) {
       setValue("studentInfo.firstName", student?.data?.studentInfo.firstName);
       setValue("studentInfo.lastName", student?.data?.studentInfo?.lastName);
@@ -117,19 +115,9 @@ const AddStudent = ({ show, handleClose,contractId,studentId }: PropType) => {
       setValue("studentInfo.primaryMinor", student?.data?.studentInfo.primaryMinor);
       setValue("studentInfo.gpa", student?.data?.studentInfo.gpa);
       setValue("studentInfo.homeCampus", student?.data?.studentInfo.homeCampus);
+      setValue("balanceType", student?.data?.balanceType?.id);
     }
-  }, [
-    student?.data?.studentInfo?.firstName,
-    student?.data?.studentInfo?.lastName,
-    student?.data?.studentInfo?.email,
-    student?.data?.studentInfo.studentId,
-    student?.data?.studentInfo.primaryMajor,
-    student?.data?.studentInfo.primaryMinor,
-    student?.data?.studentInfo.gpa,
-    student?.data?.studentInfo.homeCampus,
-    isAddMode,
-    setValue,
-  ]);
+  },[student?.data]);
 
   const onCancel = () => {
     reset();
@@ -143,17 +131,17 @@ const AddStudent = ({ show, handleClose,contractId,studentId }: PropType) => {
           <Offcanvas.Title>{isAddMode ? 'Add' : 'Edit'} Student Balance</Offcanvas.Title>
         </Offcanvas.Header>
         <Offcanvas.Body>
-            <Form>
+          <Form>
             <h6 className={`${styles.studentHead}`}>Enter the required information below to add a student to this contact balance.<span>Adding a student will not notify them.</span></h6>
 
             <Form.Group className="mb-3">
             <div className="d-flex">
-                <Form.Label className="required-field">First Name</Form.Label>
+              <Form.Label className="required-field">First Name</Form.Label>
             </div>
             <Form.Control
-                className="mb-1"
-                placeholder="Enter First Name"
-                {...register("studentInfo.firstName")}
+              className="mb-1"
+              placeholder="Enter First Name"
+              {...register("studentInfo.firstName")}
             />
               <Form.Text className="text-danger">
                 {errors?.studentInfo?.firstName?.message}
@@ -184,7 +172,7 @@ const AddStudent = ({ show, handleClose,contractId,studentId }: PropType) => {
               </Form.Text>
             </Form.Group>
 
-            {/* <Form.Group className="mb-3">
+            <Form.Group className="mb-3">
               <div className="d-flex">
                 <Form.Label className="required-field">Balance Type</Form.Label>
               </div>
@@ -195,15 +183,16 @@ const AddStudent = ({ show, handleClose,contractId,studentId }: PropType) => {
                   <Select
                     ref={ref}
                     placeholder="Type to select internal assignee"
-                    options={AssigneeList}
-                    onChange={onChange}
+                    value={balanceList?.find((item:any) => Number(item?.value) === Number(value))}
+                    options={balanceList}
+                    onChange={(e:any) => onChange(e.value.toString())}
                   />
                 )}
               />
               <Form.Text className="text-danger">
                 {errors?.balanceType?.message}
               </Form.Text>
-            </Form.Group> */}
+            </Form.Group>
         
             <FormDivider label="Additional Information" />
        

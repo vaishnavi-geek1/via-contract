@@ -53,7 +53,7 @@ const ExchangeBalance = ({ contractId }: { contractId: string }) => {
     let email = data?.studentInfo?.email;
     let date = data?.metaData?.createDate;
     let addedBy = data?.studentEntrySource?.sourceName
-    let balanceType = data?.balanceType
+    let balanceType = data?.balanceType?.name
     let guid = data?.guid
     let exchange = {
       studentName,
@@ -67,6 +67,7 @@ const ExchangeBalance = ({ contractId }: { contractId: string }) => {
 
     return exchange;
   };
+
   const [columnDefs, setColumnDefs] = useState([
       {
         field: "studentName",

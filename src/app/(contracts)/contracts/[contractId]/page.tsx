@@ -30,10 +30,9 @@ const Page = ({
     incomingBalance: exchangeBalance?.data?.incomingStudent,
     outgoingBalance: exchangeBalance?.data?.outgoingStudent
   }
-  console.log(exchangeTabBalance,'exchangeTabBalance')
-  console.log(studentBalance,'studentBalance')
+
   let progressBar = selectedTab === 'exchange-balance' ? exchangeTabBalance : studentBalance
-  console.log(progressBar,'progressBar')
+
   const tabs = [
     { 
       label: "Exchange Balance",
