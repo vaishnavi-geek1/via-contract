@@ -39,12 +39,7 @@ const Page = () => {
   const handleShowCreateOrg = () => setShowCreateOrg(true);
 
   const [showAddNoteModal, setShowAddNoteModal] = useState(false);
-  const handleCloseAddNoteModal = () => {
-    setPartnerOrgIds(() => {
-      return [];
-    });
-    setShowAddNoteModal(false);
-  };
+  const handleCloseAddNoteModal = () => setShowAddNoteModal(false);
   const handleShowAddNoteModal = () => setShowAddNoteModal(true);
 
   const [rowData, setRowData] = useState([{}]);

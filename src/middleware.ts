@@ -42,7 +42,5 @@ export const config = {
     "/contracts/(.*)",
     "/organizations",
     "/organizations/(.*)",
-    "/documents",
-    "/documents/(.*)",
   ],
 };
