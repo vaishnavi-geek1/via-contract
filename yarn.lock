@@ -1573,6 +1573,18 @@ acorn-jsx@^5.3.2:
   resolved "https://registry.npmjs.org/acorn/-/acorn-8.10.0.tgz"
   integrity sha512-F0SAmZ8iUtS//m8DmCTA0jlh6TDKkHQyK6xc6V4KDTyZKA9dnvX9/3sRTVQrWm79glUAZbnmmNcdYwUIHWVybw==
 
+ag-charts-community@9.0.1:
+  version "9.0.1"
+  resolved "https://registry.npmjs.org/ag-charts-community/-/ag-charts-community-9.0.1.tgz"
+  integrity sha512-FZy1tAWO10TzRheoM622/vJWRqldAYH3VGreQ8qirt7FB/ctIR4kjY9GPZywDJnVcb/wET3nrgwq2vIiFKhKBw==
+
+ag-charts-react@^9.0.1:
+  version "9.0.1"
+  resolved "https://registry.npmjs.org/ag-charts-react/-/ag-charts-react-9.0.1.tgz"
+  integrity sha512-EoTOygDt8ElgkMipLRr6Z3P+00PvqWsyaF2MY0rnAYCEGIHhhzJsoeWcPao+WnJ/RykiJRH0xd5DoxbNMWybFQ==
+  dependencies:
+    prop-types "^15.6.2"
+
 ag-grid-community@^30.2.1, ag-grid-community@~30.2.1:
   version "30.2.1"
   resolved "https://registry.npmjs.org/ag-grid-community/-/ag-grid-community-30.2.1.tgz"

@@ -383,7 +383,7 @@ p {
   cursor: pointer;
   margin-right: 14px;
   position: relative;
-  border: 1px solid #E7E7E7;
+  border: 1px solid #e7e7e7;
   border-radius: 4px;
 }
 
@@ -410,4 +410,37 @@ p {
 
 .offcanvas {
   width: 450px !important;
+}
+
+.not-found-container {
+  background-image: url(../images/404.jpg);
+  min-height: 90vh;
+  margin-top: 5px;
+  background-size: contain;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.travel-bag {
+  width: 208.56px;
+  height: 300px;
+}
+
+.travel-bag-container {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 40px;
+}
+
+.not-found-title {
+  font-size: 77px;
+  font-style: italic;
+  font-weight: 700;
+}
+
+.not-found-sub {
+  font-size: 18px;
 }

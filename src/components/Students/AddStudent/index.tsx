@@ -180,8 +180,6 @@ const AddStudent = ({ show, handleClose,contractId,studentId }: PropType) => {
                 control={control}
                 name="balanceType"
                 render={({ field: { onChange, value, ref }}) => (
-                  <>
-                  {JSON.stringify(value)}
                   <Select
                     ref={ref}
                     placeholder="Type to select internal assignee"
@@ -189,7 +187,6 @@ const AddStudent = ({ show, handleClose,contractId,studentId }: PropType) => {
                     options={balanceList}
                     onChange={(e:any) => onChange(e.value.toString())}
                   />
-                  </>
                 )}
               />
               <Form.Text className="text-danger">
