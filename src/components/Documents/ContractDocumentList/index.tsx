@@ -98,14 +98,14 @@ const ContractDocumentList = ({
                 <i className="bi bi-file-earmark-arrow-down-fill ps-2"></i>
               </a>
               <div className={`${styles.file__size} mx-2 my-1`}>
-                <span>0.00 MB</span>
+                <span>{document?.documentSize} {document?.documentSizetype}</span>
               </div>
             </div>
           </Col>
           <Col
             className={`${styles.contract__name} d-flex align-items-center justify-content-center`}
           >
-            <span>{document.contract.name}</span>
+            <span>{document?.documentSize} {document?.documentSizetype}</span>
           </Col>
           <Col
             className={`${styles.contract__name} d-flex align-items-center justify-content-center`}
