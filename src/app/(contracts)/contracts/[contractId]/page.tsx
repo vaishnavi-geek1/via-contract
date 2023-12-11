@@ -22,7 +22,18 @@ const Page = ({
   const { contractId } = params;
   const { data: contractData } = useGetConDetailsQuery(contractId);
   const { data: exchangeBalance } = useGetExchangeBalanceQuery(contractId);
-
+  let exchangeTabBalance = {
+    incomingBalance: exchangeBalance?.data?.incomingBalance,
+    outgoingBalance: exchangeBalance?.data?.outgoingBalance
+  }
+  let studentBalance = {
+    incomingBalance: exchangeBalance?.data?.incomingStudent,
+    outgoingBalance: exchangeBalance?.data?.outgoingStudent
+  }
+  console.log(exchangeTabBalance,'exchangeTabBalance')
+  console.log(studentBalance,'studentBalance')
+  let progressBar = selectedTab === 'exchange-balance' ? exchangeTabBalance : studentBalance
+  console.log(progressBar,'progressBar')
   const tabs = [
     { 
       label: "Exchange Balance",
@@ -51,6 +62,44 @@ const Page = ({
     },
   ];
 
+  const renderColors = () => {
+    let inComingColor ;
+    if(progressBar?.incomingBalance <= 40){
+      inComingColor = '#BBB'
+    }else if(progressBar?.incomingBalance >= 41){
+      inComingColor = 'yellow'
+    }
+    else if(progressBar?.incomingBalance == 100){
+      inComingColor = 'green'
+    }else if(progressBar?.incomingBalance > 100){
+      inComingColor = 'purple'
+    }
+    return inComingColor
+  }
+
+  const renderBalanceCount = () => {
+    let activeColor = renderColors();
+    return <div className="d-xl-flex d-lg-flex d-sm-flex">
+      <div className={`mx-2 ${styles.incomingBalance}`}>
+        <h6 className="mb-0">Incoming Balance
+          <p className="mb-3 mt-2">{progressBar?.incomingBalance}</p>
+        </h6>
+        <div className={`d-xl-flex d-lg-flex d-sm-flex justify-content-between align-items-center ${styles.progress}`}>
+          <ProgressBar now={progressBar?.incomingBalance} label={`${progressBar?.incomingBalance}%`} />
+        </div>
+      </div>
+      <div className={`mx-2 ${styles.outgoingBalance}`}>
+        <h6 className="mb-0">
+          Outgoing Balance
+          <p className="mb-3 mt-2">{progressBar?.outgoingBalance}</p>
+        </h6>
+        <div className={`d-xl-flex d-lg-flex d-sm-flex justify-content-between align-items-center ${styles.progress} ${styles.outgoing}`}>
+          <ProgressBar now={progressBar?.outgoingBalance} label={`${progressBar?.outgoingBalance}%`} />
+        </div>
+      </div> 
+    </div>
+  }
+
   return (
     <main className="d-flex">
         <ContractSidebar contractId={contractId} />
@@ -71,25 +120,7 @@ const Page = ({
                 </div>
               </div>
               {contractData?.data?.contractType?.id !== 1 && 
-                <div className="d-xl-flex d-lg-flex d-sm-flex">
-                  <div className={`mx-2 ${styles.incomingBalance}`}>
-                    <h6 className="mb-0">Incoming Balance
-                      <p className="mb-3 mt-2">{exchangeBalance?.data?.incomingBalance}</p>
-                    </h6>
-                    <div className={`d-xl-flex d-lg-flex d-sm-flex justify-content-between align-items-center ${styles.progress}`}>
-                      <ProgressBar now={exchangeBalance?.data?.incomingBalance} label={`${exchangeBalance?.data?.incomingBalance}%`} />
-                    </div>
-                  </div>
-                  <div className={`mx-2 ${styles.outgoingBalance}`}>
-                    <h6 className="mb-0">
-                      Outgoing Balance
-                      <p className="mb-3 mt-2">{exchangeBalance?.data?.outgoingBalance}</p>
-                    </h6>
-                    <div className={`d-xl-flex d-lg-flex d-sm-flex justify-content-between align-items-center ${styles.progress} ${styles.outgoing}`}>
-                      <ProgressBar now={exchangeBalance?.data?.outgoingBalance} label={`${exchangeBalance?.data?.outgoingBalance}%`} />
-                    </div>
-                  </div> 
-                </div>
+                renderBalanceCount()
               }
             </div>
 
