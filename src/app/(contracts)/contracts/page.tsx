@@ -24,6 +24,8 @@ import {
 import AddContractNoteModal from "@/components/Notes/AddContractNoteModal";
 import { AgGridReact } from "ag-grid-react";
 import Search from "@/components/common/Forms/Search";
+import { ProcessCellForExportParams } from "ag-grid-community";
+import ExportGridButton from "@/components/common/ExportGridButton";
 
 const StatusName = (params: any) => {
   const { status } = params?.data;
@@ -146,6 +148,32 @@ const Page = () => {
     setContractsIds(selectedCons);
   };
 
+  const onCSVExport = useCallback(() => {
+    gridRef.current!.api.exportDataAsCsv({
+      processCellCallback: (params: ProcessCellForExportParams) => {
+        const { value, column } = params;
+        const finalValue =
+          column.getColDef().headerName === "Contract Name"
+            ? value?.name?.contractName
+            : value;
+        return finalValue === undefined || null ? "" : finalValue;
+      },
+    });
+  }, []);
+
+  const onExcelExport = useCallback(() => {
+    gridRef.current!.api.exportDataAsExcel({
+      processCellCallback: (params: ProcessCellForExportParams) => {
+        const { value, column } = params;
+        const finalValue =
+          column.getColDef().headerName === "Contract Name"
+            ? value?.name?.contractName
+            : value;
+        return finalValue === undefined || null ? "" : finalValue;
+      },
+    });
+  }, []);
+
   return (
     <div className="d-flex">
       <Sidebar />
@@ -205,15 +233,16 @@ const Page = () => {
               placeholder="Search Balances"
               handleSearchChange={handleSearchChange}
             />
-            <div className="d-flex justify-content-between flex-grow-1">
+            <div className="d-flex justify-content-between flex-grow-1 align-items-center">
               <Button variant="link">
                 {/* <span className="fw-bold">
                   <i className="bi bi-plus"></i> Save View
                 </span> */}
               </Button>
-              <Button variant="link text-decoration-none text-dark" onClick={onExport}>
-                <i className="bi bi-cloud-download-fill"></i>
-              </Button>
+              <ExportGridButton
+                onCSVExport={onCSVExport}
+                onExcelExport={onExcelExport}
+              />
             </div>
             <div className="d-xl-flex d-lg-flex d-sm-flex  align-items-center justify-content-evenly">
               <div className="mx-2">

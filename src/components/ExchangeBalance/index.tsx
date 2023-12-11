@@ -11,6 +11,8 @@ import { useDeleteStudentMutation, useGetStudentQuery, useGetStudentsQuery } fro
 import AddStudent from "../Students/AddStudent";
 import { AgGridReact } from "ag-grid-react";
 import ConfirmDeletion from "../common/ConfirmDeletion";
+import ExportGridButton from "../common/ExportGridButton";
+import { ProcessCellForExportParams } from "ag-grid-community";
 
 const Actions = (params: any) => {
   const { studentId, handleShowStudentSec, handleShowDelete } = params.value;
@@ -139,8 +141,30 @@ const ExchangeBalance = ({ contractId }: { contractId: string }) => {
     setShowDelete(true);
   };
 
-  const onExport = useCallback(() => {
-    gridRef.current!.api.exportDataAsCsv();
+  const onCSVExport = useCallback(() => {
+    gridRef.current!.api.exportDataAsCsv({
+      processCellCallback: (params: ProcessCellForExportParams) => {
+        const { value, column } = params;
+        const finalValue =
+          column.getColDef().headerName !== "Actions"
+            ? value
+            : '';
+        return finalValue === undefined || null ? "" : finalValue;
+      },
+    });
+  }, []);
+
+  const onExcelExport = useCallback(() => {
+    gridRef.current!.api.exportDataAsExcel({
+      processCellCallback: (params: ProcessCellForExportParams) => {
+        const { value, column } = params;
+        const finalValue =
+          column.getColDef().headerName !== "Actions"
+            ? value
+            : '';
+        return finalValue === undefined || null ? "" : finalValue;
+      },
+    });
   }, []);
 
   return (
@@ -153,16 +177,10 @@ const ExchangeBalance = ({ contractId }: { contractId: string }) => {
           />
         </div>
         <div className="d-xl-flex d-lg-flex d-sm-flex align-items-center justify-content-between">
-          <div>
-            <Button variant="link">
-              {/* <span className="fw-bold">
-                <i className="bi bi-plus"></i> Save View
-              </span> */}
-            </Button>
-            <Button variant="link text-decoration-none text-dark" onClick={onExport}>
-              <i className="bi bi-cloud-download-fill"></i>
-            </Button>
-          </div>
+            <ExportGridButton
+              onCSVExport={onCSVExport}
+              onExcelExport={onExcelExport}
+            />
             <AddStudent
               show={showAddStudent}
               handleClose={handleCloseStudentSec}
