@@ -4,7 +4,6 @@ import { Button, Form, Offcanvas, Spinner } from "react-bootstrap";
 import FormDivider from "@/components/common/Forms/FormDivider";
 import {
   useAddStudentsMutation,
-  useGetAllAssigneesQuery,
   useGetBalanceTypeQuery,
   useGetStudentQuery,
   useUpdateStudentMutation
@@ -33,14 +32,12 @@ const AddStudent = ({ show, handleClose,contractId,studentId }: PropType) => {
   const [updateStudent, { isLoading: isUpdating, isSuccess: isUpdated }] =
     useUpdateStudentMutation();
   const { data: student } = useGetStudentQuery({ contractId, studentId });
-  const { data: assignees } = useGetAllAssigneesQuery([]);
   const { data: list } = useGetBalanceTypeQuery(contractId);
-  let selectedBalanceTypeVal:any = student?.data?.balanceType
-  console.log(selectedBalanceTypeVal,'selectedBalanceTypeVal')
+
   const balanceList = list?.data.balanceTypeList.map(
     (balance: any) => ({
       value: balance.id,
-      label: `${balance.name}`,
+      label: balance.name,
     })
   );
   
@@ -69,14 +66,14 @@ const AddStudent = ({ show, handleClose,contractId,studentId }: PropType) => {
   });
 
   const onSubmit: SubmitHandler<StudentSchema> = async (data) => {
-    console.log(student,data,'data')
-    debugger
+    let balanceVal:any = isAddMode ? data?.balanceType : student?.data?.balanceType?.name
+    console.log(balanceVal,data,'data')
     try {
       if(isAddMode){
-        const dataObj = {
+        let dataObj = {
           data: {
             addExchangeStudentRequests: [{
-              balanceType: data?.balanceType,
+              balanceType: balanceVal,
               studentEntrySourceId: '',
               ...data
             }],
@@ -89,10 +86,10 @@ const AddStudent = ({ show, handleClose,contractId,studentId }: PropType) => {
         reset();
         handleClose();
       }else {
-        const dataObj = {
+        let dataObj = {
           data: {
             guid: studentId,
-            balanceType: "Outgoing",
+            balanceType: balanceVal,
             studentEntrySourceId: student?.data?.studentEntrySource?.sourceName,
             ...data
           },
@@ -110,10 +107,10 @@ const AddStudent = ({ show, handleClose,contractId,studentId }: PropType) => {
   };
 
   useEffect(() => {
-    // const balaceTypeSelectedValue = {
-    //   value: student?.balanceType?.id,
-    //   label: `${student?.balanceType?.name}`,
-    // }
+    const selectedValue:any = {
+      value: student?.data?.balanceType?.id,
+      label: student?.data?.balanceType?.name,
+    }
     if (!isAddMode) {
       setValue("studentInfo.firstName", student?.data?.studentInfo.firstName);
       setValue("studentInfo.lastName", student?.data?.studentInfo?.lastName);
@@ -123,19 +120,8 @@ const AddStudent = ({ show, handleClose,contractId,studentId }: PropType) => {
       setValue("studentInfo.primaryMinor", student?.data?.studentInfo.primaryMinor);
       setValue("studentInfo.gpa", student?.data?.studentInfo.gpa);
       setValue("studentInfo.homeCampus", student?.data?.studentInfo.homeCampus);
-      //setValue("balanceType", balaceTypeSelectedValue);
+      setValue("balanceType", selectedValue);
     }
-    // student?.data?.studentInfo?.firstName,
-    // student?.data?.studentInfo?.lastName,
-    // student?.data?.studentInfo?.email,
-    // student?.data?.studentInfo?.studentId,
-    // student?.data?.studentInfo?.primaryMajor,
-    // student?.data?.studentInfo.primaryMinor,
-    // student?.data?.studentInfo.gpa,
-    // student?.data?.studentInfo.homeCampus,
-    // student?.data?.balanceType,
-    // isAddMode,
-    // setValue
   },[student?.data]);
 
   const onCancel = () => {
@@ -199,6 +185,8 @@ const AddStudent = ({ show, handleClose,contractId,studentId }: PropType) => {
                 control={control}
                 name="balanceType"
                 render={({ field: { onChange, value, ref }}) => (
+                  <>
+                  {/* {JSON.stringify(value)} */}
                   <Select
                     ref={ref}
                     placeholder="Type to select internal assignee"
@@ -206,6 +194,7 @@ const AddStudent = ({ show, handleClose,contractId,studentId }: PropType) => {
                     options={balanceList}
                     onChange={student?.data ? onChange : (e: any) => onChange(e.label)}
                   />
+                  </>
                 )}
               />
               <Form.Text className="text-danger">

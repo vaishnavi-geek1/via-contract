@@ -56,18 +56,17 @@ const ContractDocumentList = ({
     setShowAddDocument(!showAddDocument);
   };
 
-  const onDowload = (file:any) => {
-    console.log(file,'file')
-    if (file) {
-      const downloadUrl = URL.createObjectURL(file);
-      const a = document.createElement('a');
-      a.href = downloadUrl;
-      a.download = file.name; // Set the desired file name
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-    }
-  }
+  // const onDowload = (file:any) => {
+  //   if (file) {
+  //     const downloadUrl = URL.createObjectURL(file);
+  //     const a = document.createElement('a');
+  //     a.href = downloadUrl;
+  //     a.download = file.name; // Set the desired file name
+  //     document.body.appendChild(a);
+  //     a.click();
+  //     document.body.removeChild(a);
+  //   }
+  // }
 
   const renderDocumentsView = (document: any) => {
     return (
