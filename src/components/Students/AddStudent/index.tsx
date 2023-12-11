@@ -66,14 +66,13 @@ const AddStudent = ({ show, handleClose,contractId,studentId }: PropType) => {
   });
 
   const onSubmit: SubmitHandler<StudentSchema> = async (data) => {
-    let balanceVal:any = isAddMode ? data?.balanceType : student?.data?.balanceType?.name
-    console.log(balanceVal,data,'data')
     try {
+      data.balanceType = balanceList?.find((item:any) => Number(item?.value) === Number(data?.balanceType)).label as unknown as string 
+   
       if(isAddMode){
         let dataObj = {
           data: {
             addExchangeStudentRequests: [{
-              balanceType: balanceVal,
               studentEntrySourceId: '',
               ...data
             }],
@@ -89,7 +88,6 @@ const AddStudent = ({ show, handleClose,contractId,studentId }: PropType) => {
         let dataObj = {
           data: {
             guid: studentId,
-            balanceType: balanceVal,
             studentEntrySourceId: student?.data?.studentEntrySource?.sourceName,
             ...data
           },
@@ -107,10 +105,7 @@ const AddStudent = ({ show, handleClose,contractId,studentId }: PropType) => {
   };
 
   useEffect(() => {
-    const selectedValue:any = {
-      value: student?.data?.balanceType?.id,
-      label: student?.data?.balanceType?.name,
-    }
+   
     if (!isAddMode) {
       setValue("studentInfo.firstName", student?.data?.studentInfo.firstName);
       setValue("studentInfo.lastName", student?.data?.studentInfo?.lastName);
@@ -120,7 +115,7 @@ const AddStudent = ({ show, handleClose,contractId,studentId }: PropType) => {
       setValue("studentInfo.primaryMinor", student?.data?.studentInfo.primaryMinor);
       setValue("studentInfo.gpa", student?.data?.studentInfo.gpa);
       setValue("studentInfo.homeCampus", student?.data?.studentInfo.homeCampus);
-      setValue("balanceType", selectedValue);
+      setValue("balanceType", student?.data?.balanceType?.id);
     }
   },[student?.data]);
 
@@ -186,13 +181,13 @@ const AddStudent = ({ show, handleClose,contractId,studentId }: PropType) => {
                 name="balanceType"
                 render={({ field: { onChange, value, ref }}) => (
                   <>
-                  {/* {JSON.stringify(value)} */}
+                  {JSON.stringify(value)}
                   <Select
                     ref={ref}
                     placeholder="Type to select internal assignee"
-                    value={student?.data &&  value}
+                    value={balanceList?.find((item:any) => Number(item?.value) === Number(value))}
                     options={balanceList}
-                    onChange={student?.data ? onChange : (e: any) => onChange(e.label)}
+                    onChange={(e:any) => onChange(e.value.toString())}
                   />
                   </>
                 )}
