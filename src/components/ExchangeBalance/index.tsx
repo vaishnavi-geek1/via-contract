@@ -171,17 +171,12 @@ const ExchangeBalance = ({ contractId }: { contractId: string }) => {
             />
               <div className="mx-2">
                 <Dropdown>
-                  <Dropdown.Toggle variant="primary" id="dropdown-toggle">
+                  <Dropdown.Toggle variant="primary" id="dropdown-toggle" onClick={() => handleShowStudentSec(null)}>
                     <span className="fw-bold">
                       <i className="bi bi-plus pe-2"></i>
                         Add Students
                     </span>
                   </Dropdown.Toggle>
-                  <Dropdown.Menu className="w-100">
-                    <Dropdown.Item onClick={() => handleShowStudentSec(null)}>
-                      Add Students
-                    </Dropdown.Item>
-                  </Dropdown.Menu>
                 </Dropdown>
               </div>
           </div>
