@@ -5,7 +5,7 @@ import {
   Form,
 } from "react-bootstrap";
 import styles from "./styles.module.css";
-import { useState ,useMemo, useRef, useCallback} from "react";
+import { useState ,useMemo, useRef, useCallback, useEffect} from "react";
 import AgGrid from "../common/AgGrid";
 import { useDeleteStudentMutation, useGetStudentQuery, useGetStudentsQuery } from "@/store/features/api/apiSlice";
 import AddStudent from "../Students/AddStudent";
@@ -36,16 +36,11 @@ const ExchangeBalance = ({ contractId }: { contractId: string }) => {
   const gridRef = useRef<AgGridReact>(null);
   const { data: studentsData } = useGetStudentsQuery(contractId);
   const { data: student } = useGetStudentQuery({ contractId, studentId });
-
-  let dataObj = {
-    "guid" :  [studentId]
-  }
   const [
     deleteStudent,
     { isLoading: isStudentDeleting, isSuccess: isStudentDeleted },
   ] = useDeleteStudentMutation();
   const [deleteArgs, setDeleteArgs] = useState({});
-
   const _mapOrgs = (data: any) => {
     let studentName =
       data?.studentInfo?.firstName +
@@ -137,9 +132,10 @@ const ExchangeBalance = ({ contractId }: { contractId: string }) => {
 
   const handleShowDelete = (studentId: string) => {
     setStudentId(studentId)
-    if(studentId !== undefined || studentId){
-      setDeleteArgs({ contractId, dataObj });
+    const data = {
+      guid: [studentId]
     }
+    setDeleteArgs({ contractId, data });
     setShowDelete(true);
   };
 
