@@ -1,9 +1,0 @@
-.content__wrapper {
-  height: 650px;
-}
-
-.page__title {
-  font-size: var(--fs-600);
-  font-weight: 600;
-  color: var(--theme-dark, #343a40);
-}

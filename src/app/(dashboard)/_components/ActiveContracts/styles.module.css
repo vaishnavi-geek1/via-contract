@@ -1,0 +1,24 @@
+.active__contracts__container {
+  height: 275px;
+}
+
+.icon__container {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  background-color: #dafdd7cc ;
+}
+
+.card__heading {
+  font-size: 21px;
+  font-weight: 600;
+  color: #666666;
+}
+
+.card__subhead {
+  font-size: 14px;
+}
