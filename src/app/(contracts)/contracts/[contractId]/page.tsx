@@ -18,7 +18,8 @@ const Page = ({
   params: { contractId: string; name: string };
   searchParams: { [key: string]: string };
 }) => {
-  const selectedTab = searchParams.tab;
+
+  const selectedTab = searchParams.tab ? searchParams.tab : "exchange-balance";
   const { contractId } = params;
   const { data: contractData } = useGetConDetailsQuery(contractId);
   const { data: exchangeBalance } = useGetExchangeBalanceQuery(contractId);
@@ -30,10 +31,9 @@ const Page = ({
     incomingBalance: exchangeBalance?.data?.incomingStudent,
     outgoingBalance: exchangeBalance?.data?.outgoingStudent
   }
-  console.log(exchangeTabBalance,'exchangeTabBalance')
-  console.log(studentBalance,'studentBalance')
+
   let progressBar = selectedTab === 'exchange-balance' ? exchangeTabBalance : studentBalance
-  console.log(progressBar,'progressBar')
+
   const tabs = [
     { 
       label: "Exchange Balance",
@@ -143,6 +143,58 @@ const Page = ({
                     );
                 })}
               </Tabs>
+            </div>
+
+            <div className={`${styles.tabs__container} d-block d-lg-none h-100`}>
+              <Dropdown className="d-flex justify-content-center my-4">
+                <Dropdown.Toggle
+                  variant="primary"
+                  id="dropdown-toggle"
+                  className="w-75 d-flex justify-content-between align-items-center px-3"
+                >
+                  {selectedTab?.charAt(0).toUpperCase() + selectedTab.slice(1)}
+                  <i className="bi bi-chevron-down ps-2"></i>
+                </Dropdown.Toggle>
+
+                <Dropdown.Menu className="w-75 text-center">
+                  {tabs.map((tab) => {
+                    return (
+                      <Dropdown.Item
+                        key={tab.eventKey}
+                        className={
+                          selectedTab === tab.eventKey
+                            ? `${styles.active__link}`
+                            : "bg-body"
+                        }
+                      >
+                        <Link
+                          replace={true}
+                          href={`?tab=${tab.eventKey}`}
+                          className={
+                            selectedTab === tab.eventKey
+                              ? "text-light"
+                              : "text-dark"
+                          }
+                        >
+                          {tab.label}
+                        </Link>
+                      </Dropdown.Item>
+                    );
+                  })}
+                </Dropdown.Menu>
+              </Dropdown>
+              {tabs.map((tab) => {
+                return (
+                  <div
+                    className={` ${
+                      tab.eventKey === selectedTab ? "d-block" : "d-none"
+                    }`}
+                    key={tab.eventKey}
+                  >
+                    {tab.content}
+                  </div>
+                );
+              })}
             </div>        
         </div>
     </main>

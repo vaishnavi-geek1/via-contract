@@ -56,6 +56,19 @@ const ContractDocumentList = ({
     setShowAddDocument(!showAddDocument);
   };
 
+  const onDowload = (file:any) => {
+    console.log(file,'file')
+    if (file) {
+      const downloadUrl = URL.createObjectURL(file);
+      const a = document.createElement('a');
+      a.href = downloadUrl;
+      a.download = file.name; // Set the desired file name
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+    }
+  }
+
   const renderDocumentsView = (document: any) => {
     return (
       <ListGroup.Item
@@ -70,10 +83,21 @@ const ContractDocumentList = ({
               </span>
             </div>
             <div>
-              <Link href="" className={`${styles.file__name} me-2 my-1`}>
+              {/* <Link href="" className={`${styles.file__name} me-2 my-1`} download={document.name}>
                 <span className="">{document.name}</span>
                 <i className="bi bi-file-earmark-arrow-down-fill ps-2"></i>
-              </Link>
+              </Link> */}
+
+              <a
+                href={document.name}
+                download={document.name}
+                target="_blank"
+                rel="noreferrer"
+                className={`${styles.file__name} me-2 my-1`}
+              >
+                <span className="">{document.name}</span>
+                <i className="bi bi-file-earmark-arrow-down-fill ps-2"></i>
+              </a>
               <div className={`${styles.file__size} mx-2 my-1`}>
                 <span>0.00 MB</span>
               </div>

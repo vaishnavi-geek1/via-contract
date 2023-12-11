@@ -1,8 +1,7 @@
 import { z } from "zod";
 
 export const StudentSchema = z.object({
-    balanceType:z.string().optional(),
-    //balanceType: z.string().min(1, "Please Select balance type"),
+    balanceType: z.string().min(1, "Please Select balance type"),
     studentEntrySourceId:z.string().optional(), 
     studentInfo: z.object({
         firstName: z.string().min(1, "First Name must be entered"),
