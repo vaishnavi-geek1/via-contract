@@ -57,7 +57,6 @@ const ContractDocumentList = ({
   };
 
   const renderDocumentsView = (document: any) => {
-    console.log(document,'partnerOrg')
     return (
       <ListGroup.Item
         className="border-start-0 border-end-0"
