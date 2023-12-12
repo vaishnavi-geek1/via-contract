@@ -245,6 +245,10 @@ const Page = () => {
     setFileArr([...fileArr.filter((data: any) => data !== item)]);
   };
 
+  const onRedirection = () => {
+    router.push("/contracts")
+  }
+
   const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     if (e.target.files) {
       let images = e.target.files;
@@ -638,7 +642,7 @@ const Page = () => {
           className={`mt-5 mb-5 d-flex justify-content-center gap-4 ${styles.finalBtns}`}
         >
           <Button
-            onClick={() => router.push("/contracts")}
+            onClick={() => onRedirection()}
             variant="outline-secondary"
           >
             Go Back to Contracts
@@ -670,7 +674,7 @@ const Page = () => {
                 New Contract
               </h1>
               <span className="">
-                Enter the required information below to create a contract..
+                Enter the required information below to create a contract.
               </span>
             </div>
           </div>
