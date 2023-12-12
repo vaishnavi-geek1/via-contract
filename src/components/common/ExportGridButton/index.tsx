@@ -12,9 +12,9 @@ const ExportGridButton = ({
 }: ExportGridButtonProps) => {
   return (
     <DropdownButton
-      title={<i className="bi bi-cloud-download-fill"></i>}
+      title={<i className="bi bi-cloud-download-fill text-dark"></i>}
       align="end"
-      variant="link text-decoration-none text-dark"
+      variant="link"
       id="dropdown-toggle"
     >
       <Dropdown.Item onClick={onCSVExport}>

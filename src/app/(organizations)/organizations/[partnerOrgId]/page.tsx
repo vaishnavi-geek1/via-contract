@@ -13,6 +13,7 @@ import { usePathname } from "next/navigation";
 import OrgInfoMobile from "../../_components/OrgInfoMobile";
 import ContactList from "../../_components/ContactList";
 import DocumentList from "@/components/Documents/DocumentList";
+import Header from "@/components/Header";
 
 const Page = ({
   params,
@@ -60,99 +61,104 @@ const Page = ({
   ];
 
   return (
-    <main className="d-flex">
-      <OrgSidebar partnerOrgId={partnerOrgId} />
-      <div className="container-fluid px-4 w-100 bg-light">
-        {/* <OrgInfoMobile partnerOrgId={partnerOrgId} /> */}
-        <Breadcrumb className="pt-3 d-none d-sm-block">
-          <Breadcrumb.Item href="/">Home</Breadcrumb.Item>
-          <Breadcrumb.Item href="/organizations">Organizations</Breadcrumb.Item>
-          <Breadcrumb.Item href="#" active>
-            {partnerOrg?.data.orgName}
-          </Breadcrumb.Item>
-        </Breadcrumb>
-        <div className="mt-4 d-none d-sm-block">
-          <h1 className={`${nunito.className} page-title`}>
-            Organization Overview
-          </h1>
-        </div>
-        <div className={`${styles.tabs__container} d-none d-lg-block`}>
-          <Tabs activeKey={selectedTab} className="my-3">
-            {tabs.map((tab) => {
-              return (
-                <Tab
-                  key={tab.eventKey}
-                  eventKey={tab.eventKey}
-                  title={
-                    <Link
-                      replace={true}
-                      href={{
-                        query: { tab: tab.eventKey },
-                      }}
-                    >
-                      {tab.label}
-                    </Link>
-                  }
-                >
-                  {tab.content}
-                </Tab>
-              );
-            })}
-          </Tabs>
-        </div>
-        <div className={`${styles.tabs__container} d-block d-lg-none`}>
-          <Dropdown className="d-flex justify-content-center my-4">
-            <Dropdown.Toggle
-              variant="primary"
-              id="dropdown-toggle"
-              className="w-75 d-flex justify-content-between align-items-center px-3"
-            >
-              {selectedTab.charAt(0).toUpperCase() + selectedTab.slice(1)}
-              <i className="bi bi-chevron-down ps-2"></i>
-            </Dropdown.Toggle>
-
-            <Dropdown.Menu className="w-75 text-center">
+    <>
+      <Header />
+      <main className="d-flex">
+        <OrgSidebar partnerOrgId={partnerOrgId} />
+        <div className="container-fluid px-4 w-100 bg-light">
+          {/* <OrgInfoMobile partnerOrgId={partnerOrgId} /> */}
+          <Breadcrumb className="pt-3 d-none d-sm-block">
+            <Breadcrumb.Item href="/">Home</Breadcrumb.Item>
+            <Breadcrumb.Item href="/organizations">
+              Organizations
+            </Breadcrumb.Item>
+            <Breadcrumb.Item href="#" active>
+              {partnerOrg?.data.orgName}
+            </Breadcrumb.Item>
+          </Breadcrumb>
+          <div className="mt-4 d-none d-sm-block">
+            <h1 className={`${nunito.className} page-title`}>
+              Organization Overview
+            </h1>
+          </div>
+          <div className={`${styles.tabs__container} d-none d-lg-block`}>
+            <Tabs activeKey={selectedTab} className="my-3">
               {tabs.map((tab) => {
                 return (
-                  <Dropdown.Item
+                  <Tab
                     key={tab.eventKey}
-                    className={
-                      selectedTab === tab.eventKey
-                        ? `${styles.active__link}`
-                        : "bg-body"
+                    eventKey={tab.eventKey}
+                    title={
+                      <Link
+                        replace={true}
+                        href={{
+                          query: { tab: tab.eventKey },
+                        }}
+                      >
+                        {tab.label}
+                      </Link>
                     }
                   >
-                    <Link
-                      replace={true}
-                      href={`?tab=${tab.eventKey}`}
-                      className={
-                        selectedTab === tab.eventKey
-                          ? "text-light"
-                          : "text-dark"
-                      }
-                    >
-                      {tab.label}
-                    </Link>
-                  </Dropdown.Item>
+                    {tab.content}
+                  </Tab>
                 );
               })}
-            </Dropdown.Menu>
-          </Dropdown>
-          {tabs.map((tab) => {
-            return (
-              <div
-                className={` ${
-                  tab.eventKey === selectedTab ? "d-block" : "d-none"
-                }`}
-                key={tab.eventKey}
+            </Tabs>
+          </div>
+          <div className={`${styles.tabs__container} d-block d-lg-none`}>
+            <Dropdown className="d-flex justify-content-center my-4">
+              <Dropdown.Toggle
+                variant="primary"
+                id="dropdown-toggle"
+                className="w-75 d-flex justify-content-between align-items-center px-3"
               >
-                {tab.content}
-              </div>
-            );
-          })}
+                {selectedTab.charAt(0).toUpperCase() + selectedTab.slice(1)}
+                <i className="bi bi-chevron-down ps-2"></i>
+              </Dropdown.Toggle>
+
+              <Dropdown.Menu className="w-75 text-center">
+                {tabs.map((tab) => {
+                  return (
+                    <Dropdown.Item
+                      key={tab.eventKey}
+                      className={
+                        selectedTab === tab.eventKey
+                          ? `${styles.active__link}`
+                          : "bg-body"
+                      }
+                    >
+                      <Link
+                        replace={true}
+                        href={`?tab=${tab.eventKey}`}
+                        className={
+                          selectedTab === tab.eventKey
+                            ? "text-light"
+                            : "text-dark"
+                        }
+                      >
+                        {tab.label}
+                      </Link>
+                    </Dropdown.Item>
+                  );
+                })}
+              </Dropdown.Menu>
+            </Dropdown>
+            {tabs.map((tab) => {
+              return (
+                <div
+                  className={` ${
+                    tab.eventKey === selectedTab ? "d-block" : "d-none"
+                  }`}
+                  key={tab.eventKey}
+                >
+                  {tab.content}
+                </div>
+              );
+            })}
+          </div>
         </div>
-      </div>
-    </main>
+      </main>
+    </>
   );
 };
 

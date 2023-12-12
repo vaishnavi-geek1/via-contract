@@ -10,45 +10,49 @@ import BalanceTracker from "../_components/BalanceTracker";
 import ActiveContracts from "../_components/ActiveContracts";
 import RecentContracts from "../_components/RecentContracts";
 import RecentOrgs from "../_components/RecentOrgs";
+import Header from "@/components/Header";
 
 const Page = () => {
   return (
-    <div className="d-flex">
-      <Sidebar />
-      <div className="container-fluid px-4 w-100 bg-light">
-        <Breadcrumb className="pt-3">
-          <Breadcrumb.Item href="#">Home</Breadcrumb.Item>
-          <Breadcrumb.Item active>Dashboard</Breadcrumb.Item>
-        </Breadcrumb>
-        <div>
-          <h1 className={`${nunito.className} page-title`}>Dashboard</h1>
-          <span>1,302 Total Contracts with 300 Partner Organizations</span>
+    <>
+      <Header />
+      <main className="d-flex">
+        <Sidebar />
+        <div className="container-fluid px-4 w-100 bg-light">
+          <Breadcrumb className="pt-3">
+            <Breadcrumb.Item href="#">Home</Breadcrumb.Item>
+            <Breadcrumb.Item active>Dashboard</Breadcrumb.Item>
+          </Breadcrumb>
+          <div>
+            <h1 className={`${nunito.className} page-title`}>Dashboard</h1>
+            <span>1,302 Total Contracts with 300 Partner Organizations</span>
+          </div>
+          <div>
+            <Row>
+              <Col md={6}>
+                <ExpiringContracts />
+              </Col>
+              <Col md={5}>
+                <BalanceTracker />
+              </Col>
+            </Row>
+            <Row>
+              <Col md={6}>
+                <ActiveContracts />
+              </Col>
+              <Col md={5}>
+                <RecentContracts />
+              </Col>
+            </Row>
+            <Row>
+              <Col>
+                <RecentOrgs />
+              </Col>
+            </Row>
+          </div>
         </div>
-        <div>
-          <Row>
-            <Col md={6}>
-              <ExpiringContracts />
-            </Col>
-            <Col md={5}>
-              <BalanceTracker />
-            </Col>
-          </Row>
-          <Row>
-            <Col md={6}>
-              <ActiveContracts />
-            </Col>
-            <Col md={5}>
-              <RecentContracts />
-            </Col>
-          </Row>
-          <Row>
-            <Col>
-              <RecentOrgs />
-            </Col>
-          </Row>
-        </div>
-      </div>
-    </div>
+      </main>
+    </>
   );
 };
 
