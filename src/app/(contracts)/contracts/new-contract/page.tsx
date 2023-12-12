@@ -44,6 +44,7 @@ const Page = () => {
   const [expiryDate, setExpiryDate] = useState(null);
   const [effectiveDate, setEffectiveDate] = useState(null);
   const [associateValue, setAssociateValue] = useState(null);
+  const [totalValError, setTotalValError] = useState('')
   let [contact, setContact] = useState(null);
   const [trackBalance, setTrackBalance] = useState("yes");
   const [trackTime, setTrackTime] = useState("yes");
@@ -162,7 +163,7 @@ const Page = () => {
     if (!setAssociateValue || !contact) {
       return;
     }
-    setActiveStep(activeStep + 1);
+    // setActiveStep(activeStep + 1);
     let effectiveDateFormat = moment(effectiveDate).toISOString();
     let expiryDateFormat = moment(expiryDate).toISOString();
     if (!effectiveDate || effectiveDate === null) {
@@ -196,11 +197,14 @@ const Page = () => {
         try {
           const response = await addContract(dataObj).unwrap();
           setAddConRes(response);
+          setActiveStep(activeStep + 1);
           resetForm();
           toggleShowToast();
         } catch (error) {
-          resetForm();
+          // resetForm();
           console.log("error", error);
+          setTotalValError('Please enter valid number')
+          toggleShowToast();
         }
       }
     }
@@ -235,6 +239,7 @@ const Page = () => {
     setContact(null);
     setEffectiveDateError("");
     setAssociateValueError("");
+    setTotalValError("")
   };
 
   const renderRedirection = () => {
@@ -244,6 +249,10 @@ const Page = () => {
   const onDelete = (item: any, i: any) => {
     setFileArr([...fileArr.filter((data: any) => data !== item)]);
   };
+
+  const onRedirection = () => {
+    router.push("/contracts")
+  }
 
   const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     if (e.target.files) {
@@ -387,6 +396,7 @@ const Page = () => {
                   {...register("totalValue")}
                 />
               </div>
+              <span style={{color:'red',fontSize:'14px'}}>{totalValError}</span>
             </Col>
           </Row>
 
@@ -638,7 +648,7 @@ const Page = () => {
           className={`mt-5 mb-5 d-flex justify-content-center gap-4 ${styles.finalBtns}`}
         >
           <Button
-            onClick={() => router.push("/contracts")}
+            onClick={() => onRedirection()}
             variant="outline-secondary"
           >
             Go Back to Contracts
@@ -670,7 +680,7 @@ const Page = () => {
                 New Contract
               </h1>
               <span className="">
-                Enter the required information below to create a contract..
+                Enter the required information below to create a contract.
               </span>
             </div>
           </div>

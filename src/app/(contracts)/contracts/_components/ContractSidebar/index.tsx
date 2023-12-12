@@ -84,7 +84,7 @@ const ContractSidebar = ({ contractId }: { contractId: string }) => {
                   </span>
                   <span className={`${styles.link}`}>
                     <i className="bi bi-calendar3 pe-2"></i>
-                    <Link href="#">{`${modifyStart} - ${modifyExpire}`}</Link>
+                    {`${modifyStart} - ${modifyExpire}`}
                   </span>
                 </div>
 
