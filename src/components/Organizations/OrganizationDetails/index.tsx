@@ -30,10 +30,10 @@ const OrganizationDetails = ({ partnerOrgId }: { partnerOrgId: string }) => {
   ] = useDeletePartnerOrgMutation();
   const { data: tags } = useGetAllTagsQuery([]);
 
-  const TagList = tags?.data.tags.map((tag: any) => ({
-    value: tag.guid,
-    label: tag.name,
-  }));
+  // const TagList = tags?.data.tags?.map((tag: any) => ({
+  //   value: tag.guid,
+  //   label: tag.name,
+  // }));
 
 
   const AssigneeList = partnerOrg?.data.assignedTo.map((assignee: any) => ({
@@ -249,7 +249,7 @@ const OrganizationDetails = ({ partnerOrgId }: { partnerOrgId: string }) => {
                         isMulti
                         name="tags"
                         ref={ref}
-                        options={TagList}
+                        // options={TagList}
                         value={value}
                         onChange={onChange}
                       />
