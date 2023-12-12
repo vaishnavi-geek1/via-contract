@@ -190,7 +190,7 @@ const Page = () => {
                       id="dropdown-toggle"
                     >
                       <span className="fw-bold mx-4">
-                        <i className="bi bi-chevron-down pe-2"></i>Actions
+                        Actions<i className="bi bi-chevron-down ps-2"></i>
                       </span>
                     </Dropdown.Toggle>
                     <Dropdown.Menu className="w-100">
