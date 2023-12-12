@@ -21,7 +21,7 @@ export default function RootLayout({
     <GlobalProvider>
       <html lang="en">
         <body className={open_sans.className}>
-          <Header />
+          {/* <Header /> */}
           {children}
         </body>
       </html>
