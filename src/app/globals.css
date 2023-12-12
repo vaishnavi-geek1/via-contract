@@ -5,6 +5,7 @@
   --shadowColor: #ffffff;
   --borderPrimaryColor: #bc8c3f;
   --borderSecondaryColor: #255a94;
+  --borderTerceryColor: #A887AF;
   --themePrimaryBg: #2a8a53;
   --themeSecondaryBg: #666666;
   --textPrimary-color: #000000;
@@ -271,6 +272,39 @@ p {
 .sidebar {
   width: 20%;
   transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.activeGrey{
+  border: 2px solid #999999;
+}
+
+.warningLight{
+  border: 2px solid var(--warning-light, #DDAF64);
+}
+
+.activeGreen{
+  border: 2px solid  var(--success, #2A8A53);
+}
+
+.activePurple{
+  border: 2px solid  var(--borderTerceryColor, #A887AF);
+}
+
+.progress >div{
+  width: 100%;
+}
+
+.activeGrey div >div >div{
+  background-color: #999999 !important;
+}
+.warningLight div >div >div{
+  background-color: var(--warning-light, #DDAF64) !important;
+}
+.activeGreen div >div >div{
+  background-color:  var(--success, #2A8A53) !important;
+}
+.activePurple div >div >div{
+  background-color: var(--borderTerceryColor, #A887AF) !important;
 }
 
 [data-collapse="false"] {

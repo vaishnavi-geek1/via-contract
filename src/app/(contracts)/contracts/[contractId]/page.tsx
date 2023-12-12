@@ -38,6 +38,10 @@ const Page = ({
   const inComingPer = Math.round(tabBalance?.incomingBal * 100 / (totalBalance?.totalIncoming))
   const outGoingPer = Math.round(tabBalance?.outgoingBal * 100 / (totalBalance?.totalOutgoing))
 
+  // console.log(tabBalance,'tabBalance')
+  // console.log(totalBalance,'totalBalance')
+  // console.log(inComingPer,'inComingPer')
+  // console.log(outGoingPer,'outGoingPer')
   const tabs = [
     {
       label: "Exchange Balance",
@@ -66,53 +70,74 @@ const Page = ({
     },
   ];
 
-  const renderColors = () => {
-    let inComingColor;
-    if (tabBalance?.incomingBal <= 40) {
-      inComingColor = "#BBB";
-    } else if (tabBalance?.incomingBal >= 41) {
-      inComingColor = "yellow";
-    } else if (tabBalance?.incomingBal == 100) {
-      inComingColor = "green";
-    } else if (tabBalance?.incomingBal > 100) {
-      inComingColor = "purple";
+  const renderIncomingColors = () => {
+    let activeColor;
+    if(inComingPer){
+      if (inComingPer <= 40) {
+        return 'activeGrey'
+      } else if (inComingPer >= 41 && inComingPer <= 99) {
+        return 'warningLight'
+      } else if (inComingPer == 100) {
+        return 'activeGreen'
+      } else if (inComingPer > 100) {
+        return 'activePurple'
+      }
+      return activeColor;
     }
-    return inComingColor;
+  };
+
+  const renderOutgoingColors = () => {
+    let activeColor;
+    if(outGoingPer){
+      if (outGoingPer <= 40) {
+        return 'activeGrey'
+      } else if (outGoingPer >= 41 && outGoingPer <= 99) {
+        return 'warningLight'
+      } else if (outGoingPer == 100) {
+        return 'activeGreen'
+      } else if (outGoingPer > 100) {
+        return 'activePurple'
+      }
+      return activeColor;
+    }
   };
 
   const renderBalanceCount = () => {
-    let activeColor = renderColors();
+    let incomingColor = renderIncomingColors();
+    let outgoingColor = renderOutgoingColors()
     return (
-      balanceList &&
+      balanceList?.data &&
         <div className="d-xl-flex d-lg-flex d-sm-flex">
-        <div className={`mx-2 ${styles.incomingBalance}`}>
-          <h6 className="mb-0">
-            Incoming Balance
-            <p className="mb-3 mt-2">{`${tabBalance?.incomingBal} of ${totalBalance?.totalIncoming}`}</p>
-          </h6>
-          <div
-            className={`d-xl-flex d-lg-flex d-sm-flex justify-content-between align-items-center ${styles.progress}`}
-          >
-            <ProgressBar
-              now={inComingPer}
-              label={`${inComingPer}%`}
-            />
-          </div>
-        </div>
-        <div className={`mx-2 ${styles.outgoingBalance}`}>
-          <h6 className="mb-0">
-            Outgoing Balance
-            <p className="mb-3 mt-2">{`${tabBalance?.outgoingBal} of ${totalBalance?.totalOutgoing}`}</p>
-          </h6>
-          <div
-            className={`d-xl-flex d-lg-flex d-sm-flex justify-content-between align-items-center ${styles.progress} ${styles.outgoing}`}
-          >
-            <ProgressBar
-              now={outGoingPer}
-              label={`${outGoingPer}%`}
-            />
-          </div>
-        </div>
+          {inComingPer ? <div className={`mx-2 ${styles.incomingBalance} ${incomingColor}`}>
+            <h6 className="mb-0">
+              Incoming Balance
+              <p className="mb-3 mt-2">{`${tabBalance?.incomingBal} of ${totalBalance?.totalIncoming}`}</p>
+            </h6>
+            <div
+              className={`d-xl-flex d-lg-flex d-sm-flex justify-content-between align-items-center`}
+            >
+              <ProgressBar
+                now={inComingPer}
+                label={`${inComingPer}%`}
+                style={{width:'100%'}}
+              />
+            </div>
+          </div> :''}
+          {outGoingPer ? <div className={`mx-2 ${styles.outgoingBalance} ${outgoingColor}`}>
+            <h6 className="mb-0">
+              Outgoing Balance
+              <p className="mb-3 mt-2">{`${tabBalance?.outgoingBal} of ${totalBalance?.totalOutgoing}`}</p>
+            </h6>
+            <div
+              className={`d-xl-flex d-lg-flex d-sm-flex justify-content-between align-items-center`}
+            >
+              <ProgressBar
+                now={outGoingPer}
+                label={`${outGoingPer}%`}
+                style={{width:'100%'}}
+              />
+            </div>
+          </div> : ''}
       </div>
     );
   };
