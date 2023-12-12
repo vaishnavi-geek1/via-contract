@@ -36,8 +36,8 @@ const ExchangeBalance = ({ contractId }: { contractId: string }) => {
   const [rowData, setRowData] = useState([{}]);
   const [searchText, setSearchText] = useState("");
   const gridRef = useRef<AgGridReact>(null);
-  const { data: studentsData } = useGetStudentsQuery(contractId);
-  const { data: student } = useGetStudentQuery({ contractId, studentId });
+  const { data: studentsData, isLoading, isError } = useGetStudentsQuery(contractId);
+
   const [
     deleteStudent,
     { isLoading: isStudentDeleting, isSuccess: isStudentDeleted },
@@ -200,16 +200,31 @@ const ExchangeBalance = ({ contractId }: { contractId: string }) => {
               </div>
           </div>
       </div>
-      <AgGrid
-        gridRef={gridRef}
-        columnDefs={columnDefs}
-        defaultColDef={defaultColDef}
-        rowData={rowData}
-        enableRangeSelection={true}
-        paginationPageSize={15}
-        quickFilterText={searchText}
-      />
-
+      <div>
+        {isLoading ? (
+          <div className={styles.fetch__message}>
+            Loading. Please wait...
+          </div>
+        ) : isError ? (
+          <div className={styles.fetch__message}>
+            Error fetching students. Please try again later.
+          </div>
+        ) : studentsData?.data.length === 0 ? (
+          <div className={styles.fetch__message}>
+            No Students found.
+          </div>
+        ) : (
+          <AgGrid
+            gridRef={gridRef}
+            columnDefs={columnDefs}
+            defaultColDef={defaultColDef}
+            rowData={rowData}
+            enableRangeSelection={true}
+            paginationPageSize={15}
+            quickFilterText={searchText}
+          />
+        )}
+        </div>
       <ConfirmDeletion
         show={showDelete}
         handleClose={handleCloseDelete}
