@@ -174,6 +174,7 @@ const Page = () => {
       let checkSelectedPartnerDetail: any[] = primaryContacts?.filter(
         (item: any) => item?.firstName + " " + item?.lastName === contact
       );
+    
       const contactGuid = checkSelectedPartnerDetail?.[0]?.guid;
       let dataObj = {
         contractName: data?.contractName,
@@ -181,7 +182,7 @@ const Page = () => {
         expiryDate: expiryDateFormat,
         contractType: data?.contractType,
         totalValue: data?.totalValue,
-        trackBalances: true,
+        trackBalances: trackBalance === 'yes' ? true : false,
         balance: {
           incomingBalance: data?.inComingBalance,
           outgoingBalance: data?.outGoingBalance,
