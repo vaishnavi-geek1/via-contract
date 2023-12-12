@@ -38,10 +38,6 @@ const Page = ({
   const inComingPer = Math.round(tabBalance?.incomingBal * 100 / (totalBalance?.totalIncoming))
   const outGoingPer = Math.round(tabBalance?.outgoingBal * 100 / (totalBalance?.totalOutgoing))
 
-  // console.log(tabBalance,'tabBalance')
-  // console.log(totalBalance,'totalBalance')
-  // console.log(inComingPer,'inComingPer')
-  // console.log(outGoingPer,'outGoingPer')
   const tabs = [
     {
       label: "Exchange Balance",
