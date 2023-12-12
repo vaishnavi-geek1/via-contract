@@ -105,7 +105,7 @@ const ContractDocumentList = ({
           <Col
             className={`${styles.contract__name} d-flex align-items-center justify-content-center`}
           >
-            <span>{document?.documentSize} {document?.documentSizetype}</span>
+            <span>{document.contract.name}</span>
           </Col>
           <Col
             className={`${styles.contract__name} d-flex align-items-center justify-content-center`}
@@ -154,7 +154,7 @@ const ContractDocumentList = ({
           <ListGroup>
             <ListGroup.Item className="border-top-0 border-start-0 border-end-0">
               <Row
-                className={`${nunito.className} ${styles.label__name} bg-body px-2 py-2`}
+                className={`${nunito.className} ${styles.label__name} ${styles.documentHead} bg-body px-2 py-2`}
               >
                 <Col className="d-flex align-items-center justify-content-start">
                   <span>File Download</span>
