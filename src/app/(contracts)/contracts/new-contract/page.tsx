@@ -3,15 +3,22 @@
 import { nunito, open_sans } from "@/app/fonts";
 import styles from "./styles.module.css";
 import Sidebar from "@/components/Sidebar";
-import { Col, Row, Form, Button,Breadcrumb } from "react-bootstrap";
+import { Col, Row, Form, Button, Breadcrumb } from "react-bootstrap";
 import DatePicker from "react-datepicker";
 import "react-datepicker/dist/react-datepicker.css";
 import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import Image from "next/image";
 import TooltipOverlay from "@/components/common/TooltipOverlay";
-import { useAddContractsMutation, useGetAllAssigneesQuery, useGetContractsTypesQuery, useGetPartnerOrgsQuery, useLazyGetPrimaryContractsQuery, useUploadConDocumentsMutation } from "@/store/features/api/apiSlice";
-import { SubmitHandler, useForm,Controller } from "react-hook-form";
+import {
+  useAddContractsMutation,
+  useGetAllAssigneesQuery,
+  useGetContractsTypesQuery,
+  useGetPartnerOrgsQuery,
+  useLazyGetPrimaryContractsQuery,
+  useUploadConDocumentsMutation,
+} from "@/store/features/api/apiSlice";
+import { SubmitHandler, useForm, Controller } from "react-hook-form";
 import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { ContractSchema } from "@/schema/ContractSchema";
@@ -19,6 +26,7 @@ import ToastNotification from "@/components/common/ToastNotification";
 import moment from "moment";
 import Select from "react-select";
 import CreateOrganization from "@/components/Organizations/CreateOrganization";
+import Header from "@/components/Header";
 
 type PropType = {
   show: boolean;
@@ -28,7 +36,6 @@ type PropType = {
 };
 
 type ContractSchema = z.infer<typeof ContractSchema>;
-
 
 const Page = () => {
   const router = useRouter();
@@ -42,21 +49,21 @@ const Page = () => {
   const [trackTime, setTrackTime] = useState("yes");
   const [contactId, setContactId] = useState(null);
   const [activeStep, setActiveStep] = useState(1);
-  const [effectiveDateError, setEffectiveDateError] = useState('')
-  const [associateValueError, setAssociateValueError] = useState('')
-  const [primaryContacts , setPrimaryContacts] = useState([])
+  const [effectiveDateError, setEffectiveDateError] = useState("");
+  const [associateValueError, setAssociateValueError] = useState("");
+  const [primaryContacts, setPrimaryContacts] = useState([]);
   const [addContract, { isLoading, isSuccess }] = useAddContractsMutation();
-  const [ addConRes, setAddConRes ] = useState('')
+  const [addConRes, setAddConRes] = useState("");
   const { data: orgs } = useGetPartnerOrgsQuery(null);
   const [showToast, setShowToast] = useState(false);
   const [file, setFile] = useState<File | null>(null);
-  const [fileArr, setFileArr] = useState<string | any>([])
+  const [fileArr, setFileArr] = useState<string | any>([]);
   const { data: assignees } = useGetAllAssigneesQuery([]);
   const { data: contractTypes } = useGetContractsTypesQuery([]);
-  const [ getPrimaryContracts ] = useLazyGetPrimaryContractsQuery();
+  const [getPrimaryContracts] = useLazyGetPrimaryContractsQuery();
   const [uploadConDocuments] = useUploadConDocumentsMutation();
-  let contractResGuid:any = addConRes;
-  let contractId:any = contractResGuid?.data?.guid;
+  let contractResGuid: any = addConRes;
+  let contractId: any = contractResGuid?.data?.guid;
 
   const AssigneeList = assignees?.data.adminContactPersons.map(
     (assignee: any) => ({
@@ -65,23 +72,23 @@ const Page = () => {
     })
   );
 
-  const ContractTypeList = contractTypes?.data?.map(
-    (contractsType: any) => ({
-      label: contractsType.name,
-      id: contractsType.id,
-    })
-  )
+  const ContractTypeList = contractTypes?.data?.map((contractsType: any) => ({
+    label: contractsType.name,
+    id: contractsType.id,
+  }));
 
   useEffect(() => {
     const fetchData = async () => {
       if (associateValue && contactId) {
-        const { data: contacts } = await getPrimaryContracts(contactId).unwrap();
-        setPrimaryContacts(contacts)
+        const { data: contacts } = await getPrimaryContracts(
+          contactId
+        ).unwrap();
+        setPrimaryContacts(contacts);
       }
     };
 
     fetchData();
-  }, [associateValue,contactId]);
+  }, [associateValue, contactId, getPrimaryContracts]);
 
   const toggleShowToast = () => {
     setShowToast(!showToast);
@@ -96,17 +103,19 @@ const Page = () => {
   };
 
   const onChangeAssociate = (e: any) => {
-    let createNewOrg = e.target.value.includes('+')
-    let filterContactList = orgs?.data?.filter((item:any) => item?.orgName === e.target.value)
-    let getContactId = filterContactList?.[0]?.guid
-    if(createNewOrg){
+    let createNewOrg = e.target.value.includes("+");
+    let filterContactList = orgs?.data?.filter(
+      (item: any) => item?.orgName === e.target.value
+    );
+    let getContactId = filterContactList?.[0]?.guid;
+    if (createNewOrg) {
       setShowCreateOrg(true);
-      setContact(null)
-      setAssociateValue(null)
-      setContactId(null)
-    }else{
-      setAssociateValue(e.target.value)
-      setContactId(getContactId)
+      setContact(null);
+      setAssociateValue(null);
+      setContactId(null);
+    } else {
+      setAssociateValue(e.target.value);
+      setContactId(getContactId);
     }
   };
 
@@ -119,7 +128,7 @@ const Page = () => {
       router.push("/contracts");
     }
     setActiveStep(activeStep - 1);
-    resetForm()
+    resetForm();
   };
 
   const handleOptionChange = (e: any, type: string) => {
@@ -132,8 +141,8 @@ const Page = () => {
   };
 
   const onChangeContact = (e: any) => {
-    setContact(e.target.value)
-  }
+    setContact(e.target.value);
+  };
 
   const {
     control,
@@ -148,23 +157,23 @@ const Page = () => {
     resolver: zodResolver(ContractSchema),
   });
 
-  let checkContractType = watch('contractType');
+  let checkContractType = watch("contractType");
   const onSubmit: SubmitHandler<ContractSchema> = async (data) => {
-    if(!setAssociateValue || !contact){
-      return
+    if (!setAssociateValue || !contact) {
+      return;
     }
     setActiveStep(activeStep + 1);
     let effectiveDateFormat = moment(effectiveDate).toISOString();
     let expiryDateFormat = moment(expiryDate).toISOString();
-    if(!effectiveDate || effectiveDate === null){
-      setEffectiveDateError('required') 
-    }
-    else if(!associateValue || associateValue === null){
-      setAssociateValueError('required')
-    }
-    else{
-      let checkSelectedPartnerDetail:any[] = primaryContacts?.filter((item:any) => item?.firstName + ' '+ item?.lastName === contact)
-      const contactGuid = checkSelectedPartnerDetail?.[0]?.guid
+    if (!effectiveDate || effectiveDate === null) {
+      setEffectiveDateError("required");
+    } else if (!associateValue || associateValue === null) {
+      setAssociateValueError("required");
+    } else {
+      let checkSelectedPartnerDetail: any[] = primaryContacts?.filter(
+        (item: any) => item?.firstName + " " + item?.lastName === contact
+      );
+      const contactGuid = checkSelectedPartnerDetail?.[0]?.guid;
       let dataObj = {
         contractName: data?.contractName,
         effectiveDate: effectiveDateFormat,
@@ -174,67 +183,67 @@ const Page = () => {
         trackBalances: true,
         balance: {
           incomingBalance: data?.inComingBalance,
-          outgoingBalance: data?.outGoingBalance
+          outgoingBalance: data?.outGoingBalance,
         },
-        assignedTo: data?.assignedTo === 'Exchange' ? 2 : 1,
+        assignedTo: data?.assignedTo === "Exchange" ? 2 : 1,
         partnerOrganizationDetails: {
           partnerOrgId: orgs?.data?.[0]?.guid,
-          primaryContactPersonId: contactGuid
+          primaryContactPersonId: contactGuid,
         },
-      }
+      };
 
-      if(activeStep === 1){
+      if (activeStep === 1) {
         try {
           const response = await addContract(dataObj).unwrap();
-          setAddConRes(response)
-          resetForm()
+          setAddConRes(response);
+          resetForm();
           toggleShowToast();
         } catch (error) {
-          resetForm()
+          resetForm();
           console.log("error", error);
-        } 
+        }
       }
     }
   };
 
-  const handleUploadSubmit = async() => {
-    uploadDocuments()
+  const handleUploadSubmit = async () => {
+    uploadDocuments();
     setActiveStep(activeStep + 1);
-  }
+  };
 
   const uploadDocuments = async () => {
-    let uploadData:any = file
+    let uploadData: any = file;
     let formData = new FormData();
     formData.append("document ", uploadData);
-    
+
     const response = await uploadConDocuments({
       formData,
       contractId,
     }).unwrap();
-    console.log(response,'responseresponse')
+    console.log(response, "responseresponse");
   };
 
-  const handleUpload = async(e:any) => {
+  const handleUpload = async (e: any) => {
     inputRef.current?.click();
   };
 
   const resetForm = () => {
     reset();
-    setEffectiveDate(null)
-    setExpiryDate(null)
-    setAssociateValue(null)
-    setContact(null)
-    setEffectiveDateError('')
-    setAssociateValueError('')
-  }
+    setEffectiveDate(null);
+    setExpiryDate(null);
+    setAssociateValue(null);
+    setContact(null);
+    setEffectiveDateError("");
+    setAssociateValueError("");
+  };
 
   const renderRedirection = () => {
-    router.push(contractResGuid?.data?.guid)
-  }
+    router.push(contractResGuid?.data?.guid);
+  };
 
-  const onDelete = (item:any,i:any) => {
-    setFileArr([...fileArr.filter((data:any) => data !== item)]);
-  }
+  const onDelete = (item: any, i: any) => {
+    setFileArr([...fileArr.filter((data: any) => data !== item)]);
+  };
 
   const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     if (e.target.files) {
@@ -242,9 +251,9 @@ const Page = () => {
       const files = e.target.files;
       setFile(e.target.files[0]);
       for (let i = 0; i < files.length; i++) {
-        fileArr.push(images[i].name)
+        fileArr.push(images[i].name);
       }
-      setFileArr(fileArr)
+      setFileArr(fileArr);
     }
   };
 
@@ -267,7 +276,6 @@ const Page = () => {
             <Form.Text className="text-danger">
               {errors.contractName?.message}
             </Form.Text>
-          
           </div>
           <Row className={`mt-4 ${styles.type}`}>
             <Col lg={6}>
@@ -290,10 +298,11 @@ const Page = () => {
                   // {...register("contractEffectiveDate")}
                   //ref={ref}
                 />
-                {(!effectiveDate || effectiveDate === null) && 
-                <Form.Text className="text-danger">
-                  {effectiveDateError}
-                </Form.Text>}
+                {(!effectiveDate || effectiveDate === null) && (
+                  <Form.Text className="text-danger">
+                    {effectiveDateError}
+                  </Form.Text>
+                )}
               </div>
             </Col>
             <Col lg={6}>
@@ -344,7 +353,9 @@ const Page = () => {
             <Col md={6}>
               <Form.Group className="mt-1">
                 <div className="d-flex">
-                  <Form.Label className="required-field">Contract Type</Form.Label>
+                  <Form.Label className="required-field">
+                    Contract Type
+                  </Form.Label>
                   <TooltipOverlay content="Enter the contract type" />
                 </div>
                 <Controller
@@ -490,22 +501,27 @@ const Page = () => {
                 <TooltipOverlay content="Enter the contract partner organization" />
               </Form.Label>
               <div className={`${styles.input__view}`}>
-                <Form.Select 
-                  onChange={(e) => onChangeAssociate(e)}
-                >
-                  {(!associateValue || associateValue === null) &&<option>Select Associated Organization</option>}
-                  {orgs?.data?.map((item:any,i:any) => {
-                    return <>
-                      <option key={i} value={item.orgName}>{item?.orgName}</option>
-                    </>
+                <Form.Select onChange={(e) => onChangeAssociate(e)}>
+                  {(!associateValue || associateValue === null) && (
+                    <option>Select Associated Organization</option>
+                  )}
+                  {orgs?.data?.map((item: any, i: any) => {
+                    return (
+                      <>
+                        <option key={i} value={item.orgName}>
+                          {item?.orgName}
+                        </option>
+                      </>
+                    );
                   })}
                   <option>+ Create a New Organization</option>
                 </Form.Select>
               </div>
-              {(!associateValue || associateValue === null) && 
+              {(!associateValue || associateValue === null) && (
                 <Form.Text className="text-danger">
                   {associateValueError}
-                </Form.Text>}
+                </Form.Text>
+              )}
             </div>
 
             <div className="mt-4">
@@ -514,12 +530,14 @@ const Page = () => {
                 <TooltipOverlay content="Enter the contract primary contact" />
               </Form.Label>
               <div className={`${styles.input__view}`}>
-                <Form.Select
-                  onChange={(e) => onChangeContact(e)}
-                >
+                <Form.Select onChange={(e) => onChangeContact(e)}>
                   {!contact && <option>Select Primary Contract Contact</option>}
-                  {primaryContacts?.map((item:any,i:any) => {
-                    return <option key={i}>{item?.firstName + ' '+ item?.lastName}</option>
+                  {primaryContacts?.map((item: any, i: any) => {
+                    return (
+                      <option key={i}>
+                        {item?.firstName + " " + item?.lastName}
+                      </option>
+                    );
                   })}
                 </Form.Select>
               </div>
@@ -546,25 +564,41 @@ const Page = () => {
         <div className="my-4">
           <>
             <button
-                type="button"
-                onClick={handleUpload}
-                className={`bg-light border rounded w-100 ${styles.uploadButton}`}
+              type="button"
+              onClick={handleUpload}
+              className={`bg-light border rounded w-100 ${styles.uploadButton}`}
             >
-              <Image src="/icon-wrapper.png" fill alt="avatar" className={`uploadImg`} />
+              <Image
+                src="/icon-wrapper.png"
+                fill
+                alt="avatar"
+                className={`uploadImg`}
+              />
               <div className="w-100">
-                <p className="mt-3">Click or drag files to this area to upload</p>
-                <h6 className={`${styles.fileuploadTxt}`}>Accepted File Types: .doc, .docx, .pdf, .xls, .xlsx, .csv, .png, .jpeg 
-                  <p className={`${styles.fileuploadTxt} mt-1`}>Maximum file size 10MB.</p>
+                <p className="mt-3">
+                  Click or drag files to this area to upload
+                </p>
+                <h6 className={`${styles.fileuploadTxt}`}>
+                  Accepted File Types: .doc, .docx, .pdf, .xls, .xlsx, .csv,
+                  .png, .jpeg
+                  <p className={`${styles.fileuploadTxt} mt-1`}>
+                    Maximum file size 10MB.
+                  </p>
                 </h6>
               </div>
             </button>
-                  
+
             <div className="d-flex mt-2">
-              {fileArr?.map((item:any,i:any) => {
-                return <div className="border rounded p-3" key={i}>
-                  {item} 
-                  <i className={`bi bi-trash-fill px-2 pt-1 ${styles.deleteIcon}`} onClick={() => onDelete(item,i)}></i>
-                </div>
+              {fileArr?.map((item: any, i: any) => {
+                return (
+                  <div className="border rounded p-3" key={i}>
+                    {item}
+                    <i
+                      className={`bi bi-trash-fill px-2 pt-1 ${styles.deleteIcon}`}
+                      onClick={() => onDelete(item, i)}
+                    ></i>
+                  </div>
+                );
               })}
             </div>
 
@@ -618,112 +652,116 @@ const Page = () => {
   };
 
   return (
-    <div className="d-flex">
-      <Sidebar />
-      <div className="container-fluid px-4 bg-light">
-        <Breadcrumb className="pt-3">
-          <Breadcrumb.Item href="/">Home</Breadcrumb.Item>
-          <Breadcrumb.Item href="/contracts">Contracts</Breadcrumb.Item>
-          <Breadcrumb.Item href="#" active>
-            New Contract
-          </Breadcrumb.Item>
-        </Breadcrumb>
-        <div className="d-xl-flex d-lg-flex d-sm-flex justify-content-between">
-          <div>
-            <h1 className={`${nunito.className} ${styles.page__title}`}>
+    <>
+      <Header />
+      <main className="d-flex">
+        <Sidebar />
+        <div className="container-fluid px-4 bg-light">
+          <Breadcrumb className="pt-3">
+            <Breadcrumb.Item href="/">Home</Breadcrumb.Item>
+            <Breadcrumb.Item href="/contracts">Contracts</Breadcrumb.Item>
+            <Breadcrumb.Item href="#" active>
               New Contract
-            </h1>
-            <span className="">
-              Enter the required information below to create a contract..
-            </span>
-          </div>
-        </div>
-
-        <div className="d-xl-flex d-lg-flex d-sm-flex justify-content-between">
-          <div className={`mt-5 w-100 ${styles.create_contract_con}`}>
-            <div className="d-xl-flex d-lg-flex d-sm-flex">
-              <div className="d-flex">
-                {activeStep === 1 ? (
-                  <div className={`${styles.count} ${styles.activeCount}`}>
-                    1
-                  </div>
-                ) : (
-                  (activeStep === 2 || activeStep === 3) && (
-                    <div className={`${styles.count} ${styles.succesCount}`}>
-                      <i className="bi bi-check"></i>
-                    </div>
-                  )
-                )}
-                <span>Contract Information </span>
-              </div>
-              <div className={`${styles.stepperBar}`}></div>
-              <div className="d-flex">
-                {activeStep === 1 || activeStep === 2 ? (
-                  <div className={`${styles.count} ${styles.activeCount}`}>
-                    2
-                  </div>
-                ) : (
-                  activeStep === 3 && (
-                    <div className={`${styles.count} ${styles.succesCount}`}>
-                      <i className="bi bi-check"></i>
-                    </div>
-                  )
-                )}
-                <span>Contract Documents </span>
-              </div>
+            </Breadcrumb.Item>
+          </Breadcrumb>
+          <div className="d-xl-flex d-lg-flex d-sm-flex justify-content-between">
+            <div>
+              <h1 className={`${nunito.className} ${styles.page__title}`}>
+                New Contract
+              </h1>
+              <span className="">
+                Enter the required information below to create a contract..
+              </span>
             </div>
-            <hr></hr>
+          </div>
 
-            <Row>
-              <Col lg={10} className="mx-auto">
-                {activeStep !== 3 && (
-                  <Button
-                    variant="outline-secondary"
-                    onClick={onBackClick}
-                    className={`mt-3 ${styles.button}`}
-                  >
-                    <i className="bi bi-arrow-left-short"></i>Back
-                  </Button>
-                )}
+          <div className="d-xl-flex d-lg-flex d-sm-flex justify-content-between">
+            <div className={`mt-5 w-100 ${styles.create_contract_con}`}>
+              <div className="d-xl-flex d-lg-flex d-sm-flex">
+                <div className="d-flex">
+                  {activeStep === 1 ? (
+                    <div className={`${styles.count} ${styles.activeCount}`}>
+                      1
+                    </div>
+                  ) : (
+                    (activeStep === 2 || activeStep === 3) && (
+                      <div className={`${styles.count} ${styles.succesCount}`}>
+                        <i className="bi bi-check"></i>
+                      </div>
+                    )
+                  )}
+                  <span>Contract Information </span>
+                </div>
+                <div className={`${styles.stepperBar}`}></div>
+                <div className="d-flex">
+                  {activeStep === 1 || activeStep === 2 ? (
+                    <div className={`${styles.count} ${styles.activeCount}`}>
+                      2
+                    </div>
+                  ) : (
+                    activeStep === 3 && (
+                      <div className={`${styles.count} ${styles.succesCount}`}>
+                        <i className="bi bi-check"></i>
+                      </div>
+                    )
+                  )}
+                  <span>Contract Documents </span>
+                </div>
+              </div>
+              <hr></hr>
 
-                {activeStep === 1
-                  ? renderStepOne()
-                  : activeStep === 2
-                  ? renderStepTwo()
-                  : renderFinalStep()}
-
-                {activeStep !== 3 && (
-                  <div className="mt-5 d-flex justify-content-end gap-4">
+              <Row>
+                <Col lg={10} className="mx-auto">
+                  {activeStep !== 3 && (
                     <Button
                       variant="outline-secondary"
-                      onClick={() => router.push("/contracts")}
+                      onClick={onBackClick}
+                      className={`mt-3 ${styles.button}`}
                     >
-                      Cancel
+                      <i className="bi bi-arrow-left-short"></i>Back
                     </Button>
-                    {activeStep === 1 ?
-                      <Button onClick={handleSubmit(onSubmit)}>
-                        Next <i className="bi bi-arrow-right-short"></i>
-                      </Button>:
-                      <Button onClick={() => handleUploadSubmit()}>
-                        Next <i className="bi bi-arrow-right-short"></i>
+                  )}
+
+                  {activeStep === 1
+                    ? renderStepOne()
+                    : activeStep === 2
+                    ? renderStepTwo()
+                    : renderFinalStep()}
+
+                  {activeStep !== 3 && (
+                    <div className="mt-5 d-flex justify-content-end gap-4">
+                      <Button
+                        variant="outline-secondary"
+                        onClick={() => router.push("/contracts")}
+                      >
+                        Cancel
                       </Button>
-                    }
-                  </div>
-                )}
-              </Col>
-            </Row>
+                      {activeStep === 1 ? (
+                        <Button onClick={handleSubmit(onSubmit)}>
+                          Next <i className="bi bi-arrow-right-short"></i>
+                        </Button>
+                      ) : (
+                        <Button onClick={() => handleUploadSubmit()}>
+                          Next <i className="bi bi-arrow-right-short"></i>
+                        </Button>
+                      )}
+                    </div>
+                  )}
+                </Col>
+              </Row>
+            </div>
           </div>
         </div>
-      </div>
 
-      <ToastNotification
-        show={showToast}
-        toggleShow={toggleShowToast}
-        title="Create Contract"
-        message={isSuccess ? "Contract Created" : "Error Creating"}
-        type={isSuccess ? "success" : "danger"}
-      />
-    </div>
+        <ToastNotification
+          show={showToast}
+          toggleShow={toggleShowToast}
+          title="Create Contract"
+          message={isSuccess ? "Contract Created" : "Error Creating"}
+          type={isSuccess ? "success" : "danger"}
+        />
+      </main>
+    </>
   );
 };
 

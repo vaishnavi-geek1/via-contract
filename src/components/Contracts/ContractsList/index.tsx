@@ -40,13 +40,13 @@ const ContractsList = ({ partnerOrgId }: { partnerOrgId: string }) => {
     } else if (status === "active") {
       return setFilteredResult(
         contracts?.data.listOfPartnerOrganizationContracts.filter(
-          (contract: any) => contract.trackBalance
+          (contract: any) => contract.contractStatusDTO.id === 1
         )
       );
     } else if (status === "expired") {
       return setFilteredResult(
         contracts?.data.listOfPartnerOrganizationContracts.filter(
-          (contract: any) => !contract.trackBalance
+          (contract: any) => contract.contractStatusDTO.id === 2
         )
       );
     }

@@ -414,12 +414,11 @@ p {
 
 .not-found-container {
   background-image: url(../images/404.jpg);
-  min-height: 90vh;
-  margin-top: 5px;
+  min-height: 100vh;
   background-size: contain;
   display: flex;
   justify-content: center;
-  align-items: center;
+  padding-top: 40px;
 }
 
 .travel-bag {
@@ -430,7 +429,6 @@ p {
 .travel-bag-container {
   display: flex;
   flex-direction: column;
-  justify-content: center;
   align-items: center;
   gap: 40px;
 }

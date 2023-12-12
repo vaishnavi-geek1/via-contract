@@ -36,10 +36,10 @@ const CreateOrganization = ({ show, handleClose }: PropType) => {
     })
   );
 
-  const TagList = tags?.data.tags.map((tag: any) => ({
-    value: tag.guid,
-    label: tag.name,
-  }));
+  // const TagList = tags?.data.tags.map((tag: any) => ({
+  //   value: tag.guid,
+  //   label: tag.name,
+  // }));
 
   const [orgResponse, setOrgResponse] = useState({
     data: {
@@ -286,7 +286,7 @@ const CreateOrganization = ({ show, handleClose }: PropType) => {
                       isMulti
                       name="tags"
                       ref={ref}
-                      options={TagList}
+                      // options={TagList}
                       value={value}
                       onChange={onChange}
                     />
