@@ -9,10 +9,14 @@ import {
 import { useSearchParams } from "next/navigation";
 import Link from "next/link";
 import ConfirmDeletion from "@/components/common/ConfirmDeletion";
+import { useRouter } from "next/navigation";
 
 const ContractsList = ({ partnerOrgId }: { partnerOrgId: string }) => {
-  const { data: contracts, isLoading, isError } =
-    useGetAllOrgContractsQuery(partnerOrgId);
+  const {
+    data: contracts,
+    isLoading,
+    isError,
+  } = useGetAllOrgContractsQuery(partnerOrgId);
   const [deleteContract, { isLoading: isDeleting, isSuccess: isDeleted }] =
     useDeleteContractMutation();
   const [filteredResult, setFilteredResult] = useState([]);
@@ -28,9 +32,14 @@ const ContractsList = ({ partnerOrgId }: { partnerOrgId: string }) => {
   };
 
   const searchParams = useSearchParams();
+
+  const type = searchParams.get("type") ? searchParams.get("type") : "all";
+
   const status = searchParams.get("status")
     ? searchParams.get("status")
     : "all";
+
+  const router = useRouter();
 
   useEffect(() => {
     if (contracts && status === "all") {
@@ -66,16 +75,40 @@ const ContractsList = ({ partnerOrgId }: { partnerOrgId: string }) => {
     setFilteredResult(result);
   };
 
-  const handleFilterChange = (e: any) => {
-    if (e.target.value === "all" || !e.target.value)
+  useEffect(() => {
+    if (contracts && type === "all") {
       return setFilteredResult(
         contracts?.data.listOfPartnerOrganizationContracts
       );
-    const result = contracts?.data.listOfPartnerOrganizationContracts.filter(
-      (contract: any) =>
-        contract.contractType.name.toLowerCase() === e.target.value
-    );
-    setFilteredResult(result);
+    } else if (type === "general") {
+      return setFilteredResult(
+        contracts?.data.listOfPartnerOrganizationContracts.filter(
+          (contract: any) => contract.contractType.id === 1
+        )
+      );
+    } else if (type === "exchange") {
+      return setFilteredResult(
+        contracts?.data.listOfPartnerOrganizationContracts.filter(
+          (contract: any) => contract.contractType.id === 2
+        )
+      );
+    }
+  }, [contracts, type]);
+
+  const handleFilterChange = (e: any) => {
+    if (e.target.value === "all") {
+      router.push(
+        `/organizations/${partnerOrgId}/?tab=contracts&type=all&status=${status}`
+      );
+    } else if (e.target.value === "general") {
+      router.push(
+        `/organizations/${partnerOrgId}/?tab=contracts&type=general&status=${status}`
+      );
+    } else if (e.target.value === "exchange") {
+      router.push(
+        `/organizations/${partnerOrgId}/?tab=contracts&type=exchange&status=${status}`
+      );
+    }
   };
   return (
     <section>
@@ -105,7 +138,7 @@ const ContractsList = ({ partnerOrgId }: { partnerOrgId: string }) => {
               replace={true}
               href={{
                 pathname: `${partnerOrgId}`,
-                query: { tab: "contracts", status: "all" },
+                query: { tab: "contracts", type: type, status: "all" },
               }}
             >
               <span>All</span>
@@ -117,7 +150,7 @@ const ContractsList = ({ partnerOrgId }: { partnerOrgId: string }) => {
               replace={true}
               href={{
                 pathname: `${partnerOrgId}`,
-                query: { tab: "contracts", status: "active" },
+                query: { tab: "contracts", type: type, status: "active" },
               }}
             >
               <span>Active</span>
@@ -129,7 +162,7 @@ const ContractsList = ({ partnerOrgId }: { partnerOrgId: string }) => {
               replace={true}
               href={{
                 pathname: `${partnerOrgId}`,
-                query: { tab: "contracts", status: "expired" },
+                query: { tab: "contracts", type: type, status: "expired" },
               }}
             >
               <span>Expired</span>
@@ -144,7 +177,7 @@ const ContractsList = ({ partnerOrgId }: { partnerOrgId: string }) => {
           <div className={styles.fetch__message}>
             Error fetching contracts. Please try again later.
           </div>
-        ) : contracts?.data.listOfPartnerOrganizationContracts.length === 0 ? (
+        ) : filteredResult?.length === 0 ? (
           <div className={styles.fetch__message}>No contracts found.</div>
         ) : (
           <div>

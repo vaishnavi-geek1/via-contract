@@ -77,7 +77,7 @@ const NotesList = ({ partnerOrgId }: { partnerOrgId: string }) => {
         <div className={styles.fetch__message}>
           Error fetching notes. Please try again later.
         </div>
-      ) : notes?.data.consolidatedList.length === 0 ? (
+      ) : searchResults.length === 0 ? (
         <div className={styles.fetch__message}>No notes found.</div>
       ) : (
         <div className="bg-body px-4 my-4 rounded-3 border">
