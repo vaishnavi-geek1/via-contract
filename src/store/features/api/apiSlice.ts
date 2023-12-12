@@ -13,7 +13,6 @@ export const apiSlice = createApi({
     "Contacts",
     "OrgNotes",
     "Documents",
-    "contractNames",
     "contractsList",
     "contractNotes",
     "Students",
@@ -101,7 +100,7 @@ export const apiSlice = createApi({
         method: "POST",
         body: contract,
       }),
-      invalidatesTags: ["contractNames"],
+      invalidatesTags: ["contractsList"],
     }),
     uploadConDocuments: builder.mutation({
       query: (arg) => ({
