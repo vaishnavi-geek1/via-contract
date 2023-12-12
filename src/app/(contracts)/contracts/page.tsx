@@ -50,7 +50,7 @@ const Page = () => {
   const [showAddNoteModal, setShowAddNoteModal] = useState(false);
   const handleCloseAddNoteModal = () => setShowAddNoteModal(false);
   const handleShowAddNoteModal = () => setShowAddNoteModal(true);
-  const { data: contracts } = useGetContractsQuery(null);
+  const { data: contracts,isLoading,isError } = useGetContractsQuery(null);
   const { data: conInsights } = useGetContractsInsightsQuery(null);
   const [contractsIds, setContractsIds] = useState<string[]>();
   const [searchText, setSearchText] = useState("");
@@ -322,17 +322,31 @@ const Page = () => {
               </div>
             </div>
             <div>
-              <AgGrid
-                gridRef={gridRef}
-                columnDefs={columnDefs}
-                defaultColDef={defaultColDef}
-                rowData={rowData}
-                gridHeight={754}
-                enableRangeSelection={true}
-                paginationPageSize={15}
-                onSelectionChanged={onSelectionChanged}
-                quickFilterText={searchText}
-              />
+              {isLoading ? (
+                <div className={styles.fetch__message}>
+                  Loading. Please wait...
+                </div>
+              ) : isError ? (
+                <div className={styles.fetch__message}>
+                  Error fetching contracts. Please try again later.
+                </div>
+              ) : contracts?.data.length === 0 ? (
+                <div className={styles.fetch__message}>
+                  No Contracts found.
+                </div>
+              ) : (
+                <AgGrid
+                  gridRef={gridRef}
+                  columnDefs={columnDefs}
+                  defaultColDef={defaultColDef}
+                  rowData={rowData}
+                  gridHeight={754}
+                  enableRangeSelection={true}
+                  paginationPageSize={15}
+                  onSelectionChanged={onSelectionChanged}
+                  quickFilterText={searchText}
+                />
+              )}
               <AddContractNoteModal
                 show={showAddNoteModal}
                 handleClose={handleCloseAddNoteModal}
