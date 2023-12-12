@@ -115,7 +115,7 @@ const AddStudent = ({ show, handleClose,contractId,studentId }: PropType) => {
       setValue("studentInfo.primaryMinor", student?.data?.studentInfo.primaryMinor);
       setValue("studentInfo.gpa", student?.data?.studentInfo.gpa);
       setValue("studentInfo.homeCampus", student?.data?.studentInfo.homeCampus);
-      setValue("balanceType", student?.data?.balanceType?.id);
+      setValue("balanceType", student?.data?.balanceType?.id.toString());
     }
   },[student?.data]);
 
