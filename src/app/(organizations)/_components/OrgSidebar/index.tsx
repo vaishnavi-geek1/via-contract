@@ -73,14 +73,17 @@ const OrgSidebar = ({ partnerOrgId }: PropType) => {
                       <div
                         className={`${styles.contact__name} d-flex flex-column`}
                       >
-                        <Link href="#">
+                        <span>
                           {partnerOrg?.data.primaryContactResponseDTO.firstName}{" "}
                           {partnerOrg?.data.primaryContactResponseDTO.lastName}
-                        </Link>
+                        </span>
                         <span>
                           {partnerOrg?.data.primaryContactResponseDTO.jobTitle}
                         </span>
-                        <Link href="#">
+                        <Link
+                          target="_blank"
+                          href={`mailto:${partnerOrg?.data.primaryContactResponseDTO.email}`}
+                        >
                           {partnerOrg?.data.primaryContactResponseDTO.email}
                         </Link>
                         <span className="mb-3">
@@ -113,7 +116,9 @@ const OrgSidebar = ({ partnerOrgId }: PropType) => {
             </div>
             <span>
               {partnerOrg &&
-                `${partnerOrg?.data.assignedTo.at(0).firstName} ${partnerOrg?.data.assignedTo.at(0).lastName}`}
+                `${partnerOrg?.data.assignedTo.at(0).firstName} ${
+                  partnerOrg?.data.assignedTo.at(0).lastName
+                }`}
             </span>
           </div>
         </div>

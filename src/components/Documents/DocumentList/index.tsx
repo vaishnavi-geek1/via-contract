@@ -76,7 +76,7 @@ const DocumentList = ({
                 <i className="bi bi-file-earmark-arrow-down-fill ps-2"></i>
               </Link>
               <div className={`${styles.file__size} mx-2 my-1`}>
-                <span>0.00 MB</span>
+                <span>{document.documentSize} {document.documentSizetype}</span>
               </div>
             </div>
           </Col>
@@ -119,7 +119,7 @@ const DocumentList = ({
         <div className={styles.fetch__message}>
           Error fetching documents. Please try again later.
         </div>
-      ) : documents?.data.documents.length === 0 ? (
+      ) : searchResults.length === 0 ? (
         <div className={styles.fetch__message}>No documents found.</div>
       ) : (
         <div className="my-4">

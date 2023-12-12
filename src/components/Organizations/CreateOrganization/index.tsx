@@ -66,12 +66,12 @@ const CreateOrganization = ({ show, handleClose }: PropType) => {
 
   const onSubmit: SubmitHandler<OrganizationSchema> = async (data) => {
     try {
-      let tags = getValues("tags").map((tag: any) => {
-        return {
-          guid: tag.value,
-        };
-      });
-      data.tags = tags;
+      // let tags = getValues("tags").map((tag: any) => {
+      //   return {
+      //     guid: tag.value,
+      //   };
+      // });
+      // data.tags = tags;
       const response = await addOrg(data).unwrap();
       toggleShowToast();
       setOrgResponse(response?.data);
