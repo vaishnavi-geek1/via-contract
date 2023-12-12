@@ -51,18 +51,23 @@ const OrgSidebar = ({ partnerOrgId }: PropType) => {
                   <span className={styles.label}>Partner Organization</span>
                   <h4 className="mx-0 px-0">{partnerOrg?.data.orgName}</h4>
                 </div>
-                <div className="d-flex flex-column mb-3">
-                  <span className={`${nunito.className} ${styles.label}`}>
-                    Website
-                  </span>
-                  <span>
-                    <i className="bi bi-link pe-2"></i>
-                    <Link target="_blank" href={`${partnerOrg?.data.website}`}>
-                      {partnerOrg?.data.website}
-                    </Link>
-                    <i className="bi bi-box-arrow-up-right ps-2"></i>
-                  </span>
-                </div>
+                {partnerOrg?.data.website && (
+                  <div className="d-flex flex-column mb-3">
+                    <span className={`${nunito.className} ${styles.label}`}>
+                      Website
+                    </span>
+                    <span>
+                      <i className="bi bi-link pe-2"></i>
+                      <Link
+                        target="_blank"
+                        href={`${partnerOrg?.data.website}`}
+                      >
+                        {partnerOrg?.data.website}
+                      </Link>
+                      <i className="bi bi-box-arrow-up-right ps-2"></i>
+                    </span>
+                  </div>
+                )}
                 {partnerOrg?.data.primaryContactResponseDTO.firstName && (
                   <div>
                     <span className={`${nunito.className} ${styles.label}`}>
@@ -92,7 +97,7 @@ const OrgSidebar = ({ partnerOrgId }: PropType) => {
                               .contactNumber
                           }
                         </span>
-                        {partnerOrg?.data.numberOfContacts > 1 && (
+                        {partnerOrg?.data.numberOfContacts > 0 && (
                           <Link
                             href={{
                               pathname: `/organizations/${partnerOrgId}`,
@@ -100,7 +105,7 @@ const OrgSidebar = ({ partnerOrgId }: PropType) => {
                             }}
                             className="fw-bold"
                           >
-                            {`+ ${partnerOrg?.data.numberOfContacts - 1} more`}
+                            {`+ ${partnerOrg?.data.numberOfContacts} more`}
                           </Link>
                         )}
                       </div>
@@ -130,18 +135,20 @@ const OrgSidebar = ({ partnerOrgId }: PropType) => {
             </div>
             <TagsMultiSelect control={control} />
           </Form.Group>
-          <div>
-            <span className={`${nunito.className} ${styles.label}`}>
-              Address
-            </span>
-            <div className="d-flex flex-column">
-              <span>{partnerOrg?.data.addressResponseDTO.address1}</span>
-              <span>{partnerOrg?.data.addressResponseDTO.address2}</span>
-              <span>{partnerOrg?.data.addressResponseDTO.city}</span>
-              <span>{partnerOrg?.data.addressResponseDTO.state}</span>
-              <span>{partnerOrg?.data.addressResponseDTO.country}</span>
+          {partnerOrg?.data.addressResponseDTO && (
+            <div>
+              <span className={`${nunito.className} ${styles.label}`}>
+                Address
+              </span>
+              <div className="d-flex flex-column">
+                <span>{partnerOrg?.data.addressResponseDTO.address1}</span>
+                <span>{partnerOrg?.data.addressResponseDTO.address2}</span>
+                <span>{partnerOrg?.data.addressResponseDTO.city}</span>
+                <span>{partnerOrg?.data.addressResponseDTO.state}</span>
+                <span>{partnerOrg?.data.addressResponseDTO.country}</span>
+              </div>
             </div>
-          </div>
+          )}
         </div>
       </div>
     </aside>
