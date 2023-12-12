@@ -271,8 +271,8 @@ const Page = () => {
                       variant="outline-primary"
                       id="dropdown-toggle"
                     >
-                      <span className="fw-bold mx-4">
-                        <i className="bi bi-chevron-down pe-2"></i>Actions
+                      <span className="fw-bold mx-2">
+                        Actions<i className="bi bi-chevron-down ml-2"></i>
                       </span>
                     </Dropdown.Toggle>
 
