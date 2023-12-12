@@ -299,7 +299,7 @@ const Page = () => {
                   // id={name}
                   selected={effectiveDate}
                   onChange={(date: any) => onChangeEffective(date)}
-                  minDate={new Date()}
+                  //minDate={new Date()}
                   showYearDropdown
                   scrollableMonthYearDropdown
                   placeholderText="MM/DD/YYYY"
