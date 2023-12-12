@@ -23,22 +23,21 @@ const Page = ({
   searchParams: { [key: string]: string };
 }) => {
   const selectedTab = searchParams.tab;
+
   const { contractId } = params;
   const { data: contractData } = useGetConDetailsQuery(contractId);
-  const { data: exchangeBalance } = useGetExchangeBalanceQuery(contractId);
-  let exchangeTabBalance = {
-    incomingBalance: exchangeBalance?.data?.incomingBalance,
-    outgoingBalance: exchangeBalance?.data?.outgoingBalance,
+  const { data: balanceList } = useGetExchangeBalanceQuery(contractId);
+  let tabBalance = {
+    incomingBal: balanceList?.data?.incomingStudent,
+    outgoingBal: balanceList?.data?.outgoingStudent,
   };
-  let studentBalance = {
-    incomingBalance: exchangeBalance?.data?.incomingStudent,
-    outgoingBalance: exchangeBalance?.data?.outgoingStudent,
-  };
-  console.log(exchangeTabBalance, "exchangeTabBalance");
-  console.log(studentBalance, "studentBalance");
-  let progressBar =
-    selectedTab === "exchange-balance" ? exchangeTabBalance : studentBalance;
-  console.log(progressBar, "progressBar");
+  let totalBalance:any = {
+    totalIncoming : balanceList?.data?.incomingBalance,
+    totalOutgoing : balanceList?.data?.outgoingBalance
+  }
+  const inComingPer = Math.round(tabBalance?.incomingBal * 100 / (totalBalance?.totalIncoming))
+  const outGoingPer = Math.round(tabBalance?.outgoingBal * 100 / (totalBalance?.totalOutgoing))
+
   const tabs = [
     {
       label: "Exchange Balance",
@@ -69,13 +68,13 @@ const Page = ({
 
   const renderColors = () => {
     let inComingColor;
-    if (progressBar?.incomingBalance <= 40) {
+    if (tabBalance?.incomingBal <= 40) {
       inComingColor = "#BBB";
-    } else if (progressBar?.incomingBalance >= 41) {
+    } else if (tabBalance?.incomingBal >= 41) {
       inComingColor = "yellow";
-    } else if (progressBar?.incomingBalance == 100) {
+    } else if (tabBalance?.incomingBal == 100) {
       inComingColor = "green";
-    } else if (progressBar?.incomingBalance > 100) {
+    } else if (tabBalance?.incomingBal > 100) {
       inComingColor = "purple";
     }
     return inComingColor;
@@ -84,32 +83,33 @@ const Page = ({
   const renderBalanceCount = () => {
     let activeColor = renderColors();
     return (
-      <div className="d-xl-flex d-lg-flex d-sm-flex">
+      balanceList &&
+        <div className="d-xl-flex d-lg-flex d-sm-flex">
         <div className={`mx-2 ${styles.incomingBalance}`}>
           <h6 className="mb-0">
             Incoming Balance
-            <p className="mb-3 mt-2">{progressBar?.incomingBalance}</p>
+            <p className="mb-3 mt-2">{`${tabBalance?.incomingBal} of ${totalBalance?.totalIncoming}`}</p>
           </h6>
           <div
             className={`d-xl-flex d-lg-flex d-sm-flex justify-content-between align-items-center ${styles.progress}`}
           >
             <ProgressBar
-              now={progressBar?.incomingBalance}
-              label={`${progressBar?.incomingBalance}%`}
+              now={inComingPer}
+              label={`${inComingPer}%`}
             />
           </div>
         </div>
         <div className={`mx-2 ${styles.outgoingBalance}`}>
           <h6 className="mb-0">
             Outgoing Balance
-            <p className="mb-3 mt-2">{progressBar?.outgoingBalance}</p>
+            <p className="mb-3 mt-2">{`${tabBalance?.outgoingBal} of ${totalBalance?.totalOutgoing}`}</p>
           </h6>
           <div
             className={`d-xl-flex d-lg-flex d-sm-flex justify-content-between align-items-center ${styles.progress} ${styles.outgoing}`}
           >
             <ProgressBar
-              now={progressBar?.outgoingBalance}
-              label={`${progressBar?.outgoingBalance}%`}
+              now={outGoingPer}
+              label={`${outGoingPer}%`}
             />
           </div>
         </div>
@@ -162,6 +162,58 @@ const Page = ({
                 );
               })}
             </Tabs>
+          </div>
+
+          <div className={`${styles.tabs__container} d-block d-lg-none h-100`}>
+            <Dropdown className="d-flex justify-content-center my-4">
+              <Dropdown.Toggle
+                variant="primary"
+                id="dropdown-toggle"
+                className="w-75 d-flex justify-content-between align-items-center px-3"
+              >
+                {selectedTab?.charAt(0).toUpperCase() + selectedTab?.slice(1)}
+                <i className="bi bi-chevron-down ps-2"></i>
+              </Dropdown.Toggle>
+
+              <Dropdown.Menu className="w-75 text-center">
+                {tabs.map((tab) => {
+                  return (
+                    <Dropdown.Item
+                      key={tab.eventKey}
+                      className={
+                        selectedTab === tab.eventKey
+                          ? `${styles.active__link}`
+                          : "bg-body"
+                      }
+                    >
+                      <Link
+                        replace={true}
+                        href={`?tab=${tab.eventKey}`}
+                        className={
+                          selectedTab === tab.eventKey
+                            ? "text-light"
+                            : "text-dark"
+                        }
+                      >
+                        {tab.label}
+                      </Link>
+                    </Dropdown.Item>
+                  );
+                })}
+              </Dropdown.Menu>
+            </Dropdown>
+            {tabs.map((tab) => {
+              return (
+                <div
+                  className={` ${
+                    tab.eventKey === selectedTab ? "d-block" : "d-none"
+                  }`}
+                  key={tab.eventKey}
+                >
+                  {tab.content}
+                </div>
+              );
+            })}
           </div>
         </div>
       </main>
