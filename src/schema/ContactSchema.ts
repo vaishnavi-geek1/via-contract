@@ -6,5 +6,5 @@ export const ContactSchema = z.object({
   email: z.string().email().min(1, "Email must be entered"),
   contactNumber: z.string().optional(),
   jobTitle: z.string().optional(),
-  department: z.string().optional(),
+  department: z.string().optional().or(z.null()),
 });

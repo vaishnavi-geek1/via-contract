@@ -89,7 +89,12 @@ const CreateOrganization = ({ show, handleClose }: PropType) => {
 
   return (
     <>
-      <Offcanvas placement="end" show={show} onHide={onCancel}>
+      <Offcanvas
+        placement="end"
+        show={show}
+        backdrop="static"
+        onHide={onCancel}
+      >
         <Offcanvas.Header className="border-bottom" closeButton>
           <Offcanvas.Title>Create Organization</Offcanvas.Title>
         </Offcanvas.Header>
@@ -100,7 +105,10 @@ const CreateOrganization = ({ show, handleClose }: PropType) => {
                 <Form.Label className="required-field">
                   Partner Organization Name
                 </Form.Label>
-                <TooltipOverlay placement="top" content="Enter the full legal name of the organization" />
+                <TooltipOverlay
+                  placement="top"
+                  content="Enter the full legal name of the organization"
+                />
               </div>
               <Form.Control
                 className="mb-1"
@@ -269,7 +277,10 @@ const CreateOrganization = ({ show, handleClose }: PropType) => {
             </Form.Group>
             <Form.Group className="mb-3">
               <Form.Label>Job Title</Form.Label>
-              <Form.Control placeholder="Enter Job Title" {...register("primaryContactDTO.jobTitle")} />
+              <Form.Control
+                placeholder="Enter Job Title"
+                {...register("primaryContactDTO.jobTitle")}
+              />
             </Form.Group>
             <FormDivider label="Additional Information" />
             <Form.Group className="mb-3">

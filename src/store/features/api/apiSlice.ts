@@ -16,7 +16,7 @@ export const apiSlice = createApi({
     "contractNames",
     "contractsList",
     "contractNotes",
-    "Students"
+    "Students",
   ],
 
   endpoints: (builder) => ({
@@ -41,6 +41,7 @@ export const apiSlice = createApi({
     getPartnerOrgDetails: builder.query({
       query: (partnerOrgId) =>
         `/cms/contracts/v1/admin-orgs/1/partner-orgs/${partnerOrgId}`,
+      providesTags: ["partnerOrgs"],
     }),
     updatePartnerOrgDetails: builder.mutation({
       query: (partnerOrg) => ({
@@ -69,7 +70,7 @@ export const apiSlice = createApi({
     getOrgNote: builder.query({
       query: (arg) =>
         `/cms/contracts/v1/admin-orgs/1/partner-orgs/${arg.partnerOrgId}/user-notes/${arg.orgNoteId}`,
-        providesTags: ["OrgNotes"],
+      providesTags: ["OrgNotes"],
     }),
     addOrgNotes: builder.mutation({
       query: (note) => ({
@@ -204,7 +205,7 @@ export const apiSlice = createApi({
         method: "POST",
         body: arg.contact,
       }),
-      invalidatesTags: ["Contacts"],
+      invalidatesTags: ["Contacts", "partnerOrgs"],
     }),
     updateContact: builder.mutation({
       query: (arg) => ({
@@ -212,14 +213,14 @@ export const apiSlice = createApi({
         method: "PUT",
         body: arg.contact,
       }),
-      invalidatesTags: ["Contacts"],
+      invalidatesTags: ["Contacts", "partnerOrgs"],
     }),
     deleteContact: builder.mutation({
       query: (arg) => ({
         url: `/cms/contracts/v1/admin-orgs/1/partner-orgs/${arg.partnerOrgId}/contacts/${arg.contactId}`,
         method: "DELETE",
       }),
-      invalidatesTags: ["Contacts"],
+      invalidatesTags: ["Contacts", "partnerOrgs"],
     }),
     getOrgDocuments: builder.query({
       query: (partnerOrgId) =>
@@ -325,5 +326,5 @@ export const {
   useGetStudentQuery,
   useUpdateStudentMutation,
   useGetBalanceTypeQuery,
-  useGetExchangeBalanceQuery
+  useGetExchangeBalanceQuery,
 } = apiSlice;
