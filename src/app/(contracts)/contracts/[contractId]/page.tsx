@@ -18,7 +18,7 @@ const Page = ({
   params: { contractId: string; name: string };
   searchParams: { [key: string]: string };
 }) => {
-  const selectedTab = searchParams.tab ? searchParams.tab : "exchange-balance";
+  const selectedTab = searchParams.tab;
   const { contractId } = params;
   const { data: contractData } = useGetConDetailsQuery(contractId);
   const { data: exchangeBalance } = useGetExchangeBalanceQuery(contractId);
