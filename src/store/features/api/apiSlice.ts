@@ -197,6 +197,7 @@ export const apiSlice = createApi({
     getContact: builder.query({
       query: (arg) =>
         `/cms/contracts/v1/admin-orgs/1/partner-orgs/${arg.partnerOrgId}/contacts/${arg.contactId}`,
+      providesTags: ["Contacts"],
     }),
     addContact: builder.mutation({
       query: (arg) => ({
@@ -277,6 +278,9 @@ export const apiSlice = createApi({
       }),
       invalidatesTags: ["Students"],
     }),
+    getTagColors: builder.query({
+      query: () => `/cms/contracts/v1/admin-orgs/1/tag/colors`,
+    }),
   }),
 });
 
@@ -326,4 +330,5 @@ export const {
   useUpdateStudentMutation,
   useGetBalanceTypeQuery,
   useGetExchangeBalanceQuery,
+  useGetTagColorsQuery,
 } = apiSlice;
