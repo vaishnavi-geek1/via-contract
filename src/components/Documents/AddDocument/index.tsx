@@ -61,15 +61,21 @@ const AddDocument = ({ show, handleClose , contractId }: PropType) => {
     uploadData.forEach((file:any, i:any) => {
       formData.append(`document`, file, file.name);
     });
-    const response = await uploadConDocuments({
-      formData,
-      contractId,
-    }).unwrap();
-    if(response?.status === 'Success'){
-      setDocumentList(response?.data)
+    try{
+      const response = await uploadConDocuments({
+        formData,
+        contractId,
+      }).unwrap();
+      if(response?.status === 'Success'){
+        setDocumentList(response?.data)
+        toggleShowToast();
+        onCancel()
+      }
+    }catch(error){
+      console.log(showToast,error,'error12312')
       toggleShowToast();
-      onCancel()
     }
+    
   };
 
   const toggleShowToast = () => {
@@ -88,6 +94,7 @@ const AddDocument = ({ show, handleClose , contractId }: PropType) => {
   const onCancel = () => {
     reset();
     setFileArr([])
+    setUploadFileArr([])
     handleClose();
   };
 
