@@ -89,7 +89,7 @@ const ContractsDetails = ({ contractId }: { contractId: string }) => {
     setValue,
     watch,
   } = useForm();
-
+  let checkContractType = watch("contractType");
   const [showDelete, setShowDelete] = useState(false);
   const handleCloseDelete = () => setShowDelete(false);
   const handleShowDelete = () => setShowDelete(true);
@@ -385,7 +385,7 @@ const ContractsDetails = ({ contractId }: { contractId: string }) => {
             </Col>
           </Row>
           
-          {contractData?.data?.contractType?.name !== 'General' &&
+          {(checkContractType?.label !== 'General') &&
             <>
               <Row className="mx-auto mt-5">
                 <Col md={1} className="px-0">
