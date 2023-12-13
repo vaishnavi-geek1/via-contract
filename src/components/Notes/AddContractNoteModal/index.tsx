@@ -17,6 +17,7 @@ type PropType = {
   handleClose: () => void;
   contractsIds?: string[];
   conNoteId?: string;
+  pageType?: string;
 };
 
 const NoteSchema = z.object({
@@ -30,11 +31,11 @@ const AddContractNoteModal = ({
   handleClose,
   contractsIds,
   conNoteId,
+  pageType
 }: PropType) => {
   const contractCount = contractsIds?.length;
 
   const isAddMode = !conNoteId
-
   const { data: note } = useGetConNoteDetailsQuery({
     contractId: contractsIds?.at(0),
     conNoteId,
@@ -162,8 +163,8 @@ const AddContractNoteModal = ({
       <ToastNotification
         show={showToast}
         toggleShow={toggleShowToast}
-        title="Internal Note"
-        message={isAdded || isUpdated ? isAdded ? "Note Added" : "Changes Saved" : "Error Adding"}
+        title={pageType === 'contracts' ? "Contracts" : "Internal Note"}
+        message={isAdded || isUpdated ? isAdded ? `${pageType === 'contracts' ? contractCount : ''} Notes Added` : "Changes Saved" : "Error Adding"}
         type={isAdded || isUpdated ? "success" : "danger"}
       />
     </>
