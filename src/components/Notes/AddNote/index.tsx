@@ -95,7 +95,7 @@ const AddNote = ({ show, handleClose, partnerOrgIds, orgNoteId }: PropType) => {
 
   return (
     <>
-      <Offcanvas placement="end" show={show} onHide={onCancel}>
+      <Offcanvas placement="end" show={show} backdrop="static" onHide={onCancel}>
         <Offcanvas.Header className="border-bottom" closeButton>
           <Offcanvas.Title>{isAddMode ? "Add" : "Edit"} Note</Offcanvas.Title>
         </Offcanvas.Header>

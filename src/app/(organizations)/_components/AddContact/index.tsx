@@ -105,6 +105,7 @@ const AddContact = ({
       <Offcanvas
         placement="end"
         show={show}
+        backdrop="static"
         onHide={() => {
           reset();
           handleClose();
