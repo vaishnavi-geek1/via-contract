@@ -1,10 +1,25 @@
 import { useEffect, useState } from "react";
 import styles from "./styles.module.css";
 import { Button, Form, InputGroup, Offcanvas } from "react-bootstrap";
-import { Controller, useForm } from "react-hook-form";
+import { Controller, SubmitHandler, useForm } from "react-hook-form";
 import Picker, { EmojiStyle } from "emoji-picker-react";
 import { nunito } from "@/app/fonts";
 import ConfirmDeletion from "../common/ConfirmDeletion";
+import { useGetTagColorsQuery } from "@/store/features/api/apiSlice";
+import { z } from "zod";
+import { TagSchema } from "@/schema/TagSchema";
+import { zodResolver } from "@hookform/resolvers/zod";
+
+export interface TagColor {
+  guid: string;
+  displayName: string;
+  bgHexCode: string;
+  fontHexCode: string;
+  identifier: string;
+  orderId: number;
+}
+
+type TagSchema = z.infer<typeof TagSchema>;
 
 type PropType = {
   show: boolean;
@@ -13,6 +28,7 @@ type PropType = {
 };
 
 const ManageTagsOffcanvas = ({ show, handleClose, handleShow }: PropType) => {
+  const { data: tagColors } = useGetTagColorsQuery(null);
   const tagList = [
     {
       id: "1",
@@ -62,25 +78,6 @@ const ManageTagsOffcanvas = ({ show, handleClose, handleShow }: PropType) => {
     },
   ];
 
-  const tagColors = [
-    { id: 1, color: "#FFD0C9" },
-    { id: 2, color: "#FFDDB3" },
-    { id: 3, color: "#FFE673" },
-    { id: 4, color: "#99F5D4" },
-    { id: 5, color: "#99F0F6" },
-    { id: 6, color: "#E0D8FF" },
-    { id: 7, color: "#FFCEED" },
-    { id: 8, color: "#DAE3E9" },
-    { id: 9, color: "#E10500" },
-    { id: 10, color: "#C65500" },
-    { id: 11, color: "#806613" },
-    { id: 12, color: "#007F52" },
-    { id: 13, color: "#00818E" },
-    { id: 14, color: "#705CCD" },
-    { id: 15, color: "#C74368" },
-    { id: 16, color: "#5E7088" },
-  ];
-
   const tagNameLength = 30;
   const tagDescriptionLength = 50;
   const [showCreateForm, setShowCreateForm] = useState(false);
@@ -89,7 +86,7 @@ const ManageTagsOffcanvas = ({ show, handleClose, handleShow }: PropType) => {
   const [tagDescription, setTagDescription] = useState("");
   const [selectedEmojis, setSelectedEmojis] = useState("");
   const [showEmojiPicker, setShowEmojiPicker] = useState(false);
-  const [submissionTagColor, setSubmissionTagColor] = useState(0);
+  const [submissionTagColor, setSubmissionTagColor] = useState(8);
   const [isEdit, setIsEdit] = useState(false);
   const [showCreateButton, setShowCreateButton] = useState(true);
   const [showDelete, setShowDelete] = useState(false);
@@ -99,22 +96,30 @@ const ManageTagsOffcanvas = ({ show, handleClose, handleShow }: PropType) => {
   const {
     control,
     handleSubmit,
-    formState,
+    formState: { errors },
     getValues,
     register,
     setValue,
     reset,
-  } = useForm();
+  } = useForm<TagSchema>({
+    resolver: zodResolver(TagSchema),
+  });
+
+  console.log("errors", errors);
+
+  const onSubmit: SubmitHandler<TagSchema> = async (data) => {
+    console.log(data);
+  };
 
   const handleCreateTag = () => {
     reset();
-    setValue("tag_name", "");
-    setValue("tag_desc", "");
+    setValue("name", "");
+    setValue("description", "");
     setTagID("");
     setIsEdit(false);
     setShowCreateForm(true);
     setTagName("");
-    setSubmissionTagColor(0);
+    setSubmissionTagColor(8);
     setSelectedEmojis("");
     setTagID("");
     setTagDescription("");
@@ -127,18 +132,18 @@ const ManageTagsOffcanvas = ({ show, handleClose, handleShow }: PropType) => {
     setIsEdit(true);
     setTagDescription("");
     setTagName(tag.name);
-    setValue("tag_name", tag.name);
+    setValue("name", tag.name);
     setSubmissionTagColor(tag.id);
     setSelectedEmojis(tag.emoji);
     setTagID(tag.id);
     if (tag.description !== null && tag.description !== undefined) {
       setTagDescription(tag.description);
-      setValue("tag_desc", tag.description);
+      setValue("description", tag.description);
     } else {
       setTagDescription("");
-      setValue("tag_des", "");
+      setValue("description", "");
     }
-    document.getElementById("tag_name")?.focus();
+    document.getElementById("name")?.focus();
   };
 
   const onEmojiClick = (emoji: any) => {
@@ -160,32 +165,35 @@ const ManageTagsOffcanvas = ({ show, handleClose, handleShow }: PropType) => {
     handleClose();
   };
 
-  const colorInput = tagColors?.map((tagColor) => {
-    const bgColor = tagColor.color;
-    const isChecked = tagColor.id == submissionTagColor ? true : false;
-    const labelStyle = {
-      background: bgColor,
-      borderColor: bgColor,
-      border: "2px solid transparent",
-    };
-    if (isChecked) {
-      labelStyle.borderColor = "black";
-      labelStyle.border = "2px solid";
+  const colorInput = tagColors?.data.tagColorResponseDTOList.map(
+    (color: TagColor) => {
+      const bgColor = color.bgHexCode;
+      const isChecked = color.orderId == submissionTagColor ? true : false;
+      const labelStyle = {
+        background: bgColor,
+        borderColor: bgColor,
+        border: "2px solid transparent",
+      };
+      if (isChecked) {
+        labelStyle.borderColor = "black";
+        labelStyle.border = "2px solid";
+      }
+      return (
+        <div className="color-input-check" key={color.orderId}>
+          <label tabIndex={0} style={labelStyle}>
+            <input
+              type="radio"
+              // name="colorId"
+              value={color.guid}
+              checked={isChecked}
+              // onChange={() => setSubmissionTagColor(color.orderId)}
+              {...register("colorId")}
+            />
+          </label>
+        </div>
+      );
     }
-    return (
-      <div className="color-input-check" key={tagColor.id}>
-        <label tabIndex={0} style={labelStyle}>
-          <input
-            type="radio"
-            name="tag_color"
-            value={tagColor.id}
-            checked={isChecked}
-            onChange={() => setSubmissionTagColor(tagColor.id)}
-          />
-        </label>
-      </div>
-    );
-  });
+  );
 
   return (
     <Offcanvas backdrop="static" placement="end" show={show} onHide={onClose}>
@@ -275,14 +283,14 @@ const ManageTagsOffcanvas = ({ show, handleClose, handleShow }: PropType) => {
                 </Form.Label>
                 <Controller
                   control={control}
-                  name="tag_name"
+                  name="name"
                   render={({ field: { onChange, value } }) => (
                     <Form.Control
                       placeholder="Enter tag name"
                       value={value}
                       onChange={(value) => {
                         if (value.target.value.length <= tagNameLength) {
-                          setValue("tag_name", value, {
+                          setValue("name", value.target.value, {
                             shouldValidate: true,
                             shouldDirty: true,
                             shouldTouch: true,
@@ -296,6 +304,9 @@ const ManageTagsOffcanvas = ({ show, handleClose, handleShow }: PropType) => {
                 />
                 <Form.Text className={styles.form__text}>
                   {tagNameLength - tagName?.length} Characters Remaining
+                </Form.Text>
+                <Form.Text className="text-danger">
+                  {errors.name?.message}
                 </Form.Text>
               </Form.Group>
               <Form.Label className={styles.form__label}>Emoji</Form.Label>
@@ -340,14 +351,14 @@ const ManageTagsOffcanvas = ({ show, handleClose, handleShow }: PropType) => {
                 </Form.Label>
                 <Controller
                   control={control}
-                  name="tag_desc"
+                  name="description"
                   render={({ field: { onChange, value } }) => (
                     <Form.Control
                       placeholder="Enter an internal description"
                       value={value}
                       onChange={(value) => {
                         if (value.target.value.length <= tagDescriptionLength) {
-                          setValue("tag_desc", value, {
+                          setValue("description", value.target.value, {
                             shouldValidate: true,
                             shouldDirty: true,
                             shouldTouch: true,
@@ -381,7 +392,11 @@ const ManageTagsOffcanvas = ({ show, handleClose, handleShow }: PropType) => {
                 >
                   <span>Cancel</span>
                 </Button>
-                <Button variant="primary" className={styles.save__tag__btn}>
+                <Button
+                  onClick={handleSubmit(onSubmit)}
+                  variant="primary"
+                  className={styles.save__tag__btn}
+                >
                   <span>Save Tag</span>
                 </Button>
               </div>
