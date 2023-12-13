@@ -292,6 +292,13 @@ export const apiSlice = createApi({
       }),
       invalidatesTags: ["Tags"],
     }),
+    deleteTag: builder.mutation({
+      query: (arg) => ({
+        url: `/cms/contracts/v1/admin-orgs/1/tags/${arg.tagId}`,
+        method: "DELETE",
+      }),
+      invalidatesTags: ["Tags"],
+    })
   }),
 });
 
@@ -343,4 +350,5 @@ export const {
   useGetAllTagsQuery,
   useGetTagColorsQuery,
   useAddTagMutation,
+  useDeleteTagMutation,
 } = apiSlice;

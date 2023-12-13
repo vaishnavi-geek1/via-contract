@@ -7,6 +7,7 @@ import { nunito } from "@/app/fonts";
 import ConfirmDeletion from "../common/ConfirmDeletion";
 import {
   useAddTagMutation,
+  useDeleteTagMutation,
   useGetAllTagsQuery,
   useGetTagColorsQuery,
 } from "@/store/features/api/apiSlice";
@@ -26,8 +27,10 @@ type PropType = {
 const ManageTagsOffcanvas = ({ show, handleClose, handleShow }: PropType) => {
   const { data: tags } = useGetAllTagsQuery([]);
   const { data: tagColors } = useGetTagColorsQuery([]);
-  const [addTag, { isLoading: isTagAdding, isSuccess: isTagAdded }] =
+  const [addTag, { isLoading: isAdding, isSuccess: isAdded }] =
     useAddTagMutation();
+  const [deleteTag, { isLoading: isDeleting, isSuccess: isDeleted }] =
+    useDeleteTagMutation();
 
   const tagNameLength = 30;
   const tagDescriptionLength = 50;
@@ -42,9 +45,13 @@ const ManageTagsOffcanvas = ({ show, handleClose, handleShow }: PropType) => {
   const [isEdit, setIsEdit] = useState(false);
   const [showCreateButton, setShowCreateButton] = useState(true);
   const [availableTagList, setAvailableTagList] = useState([]);
+  const [deleteArgs, setDeleteArgs] = useState({});
   const [showDelete, setShowDelete] = useState(false);
   const handleCloseDelete = () => setShowDelete(false);
-  const handleShowDelete = () => setShowDelete(true);
+  const handleShowDelete = (tagId: string) => {
+    setDeleteArgs({ tagId });
+    setShowDelete(true);
+  };
 
   const {
     control,
@@ -114,9 +121,9 @@ const ManageTagsOffcanvas = ({ show, handleClose, handleShow }: PropType) => {
     setTagDescription("");
     setTagName(tag.name);
     setValue("name", tag.name);
-    setSubmissionTagColor(tag.id);
+    setSubmissionTagColor(tag.tagColor.guid);
     setSelectedEmojis(tag.emoji);
-    setTagID(tag.id);
+    setTagID(tag.guid);
     if (tag.description !== null && tag.description !== undefined) {
       setTagDescription(tag.description);
       setValue("description", tag.description);
@@ -262,7 +269,7 @@ const ManageTagsOffcanvas = ({ show, handleClose, handleShow }: PropType) => {
                 <Button
                   variant="link-danger"
                   className={styles.delete__tag__btn}
-                  onClick={handleShowDelete}
+                  onClick={() => handleShowDelete(tagID)}
                 >
                   <span>
                     <i className="bi bi-trash-fill pe-2"></i>
@@ -396,10 +403,10 @@ const ManageTagsOffcanvas = ({ show, handleClose, handleShow }: PropType) => {
                 <Button
                   onClick={handleSubmit(onSubmit)}
                   variant="primary"
-                  disabled={isTagAdding}
+                  disabled={isAdding}
                   className={styles.save__tag__btn}
                 >
-                  {isTagAdding ? (
+                  {isAdding ? (
                     <>
                       <Spinner
                         as="span"
@@ -418,17 +425,17 @@ const ManageTagsOffcanvas = ({ show, handleClose, handleShow }: PropType) => {
             </div>
           </div>
         )}
-        {/* <ConfirmDeletion
+        <ConfirmDeletion
           show={showDelete}
           handleClose={handleCloseDelete}
-          handleDelete={deleteNote}
+          handleDelete={deleteTag}
           deleteArgs={deleteArgs}
-          isLoading={isNoteDeleting}
-          isSuccess={isNoteDeleted}
-          item="note"
-          title="Internal Note"
-          message="Note Deleted"
-        /> */}
+          isLoading={isDeleting}
+          isSuccess={isDeleted}
+          item="tag"
+          title="Organization Tags"
+          message="Tag Deleted"
+        />
       </Offcanvas.Body>
     </Offcanvas>
   );
