@@ -33,9 +33,6 @@ const AddDocument = ({ show, handleClose , contractId }: PropType) => {
     resolver: zodResolver(NoteSchema),
   });
 
-  console.log(fileArr,'fileArr')
-  console.log(uploadFileArr,'uploadFileArr')
-  console.log(file,'file')
   useEffect(() => {
     const fetchData = async () => {
       if (documentList) {
@@ -64,15 +61,21 @@ const AddDocument = ({ show, handleClose , contractId }: PropType) => {
     uploadData.forEach((file:any, i:any) => {
       formData.append(`document`, file, file.name);
     });
-    const response = await uploadConDocuments({
-      formData,
-      contractId,
-    }).unwrap();
-    if(response?.status === 'Success'){
-      setDocumentList(response?.data)
+    try{
+      const response = await uploadConDocuments({
+        formData,
+        contractId,
+      }).unwrap();
+      if(response?.status === 'Success'){
+        setDocumentList(response?.data)
+        toggleShowToast();
+        onCancel()
+      }
+    }catch(error){
+      console.log(showToast,error,'error12312')
       toggleShowToast();
-      onCancel()
     }
+    
   };
 
   const toggleShowToast = () => {
@@ -85,11 +88,13 @@ const AddDocument = ({ show, handleClose , contractId }: PropType) => {
 
   const onDelete = (item:any,i:any) => {
     setFileArr([...fileArr.filter((data:any) => data !== item)]);
+    setUploadFileArr([...uploadFileArr.filter((data:any) => data?.name !== item)])
   }
 
   const onCancel = () => {
     reset();
     setFileArr([])
+    setUploadFileArr([])
     handleClose();
   };
 

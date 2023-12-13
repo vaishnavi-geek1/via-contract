@@ -252,6 +252,7 @@ const Page = () => {
 
   const onDelete = (item: any, i: any) => {
     setFileArr([...fileArr.filter((data: any) => data !== item)]);
+    setUploadFileArr([...uploadFileArr.filter((data:any) => data?.name !== item)])
   };
 
   const onRedirection = () => {

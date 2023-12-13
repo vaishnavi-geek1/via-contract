@@ -147,10 +147,6 @@ const Page = () => {
     }
   }, [conInsights, contracts?.data?.contractsList]);
 
-  const onExport = useCallback(() => {
-    gridRef.current!.api.exportDataAsCsv();
-  }, []);
-
   const handleAddContract = (params: any) => {
     router.push("/contracts/new-contract");
   };
