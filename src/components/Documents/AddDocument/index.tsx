@@ -148,8 +148,22 @@ const AddDocument = ({ show, handleClose , contractId }: PropType) => {
               <Button
                 variant="primary"
                 onClick={uploadDocuments}
+                disabled={isLoading}
               >
-                Add Documents
+                {isLoading ? (
+                  <>
+                    <Spinner
+                      as="span"
+                      animation="border"
+                      size="sm"
+                      role="status"
+                      aria-hidden="true"
+                    />
+                    <span className="ps-2">Add Documents</span>
+                  </>
+                ): (
+                  <span>Add Documents</span>
+                )}
               </Button>
             </div>
           </Offcanvas.Body>

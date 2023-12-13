@@ -7,7 +7,7 @@ import {
 import styles from "./styles.module.css";
 import { useState ,useMemo, useRef, useCallback, useEffect} from "react";
 import AgGrid from "../common/AgGrid";
-import { useDeleteStudentMutation, useGetStudentQuery, useGetStudentsQuery } from "@/store/features/api/apiSlice";
+import { useDeleteStudentMutation, useGetStudentsQuery } from "@/store/features/api/apiSlice";
 import AddStudent from "../Students/AddStudent";
 import { AgGridReact } from "ag-grid-react";
 import ConfirmDeletion from "../common/ConfirmDeletion";

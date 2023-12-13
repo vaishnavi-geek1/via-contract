@@ -28,6 +28,7 @@ type StudentSchema = z.infer<typeof StudentSchema>;
 
 const AddStudent = ({ show, handleClose,contractId,studentId }: PropType) => {
   const isAddMode = !studentId;
+
   const [addStudent, { isLoading, isSuccess }] = useAddStudentsMutation();
   const [updateStudent, { isLoading: isUpdating, isSuccess: isUpdated }] =
     useUpdateStudentMutation();
@@ -56,7 +57,6 @@ const AddStudent = ({ show, handleClose,contractId,studentId }: PropType) => {
   const {
     control,
     formState: { errors, isSubmitSuccessful },
-    getValues,
     handleSubmit,
     register,
     reset,
@@ -116,8 +116,10 @@ const AddStudent = ({ show, handleClose,contractId,studentId }: PropType) => {
       setValue("studentInfo.gpa", student?.data?.studentInfo.gpa);
       setValue("studentInfo.homeCampus", student?.data?.studentInfo.homeCampus);
       setValue("balanceType", student?.data?.balanceType?.id.toString());
+    }else {
+      reset();
     }
-  },[student?.data]);
+  },[student?.data,isAddMode, setValue, reset]);
 
   const onCancel = () => {
     reset();
