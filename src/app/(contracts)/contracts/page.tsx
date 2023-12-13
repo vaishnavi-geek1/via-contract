@@ -273,16 +273,16 @@ const Page = () => {
                     </Dropdown.Toggle>
 
                     <Dropdown.Menu className="w-100">
-                      {contractsIds ? (
+                      {contractsIds?.length! > 0 ? (
                         <Dropdown.Item
                           onClick={handleShowAddNoteModal}
-                          disabled={!contractsIds}
+                          disabled={contractsIds?.length! === 0}
                         >
                           <i className="bi bi-file-text pe-2"></i>Add Note
                         </Dropdown.Item>
                       ) : (
                         <OverlayTrigger
-                          placement="left"
+                          placement={'auto'}
                           delay={{ show: 250, hide: 400 }}
                           overlay={
                             <Tooltip>Select at least one contract</Tooltip>
@@ -347,6 +347,7 @@ const Page = () => {
                 show={showAddNoteModal}
                 handleClose={handleCloseAddNoteModal}
                 contractsIds={contractsIds}
+                pageType="contracts"
               />
             </div>
           </div>

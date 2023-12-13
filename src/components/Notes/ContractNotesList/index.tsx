@@ -125,6 +125,7 @@ const ContractNotesList = ({ contractId }: { contractId: string }) => {
         handleClose={handleCloseAddNoteModal}
         contractsIds={contractsIds}
         conNoteId={conNoteId}
+        pageType="notes"
       />
       <ConfirmDeletion
         show={showDelete}
