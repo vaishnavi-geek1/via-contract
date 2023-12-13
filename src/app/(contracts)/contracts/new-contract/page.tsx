@@ -66,6 +66,7 @@ const Page = () => {
   const [uploadConDocuments ,{isLoading: isUploading, isSuccess: isUploaded}] = useUploadConDocumentsMutation();
   let contractResGuid: any = addConRes;
   let contractId: any = contractResGuid?.data?.guid;
+  let valueRef:any = inputRef.current
 
   const AssigneeList = assignees?.data.adminContactPersons.map(
     (assignee: any) => ({
@@ -253,6 +254,7 @@ const Page = () => {
   const onDelete = (item: any, i: any) => {
     setFileArr([...fileArr.filter((data: any) => data !== item)]);
     setUploadFileArr([...uploadFileArr.filter((data:any) => data?.name !== item)])
+    handleReset();
   };
 
   const onRedirection = () => {
@@ -270,6 +272,10 @@ const Page = () => {
       setFileArr(fileArr)
       setUploadFileArr(uploadFileArr)
     }
+  };
+
+  const handleReset = () => {
+    valueRef.value = null
   };
 
   const renderStepOne = () => {

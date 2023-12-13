@@ -27,6 +27,7 @@ const AddDocument = ({ show, handleClose , contractId }: PropType) => {
   const [showToast, setShowToast] = useState(false);
   const [uploadConDocuments, { isLoading, isSuccess }] = useUploadConDocumentsMutation();
   const [ getPrimaryContracts ] = useLazyGetConDocumentsQuery();
+  let valueRef:any = inputRef.current
   const {
     reset,
   } = useForm<NoteSchema>({
@@ -89,7 +90,12 @@ const AddDocument = ({ show, handleClose , contractId }: PropType) => {
   const onDelete = (item:any,i:any) => {
     setFileArr([...fileArr.filter((data:any) => data !== item)]);
     setUploadFileArr([...uploadFileArr.filter((data:any) => data?.name !== item)])
+    handleReset();
   }
+
+  const handleReset = () => {
+    valueRef.value = null
+  };
 
   const onCancel = () => {
     reset();
