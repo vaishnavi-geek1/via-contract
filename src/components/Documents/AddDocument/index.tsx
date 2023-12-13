@@ -21,23 +21,21 @@ type NoteSchema = z.infer<typeof NoteSchema>;
 const AddDocument = ({ show, handleClose , contractId }: PropType) => {
   const [file, setFile] = useState<File | null>(null);
   const [fileArr, setFileArr] = useState<string | any>([])
+  const [uploadFileArr, setUploadFileArr] = useState<string | any>([])
   const [documentList, setDocumentList] = useState<string | any>(null);
   const inputRef = useRef<HTMLInputElement>(null);
   const [showToast, setShowToast] = useState(false);
   const [uploadConDocuments, { isLoading, isSuccess }] = useUploadConDocumentsMutation();
   const [ getPrimaryContracts ] = useLazyGetConDocumentsQuery();
   const {
-    control,
-    formState: { errors, isSubmitSuccessful },
-    handleSubmit,
-    register,
     reset,
-    setValue,
   } = useForm<NoteSchema>({
     resolver: zodResolver(NoteSchema),
   });
 
-  
+  console.log(fileArr,'fileArr')
+  console.log(uploadFileArr,'uploadFileArr')
+  console.log(file,'file')
   useEffect(() => {
     const fetchData = async () => {
       if (documentList) {
@@ -49,21 +47,23 @@ const AddDocument = ({ show, handleClose , contractId }: PropType) => {
 
   const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     if (e.target.files) {
-      let images = e.target.files;
       const files = e.target.files;
       setFile(e.target.files[0]);
       for (let i = 0; i < files.length; i++) {
-        fileArr.push(images[i].name)
+        fileArr.push(files[i].name)
+        uploadFileArr.push(e.target.files[i])
       }
       setFileArr(fileArr)
+      setUploadFileArr(uploadFileArr)
     }
   };
 
   const uploadDocuments = async () => {
-    let uploadData:any = file
+    let uploadData:any = uploadFileArr    
     let formData = new FormData();
-    formData.append("document ", uploadData);
-    
+    uploadData.forEach((file:any, i:any) => {
+      formData.append(`document`, file, file.name);
+    });
     const response = await uploadConDocuments({
       formData,
       contractId,
