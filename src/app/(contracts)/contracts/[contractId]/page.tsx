@@ -35,8 +35,10 @@ const Page = ({
     totalIncoming : balanceList?.data?.incomingBalance,
     totalOutgoing : balanceList?.data?.outgoingBalance
   }
-  const inComingPer = Math.round(tabBalance?.incomingBal * 100 / (totalBalance?.totalIncoming))
-  const outGoingPer = Math.round(tabBalance?.outgoingBal * 100 / (totalBalance?.totalOutgoing))
+  const inComingPer = totalBalance?.totalIncoming > 0 ? 
+                      Math.round(tabBalance?.incomingBal * 100 / (totalBalance?.totalIncoming)) : Math.round(tabBalance?.incomingBal * 100)
+  const outGoingPer = totalBalance?.totalOutgoing > 0 ?
+                      Math.round(tabBalance?.outgoingBal * 100 / (totalBalance?.totalOutgoing)) : Math.round(tabBalance?.outgoingBal * 100)
 
   const tabs = [
     {
@@ -69,14 +71,18 @@ const Page = ({
   const renderIncomingColors = () => {
     let activeColor;
     if(inComingPer){
-      if (inComingPer <= 40) {
-        return 'activeGrey'
-      } else if (inComingPer >= 41 && inComingPer <= 99) {
-        return 'warningLight'
-      } else if (inComingPer == 100) {
-        return 'activeGreen'
-      } else if (inComingPer > 100) {
+      if(totalBalance?.totalIncoming === 0){
         return 'activePurple'
+      }else{
+        if (inComingPer <= 40) {
+          return 'activeGrey'
+        } else if (inComingPer >= 41 && inComingPer <= 99) {
+          return 'warningLight'
+        } else if (inComingPer == 100) {
+          return 'activeGreen'
+        } else if (inComingPer > 100) {
+          return 'activePurple'
+        }
       }
       return activeColor;
     }
@@ -85,14 +91,18 @@ const Page = ({
   const renderOutgoingColors = () => {
     let activeColor;
     if(outGoingPer){
-      if (outGoingPer <= 40) {
-        return 'activeGrey'
-      } else if (outGoingPer >= 41 && outGoingPer <= 99) {
-        return 'warningLight'
-      } else if (outGoingPer == 100) {
-        return 'activeGreen'
-      } else if (outGoingPer > 100) {
+      if(totalBalance?.totalOutgoing === 0){
         return 'activePurple'
+      }else{
+        if (outGoingPer <= 40) {
+          return 'activeGrey'
+        } else if (outGoingPer >= 41 && outGoingPer <= 99) {
+          return 'warningLight'
+        } else if (outGoingPer == 100) {
+          return 'activeGreen'
+        } else if (outGoingPer > 100) {
+          return 'activePurple'
+        }
       }
       return activeColor;
     }
