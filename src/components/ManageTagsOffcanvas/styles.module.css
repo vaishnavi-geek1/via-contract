@@ -1,9 +1,7 @@
 .search__icon {
-  cursor: pointer;
-}
-
-.search__container {
-  max-width: 245px;
+  position: absolute;
+  right: 12px;
+  top: 8px;
 }
 
 .tag__container {
@@ -32,7 +30,8 @@
 }
 
 .edit__btn {
-  cursor: pointer;
+  color: #446372;
+  padding: 0;
 }
 
 .new__tag__btn {

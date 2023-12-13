@@ -10,5 +10,5 @@ export const TagSchema = z.object({
     .string()
     .min(0)
     .max(50, "Description must be less than 50 characters"),
-  colorId: z.string(),
+  colorId: z.string().optional(),
 });

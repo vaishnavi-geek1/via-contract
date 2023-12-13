@@ -1,23 +1,19 @@
 import { useEffect, useState } from "react";
 import styles from "./styles.module.css";
-import { Button, Form, InputGroup, Offcanvas } from "react-bootstrap";
-import { Controller, SubmitHandler, useForm } from "react-hook-form";
+import { Button, Form, InputGroup, Offcanvas, Spinner } from "react-bootstrap";
+import { Controller, SubmitHandler, set, useForm } from "react-hook-form";
 import Picker, { EmojiStyle } from "emoji-picker-react";
 import { nunito } from "@/app/fonts";
 import ConfirmDeletion from "../common/ConfirmDeletion";
-import { useGetTagColorsQuery } from "@/store/features/api/apiSlice";
+import {
+  useAddTagMutation,
+  useGetAllTagsQuery,
+  useGetTagColorsQuery,
+} from "@/store/features/api/apiSlice";
 import { z } from "zod";
 import { TagSchema } from "@/schema/TagSchema";
 import { zodResolver } from "@hookform/resolvers/zod";
-
-export interface TagColor {
-  guid: string;
-  displayName: string;
-  bgHexCode: string;
-  fontHexCode: string;
-  identifier: string;
-  orderId: number;
-}
+import { Tag, TagColor } from "@/types/tags";
 
 type TagSchema = z.infer<typeof TagSchema>;
 
@@ -28,67 +24,24 @@ type PropType = {
 };
 
 const ManageTagsOffcanvas = ({ show, handleClose, handleShow }: PropType) => {
-  const { data: tagColors } = useGetTagColorsQuery(null);
-  const tagList = [
-    {
-      id: "1",
-      label: "Needs Attention",
-      name: "Needs Attention",
-      emoji: "🔥",
-      description: "",
-      textColor: "#004C33",
-      bgColor: "#99F5D4",
-    },
-    {
-      id: "2",
-      label: "Highly Rated",
-      name: "Highly Rated",
-      emoji: "🌟",
-      description: "",
-      textColor: "#552240",
-      bgColor: "#FFCEED",
-    },
-    {
-      id: "3",
-      label: "Contract Upheld",
-      name: "Contract Upheld",
-      emoji: "👍",
-      description: "",
-      textColor: "#653603",
-      bgColor: "#FFDDB3",
-    },
-    {
-      id: "4",
-      label: "No Longer Relevant",
-      name: "No Longer Relevant",
-      emoji: "🗑️",
-      description: "No longer needed, keeping for reten.",
-      textColor: "#681611",
-      bgColor: "#FFD0C9",
-    },
-
-    {
-      id: "5",
-      label: "Partner School",
-      name: "Partner School",
-      emoji: "🤝",
-      description: "Campus is a Sister School",
-      textColor: "#03484D",
-      bgColor: "#99F0F6",
-    },
-  ];
+  const { data: tags } = useGetAllTagsQuery([]);
+  const { data: tagColors } = useGetTagColorsQuery([]);
+  const [addTag, { isLoading: isTagAdding, isSuccess: isTagAdded }] =
+    useAddTagMutation();
 
   const tagNameLength = 30;
   const tagDescriptionLength = 50;
+  const defaultTagColor = "Orgxyz890j19";
   const [showCreateForm, setShowCreateForm] = useState(false);
   const [tagID, setTagID] = useState("");
   const [tagName, setTagName] = useState("");
   const [tagDescription, setTagDescription] = useState("");
   const [selectedEmojis, setSelectedEmojis] = useState("");
   const [showEmojiPicker, setShowEmojiPicker] = useState(false);
-  const [submissionTagColor, setSubmissionTagColor] = useState(8);
+  const [submissionTagColor, setSubmissionTagColor] = useState(defaultTagColor);
   const [isEdit, setIsEdit] = useState(false);
   const [showCreateButton, setShowCreateButton] = useState(true);
+  const [availableTagList, setAvailableTagList] = useState([]);
   const [showDelete, setShowDelete] = useState(false);
   const handleCloseDelete = () => setShowDelete(false);
   const handleShowDelete = () => setShowDelete(true);
@@ -105,10 +58,39 @@ const ManageTagsOffcanvas = ({ show, handleClose, handleShow }: PropType) => {
     resolver: zodResolver(TagSchema),
   });
 
-  console.log("errors", errors);
-
   const onSubmit: SubmitHandler<TagSchema> = async (data) => {
-    console.log(data);
+    try {
+      const tag = {
+        name: data?.name,
+        description: data?.description,
+        emoji: selectedEmojis,
+        colorId: submissionTagColor,
+      };
+      const response = await addTag(tag).unwrap();
+      if (response) {
+        reset();
+        setTagName("");
+        setTagDescription("");
+        setSelectedEmojis("");
+        setSubmissionTagColor(defaultTagColor);
+      }
+    } catch (error) {
+      console.log(error);
+    }
+  };
+
+  useEffect(() => {
+    if (tags) {
+      setAvailableTagList(tags?.data.tags);
+    }
+  }, [tags]);
+
+  const handleSearchChange = (e: any) => {
+    if (!e.target.value) return setAvailableTagList(tags?.data.tags);
+    const result = tags?.data.tags.filter((tag: Tag) =>
+      tag.name.toLowerCase().includes(e.target.value.toLowerCase())
+    );
+    setAvailableTagList(result);
   };
 
   const handleCreateTag = () => {
@@ -119,11 +101,10 @@ const ManageTagsOffcanvas = ({ show, handleClose, handleShow }: PropType) => {
     setIsEdit(false);
     setShowCreateForm(true);
     setTagName("");
-    setSubmissionTagColor(8);
+    setSubmissionTagColor(defaultTagColor);
     setSelectedEmojis("");
     setTagID("");
     setTagDescription("");
-    document.getElementById("tag_name")?.focus();
   };
 
   const showEditForm = (tag: any) => {
@@ -143,7 +124,6 @@ const ManageTagsOffcanvas = ({ show, handleClose, handleShow }: PropType) => {
       setTagDescription("");
       setValue("description", "");
     }
-    document.getElementById("name")?.focus();
   };
 
   const onEmojiClick = (emoji: any) => {
@@ -168,7 +148,7 @@ const ManageTagsOffcanvas = ({ show, handleClose, handleShow }: PropType) => {
   const colorInput = tagColors?.data.tagColorResponseDTOList.map(
     (color: TagColor) => {
       const bgColor = color.bgHexCode;
-      const isChecked = color.orderId == submissionTagColor ? true : false;
+      const isChecked = color.guid == submissionTagColor ? true : false;
       const labelStyle = {
         background: bgColor,
         borderColor: bgColor,
@@ -181,13 +161,17 @@ const ManageTagsOffcanvas = ({ show, handleClose, handleShow }: PropType) => {
       return (
         <div className="color-input-check" key={color.orderId}>
           <label tabIndex={0} style={labelStyle}>
-            <input
-              type="radio"
-              // name="colorId"
-              value={color.guid}
-              checked={isChecked}
-              // onChange={() => setSubmissionTagColor(color.orderId)}
-              {...register("colorId")}
+            <Controller
+              control={control}
+              name="colorId"
+              render={({ field: { value } }) => (
+                <Form.Check
+                  type="radio"
+                  value={value}
+                  checked={isChecked}
+                  onChange={() => setSubmissionTagColor(color.guid)}
+                />
+              )}
             />
           </label>
         </div>
@@ -201,49 +185,62 @@ const ManageTagsOffcanvas = ({ show, handleClose, handleShow }: PropType) => {
         <Offcanvas.Title>Organization Tags</Offcanvas.Title>
       </Offcanvas.Header>
       <Offcanvas.Body>
-        <InputGroup>
-          <Form.Control
-            className="border-end-0"
-            placeholder="Search Application Tags"
-          />
-          <InputGroup.Text
-            className={`${styles.search__icon} border-start-0 bg-body`}
-          >
-            <i className="bi bi-search"></i>
-          </InputGroup.Text>
-        </InputGroup>
-
-        <div className={`${styles.tag__container} border my-3`}>
-          {tagList?.map((tag) => {
-            return (
-              <div key={tag.id} className="mx-2">
-                <div className="d-flex justify-content-between align-items-center">
-                  <div
-                    className={`${styles.tag__wrapper} d-flex align-items-center mt-2`}
-                    style={{ backgroundColor: tag.bgColor }}
-                  >
-                    <div>{tag.emoji}</div>
-                    <div>
-                      <div className={styles.tag__name}>{tag.name}</div>
-                    </div>
-                  </div>
-                  <div
-                    className={styles.edit__btn}
-                    onClick={() => showEditForm(tag)}
-                  >
-                    <i className="bi bi-pencil"></i>
-                  </div>
-                </div>
-                <div className={styles.tag__desc}>{tag.description}</div>
-              </div>
-            );
-          })}
+        <div className="d-flex justify-content-center">
+          <Form.Group className="position-relative w-75 mb-1">
+            <Form.Control
+              placeholder="Search Application Tags"
+              onChange={handleSearchChange}
+            />
+            <div className={styles.search__icon}>
+              <i className="bi bi-search"></i>
+            </div>
+          </Form.Group>
         </div>
+
+        {availableTagList?.length > 0 ? (
+          <div className={`${styles.tag__container} border my-3 py-2`}>
+            {availableTagList?.map((tag: Tag) => {
+              return (
+                <div key={tag.guid} className="mx-2">
+                  <div className="d-flex justify-content-between align-items-center mt-2">
+                    <div
+                      className={`${styles.tag__wrapper} d-flex align-items-center`}
+                      style={{ backgroundColor: tag.tagColor.bgHexCode }}
+                    >
+                      <div>{tag.tagEmoji}</div>
+                      <div>
+                        <div
+                          className={styles.tag__name}
+                          style={{ color: tag.tagColor.fontHexCode }}
+                        >
+                          {tag.name}
+                        </div>
+                      </div>
+                    </div>
+                    <Button
+                      variant="link"
+                      tabIndex={0}
+                      className={styles.edit__btn}
+                      onClick={() => showEditForm(tag)}
+                    >
+                      <i className="bi bi-pencil"></i>
+                    </Button>
+                  </div>
+                  <div className={styles.tag__desc}>{tag.description}</div>
+                </div>
+              );
+            })}
+          </div>
+        ) : (
+          <div className="text-center pt-4">
+            <span>No tags available</span>
+          </div>
+        )}
 
         <div className="d-flex justify-content-end">
           {isEdit || (showCreateButton && !showCreateForm) ? (
             <Button
-              variant=""
+              variant="link"
               className={`${styles.new__tag__btn} ${nunito.className}`}
               onClick={handleCreateTag}
             >
@@ -311,12 +308,13 @@ const ManageTagsOffcanvas = ({ show, handleClose, handleShow }: PropType) => {
               </Form.Group>
               <Form.Label className={styles.form__label}>Emoji</Form.Label>
               {!selectedEmojis && (
-                <div
+                <Button
+                  variant="link"
                   className={`${styles.emoji__btn} mb-3`}
                   onClick={toggleEmojiPicker}
                 >
                   <i className="bi bi-emoji-smile"></i>
-                </div>
+                </Button>
               )}
 
               {showEmojiPicker && (
@@ -383,21 +381,38 @@ const ManageTagsOffcanvas = ({ show, handleClose, handleShow }: PropType) => {
                   Tag Color
                 </Form.Label>
                 <div className={styles.color__container}>{colorInput}</div>
+                <Form.Text className="text-danger">
+                  {errors.colorId?.message}
+                </Form.Text>
               </Form.Group>
               <div className="d-flex justify-content-end gap-3">
                 <Button
                   variant="outline-primary"
                   className={styles.cancel__btn}
-                  onClick={() => handleShow(false)}
+                  onClick={onClose}
                 >
                   <span>Cancel</span>
                 </Button>
                 <Button
                   onClick={handleSubmit(onSubmit)}
                   variant="primary"
+                  disabled={isTagAdding}
                   className={styles.save__tag__btn}
                 >
-                  <span>Save Tag</span>
+                  {isTagAdding ? (
+                    <>
+                      <Spinner
+                        as="span"
+                        animation="border"
+                        size="sm"
+                        role="status"
+                        aria-hidden="true"
+                      />
+                      <span className="ps-2">{"Saving..."}</span>
+                    </>
+                  ) : (
+                    <span>{"Save Tag"}</span>
+                  )}
                 </Button>
               </div>
             </div>
