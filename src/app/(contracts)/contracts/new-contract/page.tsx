@@ -59,6 +59,7 @@ const Page = () => {
   const [showToast, setShowToast] = useState(false);
   const [file, setFile] = useState<File | null>(null);
   const [fileArr, setFileArr] = useState<string | any>([]);
+  const [uploadFileArr, setUploadFileArr] = useState<string | any>([])
   const { data: assignees } = useGetAllAssigneesQuery([]);
   const { data: contractTypes } = useGetContractsTypesQuery([]);
   const [getPrimaryContracts] = useLazyGetPrimaryContractsQuery();
@@ -217,9 +218,11 @@ const Page = () => {
   };
 
   const uploadDocuments = async () => {
-    let uploadData: any = file;
+    let uploadData:any = uploadFileArr    
     let formData = new FormData();
-    formData.append("document ", uploadData);
+    uploadData.forEach((file:any, i:any) => {
+      formData.append(`document`, file, file.name);
+    });
 
     const response = await uploadConDocuments({
       formData,
@@ -249,6 +252,7 @@ const Page = () => {
 
   const onDelete = (item: any, i: any) => {
     setFileArr([...fileArr.filter((data: any) => data !== item)]);
+    setUploadFileArr([...uploadFileArr.filter((data:any) => data?.name !== item)])
   };
 
   const onRedirection = () => {
@@ -257,13 +261,14 @@ const Page = () => {
 
   const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     if (e.target.files) {
-      let images = e.target.files;
       const files = e.target.files;
       setFile(e.target.files[0]);
       for (let i = 0; i < files.length; i++) {
-        fileArr.push(images[i].name);
+        fileArr.push(files[i].name)
+        uploadFileArr.push(e.target.files[i])
       }
-      setFileArr(fileArr);
+      setFileArr(fileArr)
+      setUploadFileArr(uploadFileArr)
     }
   };
 
