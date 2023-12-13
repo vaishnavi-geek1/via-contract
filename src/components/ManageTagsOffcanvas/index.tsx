@@ -10,6 +10,8 @@ import {
   useDeleteTagMutation,
   useGetAllTagsQuery,
   useGetTagColorsQuery,
+  useGetTagQuery,
+  useUpdateTagMutation,
 } from "@/store/features/api/apiSlice";
 import { z } from "zod";
 import { TagSchema } from "@/schema/TagSchema";
@@ -53,6 +55,10 @@ const ManageTagsOffcanvas = ({ show, handleClose, handleShow }: PropType) => {
     setShowDelete(true);
   };
 
+  const { data: tag } = useGetTagQuery(tagID);
+  const [updateTag, { isLoading: isUpdating, isSuccess: isUpdated }] =
+    useUpdateTagMutation();
+
   const {
     control,
     handleSubmit,
@@ -73,13 +79,30 @@ const ManageTagsOffcanvas = ({ show, handleClose, handleShow }: PropType) => {
         emoji: selectedEmojis,
         colorId: submissionTagColor,
       };
-      const response = await addTag(tag).unwrap();
-      if (response) {
-        reset();
-        setTagName("");
-        setTagDescription("");
-        setSelectedEmojis("");
-        setSubmissionTagColor(defaultTagColor);
+      if (isEdit) {
+        const response = await updateTag({ ...tag, guid: tagID }).unwrap();
+        if (response) {
+          reset();
+          setTagName("");
+          setTagDescription("");
+          setSelectedEmojis("");
+          setSubmissionTagColor(defaultTagColor);
+          setIsEdit(false);
+          setTagID("");
+          setShowCreateForm(false);
+        }
+        console.log("updated");
+      } else {
+        console.log("added");
+
+        const response = await addTag(tag).unwrap();
+        if (response) {
+          reset();
+          setTagName("");
+          setTagDescription("");
+          setSelectedEmojis("");
+          setSubmissionTagColor(defaultTagColor);
+        }
       }
     } catch (error) {
       console.log(error);
@@ -114,7 +137,7 @@ const ManageTagsOffcanvas = ({ show, handleClose, handleShow }: PropType) => {
     setTagDescription("");
   };
 
-  const showEditForm = (tag: any) => {
+  const showEditForm = (tag: Tag) => {
     reset();
     setShowCreateForm(true);
     setIsEdit(true);
@@ -122,7 +145,7 @@ const ManageTagsOffcanvas = ({ show, handleClose, handleShow }: PropType) => {
     setTagName(tag.name);
     setValue("name", tag.name);
     setSubmissionTagColor(tag.tagColor.guid);
-    setSelectedEmojis(tag.emoji);
+    setSelectedEmojis(tag.tagEmoji);
     setTagID(tag.guid);
     if (tag.description !== null && tag.description !== undefined) {
       setTagDescription(tag.description);
@@ -148,7 +171,15 @@ const ManageTagsOffcanvas = ({ show, handleClose, handleShow }: PropType) => {
   };
 
   const onClose = () => {
+    reset();
+    setTagID("");
+    setIsEdit(false);
     setShowCreateForm(false);
+    setTagName("");
+    setSubmissionTagColor(defaultTagColor);
+    setSelectedEmojis("");
+    setTagID("");
+    setTagDescription("");
     handleClose();
   };
 
@@ -403,10 +434,10 @@ const ManageTagsOffcanvas = ({ show, handleClose, handleShow }: PropType) => {
                 <Button
                   onClick={handleSubmit(onSubmit)}
                   variant="primary"
-                  disabled={isAdding}
+                  disabled={isAdding || isUpdating}
                   className={styles.save__tag__btn}
                 >
-                  {isAdding ? (
+                  {isAdding || isUpdating ? (
                     <>
                       <Spinner
                         as="span"

@@ -280,6 +280,10 @@ export const apiSlice = createApi({
       query: () => `/cms/contracts/v1/admin-orgs/1/tags`,
       providesTags: ["Tags"],
     }),
+    getTag: builder.query({
+      query: (tagId) => `/cms//contracts/v1/admin-orgs/1/tag/${tagId}`,
+      providesTags: ["Tags"],
+    }),
     getTagColors: builder.query({
       query: () => `/cms/contracts/v1/admin-orgs/tag/colors`,
       providesTags: ["Tags"],
@@ -292,13 +296,21 @@ export const apiSlice = createApi({
       }),
       invalidatesTags: ["Tags"],
     }),
+    updateTag: builder.mutation({
+      query: (tag) => ({
+        url: `/cms/contracts/v1/admin-orgs/1/tags`,
+        method: "PUT",
+        body: tag,
+      }),
+      invalidatesTags: ["Tags"],
+    }),
     deleteTag: builder.mutation({
       query: (arg) => ({
         url: `/cms/contracts/v1/admin-orgs/1/tags/${arg.tagId}`,
         method: "DELETE",
       }),
       invalidatesTags: ["Tags"],
-    })
+    }),
   }),
 });
 
@@ -348,7 +360,9 @@ export const {
   useGetBalanceTypeQuery,
   useGetExchangeBalanceQuery,
   useGetAllTagsQuery,
+  useGetTagQuery,
   useGetTagColorsQuery,
   useAddTagMutation,
+  useUpdateTagMutation,
   useDeleteTagMutation,
 } = apiSlice;
