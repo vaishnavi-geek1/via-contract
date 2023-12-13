@@ -106,6 +106,15 @@
     font-size: var(--fs-500);
 }
 
+.conBtn button, .conBtn span{
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.deleteIcon{
+    cursor: pointer;
+}
+
 @media (max-width: 768px){
     .stepperBar{
         height: 30px;

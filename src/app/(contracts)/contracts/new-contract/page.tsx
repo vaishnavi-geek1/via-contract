@@ -3,7 +3,7 @@
 import { nunito, open_sans } from "@/app/fonts";
 import styles from "./styles.module.css";
 import Sidebar from "@/components/Sidebar";
-import { Col, Row, Form, Button, Breadcrumb } from "react-bootstrap";
+import { Col, Row, Form, Button, Breadcrumb,Spinner } from "react-bootstrap";
 import DatePicker from "react-datepicker";
 import "react-datepicker/dist/react-datepicker.css";
 import { useEffect, useRef, useState } from "react";
@@ -62,7 +62,7 @@ const Page = () => {
   const { data: assignees } = useGetAllAssigneesQuery([]);
   const { data: contractTypes } = useGetContractsTypesQuery([]);
   const [getPrimaryContracts] = useLazyGetPrimaryContractsQuery();
-  const [uploadConDocuments] = useUploadConDocumentsMutation();
+  const [uploadConDocuments ,{isLoading: isUploading, isSuccess: isUploaded}] = useUploadConDocumentsMutation();
   let contractResGuid: any = addConRes;
   let contractId: any = contractResGuid?.data?.guid;
 
@@ -740,7 +740,7 @@ const Page = () => {
                     : renderFinalStep()}
 
                   {activeStep !== 3 && (
-                    <div className="mt-5 d-flex justify-content-end gap-4">
+                    <div className={`mt-5 d-flex justify-content-end gap-4 ${styles.conBtn}`}>
                       <Button
                         variant="outline-secondary"
                         onClick={() => router.push("/contracts")}
@@ -748,12 +748,38 @@ const Page = () => {
                         Cancel
                       </Button>
                       {activeStep === 1 ? (
-                        <Button onClick={handleSubmit(onSubmit)}>
-                          Next <i className="bi bi-arrow-right-short"></i>
+                        <Button onClick={handleSubmit(onSubmit)} disabled={isLoading}>
+                          {isLoading ? (
+                            <>
+                              <Spinner
+                                as="span"
+                                animation="border"
+                                size="sm"
+                                role="status"
+                                aria-hidden="true"
+                              />
+                              <span className="ps-2">Next <i className="bi bi-arrow-right-short"></i></span>
+                            </>
+                          ): (
+                            <span>Next <i className="bi bi-arrow-right-short"></i></span>
+                          )}
                         </Button>
                       ) : (
-                        <Button onClick={() => handleUploadSubmit()}>
-                          Next <i className="bi bi-arrow-right-short"></i>
+                        <Button onClick={() => handleUploadSubmit()} disabled={isUploading}>
+                          {isUploading ? (
+                            <>
+                              <Spinner
+                                as="span"
+                                animation="border"
+                                size="sm"
+                                role="status"
+                                aria-hidden="true"
+                              />
+                              <span className="ps-2">Next <i className="bi bi-arrow-right-short"></i></span>
+                            </>
+                          ):
+                          <span>Next <i className="bi bi-arrow-right-short"></i></span>
+                          }
                         </Button>
                       )}
                     </div>
