@@ -33,9 +33,6 @@ const AddDocument = ({ show, handleClose , contractId }: PropType) => {
     resolver: zodResolver(NoteSchema),
   });
 
-  console.log(fileArr,'fileArr')
-  console.log(uploadFileArr,'uploadFileArr')
-  console.log(file,'file')
   useEffect(() => {
     const fetchData = async () => {
       if (documentList) {
@@ -85,6 +82,7 @@ const AddDocument = ({ show, handleClose , contractId }: PropType) => {
 
   const onDelete = (item:any,i:any) => {
     setFileArr([...fileArr.filter((data:any) => data !== item)]);
+    setUploadFileArr([...uploadFileArr.filter((data:any) => data?.name !== item)])
   }
 
   const onCancel = () => {
