@@ -16,6 +16,7 @@ export const apiSlice = createApi({
     "contractsList",
     "contractNotes",
     "Students",
+    "Tags",
   ],
 
   endpoints: (builder) => ({
@@ -116,14 +117,14 @@ export const apiSlice = createApi({
         method: "POST",
         body: note,
       }),
-      invalidatesTags: ["contractNotes"],
+      invalidatesTags: ["contractNotes", "OrgNotes"],
     }),
     deleteContract: builder.mutation({
       query: (arg) => ({
         url: `/cms/contracts/v1/admin-orgs/1/contracts/${arg.contractId}`,
         method: "DELETE",
       }),
-      invalidatesTags: ["contractsList"],
+      invalidatesTags: ["contractsList", "OrgNotes"],
     }),
     getConNotes: builder.query({
       query: (contractId) =>
@@ -185,9 +186,6 @@ export const apiSlice = createApi({
     }),
     getAllAssignees: builder.query({
       query: () => `/cms/contracts/v1/admin-orgs/1/assignee`,
-    }),
-    getAllTags: builder.query({
-      query: () => `/cms/contracts/v1/admin-orgs/1/tags`,
     }),
     getAllContacts: builder.query({
       query: (partnerOrgId) =>
@@ -278,8 +276,21 @@ export const apiSlice = createApi({
       }),
       invalidatesTags: ["Students"],
     }),
+    getAllTags: builder.query({
+      query: () => `/cms/contracts/v1/admin-orgs/1/tags`,
+      providesTags: ["Tags"],
+    }),
     getTagColors: builder.query({
-      query: () => `/cms/contracts/v1/admin-orgs/1/tag/colors`,
+      query: () => `/cms/contracts/v1/admin-orgs/tag/colors`,
+      providesTags: ["Tags"],
+    }),
+    addTag: builder.mutation({
+      query: (tag) => ({
+        url: `/cms/contracts/v1/admin-orgs/1/tags`,
+        method: "POST",
+        body: tag,
+      }),
+      invalidatesTags: ["Tags"],
     }),
   }),
 });
@@ -312,7 +323,6 @@ export const {
   useLazyGetPrimaryContractsQuery,
   useLazyGetConDocumentsQuery,
   useGetAllAssigneesQuery,
-  useGetAllTagsQuery,
   useGetAllContactsQuery,
   useUpdateConDetailsMutation,
   useGetContactQuery,
@@ -330,5 +340,7 @@ export const {
   useUpdateStudentMutation,
   useGetBalanceTypeQuery,
   useGetExchangeBalanceQuery,
+  useGetAllTagsQuery,
   useGetTagColorsQuery,
+  useAddTagMutation,
 } = apiSlice;
