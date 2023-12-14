@@ -139,6 +139,22 @@ const TagsMultiSelect = ({ placeholder, control, value }: PropType) => {
     },
   };
 
+  const CustomFooter = () => {
+    return (
+      <div>
+        <Button
+          variant="link"
+          className="text-decoration-none"
+          onClick={() => handleShowManageTags(true)}
+        >
+          <i className="bi bi-pencil pe-2"></i>
+
+          <span>Edit / Create Tags</span>
+        </Button>
+      </div>
+    );
+  };
+
   // function setApplicationTagValue() {
   //   var tagListA = tagList?.map((tag) => {
   //     let tagLabel = tag.name;
@@ -278,27 +294,15 @@ const TagsMultiSelect = ({ placeholder, control, value }: PropType) => {
         // onChange={handleSelectChange}
         maxMenuHeight={150}
         options={tagOptions}
-        // components={{
-        //   NoOptionsMessage: () => (
-        //     <CustomNoOptionsMessage
-        //       tagSearchQuery={tagSearchQuery}
-        //       handleShowTagModal={handleShowTagModal}
-        //     />
-        //   ),
-        //   Menu: ({ children, ...props }) => (
-        //     <components.Menu {...props}>
-        //       {children}
-        //       <CustomFooter handleShowTagModal={handleShowTagModal} />
-        //     </components.Menu>
-        //   ),
-        // }}
+        components={{
+          Menu: ({ children, ...props }) => (
+            <components.Menu {...props}>
+              {children}
+              <CustomFooter />
+            </components.Menu>
+          ),
+        }}
       />
-      <div className="text-center border mt-2">
-        <Button variant="link" onClick={() => handleShowManageTags(true)}>
-          {/* <i className="bi bi-plus-circle-fill pe-2"></i> */}
-          <span className="fw-bold">Manage Tags</span>
-        </Button>
-      </div>
       <ManageTagsOffcanvas
         show={showManageTags}
         handleClose={handleCloseManageTags}
