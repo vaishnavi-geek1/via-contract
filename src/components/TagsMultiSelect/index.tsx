@@ -4,6 +4,7 @@ import { Controller } from "react-hook-form";
 import Select, { StylesConfig, components } from "react-select";
 import ManageTagsOffcanvas from "../ManageTagsOffcanvas";
 import { Button } from "react-bootstrap";
+import { Tag } from "@/types/tags";
 
 type PropType = {
   placeholder?: string;
@@ -13,88 +14,41 @@ type PropType = {
 
 const TagsMultiSelect = ({ placeholder, control, value }: PropType) => {
   const { data: tags } = useGetAllTagsQuery([]);
-
   const [showManageTags, setShowManageTags] = useState(false);
   const handleShowManageTags = (val: boolean) => {
     setShowManageTags(val);
   };
   const handleCloseManageTags = () => setShowManageTags(false);
 
-  // const TagList = tags?.data.tags.map((tag: any) => ({
+  // const tagList = tags?.data.tags.map((tag: any) => ({
   //   value: tag.guid,
   //   label: tag.name,
   // }));
 
-  // const [applicationTag, setApplicationTag] = useState(null);
-  // const [selectedTags, setSelectedTags] = useState([]);
-  // const [previousSelection, setPreviousSelection] = useState([]);
-  // const [showTagModal, setShowTagModal] = useState(false);
+  const [applicationTag, setApplicationTag] = useState(null);
+  const [selectedTags, setSelectedTags] = useState([]);
+  const [previousSelection, setPreviousSelection] = useState([]);
+  const [showTagModal, setShowTagModal] = useState(false);
   const [tagSearchQuery, setTagSearchQuery] = useState("");
-  // const [isTagCreateForm, setIsTagCreateForm] = useState("create");
+  const [isTagCreateForm, setIsTagCreateForm] = useState("create");
 
-  const tagList = [
-    {
-      id: "1",
-      label: "Needs Attention",
-      name: "Needs Attention",
-      emoji: "🔥",
-      description: "",
-      textColor: "#004C33",
-      bgColor: "#99F5D4",
-    },
-    {
-      id: "2",
-      label: "Highly Rated",
-      name: "Highly Rated",
-      emoji: "🌟",
-      description: "",
-      textColor: "#552240",
-      bgColor: "#FFCEED",
-    },
-    {
-      id: "3",
-      label: "Contract Upheld",
-      name: "Contract Upheld",
-      emoji: "👍",
-      description: "",
-      textColor: "#653603",
-      bgColor: "#FFDDB3",
-    },
-    {
-      id: "4",
-      label: "No Longer Relevant",
-      name: "No Longer Relevant",
-      emoji: "🗑️",
-      description: "No longer needed, keeping for reten.",
-      textColor: "#681611",
-      bgColor: "#FFD0C9",
-    },
 
-    {
-      id: "5",
-      label: "Partner School",
-      name: "Partner School",
-      emoji: "🤝",
-      description: "Campus is a Sister School",
-      textColor: "#03484D",
-      bgColor: "#99F0F6",
-    },
-  ];
-
-  const existingTags = tagList?.map((tag) => {
+  const existingTags = tags?.data.tags.map((tag: Tag) => {
     let tagLabel = tag.name;
-    if (tag.emoji !== null && tag.emoji !== undefined) {
-      tagLabel = tag.emoji.split(",").join("").trim() + " " + tag.name;
+    if (tag.tagEmoji !== null && tag.tagEmoji !== undefined) {
+      tagLabel = tag.tagEmoji.split(",").join("").trim() + " " + tag.name;
     }
     return {
       label: tagLabel,
-      value: tag.id,
+      value: tag.guid,
       name: tag.name.toLowerCase(),
       description: tag.description,
-      bgColor: tag.bgColor,
-      textColor: tag.textColor,
+      bgColor: tag.tagColor.bgHexCode,
+      textColor: tag.tagColor.fontHexCode,
     };
   });
+
+  
 
   const customStyles = {
     control: (styles: any) => ({ ...styles, backgroundColor: "white" }),
@@ -125,11 +79,7 @@ const TagsMultiSelect = ({ placeholder, control, value }: PropType) => {
     multiValueRemove: (styles: any, { data }: any) => ({
       ...styles,
       padding: "4px 6px",
-      color: data.textColor,
-      ":hover": {
-        backgroundColor: data.textColor,
-        color: "white",
-      },
+      margin: "0 0 0 1px",
     }),
     placeholder: (styles: any) => {
       return {
@@ -137,6 +87,12 @@ const TagsMultiSelect = ({ placeholder, control, value }: PropType) => {
         fontSize: "14px",
       };
     },
+    clearIndicator: (styles: any) => { 
+      return {
+        ...styles,
+        cursor: "pointer",
+      };
+    }
   };
 
   const CustomFooter = () => {
@@ -264,14 +220,14 @@ const TagsMultiSelect = ({ placeholder, control, value }: PropType) => {
   //   setTagSearchQuery(inputValue);
   // };
 
-  const handleFilterOption = (option: any, rawInput: any) => {
-    // Implement your custom filtering logic here.
-    return option.label.toLowerCase().includes(rawInput.toLowerCase());
-  };
+  // const handleFilterOption = (option: any, rawInput: any) => {
+  //   // Implement your custom filtering logic here.
+  //   return option.label.includes(rawInput.toLowerCase());
+  // };
 
-  const tagOptions = existingTags?.filter((tag) => {
-    return handleFilterOption(tag, tagSearchQuery);
-  });
+  // const tagOptions = existingTags?.filter((tag: any) => {
+  //   return handleFilterOption(tag, tagSearchQuery);
+  // });
 
   // const handleSelectChange = (newValue: any) => {
   //   const newSelection = newValue?.filter(
@@ -293,7 +249,7 @@ const TagsMultiSelect = ({ placeholder, control, value }: PropType) => {
         // onInputChange={handleTagInputChange}
         // onChange={handleSelectChange}
         maxMenuHeight={150}
-        options={tagOptions}
+        options={existingTags}
         components={{
           Menu: ({ children, ...props }) => (
             <components.Menu {...props}>

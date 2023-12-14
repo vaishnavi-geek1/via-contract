@@ -183,6 +183,19 @@ const ManageTagsOffcanvas = ({ show, handleClose, handleShow }: PropType) => {
     handleClose();
   };
 
+  useEffect(() => { 
+    if (isDeleted) {
+      reset();
+      setTagName("");
+      setTagDescription("");
+      setSelectedEmojis("");
+      setSubmissionTagColor(defaultTagColor);
+      setIsEdit(false);
+      setTagID("");
+      setShowCreateForm(false);
+    }
+  }, [isDeleted, reset]);
+
   const colorInput = tagColors?.data.tagColorResponseDTOList.map(
     (color: TagColor) => {
       const bgColor = color.bgHexCode;
