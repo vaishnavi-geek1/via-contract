@@ -64,9 +64,11 @@ const ContractNotesList = ({ contractId }: { contractId: string }) => {
           handleSearchChange={handleSearchChange}
         />
         <div>
-          <Button onClick={() => handleShowAddNoteModal(null)}>
-            <i className="bi bi-plus pe-1"></i>
-            <span>Add Note</span>
+          <Button  className={styles.add__note__btn} onClick={() => handleShowAddNoteModal(null)}>
+            <span>
+              <i className="bi bi-plus pe-1"></i>
+              Add Note
+            </span>
           </Button>
         </div>
       </div>

@@ -15,3 +15,7 @@ color: #666;
     justify-content: center;
     height: 64vh;
 }
+
+.add__note__btn span {
+    text-wrap: nowrap;
+}
