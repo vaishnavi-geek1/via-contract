@@ -68,7 +68,7 @@ const OrgSidebar = ({ partnerOrgId }: PropType) => {
                     </span>
                   </div>
                 )}
-                {partnerOrg?.data.primaryContactResponseDTO.firstName && (
+                {partnerOrg?.data.selectedPrimaryContactResponse.firstName && (
                   <div>
                     <span className={`${nunito.className} ${styles.label}`}>
                       Organization Primary Contact
@@ -79,21 +79,21 @@ const OrgSidebar = ({ partnerOrgId }: PropType) => {
                         className={`${styles.contact__name} d-flex flex-column`}
                       >
                         <span>
-                          {partnerOrg?.data.primaryContactResponseDTO.firstName}{" "}
-                          {partnerOrg?.data.primaryContactResponseDTO.lastName}
+                          {partnerOrg?.data.selectedPrimaryContactResponse.firstName}{" "}
+                          {partnerOrg?.data.selectedPrimaryContactResponse.lastName}
                         </span>
                         <span>
-                          {partnerOrg?.data.primaryContactResponseDTO.jobTitle}
+                          {partnerOrg?.data.selectedPrimaryContactResponse.jobTitle}
                         </span>
                         <Link
                           target="_blank"
-                          href={`mailto:${partnerOrg?.data.primaryContactResponseDTO.email}`}
+                          href={`mailto:${partnerOrg?.data.selectedPrimaryContactResponse.email}`}
                         >
-                          {partnerOrg?.data.primaryContactResponseDTO.email}
+                          {partnerOrg?.data.selectedPrimaryContactResponse.email}
                         </Link>
                         <span className="mb-3">
                           {
-                            partnerOrg?.data.primaryContactResponseDTO
+                            partnerOrg?.data.selectedPrimaryContactResponse
                               .contactNumber
                           }
                         </span>

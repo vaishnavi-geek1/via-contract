@@ -27,7 +27,6 @@ type OrganizationSchema = z.infer<typeof OrganizationSchema>;
 const CreateOrganization = ({ show, handleClose }: PropType) => {
   const [addOrg, { isLoading, isSuccess }] = useAddOrganizationMutation();
   const { data: assignees } = useGetAllAssigneesQuery([]);
-  const { data: tags } = useGetAllTagsQuery([]);
 
   const AssigneeList = assignees?.data.adminContactPersons.map(
     (assignee: any) => ({
@@ -35,11 +34,6 @@ const CreateOrganization = ({ show, handleClose }: PropType) => {
       label: `${assignee.firstName} ${assignee.lastName}`,
     })
   );
-
-  // const TagList = tags?.data.tags.map((tag: any) => ({
-  //   value: tag.guid,
-  //   label: tag.name,
-  // }));
 
   const [orgResponse, setOrgResponse] = useState({
     data: {
@@ -67,6 +61,7 @@ const CreateOrganization = ({ show, handleClose }: PropType) => {
   const onSubmit: SubmitHandler<OrganizationSchema> = async (data) => {
     try {
       // let tags = getValues("tags").map((tag: any) => {
+      //   console.log("tag", tag);
       //   return {
       //     guid: tag.value,
       //   };
