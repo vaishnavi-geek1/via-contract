@@ -15,8 +15,10 @@ const TooltipOverlay = ({ content, placement }: PropType) => {
         placement={placement ? placement : "right"}
         delay={{ show: 250, hide: 400 }}
         overlay={renderTooltip}
-      >
-        <i className="bi bi-info-circle ps-2"></i>
+      > 
+        <button className={styles.tooltipBtn}>
+          <i className="bi bi-info-circle ps-2"></i>
+        </button>
       </OverlayTrigger>
     </div>
   );
