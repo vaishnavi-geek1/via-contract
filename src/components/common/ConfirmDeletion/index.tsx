@@ -123,6 +123,7 @@ const ConfirmDeletion = ({
                 <Form.Control
                   {...register("deleteMessage", { required: true })}
                   onChange={handleChange}
+                  id="delete"
                   className={
                     isButtonDisabled
                       ? "form-control errorBorder"

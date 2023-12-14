@@ -73,7 +73,6 @@ const AddDocument = ({ show, handleClose , contractId }: PropType) => {
         onCancel()
       }
     }catch(error){
-      console.log(showToast,error,'error12312')
       toggleShowToast();
     }
     
@@ -159,7 +158,7 @@ const AddDocument = ({ show, handleClose , contractId }: PropType) => {
               <Button
                 variant="primary"
                 onClick={uploadDocuments}
-                disabled={isLoading}
+                disabled={isLoading || !fileArr?.length}
               >
                 {isLoading ? (
                   <>
