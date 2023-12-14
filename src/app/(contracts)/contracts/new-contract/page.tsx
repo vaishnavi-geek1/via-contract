@@ -359,7 +359,7 @@ const Page = () => {
               render={({ field }) => (
                 <Select
                   ref={field.ref}
-                  placeholder="Type to select internal assignee"
+                  placeholder={<div className="select-placeholder-text">Type to select internal assignee</div>}
                   options={AssigneeList}
                   onChange={(e: any) => field.onChange(e.label)}
                 />
@@ -385,7 +385,7 @@ const Page = () => {
                   render={({ field }) => (
                     <Select
                       ref={field.ref}
-                      placeholder="Select Contract Type"
+                      placeholder={<div className="select-placeholder-text">Select Contract Type</div>}
                       options={ContractTypeList}
                       onChange={(e: any) => field.onChange(e.label)}
                     />
