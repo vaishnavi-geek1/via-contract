@@ -8,6 +8,7 @@ import {
   useDeleteContractMutation,
   useGetAllAssigneesQuery,
   useGetConDetailsQuery,
+  useGetContractStatusQuery,
   useGetContractsTypesQuery,
   useGetPartnerOrgsQuery,
   useLazyGetPrimaryContractsQuery,
@@ -25,6 +26,8 @@ const ContractsDetails = ({ contractId }: { contractId: string }) => {
   const { data: contractTypes } = useGetContractsTypesQuery([])
   const { data: assignees } = useGetAllAssigneesQuery([]);
   const { data: orgs } = useGetPartnerOrgsQuery(null);
+  const { data: contractStatus } = useGetContractStatusQuery(null);
+
   const [ getPrimaryContracts ] = useLazyGetPrimaryContractsQuery();
   const [ primaryContacts, setPrimaryContacts ] = useState([])
   const ContractTypeList = contractTypes?.data?.map(
@@ -37,6 +40,13 @@ const ContractsDetails = ({ contractId }: { contractId: string }) => {
     (assignee: any) => ({
       value: assignee.guid,
       label: `${assignee.firstName} ${assignee.lastName}`,
+    })
+  );
+
+  const StatusList = contractStatus?.data.contractStatusResponse.map(
+    (status: any) => ({
+      value: status.id,
+      label: `${status.name}`,
     })
   );
 
@@ -53,11 +63,6 @@ const ContractsDetails = ({ contractId }: { contractId: string }) => {
       label: `${item.firstName} ${item.lastName}`,
     })
   );
-
-  const statusTo = {
-    value: contractData?.data?.contractStatusDTO.id,
-    label: `${contractData?.data.contractStatusDTO.name}`,
-  }
   
   const [
     updateConDetails,
@@ -283,13 +288,13 @@ const ContractsDetails = ({ contractId }: { contractId: string }) => {
                 <Controller
                   control={control}
                   name="statusTo"
-                  render={({ field }) => (
+                  render={({ field: { onChange, value, ref }}) => (
                     <Select
-                      ref={field.ref}
+                      ref={ref}
                       placeholder={<div className="select-placeholder-text">Select the status</div>}
-                      options={AssigneeList}
-                      value={statusTo}
-                      onChange={(e: any) => field.onChange(e.value)}
+                      options={StatusList}
+                      value={value}
+                      onChange={onChange}
                     />
                   )}
                 />

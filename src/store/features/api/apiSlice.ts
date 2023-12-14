@@ -159,6 +159,12 @@ export const apiSlice = createApi({
       query: () => `/cms/contracts/v1/admin-orgs/1/contracts`,
       providesTags: ["contractsList"],
     }),
+
+    getContractStatus: builder.query({
+      query: () => `/cms/contracts/v1/admin-orgs/1/contract-status`,
+      providesTags: ["contractsList"],
+    }),
+
     getPrimaryContracts: builder.query({
       query: (arg) =>
         `/cms/contracts/v1/admin-orgs/1/partner-orgs/${arg}/primary-contact`,
@@ -180,6 +186,11 @@ export const apiSlice = createApi({
         `/cms/contracts/v1/admin-orgs/1/contracts/${conId}/documents`,
       providesTags: ["Documents"],
     }),
+    // getDownloadDocument : builder.query({
+    //   query: (args) =>
+    //     `/cms/contracts/v1/admin-orgs/1/partner-orgs/${args.partnerOrgId}/contract/${args.contractId}/documents/${args.documentId}/download`,
+    //   providesTags: ["Documents"],
+    // }),
     getContractsTypes: builder.query({
       query: () => `/cms/contracts/v1/admin-orgs/1/contracts/contract-types`,
       providesTags: ["contractsList"],
@@ -334,10 +345,12 @@ export const {
   useGetConNotesQuery,
   useDeleteConNoteMutation,
   useGetContractsQuery,
+  useGetContractStatusQuery,
   useGetContractsInsightsQuery,
   useGetContractsTypesQuery,
   useAddConNotesMutation,
   useGetConDocumentsQuery,
+  // useGetDownloadDocumentQuery,
   useGetPrimaryContractsQuery,
   useLazyGetPrimaryContractsQuery,
   useLazyGetConDocumentsQuery,
