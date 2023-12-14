@@ -19,6 +19,7 @@ type PropType = {
   title: string;
   message: string;
   redirectPath?: string;
+  type?: string
 };
 
 const ConfirmDeletion = ({
@@ -32,6 +33,7 @@ const ConfirmDeletion = ({
   title,
   message,
   redirectPath,
+  type
 }: PropType) => {
   const router = useRouter();
   const { register, handleSubmit, reset, setFocus } = useForm();
@@ -76,7 +78,7 @@ const ConfirmDeletion = ({
       >
         <Modal.Header closeButton>
           <Modal.Title className={nunito.className}>
-            Confirm Deletion
+            {type === "contractNote" ? "Confirm Note Deletion" : "Confirm Deletion"}
           </Modal.Title>
         </Modal.Header>
         <Modal.Body>
@@ -89,8 +91,13 @@ const ConfirmDeletion = ({
                 Are you sure you want to delete this {item ? item : "item"}?
                 <br />
                 <br />
-                This action is irreversible and will permanently remove the{" "}
-                {item ? item : "item"} from the system.
+                {type === "contractNote" ?  
+                  `This action will permanently remove this
+                  ${item ? item : "item"} from this contract.`
+                :
+                  `This action is irreversible and will permanently remove the 
+                  ${item ? item : "item"} from the system.`
+                }
                 <br />
                 <br />
                 <b>Deleted data can not be recovered.</b>
@@ -108,7 +115,10 @@ const ConfirmDeletion = ({
             >
               <Form.Group>
                 <Form.Label htmlFor="delete" className="py-2 required-field">
-                  Type DELETE to delete this {item ? item : "ITEM"}
+                {type === "contractNote" ? 
+                  `Type "DELETE" name to delete.` :
+                  `Type DELETE to delete this ${item ? item : "ITEM"}`
+                }
                 </Form.Label>
                 <Form.Control
                   {...register("deleteMessage", { required: true })}
@@ -118,6 +128,10 @@ const ConfirmDeletion = ({
                       ? "form-control errorBorder"
                       : "form-control"
                   }
+                  placeholder={type === "contractNote" ? 
+                  `Type DELETE to confirm` :
+                  ''
+                }
                 />
               </Form.Group>
               {deleteMessage !== "DELETE" && (
