@@ -250,11 +250,11 @@ const Page = () => {
                 handleSearchChange={handleSearchChange}
               />
               <div className="d-flex justify-content-between flex-grow-1 align-items-center">
-                <Button variant="link">
+                <div>
                   {/* <span className="fw-bold">
                   <i className="bi bi-plus"></i> Save View
                 </span> */}
-                </Button>
+                </div>
                 <ExportGridButton
                   onCSVExport={onCSVExport}
                   onExcelExport={onExcelExport}
