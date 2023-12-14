@@ -17,6 +17,7 @@ import { z } from "zod";
 import { TagSchema } from "@/schema/TagSchema";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Tag, TagColor } from "@/types/tags";
+import TagComponent from "../Tags/TagComponent";
 
 type TagSchema = z.infer<typeof TagSchema>;
 
@@ -183,7 +184,7 @@ const ManageTagsOffcanvas = ({ show, handleClose, handleShow }: PropType) => {
     handleClose();
   };
 
-  useEffect(() => { 
+  useEffect(() => {
     if (isDeleted) {
       reset();
       setTagName("");
@@ -254,20 +255,12 @@ const ManageTagsOffcanvas = ({ show, handleClose, handleShow }: PropType) => {
               return (
                 <div key={tag.guid} className="mx-2">
                   <div className="d-flex justify-content-between align-items-center mt-2">
-                    <div
-                      className={`${styles.tag__wrapper} d-flex align-items-center`}
-                      style={{ backgroundColor: tag.tagColor.bgHexCode }}
-                    >
-                      <div>{tag.tagEmoji}</div>
-                      <div>
-                        <div
-                          className={styles.tag__name}
-                          style={{ color: tag.tagColor.fontHexCode }}
-                        >
-                          {tag.name}
-                        </div>
-                      </div>
-                    </div>
+                    <TagComponent
+                      name={tag.name}
+                      emoji={tag.tagEmoji}
+                      bgHexCode={tag.tagColor.bgHexCode}
+                      fontHexCode={tag.tagColor.fontHexCode}
+                    />
                     <Button
                       variant="link"
                       tabIndex={0}

@@ -22,7 +22,6 @@
   border-radius: 3.2px;
   padding: 4px 8px;
   text-decoration: none;
-
 }
 
 .edit__details__btn span {
@@ -37,4 +36,10 @@
 
 .contact__name {
   font-weight: 600;
+}
+
+.tag__desc {
+  font-size: 14px;
+  font-style: italic;
+  color: #373737;
 }
