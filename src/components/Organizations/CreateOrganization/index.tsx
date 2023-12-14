@@ -54,19 +54,18 @@ const CreateOrganization = ({ show, handleClose }: PropType) => {
     handleSubmit,
     register,
     reset,
+    watch,
   } = useForm<OrganizationSchema>({
     resolver: zodResolver(OrganizationSchema),
   });
 
+  console.log(errors);
+
   const onSubmit: SubmitHandler<OrganizationSchema> = async (data) => {
     try {
-      // let tags = getValues("tags").map((tag: any) => {
-      //   console.log("tag", tag);
-      //   return {
-      //     guid: tag.value,
-      //   };
-      // });
-      // data.tags = tags;
+      console.log("data", data);
+      const tags = getValues("tags");
+      data.tags = tags;
       const response = await addOrg(data).unwrap();
       toggleShowToast();
       setOrgResponse(response?.data);
@@ -125,7 +124,11 @@ const CreateOrganization = ({ show, handleClose }: PropType) => {
                 render={({ field }) => (
                   <Select
                     ref={field.ref}
-                    placeholder={<div className="select-placeholder-text">Type to select internal assignee</div>}
+                    placeholder={
+                      <div className="select-placeholder-text">
+                        Type to select internal assignee
+                      </div>
+                    }
                     options={AssigneeList}
                     onChange={(e: any) => field.onChange(e.value)}
                   />
@@ -283,6 +286,7 @@ const CreateOrganization = ({ show, handleClose }: PropType) => {
                 <Form.Label>Organization Tags</Form.Label>
                 <TooltipOverlay content="Categorize the organization for internal sorting and reference." />
               </div>
+              {JSON.stringify(watch("tags"))}
               <TagsMultiSelect control={control} />
               <Form.Text className="text-danger">
                 {errors.tags?.message}

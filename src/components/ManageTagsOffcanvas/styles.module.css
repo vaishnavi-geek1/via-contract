@@ -9,20 +9,6 @@
   overflow-y: scroll;
 }
 
-.tag__wrapper {
-  width: "max-content";
-
-  padding: 4px 8px;
-  gap: 4px;
-  border-radius: 4px;
-  display: flex;
-}
-
-.tag__name {
-  font-size: 14px;
-  font-weight: 700;
-}
-
 .tag__desc {
   font-size: 14px;
   font-style: italic;

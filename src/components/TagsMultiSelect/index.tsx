@@ -1,11 +1,11 @@
 import { useGetAllTagsQuery } from "@/store/features/api/apiSlice";
 import { useEffect, useMemo, useState } from "react";
-import { Controller } from "react-hook-form";
 import Select, { StylesConfig, components } from "react-select";
 import ManageTagsOffcanvas from "../ManageTagsOffcanvas";
 import { Button } from "react-bootstrap";
 import { Tag } from "@/types/tags";
 import { on } from "events";
+import { Controller } from "react-hook-form";
 
 type PropType = {
   placeholder?: string;
@@ -121,21 +121,26 @@ const TagsMultiSelect = ({ placeholder, control, value }: PropType) => {
     <Controller
       control={control}
       name="tags"
-      render={({ field: { onChange, value, ref } }) => (
+      render={({ field: { onChange, value, ref } }: any) => (
         <>
           <Select
             ref={ref}
             name="tags"
             closeMenuOnSelect={false}
             isMulti
-            placeholder="Search Application Tags"
-            value={value}
+            placeholder={placeholder ? placeholder : "Select Organization Tags"}
             styles={customStyles}
             isSearchable={true}
             // onInputChange={handleTagInputChange}
-            onChange={(e) => onChange(e.map((c: any) => c))}
             maxMenuHeight={150}
             options={existingTags}
+            value={existingTags?.find((c: any) => c.value === value)}
+            onChange={(e) => {
+              let tags = {
+                guid: e?.map((tag: any) => tag.value),
+              };
+              onChange(tags);
+            }}
             components={{
               Menu: ({ children, ...props }) => (
                 <components.Menu {...props}>
