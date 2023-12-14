@@ -122,7 +122,7 @@ const OrganizationDetails = ({ partnerOrgId }: { partnerOrgId: string }) => {
                   render={({ field }) => (
                     <Select
                       ref={field.ref}
-                      placeholder="Type to select internal assignee"
+                      placeholder={<div className="select-placeholder-text">Type to select internal assignee</div>}
                       options={AssigneeList}
                       value={partnerOrg && AssignedTo}
                       onChange={(e: any) => field.onChange(e.value)}

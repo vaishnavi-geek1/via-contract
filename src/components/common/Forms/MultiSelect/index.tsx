@@ -14,7 +14,8 @@ const MultiSelect = ({ options, placeholder, defaultValue }: PropType) => {
     <Select
       closeMenuOnSelect={false}
       components={animatedComponents}
-      placeholder={placeholder}
+      placeholder={<div className="select-placeholder-text">{placeholder}</div>}
+      // placeholder={placeholder}
       isMulti
       options={options}
       defaultValue={defaultValue}

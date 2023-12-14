@@ -184,7 +184,7 @@ const AddStudent = ({ show, handleClose,contractId,studentId }: PropType) => {
                 render={({ field: { onChange, value, ref }}) => (
                   <Select
                     ref={ref}
-                    placeholder="Type to select internal assignee"
+                    placeholder={<div className="select-placeholder-text">Type to select internal assignee</div>}
                     value={balanceList?.find((item:any) => Number(item?.value) === Number(value))}
                     options={balanceList}
                     onChange={(e:any) => onChange(e.value.toString())}
