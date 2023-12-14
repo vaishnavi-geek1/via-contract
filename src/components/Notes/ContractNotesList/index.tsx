@@ -139,6 +139,7 @@ const ContractNotesList = ({ contractId }: { contractId: string }) => {
         item="note"
         title="Internal Note"
         message="Note Deleted"
+        type="contractNote"
       />
     </section>
   );
