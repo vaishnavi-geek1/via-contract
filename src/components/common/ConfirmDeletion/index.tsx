@@ -100,7 +100,7 @@ const ConfirmDeletion = ({
                 }
                 <br />
                 <br />
-                <b>Deleted data can not be recovered.</b>
+                <strong>Deleted data can not be recovered.</strong>
               </p>
             </div>
           </div>
@@ -114,11 +114,11 @@ const ConfirmDeletion = ({
               autoComplete="off"
             >
               <Form.Group>
-                <Form.Label htmlFor="delete" className="py-2 required-field">
-                {type === "contractNote" ? 
-                  `Type "DELETE" name to delete.` :
-                  `Type DELETE to delete this ${item ? item : "ITEM"}`
-                }
+                <Form.Label for="delete" className="py-2 required-field">
+                  {type === "contractNote" ? 
+                    `Type "DELETE" name to delete.` :
+                    `Type DELETE to delete this ${item ? item : "ITEM"}`
+                  }
                 </Form.Label>
                 <Form.Control
                   {...register("deleteMessage", { required: true })}
@@ -131,7 +131,7 @@ const ConfirmDeletion = ({
                   placeholder={type === "contractNote" ? 
                   `Type DELETE to confirm` :
                   ''
-                }
+                  }
                 />
               </Form.Group>
               {deleteMessage !== "DELETE" && (

@@ -128,7 +128,7 @@ const TagsMultiSelect = ({ placeholder, control, value }: PropType) => {
             name="tags"
             closeMenuOnSelect={false}
             isMulti
-            placeholder="Search Application Tags"
+            placeholder={<div className="select-placeholder-text">Search Application Tags</div>}
             value={value}
             styles={customStyles}
             isSearchable={true}
