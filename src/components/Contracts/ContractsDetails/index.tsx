@@ -156,6 +156,11 @@ const ContractsDetails = ({ contractId }: { contractId: string }) => {
       value: contractData?.data?.primaryContactResponse.guid,
       label: `${contractData?.data.primaryContactResponse.firstName} ${contractData?.data.primaryContactResponse.lastName}`,
     }
+
+    const statusSelectedValue = {
+      value: contractData?.data?.contractStatusDTO.id,
+      label: `${contractData?.data.contractStatusDTO.name}`,
+    }
     setValue("contractName", contractData?.data?.contractName);
     setValue("totalValue", contractData?.data.totalValue);
     setValue("inComingBalance", contractData?.data?.incomingBalance);
@@ -164,6 +169,7 @@ const ContractsDetails = ({ contractId }: { contractId: string }) => {
     setValue("partnerOrg", partnerOrgSelectedValue);
     setValue("assignedTo", assignedToSelectedValue);
     setValue("primaryContact", contactToSelectedValue);
+    setValue("statusTo", statusSelectedValue);
   },[contractData]);
 
   return (

@@ -3,8 +3,7 @@ import styles from "./styles.module.css";
 import Search from "@/components/common/Forms/Search";
 import {
   useDeleteOrgDocumentMutation,
-  useGetConDocumentsQuery,
-  useGetDownloadDocumentQuery,
+  useGetConDocumentsQuery
 } from "@/store/features/api/apiSlice";
 import React, { useEffect, useState } from "react";
 import { Button, Col, ListGroup, Row } from "react-bootstrap";
