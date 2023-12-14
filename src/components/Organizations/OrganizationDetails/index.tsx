@@ -248,6 +248,7 @@ const OrganizationDetails = ({ partnerOrgId }: { partnerOrgId: string }) => {
                       <Select
                         isMulti
                         name="tags"
+                        placeholder={<div className="select-placeholder-text">Select..</div>}
                         ref={ref}
                         // options={TagList}
                         value={value}
