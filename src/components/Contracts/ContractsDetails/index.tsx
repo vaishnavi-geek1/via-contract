@@ -198,7 +198,7 @@ const ContractsDetails = ({ contractId }: { contractId: string }) => {
                   render={({ field: { onChange, value, ref }}) => (
                     <Select
                       ref={ref}
-                      placeholder="Type to select partner organization"
+                      placeholder={<div className="select-placeholder-text">Type to select partner organization</div>}
                       options={partnerOrgList}
                       value={value}
                       onChange={onChange}
@@ -223,7 +223,7 @@ const ContractsDetails = ({ contractId }: { contractId: string }) => {
                   render={({ field: { onChange, value, ref }}) => (
                     <Select
                       ref={ref}
-                      placeholder="Type to select partner organization"
+                      placeholder={<div className="select-placeholder-text">Type to select partner organization</div>}
                       options={AssigneeList}
                       value={value}
                       onChange={onChange}
@@ -286,7 +286,7 @@ const ContractsDetails = ({ contractId }: { contractId: string }) => {
                   render={({ field }) => (
                     <Select
                       ref={field.ref}
-                      placeholder="Select the status"
+                      placeholder={<div className="select-placeholder-text">Select the status</div>}
                       options={AssigneeList}
                       value={statusTo}
                       onChange={(e: any) => field.onChange(e.value)}
@@ -342,7 +342,7 @@ const ContractsDetails = ({ contractId }: { contractId: string }) => {
                   render={({ field: { onChange, value, ref }}) => (
                     <Select
                       ref={ref}
-                      placeholder="Select the primary contact"
+                      placeholder={<div className="select-placeholder-text">Select the primary contact</div>}
                       options={contactList}
                       value={value}
                       onChange={onChange}
@@ -373,7 +373,7 @@ const ContractsDetails = ({ contractId }: { contractId: string }) => {
                     <>
                       <Select
                         ref={ref}
-                        placeholder="Select Contract Type"
+                        placeholder={<div className="select-placeholder-text">Select Contract Type</div>}
                         value={value}
                         options={ContractTypeList}
                         onChange={onChange}
