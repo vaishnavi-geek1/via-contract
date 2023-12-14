@@ -18,7 +18,9 @@ export const OrganizationSchema = z.object({
     state: z.string(),
     country: z.string(),
   }),
-  tags: z.array(z.object({ guid: z.string() })),
+  tags: z.object({
+    guid: z.array(z.string()),
+  }).optional(),
   internalNote: z.object({
     content: z.string().optional(),
   }),

@@ -1,6 +1,6 @@
 "use client";
 
-import { Button, Card, Form } from "react-bootstrap";
+import { Button, Card, Col, Form, Row } from "react-bootstrap";
 import styles from "./styles.module.css";
 import { nunito } from "@/app/fonts";
 import Link from "next/link";
@@ -8,6 +8,8 @@ import TooltipOverlay from "@/components/common/TooltipOverlay";
 import { useForm } from "react-hook-form";
 import { useGetPartnerOrgDetailsQuery } from "@/store/features/api/apiSlice";
 import TagsMultiSelect from "@/components/TagsMultiSelect";
+import TagComponent from "@/components/Tags/TagComponent";
+import { Tag } from "@/types/tags";
 
 type PropType = {
   partnerOrgId: string;
@@ -79,17 +81,29 @@ const OrgSidebar = ({ partnerOrgId }: PropType) => {
                         className={`${styles.contact__name} d-flex flex-column`}
                       >
                         <span>
-                          {partnerOrg?.data.selectedPrimaryContactResponse.firstName}{" "}
-                          {partnerOrg?.data.selectedPrimaryContactResponse.lastName}
+                          {
+                            partnerOrg?.data.selectedPrimaryContactResponse
+                              .firstName
+                          }{" "}
+                          {
+                            partnerOrg?.data.selectedPrimaryContactResponse
+                              .lastName
+                          }
                         </span>
                         <span>
-                          {partnerOrg?.data.selectedPrimaryContactResponse.jobTitle}
+                          {
+                            partnerOrg?.data.selectedPrimaryContactResponse
+                              .jobTitle
+                          }
                         </span>
                         <Link
                           target="_blank"
                           href={`mailto:${partnerOrg?.data.selectedPrimaryContactResponse.email}`}
                         >
-                          {partnerOrg?.data.selectedPrimaryContactResponse.email}
+                          {
+                            partnerOrg?.data.selectedPrimaryContactResponse
+                              .email
+                          }
                         </Link>
                         <span className="mb-3">
                           {
@@ -133,7 +147,23 @@ const OrgSidebar = ({ partnerOrgId }: PropType) => {
               <Form.Label>Organization Tags</Form.Label>
               <TooltipOverlay content="Categorize the organization for internal sorting and reference." />
             </div>
-            <TagsMultiSelect control={control} />
+            <Row>
+              {partnerOrg?.data.selectedTagResponseList.tagResponseDTOList.map(
+                (tag: Tag) => {
+                  return (
+                    <Col md="auto" key={tag.guid} className="m-1">
+                      <TagComponent
+                        name={tag.name}
+                        emoji={tag.tagEmoji}
+                        bgHexCode={tag.tagColor.bgHexCode}
+                        fontHexCode={tag.tagColor.fontHexCode}
+                      />
+                      {/* <div className={styles.tag__desc}>{tag.description}</div> */}
+                    </Col>
+                  );
+                }
+              )}
+            </Row>
           </Form.Group>
           {partnerOrg?.data.addressResponseDTO && (
             <div>
