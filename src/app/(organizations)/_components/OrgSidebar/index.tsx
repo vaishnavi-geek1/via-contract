@@ -115,7 +115,7 @@ const OrgSidebar = ({ partnerOrgId }: PropType) => {
                     </div>
                   </div>
                 ) : (
-                  <div className="text-center mb-2">
+                  <div className="mb-2">
                     No primary contact associated with this organization
                   </div>
                 )}

@@ -326,6 +326,18 @@ export const apiSlice = createApi({
       query: () => `/cms/contracts/v1/admin-orgs/1/expiring-contracts`,
       providesTags: ["contractsList"],
     }),
+    getBalanceTracker: builder.query({
+      query: () => `/cms/contracts/v1/admin-orgs/1/exchange-balances`,
+      providesTags: ["contractsList"],
+    }),
+    getRecentContracts: builder.query({
+      query: () => `/cms/contracts/v1/admin-orgs/1/recently-modified-contracts`,
+      providesTags: ["contractsList"],
+    }),
+    getRecentOrgs: builder.query({
+      query: () => `/cms/contracts/v1/admin-orgs/1/recently-added-partner-orgs`,
+      providesTags: ["partnerOrgs"],
+    }),
   }),
 });
 
@@ -383,4 +395,7 @@ export const {
   useUpdateTagMutation,
   useDeleteTagMutation,
   useGetExpiringContractsQuery,
+  useGetBalanceTrackerQuery,
+  useGetRecentContractsQuery,
+  useGetRecentOrgsQuery,
 } = apiSlice;
