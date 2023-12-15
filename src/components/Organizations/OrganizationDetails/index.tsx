@@ -273,7 +273,7 @@ const OrganizationDetails = ({ partnerOrgId }: { partnerOrgId: string }) => {
                 </div>
                 <TagsMultiSelect
                   control={control}
-                  value={partnerOrg && selectedTags}
+                  defaultValue={selectedTags}
                   isLoading={isLoading}
                 />
                 <Form.Text className="text-danger">

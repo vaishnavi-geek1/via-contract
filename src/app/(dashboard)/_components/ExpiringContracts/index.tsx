@@ -27,8 +27,16 @@ const ExpiringContracts = () => {
 
   const [columnDefs, setColumnDefs] = useState([
     { field: "contractName", headerName: "Contract Name" },
-    { field: "expiryDate", headerName: "Expiry Date" },
-    { field: "contractType", headerName: "Contract Type" },
+    {
+      field: "expiryDate",
+      headerName: "Expiry Date",
+      cellStyle: { textAlign: "center" },
+    },
+    {
+      field: "contractType",
+      headerName: "Contract Type",
+      cellStyle: { textAlign: "center" },
+    },
   ]);
 
   const [rowData, setRowData] = useState([{}]);
@@ -60,7 +68,9 @@ const ExpiringContracts = () => {
           </h6>
         </div>
         <div className="d-flex align-items-center">
-          <span className={styles.card__subhead}>Next {expiringContracts?.data.numberOfDaysConsidered} Days</span>
+          <span className={styles.card__subhead}>
+            Next {expiringContracts?.data.numberOfDaysConsidered} Days
+          </span>
           <ExportGridButton
             onCSVExport={function (): void {
               throw new Error("Function not implemented.");
