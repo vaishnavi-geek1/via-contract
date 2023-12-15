@@ -10,14 +10,14 @@ import { Controller } from "react-hook-form";
 type PropType = {
   placeholder?: string;
   control: any;
-  value?: any;
+  defaultValue?: [];
   isLoading?: boolean;
 };
 
 const TagsMultiSelect = ({
   placeholder,
   control,
-  value,
+  defaultValue,
   isLoading,
 }: PropType) => {
   const { data: tags } = useGetAllTagsQuery([]);
@@ -26,13 +26,6 @@ const TagsMultiSelect = ({
     setShowManageTags(val);
   };
   const handleCloseManageTags = () => setShowManageTags(false);
-
-  const [applicationTag, setApplicationTag] = useState(null);
-  const [selectedTags, setSelectedTags] = useState([]);
-  const [previousSelection, setPreviousSelection] = useState([]);
-  const [showTagModal, setShowTagModal] = useState(false);
-  const [tagSearchQuery, setTagSearchQuery] = useState("");
-  const [isTagCreateForm, setIsTagCreateForm] = useState("create");
 
   const existingTags = tags?.data.tags.map((tag: Tag) => {
     let tagLabel = tag.name;
@@ -110,19 +103,6 @@ const TagsMultiSelect = ({
     );
   };
 
-  const handleTagInputChange = (inputValue: any) => {
-    setTagSearchQuery(inputValue);
-  };
-
-  // const handleSelectChange = (newValue: any) => {
-  //   const newSelection = newValue?.filter(
-  //     (option) => !previousSelection?.includes(option)
-  //   );
-  //   console.log(newSelection)
-  //   setApplicationTag(newValue);
-  //   setPreviousSelection(newValue);
-  // };
-
   return (
     <Controller
       control={control}
@@ -140,6 +120,7 @@ const TagsMultiSelect = ({
             isLoading={isLoading}
             maxMenuHeight={150}
             options={existingTags}
+            defaultValue={defaultValue}
             value={existingTags?.find((c: any) => c.value === value)}
             onChange={(e) => {
               let tags = {

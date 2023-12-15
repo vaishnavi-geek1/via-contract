@@ -24,7 +24,7 @@ import ExportGridButton from "@/components/common/ExportGridButton";
 import Header from "@/components/Header";
 
 const PartnerOrganization = (params: any) => {
-  const { orgId, orgName } = params.value;
+  const { orgId, orgName } = params.data;
   return <Link href={`/organizations/${orgId}`}>{orgName}</Link>;
 };
 
@@ -90,12 +90,9 @@ const Page = () => {
 
   const [columnDefs, setColumnDefs] = useState([
     {
+      field: "orgName",
       headerName: "Partner Organization",
       cellRenderer: PartnerOrganization,
-      valueGetter: (params: any) => ({
-        orgId: params.data?.orgId,
-        orgName: params.data?.orgName,
-      }),
       getQuickFilterText: (params: any) => params.data?.orgName,
       headerCheckboxSelection: true,
       checkboxSelection: true,

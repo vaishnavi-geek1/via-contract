@@ -2,14 +2,11 @@ import { nunito } from "@/app/fonts";
 import styles from "./styles.module.css";
 import { Button } from "react-bootstrap";
 import ExportGridButton from "@/components/common/ExportGridButton";
-import { ExpContracts, Org } from "@/components/svgs";
+import { Org } from "@/components/svgs";
 import { AgGridReact } from "ag-grid-react";
 import "ag-grid-enterprise";
 import { useMemo, useRef, useState } from "react";
-import {
-  useGetPartnerOrgsQuery,
-  useGetRecentOrgsQuery,
-} from "@/store/features/api/apiSlice";
+import { useGetRecentOrgsQuery } from "@/store/features/api/apiSlice";
 
 const RecentOrgs = () => {
   const { data: recentOrgs, isLoading, error } = useGetRecentOrgsQuery([]);
@@ -27,7 +24,6 @@ const RecentOrgs = () => {
   const [rowData, setRowData] = useState([{}]);
 
   const _mapOrgs = (data: any) => {
-    console.log(data);
     let assignedTo =
       data?.assignedTo.firstName + " " + data?.assignedTo.lastName;
     let recentOrg = {
@@ -42,9 +38,21 @@ const RecentOrgs = () => {
 
   const [columnDefs, setColumnDefs] = useState([
     { field: "orgName", headerName: "Partner Organization", minWidth: 400 },
-    { field: "activeContracts", headerName: "Active Contracts" },
-    { field: "activeContractTypes", headerName: "Active Contract Types" },
-    { field: "assignedTo", headerName: "Assigned To" },
+    {
+      field: "activeContracts",
+      headerName: "Active Contracts",
+      cellStyle: { textAlign: "center" },
+    },
+    {
+      field: "activeContractTypes",
+      headerName: "Active Contract Types",
+      cellStyle: { textAlign: "center" },
+    },
+    {
+      field: "assignedTo",
+      headerName: "Assigned To",
+      cellStyle: { textAlign: "center" },
+    },
   ]);
 
   useMemo(() => {

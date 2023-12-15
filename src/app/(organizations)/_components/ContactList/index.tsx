@@ -64,7 +64,6 @@ const ContactList = ({ partnerOrgId }: { partnerOrgId: string }) => {
       flex: 1,
       sortable: true,
       filter: "agTextColumnFilter",
-      floatingFilter: true,
       suppressMenu: true,
       minWidth: 100,
       cellStyle: { textAlign: "center" },
@@ -73,11 +72,11 @@ const ContactList = ({ partnerOrgId }: { partnerOrgId: string }) => {
   );
 
   const [columnDefs] = useState([
-    { field: "firstName", headerName: "First Name" },
-    { field: "lastName", headerName: "Last Name" },
-    { field: "email", headerName: "Email" },
-    { field: "jobTitle", headerName: "Job Title" },
-    { field: "department", headerName: "Department" },
+    { field: "firstName", headerName: "First Name", floatingFilter: true },
+    { field: "lastName", headerName: "Last Name", floatingFilter: true },
+    { field: "email", headerName: "Email", floatingFilter: true },
+    { field: "jobTitle", headerName: "Job Title", floatingFilter: true },
+    { field: "department", headerName: "Department", floatingFilter: true },
     {
       field: "actions",
       headerName: "Actions",
