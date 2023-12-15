@@ -140,9 +140,7 @@ const TagsMultiSelect = ({
             isLoading={isLoading}
             maxMenuHeight={150}
             options={existingTags}
-            value={
-              value ? value : existingTags?.find((c: any) => c.value === value)
-            }
+            value={existingTags?.find((c: any) => c.value === value)}
             onChange={(e) => {
               let tags = {
                 guid: e?.map((tag: any) => tag.value),

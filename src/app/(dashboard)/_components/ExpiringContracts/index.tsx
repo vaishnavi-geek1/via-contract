@@ -6,8 +6,15 @@ import { ExpContracts } from "@/components/svgs";
 import { AgGridReact } from "ag-grid-react";
 import "ag-grid-enterprise";
 import { useMemo, useRef, useState } from "react";
+import { useGetExpiringContractsQuery } from "@/store/features/api/apiSlice";
 
 const ExpiringContracts = () => {
+  const {
+    data: expiringContracts,
+    isLoading,
+    isError,
+  } = useGetExpiringContractsQuery([]);
+
   const gridRef = useRef<AgGridReact>(null);
 
   const defaultColDef = useMemo(
@@ -19,33 +26,26 @@ const ExpiringContracts = () => {
   );
 
   const [columnDefs, setColumnDefs] = useState([
-    { field: "primaryContact", headerName: "Contract Name" },
-    { field: "assignedTo", headerName: "Expiry Date" },
-    { field: "activeContracts", headerName: "Contract Type" },
+    { field: "contractName", headerName: "Contract Name" },
+    { field: "expiryDate", headerName: "Expiry Date" },
+    { field: "contractType", headerName: "Contract Type" },
   ]);
 
-  const [rowData, setRowData] = useState([
-    {
-      primaryContact: "John Doe",
-      assignedTo: "12/12/2021",
-      activeContracts: "Contract Type",
-    },
-    {
-      primaryContact: "John Doe",
-      assignedTo: "12/12/2021",
-      activeContracts: "Contract Type",
-    },
-    {
-      primaryContact: "John Doe",
-      assignedTo: "12/12/2021",
-      activeContracts: "Contract Type",
-    },
-    {
-      primaryContact: "John Doe",
-      assignedTo: "12/12/2021",
-      activeContracts: "Contract Type",
-    },
-  ]);
+  const [rowData, setRowData] = useState([{}]);
+
+  useMemo(() => {
+    if (expiringContracts) {
+      setRowData(
+        expiringContracts?.data.contracts.map((contract: any) => {
+          return {
+            contractName: contract.contractName,
+            expiryDate: contract.expiryDate,
+            contractType: contract.contractType.name,
+          };
+        })
+      );
+    }
+  }, [expiringContracts]);
 
   return (
     <div className="bg-body rounded-4 shadow mt-4">

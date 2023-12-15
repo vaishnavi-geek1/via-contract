@@ -4,7 +4,7 @@ import { Button, Form, InputGroup, Offcanvas, Spinner } from "react-bootstrap";
 import { Controller, SubmitHandler, set, useForm } from "react-hook-form";
 import Picker, { EmojiStyle } from "emoji-picker-react";
 import { nunito } from "@/app/fonts";
-import ConfirmDeletion from "../common/ConfirmDeletion";
+import ConfirmDeletion from "../../common/ConfirmDeletion";
 import {
   useAddTagMutation,
   useDeleteTagMutation,
@@ -17,7 +17,7 @@ import { z } from "zod";
 import { TagSchema } from "@/schema/TagSchema";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Tag, TagColor } from "@/types/tags";
-import TagComponent from "../Tags/TagComponent";
+import TagComponent from "../TagComponent";
 
 type TagSchema = z.infer<typeof TagSchema>;
 
