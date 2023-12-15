@@ -56,7 +56,7 @@ const BalanceTracker = () => {
             margin: 8,
           },
           {
-            text: `${noOfTotalStudents}`,
+            text: `${noOfTotalStudents ? noOfTotalStudents : 267}`,
             fontSize: 25,
           },
         ],
