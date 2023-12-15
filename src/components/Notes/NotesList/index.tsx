@@ -93,7 +93,7 @@ const NotesList = ({ partnerOrgId }: { partnerOrgId: string }) => {
                     </div>
                     <div>
                       <span className={styles.note__date}>
-                        {note.createdDate}
+                        {note.metaDataResponseDTO.modifiedDate}
                       </span>
                     </div>
                   </div>
