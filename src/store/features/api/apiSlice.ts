@@ -322,6 +322,10 @@ export const apiSlice = createApi({
       }),
       invalidatesTags: ["Tags"],
     }),
+    getExpiringContracts: builder.query({
+      query: () => `/cms/contracts/v1/admin-orgs/1/expiring-contracts`,
+      providesTags: ["contractsList"],
+    }),
   }),
 });
 
@@ -378,4 +382,5 @@ export const {
   useAddTagMutation,
   useUpdateTagMutation,
   useDeleteTagMutation,
+  useGetExpiringContractsQuery,
 } = apiSlice;

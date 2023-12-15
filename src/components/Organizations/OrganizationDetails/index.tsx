@@ -17,7 +17,7 @@ import {
 import ToastNotification from "@/components/common/ToastNotification";
 import ConfirmDeletion from "@/components/common/ConfirmDeletion";
 import Select from "react-select";
-import TagsMultiSelect from "@/components/TagsMultiSelect";
+import TagsMultiSelect from "@/components/Tags/TagsMultiSelect";
 import { Tag } from "@/types/tags";
 
 const OrganizationDetails = ({ partnerOrgId }: { partnerOrgId: string }) => {
@@ -301,7 +301,10 @@ const OrganizationDetails = ({ partnerOrgId }: { partnerOrgId: string }) => {
                   }
                   options={ContactList}
                   isLoading={isContactLoading}
-                  value={partnerOrg && PrimaryContact}
+                  value={
+                    partnerOrg?.data.selectedPrimaryContactResponse.guid &&
+                    PrimaryContact
+                  }
                 />
                 <Form.Text className="text-danger">
                   {/* {errors.orgName?.message} */}

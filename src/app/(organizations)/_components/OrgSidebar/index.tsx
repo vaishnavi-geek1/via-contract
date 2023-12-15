@@ -7,7 +7,7 @@ import Link from "next/link";
 import TooltipOverlay from "@/components/common/TooltipOverlay";
 import { useForm } from "react-hook-form";
 import { useGetPartnerOrgDetailsQuery } from "@/store/features/api/apiSlice";
-import TagsMultiSelect from "@/components/TagsMultiSelect";
+import TagsMultiSelect from "@/components/Tags/TagsMultiSelect";
 import TagComponent from "@/components/Tags/TagComponent";
 import { Tag } from "@/types/tags";
 
@@ -70,7 +70,7 @@ const OrgSidebar = ({ partnerOrgId }: PropType) => {
                     </span>
                   </div>
                 )}
-                {partnerOrg?.data.selectedPrimaryContactResponse.firstName && (
+                {partnerOrg?.data.selectedPrimaryContactResponse.guid ? (
                   <div>
                     <span className={`${nunito.className} ${styles.label}`}>
                       Organization Primary Contact
@@ -111,20 +111,24 @@ const OrgSidebar = ({ partnerOrgId }: PropType) => {
                               .contactNumber
                           }
                         </span>
-                        {partnerOrg?.data.numberOfContacts > 0 && (
-                          <Link
-                            href={{
-                              pathname: `/organizations/${partnerOrgId}`,
-                              query: { tab: "contacts" },
-                            }}
-                            className="fw-bold"
-                          >
-                            {`+ ${partnerOrg?.data.numberOfContacts} more`}
-                          </Link>
-                        )}
                       </div>
                     </div>
                   </div>
+                ) : (
+                  <div className="text-center mb-2">
+                    No primary contact associated with this organization
+                  </div>
+                )}
+                {partnerOrg?.data.numberOfContacts > 0 && (
+                  <Link
+                    href={{
+                      pathname: `/organizations/${partnerOrgId}`,
+                      query: { tab: "contacts" },
+                    }}
+                    className="fw-bold ps-4"
+                  >
+                    {`+ ${partnerOrg?.data.numberOfContacts} more`}
+                  </Link>
                 )}
               </div>
             </Card.Body>

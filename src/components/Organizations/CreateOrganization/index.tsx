@@ -15,7 +15,7 @@ import { z } from "zod";
 import { useState } from "react";
 import ToastNotification from "@/components/common/ToastNotification";
 import Select from "react-select";
-import TagsMultiSelect from "@/components/TagsMultiSelect";
+import TagsMultiSelect from "@/components/Tags/TagsMultiSelect";
 
 type PropType = {
   show: boolean;
