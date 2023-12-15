@@ -24,6 +24,7 @@ import moment from "moment";
 
 const ContractsDetails = ({ contractId }: { contractId: string }) => {
   const [trackBalance, setTrackBalance] = useState("yes");
+  const [onTrackCheck , setOnTrackCheck] = useState(false)
   const [trackTime, setTrackTime] = useState("yes");
   const { data: contractData } = useGetConDetailsQuery(contractId);
   const { data: contractTypes } = useGetContractsTypesQuery([])
@@ -200,6 +201,10 @@ const ContractsDetails = ({ contractId }: { contractId: string }) => {
       setTrackTime(e.target.value);
     }
   };
+
+  const inboundToggle = () => {
+    setOnTrackCheck(!onTrackCheck)
+  }
 
   return (
     <div className="bg-body py-4 my-4 rounded-3 border">
@@ -438,10 +443,14 @@ const ContractsDetails = ({ contractId }: { contractId: string }) => {
 
                 <Col md={10} className="px-0">
                   <h6 className={`${open_sans.className} d-flex`}>Balance Tracking<TooltipOverlay content="Enter the balace track" /></h6>
-                  <p className={`${open_sans.className}`}>
-                    Automatic Tracking: ON
-                  </p>
-                  
+                  <div className="d-flex">
+                    <p className={`${open_sans.className} pe-3`}>
+                      Automatic Tracking: {onTrackCheck && 'ON' }
+                    </p>
+                    <div className="form-check form-switch">
+                      <input className="form-check-input" type="checkbox" onChange={inboundToggle} role="switch" id="flexSwitchCheckChecked" />
+                    </div>
+                  </div>
                 </Col>
               </Row>
                         
