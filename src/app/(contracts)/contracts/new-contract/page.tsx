@@ -162,6 +162,7 @@ const Page = () => {
 
   let checkContractType = watch("contractType");
   const onSubmit: SubmitHandler<ContractSchema> = async (data) => {
+    let partnerOrgGuid = orgs?.data?.filter((item:any,i:any) => item?.orgName === associateValue)
     if (!setAssociateValue || !contact) {
       return;
     }
@@ -191,7 +192,7 @@ const Page = () => {
         },
         assignedTo: data?.assignedTo === "Exchange" ? 2 : 1,
         partnerOrganizationDetails: {
-          partnerOrgId: orgs?.data?.[0]?.guid,
+          partnerOrgId: partnerOrgGuid?.[0]?.guid,
           primaryContactPersonId: contactGuid,
         },
       };
