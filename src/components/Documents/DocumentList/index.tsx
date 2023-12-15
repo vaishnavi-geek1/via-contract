@@ -12,11 +12,7 @@ import ConfirmDeletion from "@/components/common/ConfirmDeletion";
 import Link from "next/link";
 import AddDocument from "../AddDocument";
 
-const DocumentList = ({
-  partnerOrgId,
-}: {
-  partnerOrgId: string;
-}) => {
+const DocumentList = ({ partnerOrgId }: { partnerOrgId: string }) => {
   const {
     data: documents,
     isLoading,
@@ -57,7 +53,6 @@ const DocumentList = ({
   };
 
   const renderDocumentsView = (document: any) => {
-
     return (
       <ListGroup.Item
         className="border-start-0 border-end-0"
@@ -71,12 +66,17 @@ const DocumentList = ({
               </span>
             </div>
             <div>
-              <Link href="" className={`${styles.file__name} me-2 my-1`}>
+              <Link
+                href={`https://ms-api.via-trm-staging.com/cms/contracts/v1/admin-orgs/1/partner-orgs/${document?.partnerOrg?.guid}/contract/${document?.contract?.guid}/documents/${document?.guid}/download`}
+                className={`${styles.file__name} me-2 my-1`}
+              >
                 <span className="">{document.name}</span>
                 <i className="bi bi-file-earmark-arrow-down-fill ps-2"></i>
               </Link>
               <div className={`${styles.file__size} mx-2 my-1`}>
-                <span>{document.documentSize} {document.documentSizetype}</span>
+                <span>
+                  {document.documentSize} {document.documentSizetype}
+                </span>
               </div>
             </div>
           </Col>
