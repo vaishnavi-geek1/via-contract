@@ -70,51 +70,52 @@ const Page = ({
 
   const renderIncomingColors = () => {
     let activeColor;
-    if(inComingPer){
-      if(totalBalance?.totalIncoming === 0){
-        return 'activePurple'
-      }else{
-        if (inComingPer <= 40) {
-          return 'activeGrey'
-        } else if (inComingPer >= 41 && inComingPer <= 99) {
-          return 'warningLight'
-        } else if (inComingPer == 100) {
-          return 'activeGreen'
-        } else if (inComingPer > 100) {
-          return 'activePurple'
-        }
-      }
-      return activeColor;
+    if(totalBalance?.totalIncoming === 0 && tabBalance?.incomingBal > 0){
+      return 'activePurple'
+    }else if( totalBalance?.totalIncoming === 0 && tabBalance?.incomingBal === 0){
+      return 'activeGrey'
     }
+    else{
+      if (inComingPer <= 40) {
+        return 'activeGrey'
+      } else if (inComingPer >= 41 && inComingPer <= 99) {
+        return 'warningLight'
+      } else if (inComingPer == 100) {
+        return 'activeGreen'
+      } else if (inComingPer > 100) {
+        return 'activePurple'
+      }
+    }
+    return activeColor;
   };
 
   const renderOutgoingColors = () => {
     let activeColor;
-    if(outGoingPer){
-      if(totalBalance?.totalOutgoing === 0){
+    if(totalBalance?.totalOutgoing === 0 && tabBalance?.outgoingBal > 0){
+      return 'activePurple'
+    }else if( totalBalance?.totalOutgoing === 0 && tabBalance?.outgoingBal === 0){
+      return 'activeGrey'
+    }else{
+      if (outGoingPer <= 40) {
+        return 'activeGrey'
+      } else if (outGoingPer >= 41 && outGoingPer <= 99) {
+        return 'warningLight'
+      } else if (outGoingPer == 100) {
+        return 'activeGreen'
+      } else if (outGoingPer > 100) {
         return 'activePurple'
-      }else{
-        if (outGoingPer <= 40) {
-          return 'activeGrey'
-        } else if (outGoingPer >= 41 && outGoingPer <= 99) {
-          return 'warningLight'
-        } else if (outGoingPer == 100) {
-          return 'activeGreen'
-        } else if (outGoingPer > 100) {
-          return 'activePurple'
-        }
       }
-      return activeColor;
     }
+    return activeColor;
   };
 
   const renderBalanceCount = () => {
     let incomingColor = renderIncomingColors();
     let outgoingColor = renderOutgoingColors()
     return (
-      balanceList?.data && contractData?.data?.enableTrackBalance ?
+      balanceList?.data ?
         <div className="d-xl-flex d-lg-flex d-sm-flex">
-          {inComingPer ? <div className={`mx-2 ${styles.incomingBalance} ${incomingColor}`}>
+          <div className={`mx-2 ${styles.incomingBalance} ${incomingColor}`}>
             <h6 className="mb-0">
               Incoming Balance
               <p className="mb-3 mt-2">{`${tabBalance?.incomingBal} of ${totalBalance?.totalIncoming}`}</p>
@@ -128,8 +129,8 @@ const Page = ({
                 style={{width:'100%'}}
               />
             </div>
-          </div> :''}
-          {outGoingPer ? <div className={`mx-2 ${styles.outgoingBalance} ${outgoingColor}`}>
+          </div>
+          <div className={`mx-2 ${styles.outgoingBalance} ${outgoingColor}`}>
             <h6 className="mb-0">
               Outgoing Balance
               <p className="mb-3 mt-2">{`${tabBalance?.outgoingBal} of ${totalBalance?.totalOutgoing}`}</p>
@@ -143,7 +144,7 @@ const Page = ({
                 style={{width:'100%'}}
               />
             </div>
-          </div> : ''}
+          </div>
         </div>
         :''
     );
