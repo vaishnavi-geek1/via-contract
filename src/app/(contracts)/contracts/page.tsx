@@ -113,10 +113,6 @@ const Page = () => {
       field: "contractName",
       headerName: "Contract Name",
       cellRenderer: contractName,
-      valueGetter: (params: any) => ({
-        guid: params.data?.guid,
-        name: params.data,
-      }),
       headerCheckboxSelection: true,
       checkboxSelection: true,
       cellStyle: { textAlign: "start", fontWeight: "700" },
