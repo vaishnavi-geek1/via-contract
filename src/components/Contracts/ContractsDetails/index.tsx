@@ -24,7 +24,7 @@ import moment from "moment";
 
 const ContractsDetails = ({ contractId }: { contractId: string }) => {
   const [trackBalance, setTrackBalance] = useState("yes");
-  const [onTrackCheck , setOnTrackCheck] = useState(false)
+  const [onTrackCheck , setOnTrackCheck] = useState(true)
   const [trackTime, setTrackTime] = useState("yes");
   const { data: contractData } = useGetConDetailsQuery(contractId);
   const { data: contractTypes } = useGetContractsTypesQuery([])
@@ -183,15 +183,17 @@ const ContractsDetails = ({ contractId }: { contractId: string }) => {
       setEffectiveDate(modifyStart)
     }
 
-    if(!contractData?.data?.endDate){
+    if(!contractData?.data?.expiryDate){
       setExpiryDate(null)
     }else{
-      var end = contractData?.data?.endDate;
+      var end = contractData?.data?.expiryDate;
       var modifyEnd:any = moment(end, "MMM D, YYYY").toDate();
       setExpiryDate(modifyEnd)
     }
 
   },[contractData]);
+
+  console.log(contractData?.data,'contractData?.data')
 
   const handleOptionChange = (e: any, type: string) => {
     if (type === "balance") {
@@ -448,63 +450,68 @@ const ContractsDetails = ({ contractId }: { contractId: string }) => {
                       Automatic Tracking: {onTrackCheck && 'ON' }
                     </p>
                     <div className="form-check form-switch">
-                      <input className="form-check-input" type="checkbox" onChange={inboundToggle} role="switch" id="flexSwitchCheckChecked" />
+                      <input className="form-check-input" type="checkbox" defaultChecked={onTrackCheck} onChange={inboundToggle} role="switch" id="flexSwitchCheckChecked" />
                     </div>
                   </div>
                 </Col>
               </Row>
                         
-              <Row className="mt-4 mb-4 mx-3">
-                <Col md={3}>
-                  <Form.Label className="d-flex"> 
-                    Incoming Balance
-                    <TooltipOverlay content="Enter the incoming balance" />
-                  </Form.Label>
-                  <div className={`${styles.input__view}`}>
-                    <Form.Control
-                      className="mb-1"
-                      placeholder="2"
-                      {...register("inComingBalance")}
-                    />
-                  </div>
-                </Col>
-                <Col md={3}>
-                  <Form.Label className="d-flex">
-                    Outgoing Balance
-                    <TooltipOverlay content="Enter the outcoming balance" />
-                  </Form.Label>
-                  
-                  <div className={`${styles.input__view}`}>
-                    <input
-                      placeholder="3"
-                      className="form-control"
-                      {...register("outGoingBalance")}
-                    />
-                  </div>
-                </Col>
-              </Row>
-              <Row>
-                <h6 className="mx-4 mb-2">Track By</h6>
-                <Form.Group
-                  className={`mx-4 d-flex ${styles.contractRadio} gap-4`}
-                  onChange={(e: any) => handleOptionChange(e, "time")}
-                >
-                  <Form.Check
-                    id="alltime"
-                    type="radio"
-                    label="All Time"
-                    value="yes"
-                    checked={trackTime === "yes"}
-                  />
-                  <Form.Check
-                    id="yearly"
-                    type="radio"
-                    label="Yearly"
-                    value="no"
-                    checked={trackTime === "no"}
-                  />
-                </Form.Group>
-              </Row>
+              {onTrackCheck ?
+                <>
+                  <Row className="mt-4 mb-4 mx-3">
+                    <Col md={3}>
+                      <Form.Label className="d-flex"> 
+                        Incoming Balance
+                        <TooltipOverlay content="Enter the incoming balance" />
+                      </Form.Label>
+                      <div className={`${styles.input__view}`}>
+                        <Form.Control
+                          className="mb-1"
+                          placeholder="2"
+                          {...register("inComingBalance")}
+                        />
+                      </div>
+                    </Col>
+                    <Col md={3}>
+                      <Form.Label className="d-flex">
+                        Outgoing Balance
+                        <TooltipOverlay content="Enter the outcoming balance" />
+                      </Form.Label>
+                      
+                      <div className={`${styles.input__view}`}>
+                        <input
+                          placeholder="3"
+                          className="form-control"
+                          {...register("outGoingBalance")}
+                        />
+                      </div>
+                    </Col>
+                  </Row>
+              
+                  <Row>
+                    <h6 className="mx-4 mb-2">Track By</h6>
+                    <Form.Group
+                      className={`mx-4 d-flex ${styles.contractRadio} gap-4`}
+                      onChange={(e: any) => handleOptionChange(e, "time")}
+                    >
+                      <Form.Check
+                        id="alltime"
+                        type="radio"
+                        label="All Time"
+                        value="yes"
+                        checked={trackTime === "yes"}
+                      />
+                      <Form.Check
+                        id="yearly"
+                        type="radio"
+                        label="Yearly"
+                        value="no"
+                        checked={trackTime === "no"}
+                      />
+                    </Form.Group>
+                  </Row>
+                  </>
+                : ''}
             </>
           }
           

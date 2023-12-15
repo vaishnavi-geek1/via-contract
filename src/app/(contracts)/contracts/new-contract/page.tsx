@@ -465,6 +465,9 @@ const Page = () => {
                               {...register("inComingBalance")}
                             />
                           </div>
+                          <Form.Text className="text-danger">
+                            {errors.inComingBalance?.message}
+                          </Form.Text>
                         </Col>
                         <Col md={4}>
                           <Form.Label>Outgoing Balance</Form.Label>
@@ -476,6 +479,9 @@ const Page = () => {
                               {...register("outGoingBalance")}
                             />
                           </div>
+                          <Form.Text className="text-danger">
+                            {errors.outGoingBalance?.message}
+                          </Form.Text>
                         </Col>
                       </Row>
 
