@@ -55,11 +55,12 @@ const ExpiringContracts = () => {
             <ExpContracts />
           </div>
           <h6 className={`${nunito.className} ${styles.card__heading} mt-2`}>
-            Contracts Expiring Soon (7)
+            Contracts Expiring Soon (
+            {expiringContracts?.data.contractExpiringSoonCount})
           </h6>
         </div>
         <div className="d-flex align-items-center">
-          <span className={styles.card__subhead}>Next 30 Days</span>
+          <span className={styles.card__subhead}>Next {expiringContracts?.data.numberOfDaysConsidered} Days</span>
           <ExportGridButton
             onCSVExport={function (): void {
               throw new Error("Function not implemented.");

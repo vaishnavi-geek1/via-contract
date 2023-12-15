@@ -1,3 +1,7 @@
+.recent__contracts__container {
+  height: 275px;
+}
+
 .icon__container {
   width: 40px;
   height: 40px;
@@ -6,7 +10,7 @@
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  background-color: #DEECFFCC ;
+  background-color: #deecffcc;
 }
 
 .card__heading {

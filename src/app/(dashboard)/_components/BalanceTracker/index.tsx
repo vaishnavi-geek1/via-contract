@@ -1,14 +1,36 @@
 import { nunito } from "@/app/fonts";
 import styles from "./styles.module.css";
 import { AgChartsReact } from "ag-charts-react";
-import { useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { Team } from "@/components/svgs";
+import { useGetBalanceTrackerQuery } from "@/store/features/api/apiSlice";
 
 const BalanceTracker = () => {
-  const optionData = [
-    { type: "Incoming", noOfStudents: 1800 },
-    { type: "Outgoing", noOfStudents: 1000 },
-  ];
+  const {
+    data: balanceTracker,
+    isLoading,
+    isError,
+  } = useGetBalanceTrackerQuery([]);
+
+  const [noOfIncomingStudents, setNoOfIncomingStudents] = useState<number>(0);
+  const [noOfOutgoingStudents, setNoOfOutgoingStudents] = useState<number>(0);
+
+  const optionData = useMemo(() => {
+    return [
+      {
+        type: "Incoming",
+        noOfStudents: noOfIncomingStudents,
+      },
+      {
+        type: "Outgoing",
+        noOfStudents: noOfOutgoingStudents,
+      },
+    ];
+  }, [noOfIncomingStudents, noOfOutgoingStudents]);
+
+  const noOfTotalStudents = useMemo(() => {
+    return balanceTracker?.data?.studentExchangeBalances?.totalExchangeBalance;
+  }, [balanceTracker]);
 
   const [options, setOptions] = useState<any>({
     data: optionData,
@@ -34,7 +56,7 @@ const BalanceTracker = () => {
             margin: 8,
           },
           {
-            text: "2300",
+            text: `${noOfTotalStudents}`,
             fontSize: 25,
           },
         ],
@@ -57,6 +79,24 @@ const BalanceTracker = () => {
       },
     },
   });
+
+  useEffect(() => {
+    if (balanceTracker) {
+      setNoOfIncomingStudents(
+        balanceTracker?.data?.studentExchangeBalances
+          ?.incomingExchangeBalanceCount
+      );
+      setNoOfOutgoingStudents(
+        balanceTracker?.data?.studentExchangeBalances
+          ?.outgoingExchangeBalanceCount
+      );
+      setOptions((prev: any) => ({
+        ...prev,
+        data: optionData,
+      }));
+    }
+  }, [balanceTracker, optionData]);
+
   return (
     <div className="bg-body rounded-4 shadow mt-4">
       <div className="border-bottom px-3 py-2 d-flex justify-content-between align-items-center">
@@ -69,7 +109,9 @@ const BalanceTracker = () => {
           </h6>
         </div>
         <div className="d-flex align-items-center">
-          <span className={styles.card__subhead}>Last 30 Days</span>
+          <span className={styles.card__subhead}>
+            Last {balanceTracker?.data.numberOfDaysConsidered} Days
+          </span>
         </div>
       </div>
       <div className={`${styles.balance__tracker__container} px-3 py-2`}>
