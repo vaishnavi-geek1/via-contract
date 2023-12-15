@@ -20,8 +20,11 @@ import Select from 'react-select';
 import DatePicker from "react-datepicker";
 import "react-datepicker/dist/react-datepicker.css";
 import { open_sans } from "@/app/fonts";
+import moment from "moment";
 
 const ContractsDetails = ({ contractId }: { contractId: string }) => {
+  const [trackBalance, setTrackBalance] = useState("yes");
+  const [trackTime, setTrackTime] = useState("yes");
   const { data: contractData } = useGetConDetailsQuery(contractId);
   const { data: contractTypes } = useGetContractsTypesQuery([])
   const { data: assignees } = useGetAllAssigneesQuery([]);
@@ -139,6 +142,7 @@ const ContractsDetails = ({ contractId }: { contractId: string }) => {
   };
 
   useEffect(() => {
+ 
     const contractTypeSelectedValue = {
       value: contractData?.data?.contractType.id,
       label: `${contractData?.data.contractType.name}`,
@@ -170,7 +174,32 @@ const ContractsDetails = ({ contractId }: { contractId: string }) => {
     setValue("assignedTo", assignedToSelectedValue);
     setValue("primaryContact", contactToSelectedValue);
     setValue("statusTo", statusSelectedValue);
+    if(!contractData?.data?.startDate){
+      setEffectiveDate(null)
+    }else{
+      var start = contractData?.data?.startDate;
+      var modifyStart:any = moment(start, "MMM D, YYYY").toDate();
+      setEffectiveDate(modifyStart)
+    }
+
+    if(!contractData?.data?.endDate){
+      setExpiryDate(null)
+    }else{
+      var end = contractData?.data?.endDate;
+      var modifyEnd:any = moment(end, "MMM D, YYYY").toDate();
+      setExpiryDate(modifyEnd)
+    }
+
   },[contractData]);
+
+  const handleOptionChange = (e: any, type: string) => {
+    if (type === "balance") {
+      setTrackBalance(e.target.value);
+    }
+    if (type === "time") {
+      setTrackTime(e.target.value);
+    }
+  };
 
   return (
     <div className="bg-body py-4 my-4 rounded-3 border">
@@ -272,7 +301,6 @@ const ContractsDetails = ({ contractId }: { contractId: string }) => {
                     // id={name}
                     selected={effectiveDate}
                     onChange={(date: any) => onChangeEffective(date)}
-                    //minDate={new Date()}
                     showYearDropdown
                     scrollableMonthYearDropdown
                     placeholderText="MM/DD/YYYY"
@@ -450,21 +478,21 @@ const ContractsDetails = ({ contractId }: { contractId: string }) => {
                 <h6 className="mx-4 mb-2">Track By</h6>
                 <Form.Group
                   className={`mx-4 d-flex ${styles.contractRadio} gap-4`}
-                  // onChange={(e: any) => handleOptionChange(e, "time")}
+                  onChange={(e: any) => handleOptionChange(e, "time")}
                 >
                   <Form.Check
                     id="alltime"
                     type="radio"
                     label="All Time"
                     value="yes"
-                    // checked={trackTime === "yes"}
+                    checked={trackTime === "yes"}
                   />
                   <Form.Check
                     id="yearly"
                     type="radio"
                     label="Yearly"
                     value="no"
-                    // checked={trackTime === "no"}
+                    checked={trackTime === "no"}
                   />
                 </Form.Group>
               </Row>
