@@ -530,10 +530,10 @@ const Page = () => {
                 <TooltipOverlay content="Enter the contract partner organization" />
               </Form.Label>
               <div className={`${styles.input__view}`}>
-                <Form.Select onChange={(e) => onChangeAssociate(e)}>
-                  {(!associateValue || associateValue === null) && (
-                    <option>Select Associated Organization</option>
-                  )}
+                <Form.Select 
+                  onChange={(e) => onChangeAssociate(e)}
+                >
+                  <option selected disabled>Select Associated Organization</option>
                   {orgs?.data?.map((item: any, i: any) => {
                     return (
                       <>
@@ -560,7 +560,7 @@ const Page = () => {
               </Form.Label>
               <div className={`${styles.input__view}`}>
                 <Form.Select onChange={(e) => onChangeContact(e)}>
-                  {!contact && <option>Select Primary Contract Contact</option>}
+                  <option selected disabled>Select Primary Contract Contact</option>
                   {primaryContacts?.map((item: any, i: any) => {
                     return (
                       <option key={i}>
