@@ -11,9 +11,15 @@ type PropType = {
   placeholder?: string;
   control: any;
   value?: any;
+  isLoading?: boolean;
 };
 
-const TagsMultiSelect = ({ placeholder, control, value }: PropType) => {
+const TagsMultiSelect = ({
+  placeholder,
+  control,
+  value,
+  isLoading,
+}: PropType) => {
   const { data: tags } = useGetAllTagsQuery([]);
   const [showManageTags, setShowManageTags] = useState(false);
   const handleShowManageTags = (val: boolean) => {
@@ -131,10 +137,12 @@ const TagsMultiSelect = ({ placeholder, control, value }: PropType) => {
             placeholder={placeholder ? placeholder : "Select Organization Tags"}
             styles={customStyles}
             isSearchable={true}
-            // onInputChange={handleTagInputChange}
+            isLoading={isLoading}
             maxMenuHeight={150}
             options={existingTags}
-            value={existingTags?.find((c: any) => c.value === value)}
+            value={
+              value ? value : existingTags?.find((c: any) => c.value === value)
+            }
             onChange={(e) => {
               let tags = {
                 guid: e?.map((tag: any) => tag.value),

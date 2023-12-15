@@ -9,6 +9,7 @@ import MultiSelect from "@/components/common/Forms/MultiSelect";
 import {
   useDeletePartnerOrgMutation,
   useGetAllAssigneesQuery,
+  useGetAllContactsQuery,
   useGetAllTagsQuery,
   useGetPartnerOrgDetailsQuery,
   useUpdatePartnerOrgDetailsMutation,
@@ -17,9 +18,11 @@ import ToastNotification from "@/components/common/ToastNotification";
 import ConfirmDeletion from "@/components/common/ConfirmDeletion";
 import Select from "react-select";
 import TagsMultiSelect from "@/components/TagsMultiSelect";
+import { Tag } from "@/types/tags";
 
 const OrganizationDetails = ({ partnerOrgId }: { partnerOrgId: string }) => {
-  const { data: partnerOrg } = useGetPartnerOrgDetailsQuery(partnerOrgId);
+  const { data: partnerOrg, isLoading } =
+    useGetPartnerOrgDetailsQuery(partnerOrgId);
   const [
     updateOrgDetails,
     { isLoading: isLoadingUpate, isSuccess: isSuccessUpdate },
@@ -28,13 +31,8 @@ const OrganizationDetails = ({ partnerOrgId }: { partnerOrgId: string }) => {
     deletePartnerOrg,
     { isLoading: isLoadingDelete, isSuccess: isSuccessDelete },
   ] = useDeletePartnerOrgMutation();
-  const { data: tags } = useGetAllTagsQuery([]);
-
-  // const TagList = tags?.data.tags?.map((tag: any) => ({
-  //   value: tag.guid,
-  //   label: tag.name,
-  // }));
-
+  const { data: contacts, isLoading: isContactLoading } =
+    useGetAllContactsQuery(partnerOrgId);
 
   const AssigneeList = partnerOrg?.data.assignedTo.map((assignee: any) => ({
     value: assignee.guid,
@@ -42,9 +40,41 @@ const OrganizationDetails = ({ partnerOrgId }: { partnerOrgId: string }) => {
   }));
 
   const AssignedTo = {
-    value: partnerOrg?.data.assignedTo.guid,
-    label: `${partnerOrg?.data.assignedTo.firstName} ${partnerOrg?.data.assignedTo.lastName}`,
+    value: partnerOrg?.data.assignedTo.at(0).guid,
+    label: `${partnerOrg?.data.assignedTo.at(0).firstName} ${
+      partnerOrg?.data.assignedTo.at(0).lastName
+    }`,
   };
+
+  const PrimaryContact = {
+    value: partnerOrg?.data.selectedPrimaryContactResponse.guid,
+    label: `${partnerOrg?.data.selectedPrimaryContactResponse.firstName} ${partnerOrg?.data.selectedPrimaryContactResponse.lastName}`,
+  };
+
+  const selectedTags =
+    partnerOrg?.data.selectedTagResponseList.tagResponseDTOList.map(
+      (tag: Tag) => {
+        let tagLabel = tag.name;
+        if (tag.tagEmoji !== null && tag.tagEmoji !== undefined) {
+          tagLabel = tag.tagEmoji.split(",").join("").trim() + " " + tag.name;
+        }
+        return {
+          label: tagLabel,
+          value: tag.guid,
+          name: tag.name.toLowerCase(),
+          description: tag.description,
+          bgColor: tag.tagColor.bgHexCode,
+          textColor: tag.tagColor.fontHexCode,
+        };
+      }
+    );
+
+  const ContactList = contacts?.data.map((contact: any) => {
+    return {
+      value: contact.guid,
+      label: `${contact.firstName} ${contact.lastName}`,
+    };
+  });
 
   const {
     control,
@@ -68,6 +98,7 @@ const OrganizationDetails = ({ partnerOrgId }: { partnerOrgId: string }) => {
 
   const onSubmit = async (data: any) => {
     try {
+      console.log("data", data);
       updateOrgDetails({ partnerOrgId, data }).unwrap();
       toggleShowToast();
     } catch (error) {
@@ -116,19 +147,19 @@ const OrganizationDetails = ({ partnerOrgId }: { partnerOrgId: string }) => {
                   </Form.Label>
                   <TooltipOverlay content="Select the internal team member responsible for overseeing this contract." />
                 </div>
-                <Controller
-                  control={control}
+
+                <Select
                   name="assignedTo"
-                  render={({ field }) => (
-                    <Select
-                      ref={field.ref}
-                      placeholder={<div className="select-placeholder-text">Type to select internal assignee</div>}
-                      options={AssigneeList}
-                      value={partnerOrg && AssignedTo}
-                      onChange={(e: any) => field.onChange(e.value)}
-                    />
-                  )}
+                  placeholder={
+                    <div className="select-placeholder-text">
+                      Type to select internal assignee
+                    </div>
+                  }
+                  isLoading={isLoading}
+                  options={AssigneeList}
+                  value={partnerOrg && AssignedTo}
                 />
+
                 <Form.Text className="text-danger">
                   {/* {errors.assignedTo?.message} */}
                 </Form.Text>
@@ -240,7 +271,11 @@ const OrganizationDetails = ({ partnerOrgId }: { partnerOrgId: string }) => {
                   <Form.Label>Organization Tags</Form.Label>
                   <TooltipOverlay content="Categorize the organization for internal sorting and reference." />
                 </div>
-                <TagsMultiSelect control={control} />
+                <TagsMultiSelect
+                  control={control}
+                  value={partnerOrg && selectedTags}
+                  isLoading={isLoading}
+                />
                 <Form.Text className="text-danger">
                   {/* {errors.tags?.message} */}
                 </Form.Text>
@@ -257,9 +292,17 @@ const OrganizationDetails = ({ partnerOrgId }: { partnerOrgId: string }) => {
                   </Form.Label>
                   <TooltipOverlay content="Primary contact for this organization." />
                 </div>
-                <Form.Select defaultValue={"Jessica Jones"} className="mb-1">
-                  <option value="Jessica Jones">Jessica Jones</option>
-                </Form.Select>
+                <Select
+                  name="primaryContact"
+                  placeholder={
+                    <div className="select-placeholder-text">
+                      Type to select primary contact
+                    </div>
+                  }
+                  options={ContactList}
+                  isLoading={isContactLoading}
+                  value={partnerOrg && PrimaryContact}
+                />
                 <Form.Text className="text-danger">
                   {/* {errors.orgName?.message} */}
                 </Form.Text>
