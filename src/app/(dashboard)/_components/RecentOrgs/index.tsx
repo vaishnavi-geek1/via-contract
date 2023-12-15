@@ -6,10 +6,13 @@ import { ExpContracts, Org } from "@/components/svgs";
 import { AgGridReact } from "ag-grid-react";
 import "ag-grid-enterprise";
 import { useMemo, useRef, useState } from "react";
-import { useGetPartnerOrgsQuery } from "@/store/features/api/apiSlice";
+import {
+  useGetPartnerOrgsQuery,
+  useGetRecentOrgsQuery,
+} from "@/store/features/api/apiSlice";
 
 const RecentOrgs = () => {
-  const { data: orgs, isLoading, isError } = useGetPartnerOrgsQuery(null);
+  const { data: recentOrgs, isLoading, error } = useGetRecentOrgsQuery([]);
 
   const gridRef = useRef<AgGridReact>(null);
 
@@ -24,30 +27,17 @@ const RecentOrgs = () => {
   const [rowData, setRowData] = useState([{}]);
 
   const _mapOrgs = (data: any) => {
-    let contractTypeSet = new Set();
-    data?.partnerOrganizationContractResponseDTO.listOfPartnerOrganizationContracts.map(
-      (contract: any) => {
-        contractTypeSet.add(contract.contractType.name);
-      }
-    );
-    let activeContractTypes = Array.from(contractTypeSet).join(", ");
-    let primaryContact =
-      data?.primaryContactResponse?.firstName +
-      " " +
-      data?.primaryContactResponse?.lastName;
+    console.log(data);
     let assignedTo =
-      data?.assigneeResponseDTO?.firstName +
-      " " +
-      data?.assigneeResponseDTO?.lastName;
-    let org = {
+      data?.assignedTo.firstName + " " + data?.assignedTo.lastName;
+    let recentOrg = {
       orgName: data?.orgName,
-      activeContractTypes,
-      primaryContact,
+      activeContractTypes: data?.contractType,
       assignedTo,
-      activeContracts: data?.numberOfContract,
+      activeContracts: data?.numberOfActiveContracts,
     };
 
-    return org;
+    return recentOrg;
   };
 
   const [columnDefs, setColumnDefs] = useState([
@@ -58,10 +48,12 @@ const RecentOrgs = () => {
   ]);
 
   useMemo(() => {
-    if (orgs) {
-      setRowData(orgs?.data.map((data: any) => _mapOrgs(data)));
+    if (recentOrgs) {
+      setRowData(
+        recentOrgs?.data?.partnerOrgs?.map((data: any) => _mapOrgs(data))
+      );
     }
-  }, [orgs]);
+  }, [recentOrgs]);
 
   return (
     <div

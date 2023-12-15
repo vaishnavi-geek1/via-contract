@@ -3,8 +3,15 @@ import styles from "./styles.module.css";
 import { ExpContracts } from "@/components/svgs";
 import React from "react";
 import { Badge } from "react-bootstrap";
+import { useGetRecentContractsQuery } from "@/store/features/api/apiSlice";
 
 const RecentContracts = () => {
+  const {
+    data: recentContracts,
+    isLoading,
+    isError,
+  } = useGetRecentContractsQuery([]);
+
   return (
     <div className="bg-body rounded-4 shadow mt-4">
       <div className="border-bottom px-3 py-2 d-flex justify-content-between align-items-center">
@@ -17,27 +24,26 @@ const RecentContracts = () => {
           </h6>
         </div>
       </div>
-      <div className="px-3 py-2">
-        <div className="d-flex justify-content-between border-bottom pb-2 pt-3">
-          <span>Contract Name</span>
-          <Badge className={styles.type__exchange}>Exchange</Badge>
-        </div>
-        <div className="d-flex justify-content-between border-bottom pb-2 pt-3">
-          <span>Contract Name</span>
-          <Badge className={styles.type__exchange}>Exchange</Badge>
-        </div>
-        <div className="d-flex justify-content-between border-bottom pb-2 pt-3">
-          <span>Contract Name</span>
-          <Badge className={styles.type__general}>General</Badge>
-        </div>
-        <div className="d-flex justify-content-between border-bottom pb-2 pt-3">
-          <span>Contract Name</span>
-          <Badge className={styles.type__exchange}>Exchange</Badge>
-        </div>
-        <div className="d-flex justify-content-between border-bottom pb-2 pt-3 mb-3">
-          <span>Contract Name</span>
-          <Badge className={styles.type__general}>General</Badge>
-        </div>
+      <div className={`${styles.recent__contracts__container} px-3 py-2`}>
+        {recentContracts?.data.contracts.map((contract: any) => {
+          return (
+            <div
+              key={contract.guid}
+              className="d-flex justify-content-between border-bottom pb-2 pt-3"
+            >
+              <span>{contract.name}</span>
+              <Badge
+                className={
+                  contract.contractType.contractTypeId === 1
+                    ? styles.type__exchange
+                    : styles.type__general
+                }
+              >
+                {contract.contractType.name}
+              </Badge>
+            </div>
+          );
+        })}
       </div>
     </div>
   );
