@@ -62,7 +62,6 @@ const ContactList = ({ partnerOrgId }: { partnerOrgId: string }) => {
   const defaultColDef = useMemo(
     () => ({
       flex: 1,
-      sortable: true,
       filter: "agTextColumnFilter",
       suppressMenu: true,
       minWidth: 100,
@@ -72,11 +71,11 @@ const ContactList = ({ partnerOrgId }: { partnerOrgId: string }) => {
   );
 
   const [columnDefs] = useState([
-    { field: "firstName", headerName: "First Name", floatingFilter: true },
-    { field: "lastName", headerName: "Last Name", floatingFilter: true },
-    { field: "email", headerName: "Email", floatingFilter: true },
-    { field: "jobTitle", headerName: "Job Title", floatingFilter: true },
-    { field: "department", headerName: "Department", floatingFilter: true },
+    { field: "firstName", headerName: "First Name", sortable: true, floatingFilter: true },
+    { field: "lastName", headerName: "Last Name", sortable: true, floatingFilter: true },
+    { field: "email", headerName: "Email", sortable: true, floatingFilter: true },
+    { field: "jobTitle", headerName: "Job Title", sortable: true, floatingFilter: true },
+    { field: "department", headerName: "Department", sortable: true, floatingFilter: true },
     {
       field: "actions",
       headerName: "Actions",
