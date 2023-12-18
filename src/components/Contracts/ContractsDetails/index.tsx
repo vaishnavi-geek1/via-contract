@@ -119,20 +119,24 @@ const ContractsDetails = ({ contractId }: { contractId: string }) => {
 
   const onSubmit = async (data: any) => {
     let dataObj = {
+      contractName: data?.contractName,
       effectiveDate: effectiveDate ? effectiveDate : contractData?.data?.startDate,
       expiryDate: expiryDate ? expiryDate : contractData?.data?.expiryDate,
-      assignedToGuid: '',
+      assignedToGuid: data?.assignedTo,
+      contractType: data?.contractType,
+      totalValue: data?.totalValue,
       partnerOrganizationDetails: {
-        partnerOrgId: '',
-        primaryContactPersonId: ''
+        partnerOrgId: data?.partnerOrg?.value,
+        primaryContactPersonId: data?.primaryContact?.value
       },
-      trackBalances: true,
+      trackBalances: contractData?.data?.enableTrackBalance === 1 ? true : false,
       balance:{
         incomingBalance: data?.inComingBalance,
         outgoingBalance: data?.outGoingBalance
       },
-      ...data
+      contractStatus:""
     }
+    console.log(data,'data')
     console.log(dataObj,'dataObj')
     try {
       updateConDetails({ contractId, dataObj }).unwrap();
@@ -562,7 +566,7 @@ const ContractsDetails = ({ contractId }: { contractId: string }) => {
       <ToastNotification
         show={showToast}
         toggleShow={toggleShowToast}
-        title="Organization Details"
+        title="Contract Details"
         message={isSuccessUpdate ? "Changes Saved" : "Error updating"}
         type={isSuccessUpdate ? "success" : "danger"}
       />
