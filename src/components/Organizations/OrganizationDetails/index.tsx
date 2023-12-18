@@ -15,10 +15,6 @@ import ConfirmDeletion from "@/components/common/ConfirmDeletion";
 import Select from "react-select";
 import TagsMultiSelect from "@/components/Tags/TagsMultiSelect";
 import { Tag } from "@/types/tags";
-import { UpdateOrgSchema } from "@/schema/updateOrgSchema";
-
-// type UpdateOrgSchema = z.infer<typeof UpdateOrgSchema>;
-type UpdateOrgSchema = z.infer<typeof UpdateOrgSchema>;
 
 const OrganizationDetails = ({ partnerOrgId }: { partnerOrgId: string }) => {
   const { data: partnerOrg, isLoading } =
