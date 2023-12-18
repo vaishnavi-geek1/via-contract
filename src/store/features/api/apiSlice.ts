@@ -338,6 +338,10 @@ export const apiSlice = createApi({
       query: () => `/cms/contracts/v1/admin-orgs/1/recently-added-partner-orgs`,
       providesTags: ["partnerOrgs"],
     }),
+    getContractsOrgsCount: builder.query({
+      query: () => `/cms/contracts/v1/admin-orgs/1/count`,
+      providesTags: ["contractsList", "partnerOrgs"],
+    }),
   }),
 });
 
@@ -398,4 +402,5 @@ export const {
   useGetBalanceTrackerQuery,
   useGetRecentContractsQuery,
   useGetRecentOrgsQuery,
+  useGetContractsOrgsCountQuery,
 } = apiSlice;

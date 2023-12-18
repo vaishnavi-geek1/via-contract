@@ -2,7 +2,7 @@ import { z } from "zod";
 
 export const OrganizationSchema = z.object({
   orgName: z.string().min(1, "Partner Organization Name must be entered"),
-  assignedTo: z.string().min(1, "Partner Organization must be assigned"),
+  assignedTo: z.string().optional().or(z.literal("")),
   website: z.string().url().optional().or(z.literal("")),
   primaryContactDTO: z.object({
     firstName: z.string().min(1, "First Name must be entered"),
@@ -18,9 +18,11 @@ export const OrganizationSchema = z.object({
     state: z.string(),
     country: z.string(),
   }),
-  tags: z.object({
-    guid: z.array(z.string()),
-  }).optional(),
+  tags: z
+    .object({
+      guid: z.array(z.string()),
+    })
+    .optional(),
   internalNote: z.object({
     content: z.string().optional(),
   }),
