@@ -11,8 +11,10 @@ import ActiveContracts from "../_components/ActiveContracts";
 import RecentContracts from "../_components/RecentContracts";
 import RecentOrgs from "../_components/RecentOrgs";
 import Header from "@/components/Header";
+import { useGetContractsOrgsCountQuery } from "@/store/features/api/apiSlice";
 
 const Page = () => {
+  const { data: totalCount } = useGetContractsOrgsCountQuery({});
   return (
     <>
       <Header />
@@ -25,7 +27,12 @@ const Page = () => {
           </Breadcrumb>
           <div>
             <h1 className={`${nunito.className} page-title`}>Dashboard</h1>
-            <span>1,302 Total Contracts with 300 Partner Organizations</span>
+            {totalCount && (
+              <span>
+                {totalCount?.data.totalContractsCount} Total Contracts with{" "}
+                {totalCount?.data.totalOrganizationsCount} Partner Organizations
+              </span>
+            )}
           </div>
           <div>
             <Row>
