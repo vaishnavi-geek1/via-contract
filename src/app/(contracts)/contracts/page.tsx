@@ -125,13 +125,14 @@ const Page = () => {
       headerClass: "contractHead",
       cellStyle: { textAlign: "start" },
     },
-    { field: "contractType", headerName: "Contract Type" },
-    { field: "primaryContact", headerName: "Primary Contact" },
-    { field: "assignedTo", headerName: "Assigned To" },
+    { field: "contractType", headerName: "Contract Type",headerClass: "contractHead" },
+    { field: "primaryContact", headerName: "Primary Contact",headerClass: "contractHead" },
+    { field: "assignedTo", headerName: "Assigned To",headerClass: "contractHead" },
     {
       field: "status",
       headerName: "Contract Status",
       cellRenderer: StatusName,
+      headerClass: "contractHead"
     },
   ]);
 
