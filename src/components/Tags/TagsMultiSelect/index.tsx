@@ -77,6 +77,7 @@ const TagsMultiSelect = ({
       return {
         ...styles,
         fontSize: "14px",
+        fontStyle: "italic",
       };
     },
     clearIndicator: (styles: any) => {
