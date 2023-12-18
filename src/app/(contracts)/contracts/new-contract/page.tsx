@@ -164,8 +164,6 @@ const Page = () => {
     resolver: zodResolver(ContractSchema),
   });
 
-  console.log(contact,'contact')
-
   let checkContractType = watch("contractType");
   const onSubmit: SubmitHandler<ContractSchema> = async (data) => {
     let partnerOrgGuid = orgs?.data?.filter((item:any,i:any) => item?.orgName === associateValue)
