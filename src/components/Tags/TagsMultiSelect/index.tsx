@@ -110,6 +110,9 @@ const TagsMultiSelect = ({
       name="tags"
       render={({ field: { onChange, value, ref } }: any) => (
         <>
+          {/* {JSON.stringify(defaultValue)} */}
+          {/* <br /> */}
+          {/* {JSON.stringify(value)} */}
           <Select
             ref={ref}
             name="tags"
@@ -121,8 +124,8 @@ const TagsMultiSelect = ({
             isLoading={isLoading}
             maxMenuHeight={150}
             options={existingTags}
-            defaultValue={defaultValue}
-            value={existingTags?.find((c: any) => c.value === value)}
+            // defaultValue={existingTags?.find((c: any) => c.value === defaultValue)}
+            value={existingTags?.filter((c: any) => value?.guid?.includes(c.value))}
             onChange={(e) => {
               let tags = {
                 guid: e?.map((tag: any) => tag.value),

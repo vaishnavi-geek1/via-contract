@@ -49,6 +49,7 @@ export const apiSlice = createApi({
         method: "PUT",
         body: partnerOrg,
       }),
+      invalidatesTags: ["partnerOrgs"],
     }),
     deletePartnerOrg: builder.mutation({
       query: (arg) => ({
@@ -323,7 +324,7 @@ export const apiSlice = createApi({
       invalidatesTags: ["Tags"],
     }),
     getExpiringContracts: builder.query({
-      query: () => `/cms/contracts/v1/admin-orgs/1/expiring-contracts?count=4`,
+      query: () => `/cms/contracts/v1/admin-orgs/1/expiring-contracts?count=5`,
       providesTags: ["contractsList"],
     }),
     getBalanceTracker: builder.query({
@@ -339,7 +340,7 @@ export const apiSlice = createApi({
       providesTags: ["contractsList"],
     }),
     getRecentOrgs: builder.query({
-      query: () => `/cms/contracts/v1/admin-orgs/1/recently-added-partner-orgs?count=4`,
+      query: () => `/cms/contracts/v1/admin-orgs/1/recently-added-partner-orgs?count=5`,
       providesTags: ["partnerOrgs"],
     }),
     getContractsOrgsCount: builder.query({
