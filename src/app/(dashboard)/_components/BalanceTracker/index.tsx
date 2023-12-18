@@ -12,90 +12,76 @@ const BalanceTracker = () => {
     isError,
   } = useGetBalanceTrackerQuery([]);
 
-  const [noOfIncomingStudents, setNoOfIncomingStudents] = useState<number>(0);
-  const [noOfOutgoingStudents, setNoOfOutgoingStudents] = useState<number>(0);
-
-  const optionData = useMemo(() => {
-    return [
-      {
-        type: "Incoming",
-        noOfStudents: noOfIncomingStudents,
-      },
-      {
-        type: "Outgoing",
-        noOfStudents: noOfOutgoingStudents,
-      },
-    ];
-  }, [noOfIncomingStudents, noOfOutgoingStudents]);
-
-  const noOfTotalStudents = useMemo(() => {
-    return balanceTracker?.data?.studentExchangeBalances?.totalExchangeBalance;
-  }, [balanceTracker]);
-
-  const [options, setOptions] = useState<any>({
-    data: optionData,
-    animation: {
-      enabled: true,
-    },
-    title: {
-      text: "Exchange Balances",
-      fontSize: 14,
-      fontWeight: 600,
-    },
-    series: [
-      {
-        type: "pie",
-        calloutLabelKey: "type",
-        angleKey: "noOfStudents",
-        innerRadiusRatio: 0.7,
-        innerLabels: [
-          {
-            text: "Students",
-            fontSize: 16,
-            color: "#666",
-            margin: 8,
-          },
-          {
-            text: `${noOfTotalStudents ? noOfTotalStudents : 267}`,
-            fontSize: 25,
-          },
-        ],
-        innerCircle: {
-          fill: "#EEE",
-        },
-      },
-    ],
-    legend: {
-      position: "right",
-      item: {
-        label: {
-          fontSize: 16,
-          maxLength: 25,
-        },
-        marker: {
-          size: 16,
-          shape: "circle",
-        },
-      },
-    },
-  });
+  const [options, setOptions] = useState<any>({});
 
   useEffect(() => {
     if (balanceTracker) {
-      setNoOfIncomingStudents(
-        balanceTracker?.data?.studentExchangeBalances
-          ?.incomingExchangeBalanceCount
-      );
-      setNoOfOutgoingStudents(
-        balanceTracker?.data?.studentExchangeBalances
-          ?.outgoingExchangeBalanceCount
-      );
-      setOptions((prev: any) => ({
-        ...prev,
-        data: optionData,
-      }));
+      const initialOptions = {
+        data: [
+          {
+            type: "Incoming",
+            noOfStudents:
+              balanceTracker?.data?.studentExchangeBalances
+                .incomingExchangeBalanceCount,
+          },
+          {
+            type: "Outgoing",
+            noOfStudents:
+              balanceTracker?.data.studentExchangeBalances
+                .outgoingExchangeBalanceCount,
+          },
+        ],
+        animation: {
+          enabled: true,
+        },
+        title: {
+          text: "Exchange Balances",
+          fontSize: 14,
+          fontWeight: 600,
+        },
+        series: [
+          {
+            type: "pie",
+            calloutLabelKey: "type",
+            calloutLabel: {
+              enabled: false,
+            },
+            angleKey: "noOfStudents",
+            innerRadiusRatio: 0.7,
+            innerLabels: [
+              {
+                text: "Students",
+                fontSize: 16,
+                color: "#666",
+                margin: 8,
+              },
+              {
+                text: `${balanceTracker?.data?.studentExchangeBalances?.totalStudentBalanceCount.toString()}`,
+                fontSize: 18,
+              },
+            ],
+            innerCircle: {
+              fill: "#EEE",
+            },
+          },
+        ],
+        legend: {
+          position: "right",
+          item: {
+            label: {
+              fontSize: 16,
+              maxLength: 25,
+            },
+            marker: {
+              size: 16,
+              shape: "circle",
+            },
+          },
+        },
+      };
+      setOptions(initialOptions);
     }
-  }, [balanceTracker, optionData]);
+  }, [balanceTracker]);
 
   return (
     <div className="bg-body rounded-4 shadow mt-4">
