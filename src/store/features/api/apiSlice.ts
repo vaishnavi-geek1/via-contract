@@ -176,10 +176,10 @@ export const apiSlice = createApi({
       providesTags: ["contractsList"],
     }),
     updateConDetails: builder.mutation({
-      query: (contract) => ({
-        url: `/cms/contracts/v1/admin-orgs/1/contracts`,
+      query: (args) => ({
+        url: `/cms/contracts/v1/admin-orgs/1/contracts/${args.contractId}`,
         method: "PUT",
-        body: contract,
+        body: args.dataObj,
       }),
     }),
     getConDocuments: builder.query({
@@ -187,11 +187,7 @@ export const apiSlice = createApi({
         `/cms/contracts/v1/admin-orgs/1/contracts/${conId}/documents`,
       providesTags: ["Documents"],
     }),
-    // getDownloadDocument : builder.query({
-    //   query: (args) =>
-    //     `/cms/contracts/v1/admin-orgs/1/partner-orgs/${args.partnerOrgId}/contract/${args.contractId}/documents/${args.documentId}/download`,
-    //   providesTags: ["Documents"],
-    // }),
+   
     getContractsTypes: builder.query({
       query: () => `/cms/contracts/v1/admin-orgs/1/contracts/contract-types`,
       providesTags: ["contractsList"],
@@ -375,7 +371,6 @@ export const {
   useGetContractsTypesQuery,
   useAddConNotesMutation,
   useGetConDocumentsQuery,
-  // useGetDownloadDocumentQuery,
   useGetPrimaryContractsQuery,
   useLazyGetPrimaryContractsQuery,
   useLazyGetConDocumentsQuery,

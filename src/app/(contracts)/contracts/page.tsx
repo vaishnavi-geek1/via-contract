@@ -162,10 +162,7 @@ const Page = () => {
     gridRef.current!.api.exportDataAsCsv({
       processCellCallback: (params: ProcessCellForExportParams) => {
         const { value, column } = params;
-        const finalValue =
-          column.getColDef().headerName === "Contract Name"
-            ? value?.name?.contractName
-            : value;
+        const finalValue = value;
         return finalValue === undefined || null ? "" : finalValue;
       },
     });
@@ -175,10 +172,7 @@ const Page = () => {
     gridRef.current!.api.exportDataAsExcel({
       processCellCallback: (params: ProcessCellForExportParams) => {
         const { value, column } = params;
-        const finalValue =
-          column.getColDef().headerName === "Contract Name"
-            ? value?.name?.contractName
-            : value;
+        const finalValue = value;
         return finalValue === undefined || null ? "" : finalValue;
       },
     });
@@ -242,7 +236,7 @@ const Page = () => {
           <div className="mt-5">
             <div className="d-xl-flex d-lg-flex  justify-content-between">
               <Search
-                placeholder="Search Balances"
+                placeholder="Search Contracts"
                 handleSearchChange={handleSearchChange}
               />
               <div className="d-flex justify-content-between flex-grow-1 align-items-center">

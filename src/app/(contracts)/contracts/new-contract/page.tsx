@@ -93,8 +93,6 @@ const Page = () => {
     fetchData();
   }, [associateValue, contactId, getPrimaryContracts]);
 
-  console.log(associateValue,'associateValue')
-
   const toggleShowToast = () => {
     setShowToast(!showToast);
   };
