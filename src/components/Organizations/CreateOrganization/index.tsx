@@ -286,7 +286,11 @@ const CreateOrganization = ({ show, handleClose }: PropType) => {
                 <Form.Label>Organization Tags</Form.Label>
                 <TooltipOverlay content="Categorize the organization for internal sorting and reference." />
               </div>
-              <TagsMultiSelect control={control} />
+              <TagsMultiSelect
+                name="tags"
+                control={control}
+                isLoading={isLoading}
+              />
               <Form.Text className="text-danger">
                 {errors.tags?.message}
               </Form.Text>

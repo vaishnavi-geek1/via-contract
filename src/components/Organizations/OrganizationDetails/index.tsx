@@ -122,7 +122,7 @@ const OrganizationDetails = ({ partnerOrgId }: { partnerOrgId: string }) => {
   };
 
   const onSubmit = async (data: any) => {
-    const partnerOrg = {
+    const partnerOrgData = {
       guid: partnerOrgId,
       orgName: data.orgName,
       website: data.website,
@@ -137,7 +137,7 @@ const OrganizationDetails = ({ partnerOrgId }: { partnerOrgId: string }) => {
       },
       tagRequestDTOS: data.tags,
       address: {
-        guid: "string",
+        guid: partnerOrg?.data.addressResponseDTO.guid,
         address1: data.address.address1,
         address2: data.address.address2,
         city: data.address.city,
@@ -147,9 +147,12 @@ const OrganizationDetails = ({ partnerOrgId }: { partnerOrgId: string }) => {
       assignedTo: data.assignedTo.value,
     };
     try {
-      updateOrgDetails(partnerOrg).unwrap();
-      toggleShowToast();
+      const response = await updateOrgDetails(partnerOrgData).unwrap();
+      if (isSuccessUpdate) {
+        toggleShowToast();
+      }
     } catch (error) {
+      toggleShowToast();
       console.log(error);
     }
   };
@@ -324,7 +327,11 @@ const OrganizationDetails = ({ partnerOrgId }: { partnerOrgId: string }) => {
                   <Form.Label>Organization Tags</Form.Label>
                   <TooltipOverlay content="Categorize the organization for internal sorting and reference." />
                 </div>
-                <TagsMultiSelect control={control} isLoading={isLoading} />
+                <TagsMultiSelect
+                  name="tags"
+                  control={control}
+                  isLoading={isLoading}
+                />
                 <Form.Text className="text-danger">
                   {errors.tags?.message}
                 </Form.Text>
@@ -354,7 +361,7 @@ const OrganizationDetails = ({ partnerOrgId }: { partnerOrgId: string }) => {
                       }
                       options={ContactList}
                       isLoading={isContactLoading}
-                      value={value}
+                      value={value ? value : ""}
                       onChange={onChange}
                     />
                   )}
