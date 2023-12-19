@@ -19,7 +19,7 @@ type PropType = {
   title: string;
   message: string;
   redirectPath?: string;
-  type?: string
+  type?: string;
 };
 
 const ConfirmDeletion = ({
@@ -33,7 +33,7 @@ const ConfirmDeletion = ({
   title,
   message,
   redirectPath,
-  type
+  type,
 }: PropType) => {
   const router = useRouter();
   const { register, handleSubmit, reset, setFocus } = useForm();
@@ -43,7 +43,7 @@ const ConfirmDeletion = ({
       handleClose();
       reset();
       toggleShowToast();
-      if (redirectPath) {
+      if (redirectPath && isSuccess) {
         router.push(redirectPath);
       }
     } catch (error) {
@@ -78,26 +78,26 @@ const ConfirmDeletion = ({
       >
         <Modal.Header closeButton>
           <Modal.Title className={nunito.className}>
-            {type === "contractNote" ? "Confirm Note Deletion" : "Confirm Deletion"}
+            {type === "contractNote"
+              ? "Confirm Note Deletion"
+              : "Confirm Deletion"}
           </Modal.Title>
         </Modal.Header>
         <Modal.Body>
           <div className="d-flex justify-content-center gap-5 p-4">
-            <div >
+            <div>
               <Image src={Group} alt="Delete_logo" />
             </div>
-            <div >
+            <div>
               <p>
                 Are you sure you want to delete this {item ? item : "item"}?
                 <br />
                 <br />
-                {type === "contractNote" ?  
-                  `This action will permanently remove this
+                {type === "contractNote"
+                  ? `This action will permanently remove this
                   ${item ? item : "item"} from this contract.`
-                :
-                  `This action is irreversible and will permanently remove the 
-                  ${item ? item : "item"} from the system.`
-                }
+                  : `This action is irreversible and will permanently remove the 
+                  ${item ? item : "item"} from the system.`}
                 <br />
                 <br />
                 <strong>Deleted data can not be recovered.</strong>
@@ -115,10 +115,9 @@ const ConfirmDeletion = ({
             >
               <Form.Group>
                 <Form.Label for="delete" className="py-2 required-field">
-                  {type === "contractNote" ? 
-                    `Type "DELETE" name to delete.` :
-                    `Type DELETE to delete this ${item ? item : "ITEM"}`
-                  }
+                  {type === "contractNote"
+                    ? `Type "DELETE" name to delete.`
+                    : `Type DELETE to delete this ${item ? item : "ITEM"}`}
                 </Form.Label>
                 <Form.Control
                   {...register("deleteMessage", { required: true })}
@@ -129,9 +128,8 @@ const ConfirmDeletion = ({
                       ? "form-control errorBorder"
                       : "form-control"
                   }
-                  placeholder={type === "contractNote" ? 
-                  `Type DELETE to confirm` :
-                  ''
+                  placeholder={
+                    type === "contractNote" ? `Type DELETE to confirm` : ""
                   }
                 />
               </Form.Group>

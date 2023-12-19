@@ -94,11 +94,11 @@ const BalanceTracker = () => {
             Balance Tracker
           </h6>
         </div>
-        <div className="d-flex align-items-center">
+        {/* <div className="d-flex align-items-center">
           <span className={styles.card__subhead}>
             Last {balanceTracker?.data.numberOfDaysConsidered} Days
           </span>
-        </div>
+        </div> */}
       </div>
       <div className={`${styles.balance__tracker__container} px-3 py-2`}>
         <AgChartsReact options={options} />

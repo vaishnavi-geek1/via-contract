@@ -28,7 +28,7 @@ const CreateOrganization = ({ show, handleClose }: PropType) => {
   const [addOrg, { isLoading, isSuccess }] = useAddOrganizationMutation();
   const { data: assignees } = useGetAllAssigneesQuery([]);
 
-  const AssigneeList = assignees?.data.adminContactPersons.map(
+  const AssigneeList = assignees?.data.userResponseDTOList.map(
     (assignee: any) => ({
       value: assignee.guid,
       label: `${assignee.firstName} ${assignee.lastName}`,
