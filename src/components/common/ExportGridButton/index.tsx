@@ -12,6 +12,8 @@ const ExportGridButton = ({
 }: ExportGridButtonProps) => {
   return (
     <DropdownButton
+      role="button"
+      aria-label="export"
       title={<i className="bi bi-cloud-download-fill text-dark"></i>}
       align="end"
       variant="link"

@@ -11,6 +11,7 @@ import { Button, Col, ListGroup, Row } from "react-bootstrap";
 import ConfirmDeletion from "@/components/common/ConfirmDeletion";
 import Link from "next/link";
 import AddDocument from "../AddDocument";
+import { Document } from "@/types/document";
 
 const DocumentList = ({ partnerOrgId }: { partnerOrgId: string }) => {
   const {
@@ -52,7 +53,7 @@ const DocumentList = ({ partnerOrgId }: { partnerOrgId: string }) => {
     setShowAddDocument(!showAddDocument);
   };
 
-  const renderDocumentsView = (document: any) => {
+  const renderDocumentsView = (document: Document) => {
     return (
       <ListGroup.Item
         className="border-start-0 border-end-0"
@@ -142,7 +143,7 @@ const DocumentList = ({ partnerOrgId }: { partnerOrgId: string }) => {
                 </Col>
               </Row>
             </ListGroup.Item>
-            {searchResults?.map((document: any) => {
+            {searchResults?.map((document: Document) => {
               return <>{renderDocumentsView(document)}</>;
             })}
           </ListGroup>

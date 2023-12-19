@@ -16,7 +16,7 @@ import {
 import { z } from "zod";
 import { TagSchema } from "@/schema/TagSchema";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { Tag, TagColor } from "@/types/tags";
+import { Tag, TagColor } from "@/types/tag";
 import TagComponent from "../TagComponent";
 
 type TagSchema = z.infer<typeof TagSchema>;
@@ -343,9 +343,11 @@ const ManageTagsOffcanvas = ({ show, handleClose, handleShow }: PropType) => {
                     ></Form.Control>
                   )}
                 />
-                <Form.Text className={styles.form__text}>
-                  {tagNameLength - tagName?.length} Characters Remaining
-                </Form.Text>
+                {!errors.name?.message && (
+                  <Form.Text className={styles.form__text}>
+                    {tagNameLength - tagName?.length} Characters Remaining
+                  </Form.Text>
+                )}
                 <Form.Text className="text-danger">
                   {errors.name?.message}
                 </Form.Text>

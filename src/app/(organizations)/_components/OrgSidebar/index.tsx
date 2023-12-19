@@ -9,7 +9,7 @@ import { useForm } from "react-hook-form";
 import { useGetPartnerOrgDetailsQuery } from "@/store/features/api/apiSlice";
 import TagsMultiSelect from "@/components/Tags/TagsMultiSelect";
 import TagComponent from "@/components/Tags/TagComponent";
-import { Tag } from "@/types/tags";
+import { Tag } from "@/types/tag";
 
 type PropType = {
   partnerOrgId: string;
@@ -80,7 +80,7 @@ const OrgSidebar = ({ partnerOrgId }: PropType) => {
                       <div
                         className={`${styles.contact__name} d-flex flex-column`}
                       >
-                        <span>
+                        <span className={styles.text__wrap}>
                           {
                             partnerOrg?.data.selectedPrimaryContactResponse
                               .firstName
@@ -100,10 +100,12 @@ const OrgSidebar = ({ partnerOrgId }: PropType) => {
                           target="_blank"
                           href={`mailto:${partnerOrg?.data.selectedPrimaryContactResponse.email}`}
                         >
-                          {
-                            partnerOrg?.data.selectedPrimaryContactResponse
-                              .email
-                          }
+                          <span className={styles.text__wrap}>
+                            {
+                              partnerOrg?.data.selectedPrimaryContactResponse
+                                .email
+                            }
+                          </span>
                         </Link>
                         <span className="mb-3">
                           {

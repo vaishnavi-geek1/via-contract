@@ -1,10 +1,9 @@
 import { useGetAllTagsQuery } from "@/store/features/api/apiSlice";
-import { useEffect, useMemo, useState } from "react";
-import Select, { StylesConfig, components } from "react-select";
+import { useState } from "react";
+import Select, { components } from "react-select";
 import ManageTagsOffcanvas from "../ManageTagsOffcanvas";
 import { Button } from "react-bootstrap";
-import { Tag } from "@/types/tags";
-import { on } from "events";
+import { Tag } from "@/types/tag";
 import { Controller } from "react-hook-form";
 
 type PropType = {
@@ -110,10 +109,8 @@ const TagsMultiSelect = ({
       name={name}
       render={({ field: { onChange, value, ref } }: any) => (
         <>
-          {/* {JSON.stringify(defaultValue)} */}
-          {/* <br /> */}
-          {/* {JSON.stringify(value)} */}
           <Select
+            aria-label={placeholder ? placeholder : "Select Organization Tags"}
             ref={ref}
             name={name}
             closeMenuOnSelect={false}
@@ -124,7 +121,6 @@ const TagsMultiSelect = ({
             isLoading={isLoading}
             maxMenuHeight={150}
             options={existingTags}
-            // defaultValue={existingTags?.find((c: any) => c.value === defaultValue)}
             value={existingTags?.filter((c: any) =>
               value?.guid?.includes(c.value)
             )}

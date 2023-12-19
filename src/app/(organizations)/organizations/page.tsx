@@ -192,7 +192,6 @@ const Page = () => {
                         </Dropdown.Item>
                       ) : (
                         <OverlayTrigger
-                          placement="left"
                           delay={{ show: 250, hide: 400 }}
                           overlay={
                             <Tooltip>Select at least one organization</Tooltip>

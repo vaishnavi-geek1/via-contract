@@ -8,6 +8,7 @@ import {
   useGetOrgNotesQuery,
 } from "@/store/features/api/apiSlice";
 import ConfirmDeletion from "@/components/common/ConfirmDeletion";
+import { Note } from "@/types/note";
 
 const NotesList = ({ partnerOrgId }: { partnerOrgId: string }) => {
   const partnerOrgIds = [partnerOrgId];
@@ -26,8 +27,15 @@ const NotesList = ({ partnerOrgId }: { partnerOrgId: string }) => {
 
   const handleSearchChange = (e: any) => {
     if (!e.target.value) return setSearchResults(notes?.data.consolidatedList);
-    const result = notes?.data.consolidatedList.filter((note: any) =>
-      note.content.toLowerCase().includes(e.target.value.toLowerCase())
+    const result = notes?.data.consolidatedList.filter(
+      (note: any) =>
+        note.content.toLowerCase().includes(e.target.value.toLowerCase()) ||
+        note.createdBy.firstName
+          .toLowerCase()
+          .includes(e.target.value.toLowerCase()) ||
+        note.createdBy.lastName
+          .toLowerCase()
+          .includes(e.target.value.toLowerCase())
     );
     setSearchResults(result);
   };
@@ -81,7 +89,7 @@ const NotesList = ({ partnerOrgId }: { partnerOrgId: string }) => {
         <div className={styles.fetch__message}>No notes found.</div>
       ) : (
         <div className="bg-body px-4 my-4 rounded-3 border">
-          {searchResults?.map((note: any) => {
+          {searchResults?.map((note: Note) => {
             return (
               <Card key={note.guid} body className="rounded-4 shadow my-4">
                 <div className="d-flex justify-content-between align-items-start">

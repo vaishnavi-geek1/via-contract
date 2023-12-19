@@ -11,7 +11,6 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { useEffect, useState } from "react";
 import ToastNotification from "@/components/common/ToastNotification";
 import TooltipOverlay from "@/components/common/TooltipOverlay";
-import { on } from "events";
 import { NoteSchema } from "@/schema/NoteSchema";
 
 type PropType = {
@@ -30,7 +29,7 @@ const AddNote = ({ show, handleClose, partnerOrgIds, orgNoteId }: PropType) => {
 
   const [addNote, { isLoading: isAdding, isSuccess: isAdded }] =
     useAddOrgNotesMutation();
-    
+
   const { data: note } = useGetOrgNoteQuery({
     partnerOrgId: partnerOrgIds?.at(0),
     orgNoteId,
@@ -95,7 +94,12 @@ const AddNote = ({ show, handleClose, partnerOrgIds, orgNoteId }: PropType) => {
 
   return (
     <>
-      <Offcanvas placement="end" show={show} backdrop="static" onHide={onCancel}>
+      <Offcanvas
+        placement="end"
+        show={show}
+        backdrop="static"
+        onHide={onCancel}
+      >
         <Offcanvas.Header className="border-bottom" closeButton>
           <Offcanvas.Title>{isAddMode ? "Add" : "Edit"} Note</Offcanvas.Title>
         </Offcanvas.Header>
@@ -145,10 +149,12 @@ const AddNote = ({ show, handleClose, partnerOrgIds, orgNoteId }: PropType) => {
                     role="status"
                     aria-hidden="true"
                   />
-                  <span className="ps-2">{isAddMode ? "Adding..." : "Saving..."}</span>
+                  <span className="ps-2">
+                    {isAddMode ? "Adding..." : "Saving..."}
+                  </span>
                 </>
               ) : (
-                  <span>{ isAddMode ? "Add Note" : "Save"}</span>
+                <span>{isAddMode ? "Add Note" : "Save"}</span>
               )}
             </Button>
           </div>
@@ -158,7 +164,15 @@ const AddNote = ({ show, handleClose, partnerOrgIds, orgNoteId }: PropType) => {
         show={showToast}
         toggleShow={toggleShowToast}
         title="Internal Note"
-        message={isAdded || isUpdated ? isAdded ? "Note Added" : "Changes Saved" : "Error Adding"}
+        message={
+          isAdded || isUpdated
+            ? isAdded
+              ? partnerOrgIds?.length! > 1
+                ? `${partnerOrgIds?.length!} Notes Added`
+                : "Note Added"
+              : "Changes Saved"
+            : "Error Adding"
+        }
         type={isAdded || isUpdated ? "success" : "danger"}
       />
     </>
