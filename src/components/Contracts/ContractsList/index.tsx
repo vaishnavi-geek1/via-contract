@@ -121,7 +121,7 @@ const ContractsList = ({ partnerOrgId }: { partnerOrgId: string }) => {
           <Form.Group
             className={`${styles.contract__type__container} mb-2 d-none d-sm-block`}
           >
-            <Form.Label>Contract Type</Form.Label>
+            <Form.Label aria-label="contract-type">Contract Type</Form.Label>
             <Form.Select defaultValue={"all"} onChange={handleFilterChange}>
               <option value="all">All</option>
               <option value="general">General</option>
@@ -186,7 +186,7 @@ const ContractsList = ({ partnerOrgId }: { partnerOrgId: string }) => {
                 <Card body className="my-4 shadow" key={contract.guid}>
                   <div className="d-xl-flex justify-content-between">
                     <div className="d-md-flex">
-                      <div className="mx-4">
+                      <div className="mx-sm-4 mx-2">
                         <div className={styles.contract__title}>
                           <span>{contract.contractName}</span>
                         </div>
@@ -213,7 +213,7 @@ const ContractsList = ({ partnerOrgId }: { partnerOrgId: string }) => {
                       </div>
                       <div className="d-flex d-md-block mb-2 mb-md-0">
                         <div
-                          className={`${styles.label__container} mx-4 d-flex flex-column`}
+                          className={`${styles.label__container} mx-sm-4 mx-2 d-flex flex-column`}
                         >
                           <span className={styles.label}>Effective:</span>
                           <span>{contract.startDate}</span>
@@ -225,7 +225,7 @@ const ContractsList = ({ partnerOrgId }: { partnerOrgId: string }) => {
                           <span>{contract.expiryDate}</span>
                         </div>
                       </div>
-                      <div className="mx-4 mb-2 mb-sm-0">
+                      <div className="mx-2 mx-sm-4 mb-2 mb-sm-0">
                         <div
                           className={`${styles.label__container} d-flex flex-column`}
                         >
@@ -234,7 +234,7 @@ const ContractsList = ({ partnerOrgId }: { partnerOrgId: string }) => {
                         </div>
                       </div>
                     </div>
-                    <div className="mx-4 d-flex align-items-center gap-4">
+                    <div className="mx-2 mx-sm-4 d-flex align-items-center gap-4">
                       {contract.contractType.id === 2 && (
                         <>
                           <div>
@@ -253,8 +253,9 @@ const ContractsList = ({ partnerOrgId }: { partnerOrgId: string }) => {
                       )}
                       <div className="d-flex">
                         <Button
+                          aria-label="delete contract"
                           variant="outline-danger"
-                          className="ms-4 me-3"
+                          className="ms-sm-4 me-3"
                           onClick={() => handleShowDelete(contract.guid)}
                         >
                           <i className="bi bi-trash-fill"></i>
