@@ -17,13 +17,11 @@ const ActiveContracts = () => {
   useEffect(() => {
     if (activeContracts) {
       const initialOptions = {
-        data: activeContracts?.data.monthlyContractCount
-          .filter((item: any, i: any) => i % 2 === 0)
-          .map((item: any) => ({
-            month: item.month.slice(0, 3),
-            general: item.generalContractCount,
-            exchange: item.exchangeContractCount,
-          })),
+        data: activeContracts?.data.monthlyContractCount.map((item: any) => ({
+          month: item.month.slice(0, 3),
+          general: item.generalContractCount,
+          exchange: item.exchangeContractCount,
+        })),
         animation: {
           enabled: true,
         },

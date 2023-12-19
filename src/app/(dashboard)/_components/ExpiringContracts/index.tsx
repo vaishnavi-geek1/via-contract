@@ -5,8 +5,9 @@ import ExportGridButton from "@/components/common/ExportGridButton";
 import { ExpContracts } from "@/components/svgs";
 import { AgGridReact } from "ag-grid-react";
 import "ag-grid-enterprise";
-import { useMemo, useRef, useState } from "react";
+import { useCallback, useMemo, useRef, useState } from "react";
 import { useGetExpiringContractsQuery } from "@/store/features/api/apiSlice";
+import { ProcessCellForExportParams } from "ag-grid-enterprise";
 
 const ExpiringContracts = () => {
   const {
@@ -55,6 +56,22 @@ const ExpiringContracts = () => {
     }
   }, [expiringContracts]);
 
+  const onCSVExport = useCallback(() => {
+    gridRef.current!.api.exportDataAsCsv({
+      processCellCallback: (params: ProcessCellForExportParams) => {
+        return params.value;
+      },
+    });
+  }, []);
+
+  const onExcelExport = useCallback(() => {
+    gridRef.current!.api.exportDataAsExcel({
+      processCellCallback: (params: ProcessCellForExportParams) => {
+        return params.value;
+      },
+    });
+  }, []);
+
   return (
     <div className="bg-body rounded-4 shadow mt-4">
       <div className="border-bottom px-3 py-2 d-flex justify-content-between align-items-center">
@@ -72,12 +89,8 @@ const ExpiringContracts = () => {
             Next {expiringContracts?.data.numberOfDaysConsidered} Days
           </span>
           <ExportGridButton
-            onCSVExport={function (): void {
-              throw new Error("Function not implemented.");
-            }}
-            onExcelExport={function (): void {
-              throw new Error("Function not implemented.");
-            }}
+            onCSVExport={onCSVExport}
+            onExcelExport={onExcelExport}
           />
         </div>
       </div>

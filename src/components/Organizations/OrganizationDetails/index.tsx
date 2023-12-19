@@ -6,6 +6,7 @@ import { z } from "zod";
 import TooltipOverlay from "@/components/common/TooltipOverlay";
 import {
   useDeletePartnerOrgMutation,
+  useGetAllAssigneesQuery,
   useGetAllContactsQuery,
   useGetPartnerOrgDetailsQuery,
   useUpdatePartnerOrgDetailsMutation,
@@ -19,6 +20,8 @@ import { Tag } from "@/types/tags";
 const OrganizationDetails = ({ partnerOrgId }: { partnerOrgId: string }) => {
   const { data: partnerOrg, isLoading } =
     useGetPartnerOrgDetailsQuery(partnerOrgId);
+  const { data: assignees, isLoading: isLoadingAssignees } =
+    useGetAllAssigneesQuery([]);
   const [
     updateOrgDetails,
     { isLoading: isLoadingUpate, isSuccess: isSuccessUpdate },
@@ -30,10 +33,12 @@ const OrganizationDetails = ({ partnerOrgId }: { partnerOrgId: string }) => {
   const { data: contacts, isLoading: isContactLoading } =
     useGetAllContactsQuery(partnerOrgId);
 
-  const AssigneeList = partnerOrg?.data.assignedTo.map((assignee: any) => ({
-    value: assignee.guid,
-    label: `${assignee.firstName} ${assignee.lastName}`,
-  }));
+  const AssigneeList = assignees?.data.userResponseDTOList.map(
+    (assignee: any) => ({
+      value: assignee.guid,
+      label: `${assignee.firstName} ${assignee.lastName}`,
+    })
+  );
 
   const AssignedTo = {
     value: partnerOrg?.data.assignedTo.at(0).guid,
@@ -128,12 +133,6 @@ const OrganizationDetails = ({ partnerOrgId }: { partnerOrgId: string }) => {
       website: data.website,
       primaryContact: {
         guid: data.primaryContact.value,
-        firstName: data.primaryContact.firstName,
-        lastName: data.primaryContact.lastName,
-        email: data.primaryContact.email,
-        contactNumber: data.primaryContact.contactNumber,
-        jobTitle: data.primaryContact.jobTitle,
-        department: data.primaryContact.department,
       },
       tagRequestDTOS: data.tags,
       address: {

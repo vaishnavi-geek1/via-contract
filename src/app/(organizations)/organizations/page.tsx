@@ -118,12 +118,8 @@ const Page = () => {
   const onCSVExport = useCallback(() => {
     gridRef.current!.api.exportDataAsCsv({
       processCellCallback: (params: ProcessCellForExportParams) => {
-        const { value, column } = params;
-        const finalValue =
-          column.getColDef().headerName === "Partner Organization"
-            ? value.orgName
-            : value;
-        return finalValue === undefined || null ? "" : finalValue;
+        const { value } = params;
+        return value === undefined || null ? "" : value;
       },
     });
   }, []);
@@ -131,12 +127,8 @@ const Page = () => {
   const onExcelExport = useCallback(() => {
     gridRef.current!.api.exportDataAsExcel({
       processCellCallback: (params: ProcessCellForExportParams) => {
-        const { value, column } = params;
-        const finalValue =
-          column.getColDef().headerName === "Partner Organization"
-            ? value.orgName
-            : value;
-        return finalValue === undefined || null ? "" : finalValue;
+        const { value } = params;
+        return value === undefined || null ? "" : value;
       },
     });
   }, []);
