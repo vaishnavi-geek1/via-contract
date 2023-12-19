@@ -5,6 +5,7 @@ import styles from "./styles.module.css";
 import Link from "next/link";
 import { useGetCurrentUserQuery } from "@/store/features/api/apiSlice";
 import ClientFeatureList from "./ClientFeatureList";
+import { nunito } from "@/app/fonts";
 
 const AppLauncher = () => {
   const { data } = useGetCurrentUserQuery(null);
@@ -17,7 +18,7 @@ const AppLauncher = () => {
         </div>
       </Dropdown.Toggle>
 
-      <Dropdown.Menu className={`${styles.app__launcher__container} shadow`}>
+      {/* <Dropdown.Menu className={`${styles.app__launcher__container} shadow`}>
         <Container className="pb-xxl-4 pb-xl-2">
           <Row className="p-xxl-4 p-xl-2">
             {featureList.map((item) => {
@@ -48,6 +49,44 @@ const AppLauncher = () => {
             <span className="ps-2">Organization Settings</span>
           </Link>
         </div>
+      </Dropdown.Menu> */}
+
+      <Dropdown.Menu className={`${styles.app__launcher__container} shadow`}>
+        <Container className="pb-xxl-4 pb-xl-2">
+          <Row className="p-xxl-4 p-xl-2">
+            {featureList?.map((item) => {
+              return (
+                <Col key={item.label} md={6}>
+                  <Link
+                    href={`${item.route}`}
+                    className={` ${styles.app__launcher__link} d-flex flex-column  py-xxl-2 py-xl-2 text-decoration-none`}
+                  >
+                    <i className={item.icon}></i>
+                    <span className={` mt-xxl-2 mt-xl-1 ${styles.iconlabel} ${nunito.className}`}>
+                      {item.label}
+                    </span>
+                    <span className={`  mt-xxl-2 mt-xl-1 ${styles.icon_label_description}`}>
+                      {item.description}
+                    </span>
+                  </Link>
+                </Col>
+              );
+            })}
+          </Row>
+        </Container>
+        {data?.admin_access ? (
+          <div className="border-top d-flex justify-content-end p-xxl-4 p-xl-3">
+            <Link
+              href={`${process.env.NEXT_PUBLIC_SETTINGS_URL}`}
+              className={` ${styles.org__settings__btn} d-flex align-items-center text-decoration-none text-dark`}
+            >
+              <i className="bi bi-gear-fill"></i>
+              <span className="ps-2">Organization Settings</span>
+            </Link>
+          </div>
+        ) : (
+            ""
+        )}
       </Dropdown.Menu>
     </Dropdown>
   );
