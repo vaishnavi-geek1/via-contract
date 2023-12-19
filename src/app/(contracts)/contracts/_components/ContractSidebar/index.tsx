@@ -5,9 +5,7 @@ import styles from "./styles.module.css";
 import { nunito } from "@/app/fonts";
 import Link from "next/link";
 import { Controller, useForm } from "react-hook-form";
-import Select from "react-select";
 import { useGetConDetailsQuery } from "@/store/features/api/apiSlice";
-import moment from "moment";
 
 const ContractSidebar = ({ contractId }: { contractId: string }) => {
   const {
@@ -19,10 +17,8 @@ const ContractSidebar = ({ contractId }: { contractId: string }) => {
 
   const { data: contractData } = useGetConDetailsQuery(contractId);
 
-  let createdDate = contractData?.data?.contractDetailsMetaDataResponseDTO?.createDate?.split('T')
-  let lastModifiedDate = contractData?.data?.contractDetailsMetaDataResponseDTO?.lastModifiedDate?.split('T')
-  let createdDateModify = moment(createdDate?.[0]).format('MM/DD/YYYY')
-  let modifyDateModification = moment(lastModifiedDate?.[0]).format('MM/DD/YYYY')
+  let createdDateModify = contractData?.data?.contractDetailsMetaDataResponseDTO?.createDate
+  let modifyDateModification = contractData?.data?.contractDetailsMetaDataResponseDTO?.modifiedDate
   let startDate = contractData?.data?.startDate
   let expiryDate =  contractData?.data?.expiryDate
 
@@ -86,17 +82,22 @@ const ContractSidebar = ({ contractId }: { contractId: string }) => {
                   </span>
                 </div>
 
-                <div>
-                  <span className={`${nunito.className} ${styles.label}`}>Contract Primary Contact</span>
-                  <div className="d-flex align-items-start">
-                    {contractData?.data?.primaryContactResponse?.firstName && <i className="bi bi-person-circle pe-2"></i>}
-                    <div className={`d-flex flex-column ${styles.link}`}>
-                      <span>{contractData?.data?.primaryContactResponse?.firstName + ' ' + contractData?.data?.primaryContactResponse?.lastName}</span>
-                      <Link href="#">{contractData?.data?.primaryContactResponse?.email}</Link>
-                      <span className="mb-3">{contractData?.data?.primaryContactResponse?.contactNumber}</span>
+                {contractData?.data?.primaryContactResponse?.firstName || contractData?.data?.primaryContactResponse?.lastName?
+                  <div>
+                    <span className={`${nunito.className} ${styles.label}`}>Contract Primary Contact</span>
+                    <div className="d-flex align-items-start">
+                      {contractData?.data?.primaryContactResponse?.firstName && <i className="bi bi-person-circle pe-2"></i>}
+                      <div className={`d-flex flex-column ${styles.link}`}>
+                        <span>{contractData?.data?.primaryContactResponse?.firstName + ' ' + contractData?.data?.primaryContactResponse?.lastName}</span>
+                        <Link href="#">{contractData?.data?.primaryContactResponse?.email}</Link>
+                        <span className="mb-3">{contractData?.data?.primaryContactResponse?.contactNumber}</span>
+                      </div>
                     </div>
+                  </div>:
+                  <div className="mb-2">
+                    No primary contact associated
                   </div>
-                </div>
+                }
               </div>
             </Card.Body>
           </Card>
