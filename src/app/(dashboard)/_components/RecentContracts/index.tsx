@@ -20,7 +20,7 @@ const RecentContracts = () => {
             <ExpContracts />
           </div>
           <h6 className={`${nunito.className} ${styles.card__heading} mt-2`}>
-            Recently Viewed Contracts
+            Recently Added Contracts
           </h6>
         </div>
       </div>

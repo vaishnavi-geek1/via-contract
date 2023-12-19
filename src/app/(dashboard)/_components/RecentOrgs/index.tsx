@@ -5,8 +5,9 @@ import ExportGridButton from "@/components/common/ExportGridButton";
 import { Org } from "@/components/svgs";
 import { AgGridReact } from "ag-grid-react";
 import "ag-grid-enterprise";
-import { useMemo, useRef, useState } from "react";
+import { useCallback, useMemo, useRef, useState } from "react";
 import { useGetRecentOrgsQuery } from "@/store/features/api/apiSlice";
+import { ProcessCellForExportParams } from "ag-grid-enterprise";
 
 const RecentOrgs = () => {
   const { data: recentOrgs, isLoading, error } = useGetRecentOrgsQuery([]);
@@ -63,6 +64,24 @@ const RecentOrgs = () => {
     }
   }, [recentOrgs]);
 
+  const onCSVExport = useCallback(() => {
+    gridRef.current!.api.exportDataAsCsv({
+      processCellCallback: (params: ProcessCellForExportParams) => {
+        const { value } = params;
+        return value === undefined || null ? "" : value;
+      },
+    });
+  }, []);
+
+  const onExcelExport = useCallback(() => {
+    gridRef.current!.api.exportDataAsExcel({
+      processCellCallback: (params: ProcessCellForExportParams) => {
+        const { value } = params;
+        return value === undefined || null ? "" : value;
+      },
+    });
+  }, []);
+
   return (
     <div
       className={`${styles.recent__orgs__container} bg-body rounded-4 shadow mt-4 mb-5`}
@@ -78,12 +97,8 @@ const RecentOrgs = () => {
         </div>
         <div className="d-flex align-items-center">
           <ExportGridButton
-            onCSVExport={function (): void {
-              throw new Error("Function not implemented.");
-            }}
-            onExcelExport={function (): void {
-              throw new Error("Function not implemented.");
-            }}
+            onCSVExport={onCSVExport}
+            onExcelExport={onExcelExport}
           />
         </div>
       </div>
