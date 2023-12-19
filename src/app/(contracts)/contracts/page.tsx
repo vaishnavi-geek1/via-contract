@@ -125,13 +125,14 @@ const Page = () => {
       headerClass: "contractHead",
       cellStyle: { textAlign: "start" },
     },
-    { field: "contractType", headerName: "Contract Type" },
-    { field: "primaryContact", headerName: "Primary Contact" },
-    { field: "assignedTo", headerName: "Assigned To" },
+    { field: "contractType", headerName: "Contract Type",headerClass: "contractHead" },
+    { field: "primaryContact", headerName: "Primary Contact",headerClass: "contractHead" },
+    { field: "assignedTo", headerName: "Assigned To",headerClass: "contractHead" },
     {
       field: "status",
       headerName: "Contract Status",
       cellRenderer: StatusName,
+      headerClass: "contractHead"
     },
   ]);
 
@@ -162,10 +163,7 @@ const Page = () => {
     gridRef.current!.api.exportDataAsCsv({
       processCellCallback: (params: ProcessCellForExportParams) => {
         const { value, column } = params;
-        const finalValue =
-          column.getColDef().headerName === "Contract Name"
-            ? value?.name?.contractName
-            : value;
+        const finalValue = value;
         return finalValue === undefined || null ? "" : finalValue;
       },
     });
@@ -175,10 +173,7 @@ const Page = () => {
     gridRef.current!.api.exportDataAsExcel({
       processCellCallback: (params: ProcessCellForExportParams) => {
         const { value, column } = params;
-        const finalValue =
-          column.getColDef().headerName === "Contract Name"
-            ? value?.name?.contractName
-            : value;
+        const finalValue = value;
         return finalValue === undefined || null ? "" : finalValue;
       },
     });
@@ -242,7 +237,7 @@ const Page = () => {
           <div className="mt-5">
             <div className="d-xl-flex d-lg-flex  justify-content-between">
               <Search
-                placeholder="Search Balances"
+                placeholder="Search Contracts"
                 handleSearchChange={handleSearchChange}
               />
               <div className="d-flex justify-content-between flex-grow-1 align-items-center">

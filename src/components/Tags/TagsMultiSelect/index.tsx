@@ -8,16 +8,16 @@ import { on } from "events";
 import { Controller } from "react-hook-form";
 
 type PropType = {
+  name: string;
   placeholder?: string;
   control: any;
-  defaultValue?: [];
   isLoading?: boolean;
 };
 
 const TagsMultiSelect = ({
+  name,
   placeholder,
   control,
-  defaultValue,
   isLoading,
 }: PropType) => {
   const { data: tags } = useGetAllTagsQuery([]);
@@ -77,6 +77,7 @@ const TagsMultiSelect = ({
       return {
         ...styles,
         fontSize: "14px",
+        fontStyle: "italic",
       };
     },
     clearIndicator: (styles: any) => {
@@ -106,12 +107,15 @@ const TagsMultiSelect = ({
   return (
     <Controller
       control={control}
-      name="tags"
+      name={name}
       render={({ field: { onChange, value, ref } }: any) => (
         <>
+          {/* {JSON.stringify(defaultValue)} */}
+          {/* <br /> */}
+          {/* {JSON.stringify(value)} */}
           <Select
             ref={ref}
-            name="tags"
+            name={name}
             closeMenuOnSelect={false}
             isMulti
             placeholder={placeholder ? placeholder : "Select Organization Tags"}
@@ -120,8 +124,10 @@ const TagsMultiSelect = ({
             isLoading={isLoading}
             maxMenuHeight={150}
             options={existingTags}
-            defaultValue={defaultValue}
-            value={existingTags?.find((c: any) => c.value === value)}
+            // defaultValue={existingTags?.find((c: any) => c.value === defaultValue)}
+            value={existingTags?.filter((c: any) =>
+              value?.guid?.includes(c.value)
+            )}
             onChange={(e) => {
               let tags = {
                 guid: e?.map((tag: any) => tag.value),

@@ -43,9 +43,9 @@ const Page = () => {
   const [showCreateOrg, setShowCreateOrg] = useState(false);
   const [expiryDate, setExpiryDate] = useState(null);
   const [effectiveDate, setEffectiveDate] = useState(null);
-  const [associateValue, setAssociateValue] = useState(null);
+  const [associateValue, setAssociateValue] = useState<string | any>('');
   const [totalValError, setTotalValError] = useState('')
-  let [contact, setContact] = useState(null);
+  let [contact, setContact] = useState<string | any>('');
   const [trackBalance, setTrackBalance] = useState("yes");
   const [trackTime, setTrackTime] = useState("yes");
   const [contactId, setContactId] = useState(null);
@@ -113,8 +113,8 @@ const Page = () => {
     let getContactId = filterContactList?.[0]?.guid;
     if (createNewOrg) {
       setShowCreateOrg(true);
-      setContact(null);
-      setAssociateValue(null);
+      setContact('');
+      setAssociateValue('');
       setContactId(null);
     } else {
       setAssociateValue(e.target.value);
@@ -124,6 +124,8 @@ const Page = () => {
 
   const handleCloseCreateOrg = () => {
     setShowCreateOrg(!showCreateOrg);
+    setAssociateValue('')
+    setContact('')
   };
 
   const onBackClick = () => {
@@ -160,12 +162,14 @@ const Page = () => {
     resolver: zodResolver(ContractSchema),
   });
 
+  console.log(contact,'contact')
+
   let checkContractType = watch("contractType");
   const onSubmit: SubmitHandler<ContractSchema> = async (data) => {
     let partnerOrgGuid = orgs?.data?.filter((item:any,i:any) => item?.orgName === associateValue)
-    if (!setAssociateValue || !contact) {
-      return;
-    }
+    // if (!associateValue || !contact) {
+    //   return;
+    // }
     // setActiveStep(activeStep + 1);
     let effectiveDateFormat = moment(effectiveDate).toISOString();
     let expiryDateFormat = moment(expiryDate).toISOString();
@@ -205,8 +209,6 @@ const Page = () => {
           resetForm();
           toggleShowToast();
         } catch (error) {
-          // resetForm();
-          console.log("error", error);
           setTotalValError('Please enter valid number')
           toggleShowToast();
         }
@@ -532,8 +534,9 @@ const Page = () => {
               <div className={`${styles.input__view}`}>
                 <Form.Select 
                   onChange={(e) => onChangeAssociate(e)}
+                  value={associateValue}
                 >
-                  <option selected disabled>Select Associated Organization</option>
+                  <option value="" selected disabled>Select Associated Organization</option>
                   {orgs?.data?.map((item: any, i: any) => {
                     return (
                       <>
@@ -559,8 +562,8 @@ const Page = () => {
                 <TooltipOverlay content="Enter the contract primary contact" />
               </Form.Label>
               <div className={`${styles.input__view}`}>
-                <Form.Select onChange={(e) => onChangeContact(e)}>
-                  <option selected disabled>Select Primary Contract Contact</option>
+                <Form.Select  value={contact} onChange={(e) => onChangeContact(e)}>
+                  <option value="" selected disabled>Select Primary Contract Contact</option>
                   {primaryContacts?.map((item: any, i: any) => {
                     return (
                       <option key={i}>

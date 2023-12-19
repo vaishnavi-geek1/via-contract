@@ -118,21 +118,33 @@ const ContractsDetails = ({ contractId }: { contractId: string }) => {
   };
 
   const onSubmit = async (data: any) => {
+    // let modifyEffectiveDate = moment(contractData?.data?.startDate, "YYYY-MM-DDT").toDate();
+    // let modifyExpiryDate = moment(contractData?.data?.expiryDate, "YYYY-MM-DDT").toDate();
+    // console.log(modifyEffectiveDate,'modifyEffectiveDate',contractData?.data?.startDate)
+    // console.log(modifyExpiryDate,'modifyExpiryDate',contractData?.data?.expiryDate)
     let dataObj = {
-      effectiveDate: effectiveDate ? effectiveDate : contractData?.data?.startDate,
-      expiryDate: expiryDate ? expiryDate : contractData?.data?.expiryDate,
-      assignedToGuid: '',
+      contractName: data?.contractName,
+      // effectiveDate: effectiveDate ? effectiveDate : contractData?.data?.startDate,
+      // expiryDate: expiryDate ? expiryDate : contractData?.data?.expiryDate,
+      effectiveDate: "2023-12-14T10:41:24.896Z",
+      expiryDate: "2023-12-14T10:41:24.896Z",
+      //assignedToGuid: data?.assignedTo,
+      assinedToGuid: "Iac23jriebk4",
+      contractType: data?.contractType?.label,
+      totalValue: data?.totalValue,
       partnerOrganizationDetails: {
-        partnerOrgId: '',
-        primaryContactPersonId: ''
+        partnerOrgId: data?.partnerOrg?.value,
+        primaryContactPersonId: data?.primaryContact?.value
       },
-      trackBalances: true,
+      trackBalances: onTrackCheck,
       balance:{
         incomingBalance: data?.inComingBalance,
         outgoingBalance: data?.outGoingBalance
       },
-      ...data
+      contractStatus: data?.statusTo?.label
     }
+
+    console.log(data,'data')
     console.log(dataObj,'dataObj')
     try {
       updateConDetails({ contractId, dataObj }).unwrap();
@@ -143,7 +155,7 @@ const ContractsDetails = ({ contractId }: { contractId: string }) => {
   };
 
   useEffect(() => {
- 
+    let trackBal = contractData?.data?.enableTrackBalance === 1 ? true : false
     const contractTypeSelectedValue = {
       value: contractData?.data?.contractType.id,
       label: `${contractData?.data.contractType.name}`,
@@ -175,6 +187,7 @@ const ContractsDetails = ({ contractId }: { contractId: string }) => {
     setValue("assignedTo", assignedToSelectedValue);
     setValue("primaryContact", contactToSelectedValue);
     setValue("statusTo", statusSelectedValue);
+    setOnTrackCheck(trackBal)
     if(!contractData?.data?.startDate){
       setEffectiveDate(null)
     }else{
@@ -192,8 +205,6 @@ const ContractsDetails = ({ contractId }: { contractId: string }) => {
     }
 
   },[contractData]);
-
-  console.log(contractData?.data,'contractData?.data')
 
   const handleOptionChange = (e: any, type: string) => {
     if (type === "balance") {
@@ -450,7 +461,7 @@ const ContractsDetails = ({ contractId }: { contractId: string }) => {
                       Automatic Tracking: {onTrackCheck && 'ON' }
                     </p>
                     <div className="form-check form-switch">
-                      <input className="form-check-input" type="checkbox" defaultChecked={onTrackCheck} onChange={inboundToggle} role="switch" id="flexSwitchCheckChecked" />
+                      <input className="form-check-input" type="checkbox" defaultChecked={!onTrackCheck} onChange={inboundToggle} role="switch" id="flexSwitchCheckChecked" />
                     </div>
                   </div>
                 </Col>
@@ -562,7 +573,7 @@ const ContractsDetails = ({ contractId }: { contractId: string }) => {
       <ToastNotification
         show={showToast}
         toggleShow={toggleShowToast}
-        title="Organization Details"
+        title="Contract Details"
         message={isSuccessUpdate ? "Changes Saved" : "Error updating"}
         type={isSuccessUpdate ? "success" : "danger"}
       />

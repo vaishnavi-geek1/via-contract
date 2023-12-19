@@ -1,16 +1,12 @@
 import React, { useEffect, useState } from "react";
 import { Button, Col, Container, Form, Row, Spinner } from "react-bootstrap";
-import { OrganizationSchema } from "@/schema/OrganizationSchema";
-import { Controller, useForm } from "react-hook-form";
+import { Controller, SubmitHandler, useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import TooltipOverlay from "@/components/common/TooltipOverlay";
-import MultiSelect from "@/components/common/Forms/MultiSelect";
 import {
   useDeletePartnerOrgMutation,
-  useGetAllAssigneesQuery,
   useGetAllContactsQuery,
-  useGetAllTagsQuery,
   useGetPartnerOrgDetailsQuery,
   useUpdatePartnerOrgDetailsMutation,
 } from "@/store/features/api/apiSlice";
@@ -85,7 +81,36 @@ const OrganizationDetails = ({ partnerOrgId }: { partnerOrgId: string }) => {
     setFocus,
     setValue,
     watch,
-  } = useForm();
+  } = useForm({
+    defaultValues: {
+      orgName: "",
+      assignedTo: AssignedTo,
+      website: "",
+      address: {
+        address1: "",
+        address2: "",
+        city: "",
+        state: "",
+        country: "",
+      },
+      tags: { guid: selectedTags?.map((tag: any) => tag.value) },
+      primaryContact: PrimaryContact,
+    },
+    values: {
+      orgName: "",
+      assignedTo: AssignedTo,
+      website: "",
+      address: {
+        address1: "",
+        address2: "",
+        city: "",
+        state: "",
+        country: "",
+      },
+      tags: { guid: selectedTags?.map((tag: any) => tag.value) },
+      primaryContact: PrimaryContact,
+    },
+  });
 
   const [showDelete, setShowDelete] = useState(false);
   const handleCloseDelete = () => setShowDelete(false);
@@ -97,11 +122,37 @@ const OrganizationDetails = ({ partnerOrgId }: { partnerOrgId: string }) => {
   };
 
   const onSubmit = async (data: any) => {
+    const partnerOrgData = {
+      guid: partnerOrgId,
+      orgName: data.orgName,
+      website: data.website,
+      primaryContact: {
+        guid: data.primaryContact.value,
+        firstName: data.primaryContact.firstName,
+        lastName: data.primaryContact.lastName,
+        email: data.primaryContact.email,
+        contactNumber: data.primaryContact.contactNumber,
+        jobTitle: data.primaryContact.jobTitle,
+        department: data.primaryContact.department,
+      },
+      tagRequestDTOS: data.tags,
+      address: {
+        guid: partnerOrg?.data.addressResponseDTO.guid,
+        address1: data.address.address1,
+        address2: data.address.address2,
+        city: data.address.city,
+        state: data.address.state,
+        country: data.address.country,
+      },
+      assignedTo: data.assignedTo.value,
+    };
     try {
-      console.log("data", data);
-      updateOrgDetails({ partnerOrgId, data }).unwrap();
-      toggleShowToast();
+      const response = await updateOrgDetails(partnerOrgData).unwrap();
+      if (isSuccessUpdate) {
+        toggleShowToast();
+      }
     } catch (error) {
+      toggleShowToast();
       console.log(error);
     }
   };
@@ -135,7 +186,7 @@ const OrganizationDetails = ({ partnerOrgId }: { partnerOrgId: string }) => {
                   {...register("orgName")}
                 />
                 <Form.Text className="text-danger">
-                  {/* {errors.orgName?.message} */}
+                  {errors.orgName?.message}
                 </Form.Text>
               </Form.Group>
             </Col>
@@ -147,21 +198,26 @@ const OrganizationDetails = ({ partnerOrgId }: { partnerOrgId: string }) => {
                   </Form.Label>
                   <TooltipOverlay content="Select the internal team member responsible for overseeing this contract." />
                 </div>
-
-                <Select
+                <Controller
                   name="assignedTo"
-                  placeholder={
-                    <div className="select-placeholder-text">
-                      Type to select internal assignee
-                    </div>
-                  }
-                  isLoading={isLoading}
-                  options={AssigneeList}
-                  value={partnerOrg && AssignedTo}
+                  control={control}
+                  render={({ field: { onChange, value, ref } }: any) => (
+                    <Select
+                      name="assignedTo"
+                      placeholder={
+                        <div className="select-placeholder-text">
+                          Type to select internal assignee
+                        </div>
+                      }
+                      isLoading={isLoading}
+                      options={AssigneeList}
+                      value={value}
+                      onChange={onChange}
+                    />
+                  )}
                 />
-
                 <Form.Text className="text-danger">
-                  {/* {errors.assignedTo?.message} */}
+                  {errors.assignedTo?.message}
                 </Form.Text>
               </Form.Group>
             </Col>
@@ -179,7 +235,7 @@ const OrganizationDetails = ({ partnerOrgId }: { partnerOrgId: string }) => {
                   {...register("website")}
                 />
                 <Form.Text className="text-danger">
-                  {/* {errors.website?.message} */}
+                  {errors.website?.message}
                 </Form.Text>
               </Form.Group>
             </Col>
@@ -195,7 +251,7 @@ const OrganizationDetails = ({ partnerOrgId }: { partnerOrgId: string }) => {
                   {...register("address.address1")}
                 />
                 <Form.Text className="text-danger">
-                  {/* {errors.address?.address1?.message} */}
+                  {errors.address?.address1?.message}
                 </Form.Text>
               </Form.Group>
             </Col>
@@ -209,7 +265,7 @@ const OrganizationDetails = ({ partnerOrgId }: { partnerOrgId: string }) => {
                   {...register("address.address2")}
                 />
                 <Form.Text className="text-danger">
-                  {/* {errors.address?.address2?.message} */}
+                  {errors.address?.address2?.message}
                 </Form.Text>
               </Form.Group>
             </Col>
@@ -225,7 +281,7 @@ const OrganizationDetails = ({ partnerOrgId }: { partnerOrgId: string }) => {
                   {...register("address.city")}
                 />
                 <Form.Text className="text-danger">
-                  {/* {errors.address?.city?.message} */}
+                  {errors.address?.city?.message}
                 </Form.Text>
               </Form.Group>
             </Col>
@@ -243,7 +299,7 @@ const OrganizationDetails = ({ partnerOrgId }: { partnerOrgId: string }) => {
                   {...register("address.state")}
                 />
                 <Form.Text className="text-danger">
-                  {/* {errors.address?.state?.message} */}
+                  {errors.address?.state?.message}
                 </Form.Text>
               </Form.Group>
             </Col>
@@ -259,7 +315,7 @@ const OrganizationDetails = ({ partnerOrgId }: { partnerOrgId: string }) => {
                   {...register("address.country")}
                 />
                 <Form.Text className="text-danger">
-                  {/* {errors.address?.country?.message} */}
+                  {errors.address?.country?.message}
                 </Form.Text>
               </Form.Group>
             </Col>
@@ -272,12 +328,12 @@ const OrganizationDetails = ({ partnerOrgId }: { partnerOrgId: string }) => {
                   <TooltipOverlay content="Categorize the organization for internal sorting and reference." />
                 </div>
                 <TagsMultiSelect
+                  name="tags"
                   control={control}
-                  defaultValue={selectedTags}
                   isLoading={isLoading}
                 />
                 <Form.Text className="text-danger">
-                  {/* {errors.tags?.message} */}
+                  {errors.tags?.message}
                 </Form.Text>
               </Form.Group>
             </Col>
@@ -292,22 +348,27 @@ const OrganizationDetails = ({ partnerOrgId }: { partnerOrgId: string }) => {
                   </Form.Label>
                   <TooltipOverlay content="Primary contact for this organization." />
                 </div>
-                <Select
+                <Controller
                   name="primaryContact"
-                  placeholder={
-                    <div className="select-placeholder-text">
-                      Type to select primary contact
-                    </div>
-                  }
-                  options={ContactList}
-                  isLoading={isContactLoading}
-                  value={
-                    partnerOrg?.data.selectedPrimaryContactResponse.guid &&
-                    PrimaryContact
-                  }
+                  control={control}
+                  render={({ field: { onChange, value, ref } }: any) => (
+                    <Select
+                      name="primaryContact"
+                      placeholder={
+                        <div className="select-placeholder-text">
+                          Type to select primary contact
+                        </div>
+                      }
+                      options={ContactList}
+                      isLoading={isContactLoading}
+                      value={value ? value : ""}
+                      onChange={onChange}
+                    />
+                  )}
                 />
+
                 <Form.Text className="text-danger">
-                  {/* {errors.orgName?.message} */}
+                  {errors.orgName?.message}
                 </Form.Text>
               </Form.Group>
             </Col>
