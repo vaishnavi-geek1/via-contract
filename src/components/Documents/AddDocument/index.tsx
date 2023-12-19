@@ -146,6 +146,7 @@ const AddDocument = ({ show, handleClose , contractId }: PropType) => {
                     onChange={handleFileChange}
                     className="d-none"
                     type="file"
+                    accept="image/*,.doc, .docx, .pdf, .xls, .xlsx, .csv"
                     multiple
                   />
                 </>
