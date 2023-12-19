@@ -192,7 +192,7 @@ const Page = () => {
           incomingBalance: data?.inComingBalance,
           outgoingBalance: data?.outGoingBalance,
         },
-        assignedTo: data?.assignedTo === "Exchange" ? 2 : 1,
+        assignedTo: data?.assignedTo,
         partnerOrganizationDetails: {
           partnerOrgId: partnerOrgGuid?.[0]?.guid,
           primaryContactPersonId: contactGuid,
