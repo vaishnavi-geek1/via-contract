@@ -113,7 +113,7 @@ const Page = ({
     let incomingColor = renderIncomingColors();
     let outgoingColor = renderOutgoingColors()
     return (
-      balanceList?.data && contractData?.enableTrackBalance ?
+      balanceList?.data && contractData?.data?.enableTrackBalance ?
         <div className="d-xl-flex d-lg-flex d-sm-flex">
           <div className={`mx-2 ${styles.incomingBalance} ${incomingColor}`}>
             <h6 className="mb-0">
