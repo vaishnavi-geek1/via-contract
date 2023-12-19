@@ -147,9 +147,7 @@ const OrganizationDetails = ({ partnerOrgId }: { partnerOrgId: string }) => {
     };
     try {
       const response = await updateOrgDetails(partnerOrgData).unwrap();
-      if (isSuccessUpdate) {
-        toggleShowToast();
-      }
+      toggleShowToast();
     } catch (error) {
       toggleShowToast();
       console.log(error);
