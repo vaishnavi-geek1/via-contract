@@ -60,15 +60,16 @@ const Page = () => {
   const [file, setFile] = useState<File | null>(null);
   const [fileArr, setFileArr] = useState<string | any>([]);
   const [uploadFileArr, setUploadFileArr] = useState<string | any>([])
-  const { data: assignees } = useGetAllAssigneesQuery([]);
+  const { data: assignees } = useGetAllAssigneesQuery<any>([]);
   const { data: contractTypes } = useGetContractsTypesQuery([]);
   const [getPrimaryContracts] = useLazyGetPrimaryContractsQuery();
   const [uploadConDocuments ,{isLoading: isUploading, isSuccess: isUploaded}] = useUploadConDocumentsMutation();
   let contractResGuid: any = addConRes;
   let contractId: any = contractResGuid?.data?.guid;
   let valueRef:any = inputRef.current
-
-  const AssigneeList = assignees?.data.adminContactPersons.map(
+  console.log(assignees?.data,'assignees?.data')
+  console.log(orgs,'orgsorgsorgs')
+  const AssigneeList = assignees?.data?.userResponseDTOList.map(
     (assignee: any) => ({
       value: assignee.guid,
       label: `${assignee.firstName} ${assignee.lastName}`,
@@ -310,17 +311,13 @@ const Page = () => {
               </Form.Label>
               <div className={`${styles.contractDropdown}`}>
                 <DatePicker
-                  // id={name}
                   selected={effectiveDate}
                   onChange={(date: any) => onChangeEffective(date)}
-                  //minDate={new Date()}
                   showYearDropdown
                   scrollableMonthYearDropdown
                   placeholderText="MM/DD/YYYY"
                   className="border rounded"
                   showIcon
-                  // {...register("contractEffectiveDate")}
-                  //ref={ref}
                 />
                 {(!effectiveDate || effectiveDate === null) && (
                   <Form.Text className="text-danger">
@@ -336,7 +333,6 @@ const Page = () => {
               </Form.Label>
               <div className={`${styles.contractDropdown}`}>
                 <DatePicker
-                  // id={name}
                   selected={expiryDate}
                   onChange={(date: any) => onChangeExpiry(date)}
                   minDate={new Date()}
@@ -345,7 +341,6 @@ const Page = () => {
                   placeholderText="MM/DD/YYYY"
                   className="border rounded"
                   showIcon
-                  //ref={ref}
                 />
               </div>
             </Col>
@@ -359,12 +354,13 @@ const Page = () => {
             <Controller
               control={control}
               name="assignedTo"
-              render={({ field }) => (
+              render={({ field: { onChange, value, ref }}) => (
                 <Select
-                  ref={field.ref}
+                  ref={ref}
                   placeholder={<div className="select-placeholder-text">Type to select internal assignee</div>}
                   options={AssigneeList}
-                  onChange={(e: any) => field.onChange(e.label)}
+                  value={value}
+                  onChange={onChange}
                 />
               )}
             />
