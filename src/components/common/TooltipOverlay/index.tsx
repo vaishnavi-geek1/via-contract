@@ -1,5 +1,5 @@
 import { useRef } from "react";
-import { Overlay, OverlayTrigger, Tooltip } from "react-bootstrap";
+import { Button, Overlay, OverlayTrigger, Tooltip } from "react-bootstrap";
 import styles from "./styles.module.css";
 
 type PropType = {
@@ -15,10 +15,10 @@ const TooltipOverlay = ({ content, placement }: PropType) => {
         placement={placement ? placement : "right"}
         delay={{ show: 250, hide: 400 }}
         overlay={renderTooltip}
-      > 
-        <button className={styles.tooltipBtn}>
+      >
+        <Button variant="link" className="p-0 text-dark" aria-label="tooltip">
           <i className="bi bi-info-circle ps-2"></i>
-        </button>
+        </Button>
       </OverlayTrigger>
     </div>
   );

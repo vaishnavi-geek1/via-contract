@@ -72,6 +72,7 @@ const CreateOrganization = ({ show, handleClose }: PropType) => {
       reset();
       handleClose();
     } catch (error) {
+      toggleShowToast();
       console.log("error", error);
     }
   };
@@ -96,7 +97,10 @@ const CreateOrganization = ({ show, handleClose }: PropType) => {
           <Form>
             <Form.Group className="mb-3">
               <div className="d-flex">
-                <Form.Label className="required-field">
+                <Form.Label
+                  htmlFor="partner-organization"
+                  className="required-field"
+                >
                   Partner Organization Name
                 </Form.Label>
                 <TooltipOverlay
@@ -105,11 +109,12 @@ const CreateOrganization = ({ show, handleClose }: PropType) => {
                 />
               </div>
               <Form.Control
+                id="partner-organization"
                 className="mb-1"
                 placeholder="Enter Organization Name"
                 {...register("orgName")}
               />
-              <Form.Text className="text-danger">
+              <Form.Text className="text-danger" aria-live="assertive">
                 {errors.orgName?.message}
               </Form.Text>
             </Form.Group>
@@ -123,6 +128,7 @@ const CreateOrganization = ({ show, handleClose }: PropType) => {
                 name="assignedTo"
                 render={({ field }) => (
                   <Select
+                    aria-label="Type to select internal assignee"
                     ref={field.ref}
                     placeholder={
                       <div className="select-placeholder-text">
@@ -134,148 +140,163 @@ const CreateOrganization = ({ show, handleClose }: PropType) => {
                   />
                 )}
               />
-              <Form.Text className="text-danger">
+              <Form.Text className="text-danger" aria-live="assertive">
                 {errors.assignedTo?.message}
               </Form.Text>
             </Form.Group>
             <Form.Group className="mb-3">
               <div className="d-flex">
-                <Form.Label>Website URL</Form.Label>
+                <Form.Label htmlFor="website">Website URL</Form.Label>
                 <TooltipOverlay content="Provide the official website link of the organization." />
               </div>
               <Form.Control
+                id="website"
                 className="mb-1"
                 placeholder="Enter Website URL"
                 {...register("website")}
               />
-              <Form.Text className="text-danger">
+              <Form.Text className="text-danger" aria-live="assertive">
                 {errors.website?.message}
               </Form.Text>
             </Form.Group>
             <FormDivider label="Organization Information" />
             <Form.Group className="mb-3">
               <div className="d-flex">
-                <Form.Label>Phone Number</Form.Label>
+                <Form.Label htmlFor="phone-number">Phone Number</Form.Label>
                 <TooltipOverlay content="Primary contact for this organization." />
               </div>
-              <Form.Control placeholder="+1 (888) 666-6666" />
+              <Form.Control
+                id="phone-number"
+                aria-label="Enter Phone Number"
+                placeholder="+1 (888) 666-6666"
+              />
             </Form.Group>
             <Form.Group className="mb-3">
               <div className="d-flex">
-                <Form.Label>Address 1</Form.Label>
+                <Form.Label htmlFor="address1">Address 1</Form.Label>
                 <TooltipOverlay content="Input the primary street address of the organization" />
               </div>
               <Form.Control
+                id="address1"
                 className="mb-1"
                 placeholder="Enter Address 1"
                 {...register("addressDTO.address1")}
               />
-              <Form.Text className="text-danger">
+              <Form.Text className="text-danger" aria-live="assertive">
                 {errors.addressDTO?.address1?.message}
               </Form.Text>
             </Form.Group>
             <Form.Group className="mb-3">
-              <Form.Label>Address 2</Form.Label>
+              <Form.Label htmlFor="address2">Address 2</Form.Label>
               <Form.Control
+                id="address2"
                 placeholder="Enter Address 2"
                 {...register("addressDTO.address2")}
               />
-              <Form.Text className="text-danger">
+              <Form.Text className="text-danger" aria-live="assertive">
                 {errors.addressDTO?.address2?.message}
               </Form.Text>
             </Form.Group>
             <Form.Group className="mb-3">
               <div className="d-flex">
-                <Form.Label>City</Form.Label>
+                <Form.Label htmlFor="city">City</Form.Label>
                 <TooltipOverlay content="Specify the city where the organization is located." />
               </div>
               <Form.Control
+                id="city"
                 className="mb-1"
                 placeholder="Enter City"
                 {...register("addressDTO.city")}
               />
-              <Form.Text className="text-danger">
+              <Form.Text className="text-danger" aria-live="assertive">
                 {errors.addressDTO?.city?.message}
               </Form.Text>
             </Form.Group>
             <Form.Group className="mb-3">
               <div className="d-flex">
-                <Form.Label>State/Region</Form.Label>
+                <Form.Label htmlFor="state">State/Region</Form.Label>
                 <TooltipOverlay content="Indicate the state or region for the organization's address." />
               </div>
               <Form.Control
+                id="state"
                 className="mb-1"
                 placeholder="Enter State/Region"
                 {...register("addressDTO.state")}
               />
-              <Form.Text className="text-danger">
+              <Form.Text className="text-danger" aria-live="assertive">
                 {errors.addressDTO?.state?.message}
               </Form.Text>
             </Form.Group>
             <Form.Group className="mb-3">
               <div className="d-flex">
-                <Form.Label>Country</Form.Label>
+                <Form.Label htmlFor="country">Country</Form.Label>
                 <TooltipOverlay content="Select the country where the organization is based." />
               </div>
               <Form.Control
+                id="country"
                 className="mb-1"
                 placeholder="Enter Country"
                 {...register("addressDTO.country")}
               />
-              <Form.Text className="text-danger">
+              <Form.Text className="text-danger" aria-live="assertive">
                 {errors.addressDTO?.country?.message}
               </Form.Text>
             </Form.Group>
             <FormDivider label="Primary Contact" />
             <Form.Group className="mb-3">
               <div className="d-flex">
-                <Form.Label className="required-field">First Name</Form.Label>
+                <Form.Label htmlFor="first-name" className="required-field">First Name</Form.Label>
               </div>
               <Form.Control
+                id="first-name"
                 className="mb-1"
                 placeholder="Enter First Name"
                 {...register("primaryContactDTO.firstName")}
               />
-              <Form.Text className="text-danger">
+              <Form.Text className="text-danger" aria-live="assertive">
                 {errors.primaryContactDTO?.firstName?.message}
               </Form.Text>
             </Form.Group>
             <Form.Group className="mb-3">
-              <Form.Label className="required-field">Last Name</Form.Label>
+              <Form.Label htmlFor="last-name" className="required-field">Last Name</Form.Label>
               <Form.Control
+                id="last-name"
                 className="mb-1"
                 placeholder="Enter Last Name"
                 {...register("primaryContactDTO.lastName")}
               />
-              <Form.Text className="text-danger">
+              <Form.Text className="text-danger" aria-live="assertive">
                 {errors.primaryContactDTO?.lastName?.message}
               </Form.Text>
             </Form.Group>
             <Form.Group className="mb-3">
-              <Form.Label className="required-field">Email</Form.Label>
+              <Form.Label htmlFor="email" className="required-field">Email</Form.Label>
               <Form.Control
+                id="email"
                 className="mb-1"
                 placeholder="Enter Email Address"
                 {...register("primaryContactDTO.email")}
               />
-              <Form.Text className="text-danger">
+              <Form.Text className="text-danger" aria-live="assertive">
                 {errors.primaryContactDTO?.email?.message}
               </Form.Text>
             </Form.Group>
             <Form.Group className="mb-3">
-              <Form.Label>Phone</Form.Label>
+              <Form.Label htmlFor="phone">Phone</Form.Label>
               <Form.Control
+                id="phone"
                 className="mb-1"
                 placeholder="Enter Phone Number"
                 {...register("primaryContactDTO.contactNumber")}
               />
-              <Form.Text className="text-danger">
+              <Form.Text className="text-danger" aria-live="assertive">
                 {errors.primaryContactDTO?.contactNumber?.message}
               </Form.Text>
             </Form.Group>
             <Form.Group className="mb-3">
-              <Form.Label>Job Title</Form.Label>
+              <Form.Label htmlFor="job-title">Job Title</Form.Label>
               <Form.Control
+                id="job-title"
                 placeholder="Enter Job Title"
                 {...register("primaryContactDTO.jobTitle")}
               />
@@ -291,23 +312,24 @@ const CreateOrganization = ({ show, handleClose }: PropType) => {
                 control={control}
                 isLoading={isLoading}
               />
-              <Form.Text className="text-danger">
+              <Form.Text className="text-danger" aria-live="assertive">
                 {errors.tags?.message}
               </Form.Text>
             </Form.Group>
             <Form.Group className="mb-3">
               <div className="d-flex">
-                <Form.Label>Internal Note</Form.Label>
+                <Form.Label htmlFor="internal-note">Internal Note</Form.Label>
                 <TooltipOverlay content="Add any relevant notes for internal use about the organization." />
               </div>
               <Form.Control
+                id="internal-note"
                 className="mb-1"
                 as="textarea"
                 rows={4}
                 placeholder="Enter Internal Note"
                 {...register("internalNote.content")}
               />
-              <Form.Text className="text-danger">
+              <Form.Text className="text-danger" aria-live="assertive">
                 {errors.internalNote?.content?.message}
               </Form.Text>
             </Form.Group>

@@ -43,3 +43,7 @@
   font-style: italic;
   color: #373737;
 }
+
+.text__wrap {
+  word-break: break-all;
+}
