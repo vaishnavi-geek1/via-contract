@@ -10,8 +10,12 @@ type PropType = {
 const Search = ({ placeholder, handleSearchChange }: PropType) => {
   return (
     <Form.Group className={`${styles.search__container} pe-3`}>
-      <Form.Label htmlFor="search">Search</Form.Label>
-      <Form.Control id="search" placeholder={placeholder} onChange={handleSearchChange} />
+      <Form.Label htmlFor={placeholder}>Search</Form.Label>
+      <Form.Control
+        id={placeholder}
+        placeholder={placeholder}
+        onChange={handleSearchChange}
+      />
       <div className={styles.search__icon}>
         <i className="bi bi-search"></i>
       </div>
