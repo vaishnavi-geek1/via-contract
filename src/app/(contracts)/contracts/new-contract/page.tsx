@@ -60,7 +60,7 @@ const Page = () => {
   const [file, setFile] = useState<File | null>(null);
   const [fileArr, setFileArr] = useState<string | any>([]);
   const [uploadFileArr, setUploadFileArr] = useState<string | any>([])
-  const { data: assignees } = useGetAllAssigneesQuery([]);
+  const { data: assignees } = useGetAllAssigneesQuery<any>([]);
   const { data: contractTypes } = useGetContractsTypesQuery([]);
   const [getPrimaryContracts] = useLazyGetPrimaryContractsQuery();
   const [uploadConDocuments ,{isLoading: isUploading, isSuccess: isUploaded}] = useUploadConDocumentsMutation();
@@ -68,7 +68,7 @@ const Page = () => {
   let contractId: any = contractResGuid?.data?.guid;
   let valueRef:any = inputRef.current
 
-  const AssigneeList = assignees?.data.adminContactPersons.map(
+  const AssigneeList = assignees?.data?.userResponseDTOList.map(
     (assignee: any) => ({
       value: assignee.guid,
       label: `${assignee.firstName} ${assignee.lastName}`,
@@ -161,8 +161,6 @@ const Page = () => {
   } = useForm<ContractSchema>({
     resolver: zodResolver(ContractSchema),
   });
-
-  console.log(contact,'contact')
 
   let checkContractType = watch("contractType");
   const onSubmit: SubmitHandler<ContractSchema> = async (data) => {
@@ -310,17 +308,13 @@ const Page = () => {
               </Form.Label>
               <div className={`${styles.contractDropdown}`}>
                 <DatePicker
-                  // id={name}
                   selected={effectiveDate}
                   onChange={(date: any) => onChangeEffective(date)}
-                  //minDate={new Date()}
                   showYearDropdown
                   scrollableMonthYearDropdown
                   placeholderText="MM/DD/YYYY"
                   className="border rounded"
                   showIcon
-                  // {...register("contractEffectiveDate")}
-                  //ref={ref}
                 />
                 {(!effectiveDate || effectiveDate === null) && (
                   <Form.Text className="text-danger">
@@ -336,7 +330,6 @@ const Page = () => {
               </Form.Label>
               <div className={`${styles.contractDropdown}`}>
                 <DatePicker
-                  // id={name}
                   selected={expiryDate}
                   onChange={(date: any) => onChangeExpiry(date)}
                   minDate={new Date()}
@@ -345,7 +338,6 @@ const Page = () => {
                   placeholderText="MM/DD/YYYY"
                   className="border rounded"
                   showIcon
-                  //ref={ref}
                 />
               </div>
             </Col>
@@ -362,9 +354,13 @@ const Page = () => {
               render={({ field }) => (
                 <Select
                   ref={field.ref}
-                  placeholder={<div className="select-placeholder-text">Type to select internal assignee</div>}
+                  placeholder={
+                    <div className="select-placeholder-text">
+                      Type to select internal assignee
+                    </div>
+                  }
                   options={AssigneeList}
-                  onChange={(e: any) => field.onChange(e.label)}
+                  onChange={(e: any) => field.onChange(e.value)}
                 />
               )}
             />
