@@ -16,3 +16,8 @@
 .deleteIcon{
     cursor: pointer;
 }
+
+.error{
+    color: red;
+    text-align: left;
+}

@@ -20,7 +20,8 @@ type NoteSchema = z.infer<typeof NoteSchema>;
 
 const AddDocument = ({ show, handleClose , contractId }: PropType) => {
   const [file, setFile] = useState<File | null>(null);
-  const [fileArr, setFileArr] = useState<string | any>([])
+  const [fileArr, setFileArr] = useState<string | any>([]);
+  const [uploadErr, setUploadErr] = useState<string | any>('');
   const [uploadFileArr, setUploadFileArr] = useState<string | any>([])
   const [documentList, setDocumentList] = useState<string | any>(null);
   const inputRef = useRef<HTMLInputElement>(null);
@@ -47,9 +48,19 @@ const AddDocument = ({ show, handleClose , contractId }: PropType) => {
     if (e.target.files) {
       const files = e.target.files;
       setFile(e.target.files[0]);
+      setUploadErr('')
       for (let i = 0; i < files.length; i++) {
-        fileArr.push(files[i].name)
-        uploadFileArr.push(e.target.files[i])
+        let checkFileSize = (files[i].size / 1024) / 1024
+        if(checkFileSize <= 10 && files[i]?.type != 'text/plain'){
+          fileArr.push(files[i].name)
+          uploadFileArr.push(e.target.files[i])
+        }else{
+          if(files[i]?.type == 'text/plain'){
+            setUploadErr('File type not allowed')
+          }else{
+            setUploadErr('File size is greater than maximum limit')
+          }
+        }
       }
       setFileArr(fileArr)
       setUploadFileArr(uploadFileArr)
@@ -94,6 +105,7 @@ const AddDocument = ({ show, handleClose , contractId }: PropType) => {
 
   const handleReset = () => {
     valueRef.value = null
+    setUploadErr('')
   };
 
   const onCancel = () => {
@@ -101,6 +113,7 @@ const AddDocument = ({ show, handleClose , contractId }: PropType) => {
     setFileArr([])
     setUploadFileArr([])
     handleClose();
+    setUploadErr('')
   };
 
   return (
@@ -149,6 +162,7 @@ const AddDocument = ({ show, handleClose , contractId }: PropType) => {
                     accept="image/*,.doc, .docx, .pdf, .xls, .xlsx, .csv"
                     multiple
                   />
+                  <p className={`${styles.error}`}>{uploadErr}</p>
                 </>
               </Form.Group>
             </Form>
