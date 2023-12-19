@@ -67,8 +67,7 @@ const Page = () => {
   let contractResGuid: any = addConRes;
   let contractId: any = contractResGuid?.data?.guid;
   let valueRef:any = inputRef.current
-  console.log(assignees?.data,'assignees?.data')
-  console.log(orgs,'orgsorgsorgs')
+
   const AssigneeList = assignees?.data?.userResponseDTOList.map(
     (assignee: any) => ({
       value: assignee.guid,
@@ -162,8 +161,6 @@ const Page = () => {
   } = useForm<ContractSchema>({
     resolver: zodResolver(ContractSchema),
   });
-
-  console.log(contact,'contact')
 
   let checkContractType = watch("contractType");
   const onSubmit: SubmitHandler<ContractSchema> = async (data) => {
@@ -354,13 +351,16 @@ const Page = () => {
             <Controller
               control={control}
               name="assignedTo"
-              render={({ field: { onChange, value, ref }}) => (
+              render={({ field }) => (
                 <Select
-                  ref={ref}
-                  placeholder={<div className="select-placeholder-text">Type to select internal assignee</div>}
+                  ref={field.ref}
+                  placeholder={
+                    <div className="select-placeholder-text">
+                      Type to select internal assignee
+                    </div>
+                  }
                   options={AssigneeList}
-                  value={value}
-                  onChange={onChange}
+                  onChange={(e: any) => field.onChange(e.value)}
                 />
               )}
             />
