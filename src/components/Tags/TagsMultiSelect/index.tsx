@@ -3,7 +3,7 @@ import { useEffect, useMemo, useState } from "react";
 import Select, { StylesConfig, components } from "react-select";
 import ManageTagsOffcanvas from "../ManageTagsOffcanvas";
 import { Button } from "react-bootstrap";
-import { Tag } from "@/types/tags";
+import { Tag } from "@/types/tag";
 import { on } from "events";
 import { Controller } from "react-hook-form";
 

@@ -57,7 +57,7 @@ const BalanceTracker = () => {
               },
               {
                 text: `${balanceTracker?.data?.studentExchangeBalances?.totalStudentBalanceCount.toString()}`,
-                fontSize: 18,
+                fontSize: 25,
               },
             ],
             innerCircle: {
