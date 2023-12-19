@@ -15,7 +15,7 @@ import ToastNotification from "@/components/common/ToastNotification";
 import ConfirmDeletion from "@/components/common/ConfirmDeletion";
 import Select from "react-select";
 import TagsMultiSelect from "@/components/Tags/TagsMultiSelect";
-import { Tag } from "@/types/tags";
+import { Tag } from "@/types/tag";
 
 const OrganizationDetails = ({ partnerOrgId }: { partnerOrgId: string }) => {
   const { data: partnerOrg, isLoading } =

@@ -9,7 +9,7 @@ import { useForm } from "react-hook-form";
 import { useGetPartnerOrgDetailsQuery } from "@/store/features/api/apiSlice";
 import TagsMultiSelect from "@/components/Tags/TagsMultiSelect";
 import TagComponent from "@/components/Tags/TagComponent";
-import { Tag } from "@/types/tags";
+import { Tag } from "@/types/tag";
 
 type PropType = {
   partnerOrgId: string;

@@ -71,11 +71,36 @@ const ContactList = ({ partnerOrgId }: { partnerOrgId: string }) => {
   );
 
   const [columnDefs] = useState([
-    { field: "firstName", headerName: "First Name", sortable: true, floatingFilter: true },
-    { field: "lastName", headerName: "Last Name", sortable: true, floatingFilter: true },
-    { field: "email", headerName: "Email", sortable: true, floatingFilter: true },
-    { field: "jobTitle", headerName: "Job Title", sortable: true, floatingFilter: true },
-    { field: "department", headerName: "Department", sortable: true, floatingFilter: true },
+    {
+      field: "firstName",
+      headerName: "First Name",
+      sortable: true,
+      floatingFilter: true,
+    },
+    {
+      field: "lastName",
+      headerName: "Last Name",
+      sortable: true,
+      floatingFilter: true,
+    },
+    {
+      field: "email",
+      headerName: "Email",
+      sortable: true,
+      floatingFilter: true,
+    },
+    {
+      field: "jobTitle",
+      headerName: "Job Title",
+      sortable: true,
+      floatingFilter: true,
+    },
+    {
+      field: "department",
+      headerName: "Department",
+      sortable: true,
+      floatingFilter: true,
+    },
     {
       field: "actions",
       headerName: "Actions",
