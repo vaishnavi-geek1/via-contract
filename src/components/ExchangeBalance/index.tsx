@@ -143,29 +143,17 @@ const ExchangeBalance = ({ contractId }: { contractId: string }) => {
   };
 
   const onCSVExport = useCallback(() => {
-    gridRef.current!.api.exportDataAsCsv({
-      processCellCallback: (params: ProcessCellForExportParams) => {
-        const { value, column } = params;
-        const finalValue =
-          column.getColDef().headerName !== "Actions"
-            ? value
-            : '';
-        return finalValue === undefined || null ? "" : finalValue;
-      },
-    });
+    const params = {
+      columnKeys: ["studentName", "studentId", "email", "balanceType", "date","addedBy"],
+    };
+    gridRef.current!.api.exportDataAsCsv(params);
   }, []);
 
   const onExcelExport = useCallback(() => {
-    gridRef.current!.api.exportDataAsExcel({
-      processCellCallback: (params: ProcessCellForExportParams) => {
-        const { value, column } = params;
-        const finalValue =
-          column.getColDef().headerName !== "Actions"
-            ? value
-            : '';
-        return finalValue === undefined || null ? "" : finalValue;
-      },
-    });
+    const params = {
+      columnKeys: ["studentName", "studentId", "email", "balanceType", "date","addedBy"],
+    };
+    gridRef.current!.api.exportDataAsExcel(params);
   }, []);
 
   return (
