@@ -27,8 +27,15 @@ const NotesList = ({ partnerOrgId }: { partnerOrgId: string }) => {
 
   const handleSearchChange = (e: any) => {
     if (!e.target.value) return setSearchResults(notes?.data.consolidatedList);
-    const result = notes?.data.consolidatedList.filter((note: any) =>
-      note.content.toLowerCase().includes(e.target.value.toLowerCase())
+    const result = notes?.data.consolidatedList.filter(
+      (note: any) =>
+        note.content.toLowerCase().includes(e.target.value.toLowerCase()) ||
+        note.createdBy.firstName
+          .toLowerCase()
+          .includes(e.target.value.toLowerCase()) ||
+        note.createdBy.lastName
+          .toLowerCase()
+          .includes(e.target.value.toLowerCase())
     );
     setSearchResults(result);
   };
