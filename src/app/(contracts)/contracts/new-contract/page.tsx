@@ -635,6 +635,7 @@ const Page = () => {
               onChange={handleFileChange}
               className="d-none"
               type="file"
+              accept="image/*,.doc, .docx, .pdf, .xls, .xlsx, .csv"
               multiple
             />
           </>

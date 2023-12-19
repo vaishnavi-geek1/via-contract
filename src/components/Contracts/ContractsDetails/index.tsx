@@ -119,16 +119,16 @@ const ContractsDetails = ({ contractId }: { contractId: string }) => {
   };
 
   const onSubmit = async (data: any) => {
-    // let modifyEffectiveDate = moment(contractData?.data?.startDate, "YYYY-MM-DDT").toDate();
-    // let modifyExpiryDate = moment(contractData?.data?.expiryDate, "YYYY-MM-DDT").toDate();
-    // console.log(modifyEffectiveDate,'modifyEffectiveDate',contractData?.data?.startDate)
-    // console.log(modifyExpiryDate,'modifyExpiryDate',contractData?.data?.expiryDate)
+    let modifyEffectiveDate = moment(effectiveDate).format('YYYY-MM-DD');
+    let modifyExpiryDate = moment(expiryDate).format('YYYY-MM-DD');
+    let modifyConEffectiveDate = moment(contractData?.data?.startDate).format('YYYY-MM-DD');
+    let modifyConExpiryDate = moment(contractData?.data?.expiryDate).format('YYYY-MM-DD');
+
     let dataObj = {
       contractName: data?.contractName,
-      // effectiveDate: effectiveDate ? effectiveDate : contractData?.data?.startDate,
-      // expiryDate: expiryDate ? expiryDate : contractData?.data?.expiryDate,
-      effectiveDate: "2023-12-14T10:41:24.896Z",
-      expiryDate: "2023-12-14T10:41:24.896Z",
+      effectiveDate: effectiveDate ? modifyEffectiveDate : modifyConEffectiveDate,
+      expiryDate: expiryDate ? modifyExpiryDate : modifyConExpiryDate,
+
       //assignedToGuid: data?.assignedTo,
       assinedToGuid: "Iac23jriebk4",
       contractType: data?.contractType?.label,
@@ -145,7 +145,6 @@ const ContractsDetails = ({ contractId }: { contractId: string }) => {
       contractStatus: data?.statusTo?.label
     }
 
-    console.log(data,'data')
     console.log(dataObj,'dataObj')
     try {
       updateConDetails({ contractId, dataObj }).unwrap();
@@ -154,6 +153,8 @@ const ContractsDetails = ({ contractId }: { contractId: string }) => {
       console.log(error);
     }
   };
+
+  console.log(contractData?.data,'contract data')
 
   useEffect(() => {
     let trackBal = contractData?.data?.enableTrackBalance === 1 ? true : false
