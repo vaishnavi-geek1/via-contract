@@ -44,7 +44,6 @@ const Page = () => {
   const [expiryDate, setExpiryDate] = useState(null);
   const [effectiveDate, setEffectiveDate] = useState(null);
   const [associateValue, setAssociateValue] = useState<string | any>('');
-  const [totalValError, setTotalValError] = useState('')
   let [contact, setContact] = useState<string | any>('');
   const [trackBalance, setTrackBalance] = useState("yes");
   const [trackTime, setTrackTime] = useState("yes");
@@ -205,7 +204,6 @@ const Page = () => {
           resetForm();
           toggleShowToast();
         } catch (error) {
-          setTotalValError('Please enter valid number')
           toggleShowToast();
         }
       }
@@ -244,7 +242,6 @@ const Page = () => {
     setEffectiveDateError("");
     setExpiryDateError("")
     setAssociateValueError("");
-    setTotalValError("")
   };
 
   const renderRedirection = () => {
@@ -423,7 +420,9 @@ const Page = () => {
                   {...register("totalValue")}
                 />
               </div>
-              <span style={{color:'red',fontSize:'14px'}}>{totalValError}</span>
+              <Form.Text className="text-danger">
+                {errors.totalValue?.message}
+              </Form.Text>
             </Col>
           </Row>
 
