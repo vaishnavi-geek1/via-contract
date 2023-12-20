@@ -49,8 +49,10 @@ const AddNote = ({ show, handleClose, partnerOrgIds, orgNoteId }: PropType) => {
     handleSubmit,
     register,
     reset,
-    setValue,
   } = useForm<NoteSchema>({
+    values: {
+      content: note?.data.content,
+    },
     resolver: zodResolver(NoteSchema),
   });
 
@@ -78,14 +80,6 @@ const AddNote = ({ show, handleClose, partnerOrgIds, orgNoteId }: PropType) => {
       console.log("error", error);
     }
   };
-
-  useEffect(() => {
-    if (!isAddMode) {
-      setValue("content", note?.data.content);
-    } else {
-      reset();
-    }
-  }, [isAddMode, note?.data.content, setValue, reset]);
 
   const onCancel = () => {
     reset();

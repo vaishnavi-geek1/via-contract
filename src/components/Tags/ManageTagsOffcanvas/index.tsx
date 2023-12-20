@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import styles from "./styles.module.css";
-import { Button, Form, InputGroup, Offcanvas, Spinner } from "react-bootstrap";
-import { Controller, SubmitHandler, set, useForm } from "react-hook-form";
+import { Button, Form, Offcanvas, Spinner } from "react-bootstrap";
+import { Controller, SubmitHandler, useForm } from "react-hook-form";
 import Picker, { EmojiStyle } from "emoji-picker-react";
 import { nunito } from "@/app/fonts";
 import ConfirmDeletion from "../../common/ConfirmDeletion";
@@ -18,6 +18,7 @@ import { TagSchema } from "@/schema/TagSchema";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Tag, TagColor } from "@/types/tag";
 import TagComponent from "../TagComponent";
+import ToastNotification from "@/components/common/ToastNotification";
 
 type TagSchema = z.infer<typeof TagSchema>;
 
@@ -50,6 +51,10 @@ const ManageTagsOffcanvas = ({ show, handleClose, handleShow }: PropType) => {
   const [availableTagList, setAvailableTagList] = useState([]);
   const [deleteArgs, setDeleteArgs] = useState({});
   const [showDelete, setShowDelete] = useState(false);
+  const [showToast, setShowToast] = useState(false);
+  const toggleShowToast = () => {
+    setShowToast(!showToast);
+  };
   const handleCloseDelete = () => setShowDelete(false);
   const handleShowDelete = (tagId: string) => {
     setDeleteArgs({ tagId });
@@ -92,10 +97,7 @@ const ManageTagsOffcanvas = ({ show, handleClose, handleShow }: PropType) => {
           setTagID("");
           setShowCreateForm(false);
         }
-        console.log("updated");
       } else {
-        console.log("added");
-
         const response = await addTag(tag).unwrap();
         if (response) {
           reset();
@@ -105,7 +107,9 @@ const ManageTagsOffcanvas = ({ show, handleClose, handleShow }: PropType) => {
           setSubmissionTagColor(defaultTagColor);
         }
       }
+      toggleShowToast();
     } catch (error) {
+      toggleShowToast();
       console.log(error);
     }
   };
@@ -238,7 +242,7 @@ const ManageTagsOffcanvas = ({ show, handleClose, handleShow }: PropType) => {
       </Offcanvas.Header>
       <Offcanvas.Body>
         <div className="d-flex justify-content-center">
-          <Form.Group className="position-relative w-75 mb-1">
+          <Form.Group className="position-relative w-100 mb-1">
             <Form.Control
               placeholder="Search Application Tags"
               onChange={handleSearchChange}
@@ -481,6 +485,19 @@ const ManageTagsOffcanvas = ({ show, handleClose, handleShow }: PropType) => {
             </div>
           </div>
         )}
+        <ToastNotification
+          show={showToast}
+          toggleShow={toggleShowToast}
+          title="Organization Tags"
+          message={
+            isAdded || isUpdated
+              ? isAdded
+                ? "Tag Added"
+                : "Changes Saved"
+              : "Error Adding"
+          }
+          type={isAdded || isUpdated ? "success" : "danger"}
+        />
         <ConfirmDeletion
           show={showDelete}
           handleClose={handleCloseDelete}
