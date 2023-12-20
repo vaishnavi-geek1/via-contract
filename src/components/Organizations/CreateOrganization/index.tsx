@@ -59,8 +59,6 @@ const CreateOrganization = ({ show, handleClose }: PropType) => {
     resolver: zodResolver(OrganizationSchema),
   });
 
-  console.log(errors);
-
   const onSubmit: SubmitHandler<OrganizationSchema> = async (data) => {
     try {
       console.log("data", data);

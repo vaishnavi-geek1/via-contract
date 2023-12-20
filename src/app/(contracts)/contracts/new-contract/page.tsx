@@ -51,6 +51,7 @@ const Page = () => {
   const [contactId, setContactId] = useState(null);
   const [activeStep, setActiveStep] = useState(1);
   const [effectiveDateError, setEffectiveDateError] = useState("");
+  const [expiryDateError, setExpiryDateError] = useState("");
   const [associateValueError, setAssociateValueError] = useState("");
   const [primaryContacts, setPrimaryContacts] = useState([]);
   const [addContract, { isLoading, isSuccess }] = useAddContractsMutation();
@@ -155,8 +156,6 @@ const Page = () => {
     handleSubmit,
     register,
     reset,
-    setFocus,
-    setValue,
     watch,
   } = useForm<ContractSchema>({
     resolver: zodResolver(ContractSchema),
@@ -164,15 +163,13 @@ const Page = () => {
 
   let checkContractType = watch("contractType");
   const onSubmit: SubmitHandler<ContractSchema> = async (data) => {
-    let partnerOrgGuid = orgs?.data?.filter((item:any,i:any) => item?.orgName === associateValue)
-    // if (!associateValue || !contact) {
-    //   return;
-    // }
-    // setActiveStep(activeStep + 1);
+    let partnerOrgGuid = orgs?.data?.filter((item:any) => item?.orgName === associateValue)
     let effectiveDateFormat = moment(effectiveDate).toISOString();
     let expiryDateFormat = moment(expiryDate).toISOString();
     if (!effectiveDate || effectiveDate === null) {
       setEffectiveDateError("required");
+    } else if (!expiryDate || expiryDate === null) {
+      setExpiryDateError("required");
     } else if (!associateValue || associateValue === null) {
       setAssociateValueError("required");
     } else {
@@ -244,6 +241,7 @@ const Page = () => {
     setAssociateValue(null);
     setContact(null);
     setEffectiveDateError("");
+    setExpiryDateError("")
     setAssociateValueError("");
     setTotalValError("")
   };
@@ -326,6 +324,7 @@ const Page = () => {
             <Col lg={6}>
               <Form.Label className="d-flex">
                 Contract Expiry Date
+                <span className={`${styles.star_Icon}`}>*</span>
                 <TooltipOverlay content="Enter the contract expiry date" />
               </Form.Label>
               <div className={`${styles.contractDropdown}`}>
@@ -339,6 +338,11 @@ const Page = () => {
                   className="border rounded"
                   showIcon
                 />
+                {(!expiryDate || expiryDate === null) && (
+                  <Form.Text className="text-danger">
+                    {expiryDateError}
+                  </Form.Text>
+                )}
               </div>
             </Col>
           </Row>
