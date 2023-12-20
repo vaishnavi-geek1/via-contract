@@ -188,7 +188,7 @@ export const apiSlice = createApi({
         `/cms/contracts/v1/admin-orgs/1/contracts/${conId}/documents`,
       providesTags: ["Documents"],
     }),
-   
+
     getContractsTypes: builder.query({
       query: () => `/cms/contracts/v1/admin-orgs/1/contracts/contract-types`,
       providesTags: ["contractsList"],
@@ -303,7 +303,7 @@ export const apiSlice = createApi({
         method: "POST",
         body: tag,
       }),
-      invalidatesTags: ["Tags"],
+      invalidatesTags: ["Tags", "partnerOrgs"],
     }),
     updateTag: builder.mutation({
       query: (tag) => ({
@@ -311,14 +311,14 @@ export const apiSlice = createApi({
         method: "PUT",
         body: tag,
       }),
-      invalidatesTags: ["Tags"],
+      invalidatesTags: ["Tags", "partnerOrgs"],
     }),
     deleteTag: builder.mutation({
       query: (arg) => ({
         url: `/cms/contracts/v1/admin-orgs/1/tags/${arg.tagId}`,
         method: "DELETE",
       }),
-      invalidatesTags: ["Tags"],
+      invalidatesTags: ["Tags", "partnerOrgs"],
     }),
     getExpiringContracts: builder.query({
       query: () => `/cms/contracts/v1/admin-orgs/1/expiring-contracts?count=5`,
@@ -333,11 +333,13 @@ export const apiSlice = createApi({
       providesTags: ["contractsList"],
     }),
     getRecentContracts: builder.query({
-      query: () => `/cms/contracts/v1/admin-orgs/1/recently-modified-contracts?count=5`,
+      query: () =>
+        `/cms/contracts/v1/admin-orgs/1/recently-modified-contracts?count=5`,
       providesTags: ["contractsList"],
     }),
     getRecentOrgs: builder.query({
-      query: () => `/cms/contracts/v1/admin-orgs/1/recently-added-partner-orgs?count=5`,
+      query: () =>
+        `/cms/contracts/v1/admin-orgs/1/recently-added-partner-orgs?count=5`,
       providesTags: ["partnerOrgs"],
     }),
     getContractsOrgsCount: builder.query({

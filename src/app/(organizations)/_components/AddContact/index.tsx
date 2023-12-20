@@ -29,7 +29,8 @@ const AddContact = ({
 }: PropType) => {
   const isAddMode = !contactId;
 
-  const [addContact, { isLoading: isAdding, isSuccess: isAdded }] = useAddContactMutation();
+  const [addContact, { isLoading: isAdding, isSuccess: isAdded }] =
+    useAddContactMutation();
   const { data: contact } = useGetContactQuery({ partnerOrgId, contactId });
   const [updateContact, { isLoading: isUpdating, isSuccess: isUpdated }] =
     useUpdateContactMutation();
@@ -45,8 +46,15 @@ const AddContact = ({
     handleSubmit,
     register,
     reset,
-    setValue,
   } = useForm<ContactSchema>({
+    values: {
+      firstName: contact?.data.firstName,
+      lastName: contact?.data.lastName,
+      email: contact?.data.email,
+      jobTitle: contact?.data.jobTitle,
+      contactNumber: contact?.data.contactNumber,
+      department: contact?.data.department,
+    },
     resolver: zodResolver(ContactSchema),
   });
 
@@ -75,25 +83,25 @@ const AddContact = ({
     }
   };
 
-  useEffect(() => {
-    if (!isAddMode) {
-      setValue("firstName", contact?.data.firstName);
-      setValue("lastName", contact?.data.lastName);
-      setValue("email", contact?.data.email);
-      setValue("jobTitle", contact?.data.jobTitle);
-      setValue("contactNumber", contact?.data.contactNumber);
-      setValue("department", contact?.data.department);
-    }
-  }, [
-    contact?.data.contactNumber,
-    contact?.data.department,
-    contact?.data.email,
-    contact?.data.firstName,
-    contact?.data.jobTitle,
-    contact?.data.lastName,
-    isAddMode,
-    setValue,
-  ]);
+  // useEffect(() => {
+  //   if (!isAddMode) {
+  //     setValue("firstName", contact?.data.firstName);
+  //     setValue("lastName", contact?.data.lastName);
+  //     setValue("email", contact?.data.email);
+  //     setValue("jobTitle", contact?.data.jobTitle);
+  //     setValue("contactNumber", contact?.data.contactNumber);
+  //     setValue("department", contact?.data.department);
+  //   }
+  // }, [
+  //   contact?.data.contactNumber,
+  //   contact?.data.department,
+  //   contact?.data.email,
+  //   contact?.data.firstName,
+  //   contact?.data.jobTitle,
+  //   contact?.data.lastName,
+  //   isAddMode,
+  //   setValue,
+  // ]);
 
   const onCancel = () => {
     handleClose();
@@ -112,7 +120,9 @@ const AddContact = ({
         }}
       >
         <Offcanvas.Header className="border-bottom" closeButton>
-          <Offcanvas.Title>{isAddMode ? "Add" : "Edit"} Contact</Offcanvas.Title>
+          <Offcanvas.Title>
+            {isAddMode ? "Add" : "Edit"} Contact
+          </Offcanvas.Title>
         </Offcanvas.Header>
         <Offcanvas.Body>
           <Form>
@@ -212,10 +222,12 @@ const AddContact = ({
                       role="status"
                       aria-hidden="true"
                     />
-                    <span className="ps-2">{isAddMode ? "Adding..." : "Saving..."}</span>
-                </>
-              ) : (
-                  <span>{ isAddMode ? "Add Contact" : "Save"}</span>
+                    <span className="ps-2">
+                      {isAddMode ? "Adding..." : "Saving..."}
+                    </span>
+                  </>
+                ) : (
+                  <span>{isAddMode ? "Add Contact" : "Save"}</span>
                 )}
               </Button>
             </div>
@@ -226,7 +238,13 @@ const AddContact = ({
         show={showToast}
         toggleShow={toggleShowToast}
         title="Contacts"
-        message={isAdded || isUpdated ? isAdded ? "Contact Added" : "Changes Saved" : "Error Adding"}
+        message={
+          isAdded || isUpdated
+            ? isAdded
+              ? "Contact Added"
+              : "Changes Saved"
+            : "Error Adding"
+        }
         type={isAdded || isUpdated ? "success" : "danger"}
       />
     </>
