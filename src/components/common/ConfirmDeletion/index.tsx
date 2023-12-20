@@ -40,12 +40,12 @@ const ConfirmDeletion = ({
   const onSubmit = async () => {
     try {
       await handleDelete(deleteArgs);
+      if (redirectPath) {
+        router.push(redirectPath);
+      }
       handleClose();
       reset();
       toggleShowToast();
-      if (redirectPath && isSuccess) {
-        router.push(redirectPath);
-      }
     } catch (error) {
       console.log(error);
     }
