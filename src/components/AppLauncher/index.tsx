@@ -18,39 +18,6 @@ const AppLauncher = () => {
         </div>
       </Dropdown.Toggle>
 
-      {/* <Dropdown.Menu className={`${styles.app__launcher__container} shadow`}>
-        <Container className="pb-xxl-4 pb-xl-2">
-          <Row className="p-xxl-4 p-xl-2">
-            {featureList.map((item) => {
-              return (
-                <Col key={item.label} md={4}>
-                  <Link
-                    target="_blank"
-                    href={`${item.route!}`}
-                    className={` ${styles.app__launcher__link} d-flex flex-column align-items-center py-xxl-4 py-xl-3 text-decoration-none`}
-                  >
-                    <i className={item.icon}></i>
-                    <span className="text-center text-dark mt-xxl-2 mt-xl-1">
-                      {item.label}
-                    </span>
-                  </Link>
-                </Col>
-              );
-            })}
-          </Row>
-        </Container>
-        <div className="border-top d-flex justify-content-end p-xxl-4 p-xl-3">
-          <Link
-            target="_blank"
-            href={`${process.env.NEXT_PUBLIC_SETTINGS_URL!}`}
-            className={` ${styles.org__settings__btn} d-flex align-items-center text-decoration-none text-dark`}
-          >
-            <i className="bi bi-gear-fill"></i>
-            <span className="ps-2">Organization Settings</span>
-          </Link>
-        </div>
-      </Dropdown.Menu> */}
-
       <Dropdown.Menu className={`${styles.app__launcher__container} shadow`}>
         <Container className="pb-xxl-4 pb-xl-2">
           <Row className="p-xxl-4 p-xl-2">
