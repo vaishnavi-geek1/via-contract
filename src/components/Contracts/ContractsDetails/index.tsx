@@ -26,6 +26,8 @@ const ContractsDetails = ({ contractId }: { contractId: string }) => {
   const [trackBalance, setTrackBalance] = useState("yes");
   const [onTrackCheck , setOnTrackCheck] = useState(true)
   const [trackTime, setTrackTime] = useState("yes");
+  const [contactId, setContactId] = useState(null);
+  const [associateValue, setAssociateValue] = useState<string | any>('');
   const { data: contractData } = useGetConDetailsQuery(contractId);
   const { data: contractTypes } = useGetContractsTypesQuery([])
   const { data: assignees, isLoading: isLoadingAssignees } = useGetAllAssigneesQuery([]);
@@ -60,12 +62,7 @@ const ContractsDetails = ({ contractId }: { contractId: string }) => {
       label: `${status.name}`,
     })
   );
-  const partnerOrgList = orgs?.data.map(
-    (item: any) => ({
-      value: item.guid,
-      label: `${item.orgName}`,
-    })
-  );
+
   const contactList = primaryContacts.map(
     (item: any) => ({
       value: item.guid,
@@ -75,14 +72,16 @@ const ContractsDetails = ({ contractId }: { contractId: string }) => {
 
   useEffect(() => {
     const fetchData = async () => {
-      if (contractData?.data?.partnerOrg?.guid) {
-        const { data: contacts } = await getPrimaryContracts(contractData?.data?.partnerOrg?.guid).unwrap();
-        setPrimaryContacts(contacts)
+      if (associateValue && contactId) {
+        const { data: contacts } = await getPrimaryContracts(
+          contactId
+        ).unwrap();
+        setPrimaryContacts(contacts);
       }
     };
 
     fetchData();
-  }, [contractData?.data?.partnerOrg?.guid]);
+  }, [associateValue, contactId]);
 
   const {
     control,
@@ -127,7 +126,7 @@ const ContractsDetails = ({ contractId }: { contractId: string }) => {
       contractType: data?.contractType?.label,
       totalValue: data?.totalValue,
       partnerOrganizationDetails: {
-        partnerOrgId: data?.partnerOrg?.value,
+        partnerOrgId: associateValue,
         primaryContactPersonId: data?.primaryContact?.value
       },
       trackBalances: onTrackCheck,
@@ -137,6 +136,8 @@ const ContractsDetails = ({ contractId }: { contractId: string }) => {
       },
       contractStatus: data?.statusTo?.label
     }
+    console.log(data,'data')
+    console.log(dataObj,'dataObj')
 
     try {
       const response = await updateConDetails({ contractId, dataObj }).unwrap();
@@ -147,15 +148,10 @@ const ContractsDetails = ({ contractId }: { contractId: string }) => {
   };
 
   useEffect(() => {
-  
     let trackBal = contractData?.data?.enableTrackBalance === 1 ? true : false
     const contractTypeSelectedValue = {
       value: contractData?.data?.contractType.id,
       label: `${contractData?.data.contractType.name}`,
-    }
-    const partnerOrgSelectedValue = {
-      value: contractData?.data?.partnerOrg.guid,
-      label: `${contractData?.data.partnerOrg.name}`,
     }
     const assignedToSelectedValue = {
       value: contractData?.data?.assignedTo.guid,
@@ -176,11 +172,11 @@ const ContractsDetails = ({ contractId }: { contractId: string }) => {
     setValue("inComingBalance", contractData?.data?.incomingBalance);
     setValue("outGoingBalance", contractData?.data?.outgoingBalance);
     setValue("contractType", contractTypeSelectedValue);
-    setValue("partnerOrg", partnerOrgSelectedValue);
     setValue("assignedTo", assignedToSelectedValue);
     setValue("primaryContact", contactToSelectedValue);
     setValue("statusTo", statusSelectedValue);
     setOnTrackCheck(trackBal)
+    setAssociateValue(contractData?.data.partnerOrg.name);
     if(!contractData?.data?.startDate){
       setEffectiveDate(null)
     }else{
@@ -212,6 +208,16 @@ const ContractsDetails = ({ contractId }: { contractId: string }) => {
     setOnTrackCheck(!onTrackCheck)
   }
 
+  const onChangeAssociate = (e: any) => {
+    let filterContactList = orgs?.data?.filter(
+      (item: any) => item?.orgName === e.target.value
+    );
+    let getContactId = filterContactList?.[0]?.guid;
+    setAssociateValue(e.target.value);
+    setContactId(getContactId);
+  };
+  console.log(contractData?.data,'contract data')
+  console.log(associateValue,'associateVal')
   return (
     <div className="bg-body py-4 my-4 rounded-3 border">
       <Form>
@@ -358,25 +364,24 @@ const ContractsDetails = ({ contractId }: { contractId: string }) => {
           <Row>
             <Col md={6}>
               <Form.Group className="mb-4 mx-4">
-                <div className="d-flex">
-                  <Form.Label className="required-field">
-                    Associated Organization
-                  </Form.Label>
-                  <TooltipOverlay content="Select the associated organization" />
-                </div>
-                <Controller
-                  control={control}
-                  name="partnerOrg"
-                  render={({ field: { onChange, value, ref }}) => (
-                    <Select
-                      ref={ref}
-                      placeholder={<div className="select-placeholder-text">Type to select partner organization</div>}
-                      options={partnerOrgList}
-                      value={value}
-                      onChange={onChange}
-                    />
-                  )}
-                />
+                <Form.Label className="d-flex">
+                  Associated Partner Organization
+                  <span className={`${styles.star_Icon}`}>*</span>
+                  <TooltipOverlay content="Enter the contract partner organization" />
+                </Form.Label>
+                <Form.Select 
+                  onChange={(e) => onChangeAssociate(e)}
+                  value={associateValue}
+                >
+                  <option value="" selected disabled>Select Associated Organization</option>
+                  {orgs?.data?.map((item: any, i: any) => {
+                    return (
+                      <option key={i} value={item.guid}>
+                        {item?.orgName}
+                      </option>
+                    );
+                  })}
+                </Form.Select>
               </Form.Group>
             </Col>
             <Col md={6}>
