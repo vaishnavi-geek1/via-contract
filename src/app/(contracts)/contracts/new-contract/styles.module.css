@@ -115,6 +115,11 @@
     cursor: pointer;
 }
 
+.error{
+    color: red;
+    text-align: left;
+}
+
 @media (max-width: 768px){
     .stepperBar{
         height: 30px;

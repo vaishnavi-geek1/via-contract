@@ -314,7 +314,6 @@ const ContractsDetails = ({ contractId }: { contractId: string }) => {
                 </Form.Label>
                 <div className={`${styles.contractDropdown}`}>
                   <DatePicker
-                    // id={name}
                     selected={effectiveDate}
                     onChange={(date: any) => onChangeEffective(date)}
                     showYearDropdown
@@ -322,7 +321,6 @@ const ContractsDetails = ({ contractId }: { contractId: string }) => {
                     placeholderText="MM/DD/YYYY"
                     className="border rounded"
                     showIcon
-                    //ref={ref}
                   />
                 </div>
               </Form.Group>
@@ -356,11 +354,11 @@ const ContractsDetails = ({ contractId }: { contractId: string }) => {
               <Form.Group className="mb-4 mx-4">
                 <Form.Label className="d-flex">
                   Contract Expiry Date
+                  <span className={`${styles.star_Icon}`}>*</span>
                   <TooltipOverlay content="Enter the contract expiry date" />
                 </Form.Label>
                 <div className={`${styles.contractDropdown}`}>
                   <DatePicker
-                    // id={name}
                     selected={expiryDate}
                     onChange={(date: any) => onChangeExpiry(date)}
                     minDate={new Date()}
@@ -369,7 +367,6 @@ const ContractsDetails = ({ contractId }: { contractId: string }) => {
                     placeholderText="MM/DD/YYYY"
                     className="border rounded"
                     showIcon
-                    //ref={ref}
                   />
                 </div>
               </Form.Group>

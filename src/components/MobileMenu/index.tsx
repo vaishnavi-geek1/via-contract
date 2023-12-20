@@ -54,7 +54,7 @@ const MobileMenu = () => {
             return (
               <Dropdown.Item
                 key={item.label}
-                className="bg-body"
+                className="bg-body px-4"
               >
                 <Link
                   className="text-decoration-none text-dark "
@@ -63,7 +63,7 @@ const MobileMenu = () => {
                   <i className={item.icon}></i>
                 
                   <span className="ps-2">{item.label}</span>
-                  <span className="d-flex ps-4 ms-2">{item.description}</span>
+                  <span className={`d-flex ps-4 ms-2 ${styles.description}`}>{item.description}</span>
                   
                 
                 </Link>
