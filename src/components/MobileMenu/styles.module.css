@@ -7,3 +7,7 @@
 .active__link {
   background-color: var(--secondary-darkest);
 }
+
+.description{
+  white-space: initial;
+}

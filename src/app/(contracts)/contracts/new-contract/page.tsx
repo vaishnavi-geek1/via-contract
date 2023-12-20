@@ -44,13 +44,13 @@ const Page = () => {
   const [expiryDate, setExpiryDate] = useState(null);
   const [effectiveDate, setEffectiveDate] = useState(null);
   const [associateValue, setAssociateValue] = useState<string | any>('');
-  const [totalValError, setTotalValError] = useState('')
   let [contact, setContact] = useState<string | any>('');
   const [trackBalance, setTrackBalance] = useState("yes");
   const [trackTime, setTrackTime] = useState("yes");
   const [contactId, setContactId] = useState(null);
   const [activeStep, setActiveStep] = useState(1);
   const [effectiveDateError, setEffectiveDateError] = useState("");
+  const [expiryDateError, setExpiryDateError] = useState("");
   const [associateValueError, setAssociateValueError] = useState("");
   const [primaryContacts, setPrimaryContacts] = useState([]);
   const [addContract, { isLoading, isSuccess }] = useAddContractsMutation();
@@ -59,6 +59,7 @@ const Page = () => {
   const [showToast, setShowToast] = useState(false);
   const [file, setFile] = useState<File | null>(null);
   const [fileArr, setFileArr] = useState<string | any>([]);
+  const [uploadErr, setUploadErr] = useState<string | any>('');
   const [uploadFileArr, setUploadFileArr] = useState<string | any>([])
   const { data: assignees } = useGetAllAssigneesQuery<any>([]);
   const { data: contractTypes } = useGetContractsTypesQuery([]);
@@ -155,8 +156,6 @@ const Page = () => {
     handleSubmit,
     register,
     reset,
-    setFocus,
-    setValue,
     watch,
   } = useForm<ContractSchema>({
     resolver: zodResolver(ContractSchema),
@@ -164,22 +163,20 @@ const Page = () => {
 
   let checkContractType = watch("contractType");
   const onSubmit: SubmitHandler<ContractSchema> = async (data) => {
-    let partnerOrgGuid = orgs?.data?.filter((item:any,i:any) => item?.orgName === associateValue)
-    // if (!associateValue || !contact) {
-    //   return;
-    // }
-    // setActiveStep(activeStep + 1);
+    let partnerOrgGuid = orgs?.data?.filter((item:any) => item?.orgName === associateValue)
     let effectiveDateFormat = moment(effectiveDate).toISOString();
     let expiryDateFormat = moment(expiryDate).toISOString();
     if (!effectiveDate || effectiveDate === null) {
       setEffectiveDateError("required");
+    } else if (!expiryDate || expiryDate === null) {
+      setExpiryDateError("required");
     } else if (!associateValue || associateValue === null) {
       setAssociateValueError("required");
     } else {
       let checkSelectedPartnerDetail: any[] = primaryContacts?.filter(
-        (item: any) => item?.firstName + " " + item?.lastName === contact
+        (item: any) => item?.guid === contact
       );
-    
+
       const contactGuid = checkSelectedPartnerDetail?.[0]?.guid;
       let dataObj = {
         contractName: data?.contractName,
@@ -207,7 +204,6 @@ const Page = () => {
           resetForm();
           toggleShowToast();
         } catch (error) {
-          setTotalValError('Please enter valid number')
           toggleShowToast();
         }
       }
@@ -244,8 +240,8 @@ const Page = () => {
     setAssociateValue(null);
     setContact(null);
     setEffectiveDateError("");
+    setExpiryDateError("")
     setAssociateValueError("");
-    setTotalValError("")
   };
 
   const renderRedirection = () => {
@@ -266,9 +262,19 @@ const Page = () => {
     if (e.target.files) {
       const files = e.target.files;
       setFile(e.target.files[0]);
+      setUploadErr('')
       for (let i = 0; i < files.length; i++) {
-        fileArr.push(files[i].name)
-        uploadFileArr.push(e.target.files[i])
+        let checkFileSize = (files[i].size / 1024) / 1024
+        if(checkFileSize <= 10 && files[i]?.type != 'text/plain'){
+          fileArr.push(files[i].name)
+          uploadFileArr.push(e.target.files[i])
+        }else{
+          if(files[i]?.type == 'text/plain'){
+            setUploadErr('File type not allowed')
+          }else{
+            setUploadErr('File size is greater than maximum limit')
+          }
+        }
       }
       setFileArr(fileArr)
       setUploadFileArr(uploadFileArr)
@@ -277,6 +283,7 @@ const Page = () => {
 
   const handleReset = () => {
     valueRef.value = null
+    setUploadErr('')
   };
 
   const renderStepOne = () => {
@@ -326,6 +333,7 @@ const Page = () => {
             <Col lg={6}>
               <Form.Label className="d-flex">
                 Contract Expiry Date
+                <span className={`${styles.star_Icon}`}>*</span>
                 <TooltipOverlay content="Enter the contract expiry date" />
               </Form.Label>
               <div className={`${styles.contractDropdown}`}>
@@ -339,6 +347,11 @@ const Page = () => {
                   className="border rounded"
                   showIcon
                 />
+                {(!expiryDate || expiryDate === null) && (
+                  <Form.Text className="text-danger">
+                    {expiryDateError}
+                  </Form.Text>
+                )}
               </div>
             </Col>
           </Row>
@@ -407,7 +420,9 @@ const Page = () => {
                   {...register("totalValue")}
                 />
               </div>
-              <span style={{color:'red',fontSize:'14px'}}>{totalValError}</span>
+              <Form.Text className="text-danger">
+                {errors.totalValue?.message}
+              </Form.Text>
             </Col>
           </Row>
 
@@ -562,7 +577,7 @@ const Page = () => {
                   <option value="" selected disabled>Select Primary Contract Contact</option>
                   {primaryContacts?.map((item: any, i: any) => {
                     return (
-                      <option key={i}>
+                      <option key={i} value={item.guid}>
                         {item?.firstName + " " + item?.lastName}
                       </option>
                     );
@@ -615,6 +630,7 @@ const Page = () => {
                 </h6>
               </div>
             </button>
+            <p className={`${styles.error}`}>{uploadErr}</p>
 
             <div className="d-flex mt-2">
               {fileArr?.map((item: any, i: any) => {
