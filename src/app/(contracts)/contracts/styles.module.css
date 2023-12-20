@@ -70,9 +70,6 @@
 .menuItem:active{
     background-color: var(--secondary-darkest) !important;
 }
-.menuItem:active span{
-    color: var(--secondary-color) !important
-}
 .menuItem:hover{
     background-color: var(--secondary-lightest) !important
 }
