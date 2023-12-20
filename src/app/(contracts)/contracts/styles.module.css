@@ -66,6 +66,16 @@
 .fieldStyle{
     font-weight: 400;
 }
+
+.menuItem:active{
+    background-color: var(--secondary-darkest) !important;
+}
+.menuItem:active span{
+    color: var(--secondary-color) !important
+}
+.menuItem span{
+    color:#212529;
+}
   
 @media (max-width: 1200px) {
     .input__view {

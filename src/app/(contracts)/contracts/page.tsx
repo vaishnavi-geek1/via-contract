@@ -268,8 +268,11 @@ const Page = () => {
                         <Dropdown.Item
                           onClick={handleShowAddNoteModal}
                           disabled={contractsIds?.length! === 0}
+                          className={`${styles.menuItem}`}
                         >
-                          <i className="bi bi-file-text pe-2"></i>Add Note
+                          <span>
+                            <i className="bi bi-file-text pe-2"></i>Add Note
+                          </span>
                         </Dropdown.Item>
                       ) : (
                         <OverlayTrigger
@@ -280,8 +283,10 @@ const Page = () => {
                           }
                         >
                           <div>
-                            <Dropdown.Item disabled>
-                              <i className="bi bi-file-text pe-2"></i>Add Note
+                            <Dropdown.Item className={`${styles.menuItem}`} disabled>
+                              <span>
+                                <i className="bi bi-file-text pe-2"></i>Add Note
+                              </span>
                             </Dropdown.Item>
                           </div>
                         </OverlayTrigger>
@@ -299,10 +304,10 @@ const Page = () => {
                       </span>
                     </Dropdown.Toggle>
                     <Dropdown.Menu className="w-100">
-                      <Dropdown.Item onClick={handleAddContract}>
-                        Add Contracts
+                      <Dropdown.Item className={`${styles.menuItem}`} onClick={handleAddContract}>
+                        <span>Add Contracts</span>
                       </Dropdown.Item>
-                      <Dropdown.Item href="#">Bulk Add</Dropdown.Item>
+                      <Dropdown.Item className={`${styles.menuItem}`} href="#"><span>Bulk Add</span></Dropdown.Item>
                     </Dropdown.Menu>
                   </Dropdown>
                 </div>
