@@ -19,11 +19,11 @@ const ExportGridButton = ({
       variant="link"
       id="dropdown-toggle"
     >
-      <Dropdown.Item onClick={onCSVExport}>
+      <Dropdown.Item className="text-dark" onClick={onCSVExport}>
         <i className="bi bi-filetype-csv pe-2"></i>
         CSV Export
       </Dropdown.Item>
-      <Dropdown.Item onClick={onExcelExport}>
+      <Dropdown.Item className="text-dark" onClick={onExcelExport}>
         <i className="bi bi-file-earmark-excel pe-2"></i>
         Excel Export
       </Dropdown.Item>

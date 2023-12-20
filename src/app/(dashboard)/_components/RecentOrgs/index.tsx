@@ -65,21 +65,23 @@ const RecentOrgs = () => {
   }, [recentOrgs]);
 
   const onCSVExport = useCallback(() => {
-    gridRef.current!.api.exportDataAsCsv({
+    const params = {
+      fileName: "recent-orgs",
       processCellCallback: (params: ProcessCellForExportParams) => {
-        const { value } = params;
-        return value === undefined || null ? "" : value;
+        return params.value;
       },
-    });
+    };
+    gridRef.current!.api.exportDataAsCsv(params);
   }, []);
 
   const onExcelExport = useCallback(() => {
-    gridRef.current!.api.exportDataAsExcel({
+    const params = {
+      fileName: "recent-orgs",
       processCellCallback: (params: ProcessCellForExportParams) => {
-        const { value } = params;
-        return value === undefined || null ? "" : value;
+        return params.value;
       },
-    });
+    };
+    gridRef.current!.api.exportDataAsExcel(params);
   }, []);
 
   return (
