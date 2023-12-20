@@ -66,7 +66,7 @@ const Page = ({
       <main className="d-flex">
         <OrgSidebar partnerOrgId={partnerOrgId} />
         <div className="container-fluid px-4 w-100 bg-light">
-          {/* <OrgInfoMobile partnerOrgId={partnerOrgId} /> */}
+          <OrgInfoMobile partnerOrgId={partnerOrgId} />
           <Breadcrumb className="pt-3 d-none d-sm-block">
             <Breadcrumb.Item href="/">Home</Breadcrumb.Item>
             <Breadcrumb.Item href="/organizations">
@@ -110,13 +110,13 @@ const Page = ({
               <Dropdown.Toggle
                 variant="primary"
                 id="dropdown-toggle"
-                className="w-75 d-flex justify-content-between align-items-center px-3"
+                className="w-100 d-flex justify-content-between align-items-center px-3"
               >
                 {selectedTab.charAt(0).toUpperCase() + selectedTab.slice(1)}
                 <i className="bi bi-chevron-down ps-2"></i>
               </Dropdown.Toggle>
 
-              <Dropdown.Menu className="w-75 text-center">
+              <Dropdown.Menu className="w-100 text-center">
                 {tabs.map((tab) => {
                   return (
                     <Dropdown.Item
