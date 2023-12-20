@@ -10,6 +10,8 @@ import { useGetPartnerOrgDetailsQuery } from "@/store/features/api/apiSlice";
 import TagsMultiSelect from "@/components/Tags/TagsMultiSelect";
 import TagComponent from "@/components/Tags/TagComponent";
 import { Tag } from "@/types/tag";
+import { useState } from "react";
+import ManageTagsOffcanvas from "@/components/Tags/ManageTagsOffcanvas";
 
 type PropType = {
   partnerOrgId: string;
@@ -17,13 +19,12 @@ type PropType = {
 
 const OrgSidebar = ({ partnerOrgId }: PropType) => {
   const { data: partnerOrg } = useGetPartnerOrgDetailsQuery(partnerOrgId);
+  const [showManageTags, setShowManageTags] = useState(false);
+  const handleShowManageTags = (val: boolean) => {
+    setShowManageTags(val);
+  };
+  const handleCloseManageTags = () => setShowManageTags(false);
 
-  const {
-    control,
-    formState: { errors, isSubmitSuccessful },
-    handleSubmit,
-    register,
-  } = useForm();
   return (
     <aside className={`${styles.sidebar} d-none d-lg-block mb-4 h-100`}>
       <div className="h-100">
@@ -141,36 +142,41 @@ const OrgSidebar = ({ partnerOrgId }: PropType) => {
             </div>
             <span>
               {partnerOrg &&
-                `${partnerOrg?.data.assignedTo.firstName} ${
-                  partnerOrg?.data.assignedTo.lastName
-                }`}
+                `${partnerOrg?.data.assignedTo.firstName} ${partnerOrg?.data.assignedTo.lastName}`}
             </span>
           </div>
         </div>
         <div className="p-4">
-          <Form.Group className="mb-3">
-            <div className="d-flex">
-              <Form.Label>Organization Tags</Form.Label>
-              <TooltipOverlay content="Categorize the organization for internal sorting and reference." />
-            </div>
-            <Row>
-              {partnerOrg?.data.selectedTagResponseList.tagResponseDTOList.map(
-                (tag: Tag) => {
-                  return (
-                    <Col md="auto" key={tag.guid} className="m-1">
-                      <TagComponent
-                        name={tag.name}
-                        emoji={tag.tagEmoji}
-                        bgHexCode={tag.tagColor.bgHexCode}
-                        fontHexCode={tag.tagColor.fontHexCode}
-                      />
-                      {/* <div className={styles.tag__desc}>{tag.description}</div> */}
-                    </Col>
-                  );
-                }
-              )}
-            </Row>
-          </Form.Group>
+          {partnerOrg?.data.selectedTagResponseList.tagResponseDTOList.length > 0 && (
+            <Form.Group className="mb-3">
+              <div className="d-flex">
+                <Form.Label>Organization Tags</Form.Label>
+                <TooltipOverlay content="Categorize the organization for internal sorting and reference." />
+              </div>
+              <Row>
+                {partnerOrg?.data.selectedTagResponseList.tagResponseDTOList.map(
+                  (tag: Tag) => {
+                    return (
+                      <Col md="auto" key={tag.guid} className="m-1">
+                        <TagComponent
+                          name={tag.name}
+                          emoji={tag.tagEmoji}
+                          bgHexCode={tag.tagColor.bgHexCode}
+                          fontHexCode={tag.tagColor.fontHexCode}
+                        />
+                        {/* <div className={styles.tag__desc}>{tag.description}</div> */}
+                      </Col>
+                    );
+                  }
+                )}
+              </Row>
+            </Form.Group>
+          )}
+          <div className="border rounded d-flex justify-content-center mb-3">
+            <Button variant="link" onClick={() => handleShowManageTags(true)}>
+              <span>Manage Tags</span>
+            </Button>
+          </div>
           {partnerOrg?.data.addressResponseDTO && (
             <div>
               <span className={`${nunito.className} ${styles.label}`}>
@@ -187,6 +193,11 @@ const OrgSidebar = ({ partnerOrgId }: PropType) => {
           )}
         </div>
       </div>
+      <ManageTagsOffcanvas
+        show={showManageTags}
+        handleClose={handleCloseManageTags}
+        handleShow={handleShowManageTags}
+      />
     </aside>
   );
 };
