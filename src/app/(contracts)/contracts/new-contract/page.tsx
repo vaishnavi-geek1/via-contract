@@ -60,6 +60,7 @@ const Page = () => {
   const [showToast, setShowToast] = useState(false);
   const [file, setFile] = useState<File | null>(null);
   const [fileArr, setFileArr] = useState<string | any>([]);
+  const [uploadErr, setUploadErr] = useState<string | any>('');
   const [uploadFileArr, setUploadFileArr] = useState<string | any>([])
   const { data: assignees } = useGetAllAssigneesQuery<any>([]);
   const { data: contractTypes } = useGetContractsTypesQuery([]);
@@ -174,9 +175,9 @@ const Page = () => {
       setAssociateValueError("required");
     } else {
       let checkSelectedPartnerDetail: any[] = primaryContacts?.filter(
-        (item: any) => item?.firstName + " " + item?.lastName === contact
+        (item: any) => item?.guid === contact
       );
-    
+
       const contactGuid = checkSelectedPartnerDetail?.[0]?.guid;
       let dataObj = {
         contractName: data?.contractName,
@@ -264,9 +265,19 @@ const Page = () => {
     if (e.target.files) {
       const files = e.target.files;
       setFile(e.target.files[0]);
+      setUploadErr('')
       for (let i = 0; i < files.length; i++) {
-        fileArr.push(files[i].name)
-        uploadFileArr.push(e.target.files[i])
+        let checkFileSize = (files[i].size / 1024) / 1024
+        if(checkFileSize <= 10 && files[i]?.type != 'text/plain'){
+          fileArr.push(files[i].name)
+          uploadFileArr.push(e.target.files[i])
+        }else{
+          if(files[i]?.type == 'text/plain'){
+            setUploadErr('File type not allowed')
+          }else{
+            setUploadErr('File size is greater than maximum limit')
+          }
+        }
       }
       setFileArr(fileArr)
       setUploadFileArr(uploadFileArr)
@@ -275,6 +286,7 @@ const Page = () => {
 
   const handleReset = () => {
     valueRef.value = null
+    setUploadErr('')
   };
 
   const renderStepOne = () => {
@@ -566,7 +578,7 @@ const Page = () => {
                   <option value="" selected disabled>Select Primary Contract Contact</option>
                   {primaryContacts?.map((item: any, i: any) => {
                     return (
-                      <option key={i}>
+                      <option key={i} value={item.guid}>
                         {item?.firstName + " " + item?.lastName}
                       </option>
                     );
@@ -619,6 +631,7 @@ const Page = () => {
                 </h6>
               </div>
             </button>
+            <p className={`${styles.error}`}>{uploadErr}</p>
 
             <div className="d-flex mt-2">
               {fileArr?.map((item: any, i: any) => {
