@@ -270,7 +270,7 @@ const Page = () => {
           uploadFileArr.push(e.target.files[i])
         }else{
           if(files[i]?.type == 'text/plain'){
-            setUploadErr('File type not allowed')
+            setUploadErr('The file you choose is not valid, kindly choose File Types: .doc, .docx, .pdf, .xls, .xlsx, .csv, .png, .jpeg')
           }else{
             setUploadErr('File size is greater than maximum limit')
           }
@@ -550,11 +550,9 @@ const Page = () => {
                   <option value="" selected disabled>Select Associated Organization</option>
                   {orgs?.data?.map((item: any, i: any) => {
                     return (
-                      <div key={i}>
-                        <option value={item.orgName}>
-                          {item?.orgName}
-                        </option>
-                      </div>
+                      <option key={i} value={item.orgName}>
+                        {item?.orgName}
+                      </option>
                     );
                   })}
                   <option>+ Create a New Organization</option>

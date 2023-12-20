@@ -56,7 +56,7 @@ const AddDocument = ({ show, handleClose , contractId }: PropType) => {
           uploadFileArr.push(e.target.files[i])
         }else{
           if(files[i]?.type == 'text/plain'){
-            setUploadErr('File type not allowed')
+            setUploadErr('The file you choose is not valid, kindly choose File Types: .doc, .docx, .pdf, .xls, .xlsx, .csv, .png, .jpeg')
           }else{
             setUploadErr('File size is greater than maximum limit')
           }
