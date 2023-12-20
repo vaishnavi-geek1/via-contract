@@ -155,6 +155,7 @@ export const apiSlice = createApi({
     getConDetails: builder.query({
       query: (contractId) =>
         `/cms/contracts/v1/admin-orgs/1/contracts/${contractId}`,
+      providesTags: ["contractsList"],
     }),
     getContracts: builder.query({
       query: () => `/cms/contracts/v1/admin-orgs/1/contracts`,

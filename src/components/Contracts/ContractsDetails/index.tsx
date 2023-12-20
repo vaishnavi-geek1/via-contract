@@ -33,6 +33,15 @@ const ContractsDetails = ({ contractId }: { contractId: string }) => {
   const { data: contractStatus } = useGetContractStatusQuery(null);
   const [ getPrimaryContracts ] = useLazyGetPrimaryContractsQuery();
   const [ primaryContacts, setPrimaryContacts ] = useState([])
+  const [
+    updateConDetails,
+    { isLoading: isLoadingUpate, isSuccess: isSuccessUpdate },
+  ] = useUpdateConDetailsMutation();
+
+  const [
+    deleteContract,
+    { isLoading: isLoadingDelete, isSuccess: isSuccessDelete },
+  ] = useDeleteContractMutation();
   const ContractTypeList = contractTypes?.data?.map(
     (contractsType: any) => ({
       label: contractsType.name,
@@ -63,15 +72,6 @@ const ContractsDetails = ({ contractId }: { contractId: string }) => {
       label: `${item.firstName} ${item.lastName}`,
     })
   );
-  
-  const [
-    updateConDetails,
-    { isLoading: isLoadingUpate, isSuccess: isSuccessUpdate },
-  ] = useUpdateConDetailsMutation();
-  const [
-    deleteContract,
-    { isLoading: isLoadingDelete, isSuccess: isSuccessDelete },
-  ] = useDeleteContractMutation();
 
   useEffect(() => {
     const fetchData = async () => {
@@ -139,10 +139,10 @@ const ContractsDetails = ({ contractId }: { contractId: string }) => {
     }
 
     try {
-      updateConDetails({ contractId, dataObj }).unwrap();
+      const response = await updateConDetails({ contractId, dataObj }).unwrap();
       toggleShowToast();
     } catch (error) {
-      console.log(error);
+      toggleShowToast();
     }
   };
 
@@ -161,8 +161,6 @@ const ContractsDetails = ({ contractId }: { contractId: string }) => {
       value: contractData?.data?.assignedTo.guid,
       label: `${contractData?.data?.assignedTo.firstName} ${contractData?.data?.assignedTo.lastName}`,
     };
-    console.log(contractData,'contractData?.data')
-    console.log(assignedToSelectedValue,'assignedToSelectedValue')
 
     const contactToSelectedValue = {
       value: contractData?.data?.primaryContactResponse.guid,
