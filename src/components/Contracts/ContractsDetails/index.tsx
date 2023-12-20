@@ -239,18 +239,18 @@ const ContractsDetails = ({ contractId }: { contractId: string }) => {
               <Form.Group className="mb-4 mx-4">
                 <div className="d-flex">
                   <Form.Label className="required-field">
-                    Associated Organization
+                    Status
                   </Form.Label>
-                  <TooltipOverlay content="Select the associated organization" />
+                  <TooltipOverlay content="Select the status." />
                 </div>
                 <Controller
                   control={control}
-                  name="partnerOrg"
+                  name="statusTo"
                   render={({ field: { onChange, value, ref }}) => (
                     <Select
                       ref={ref}
-                      placeholder={<div className="select-placeholder-text">Type to select partner organization</div>}
-                      options={partnerOrgList}
+                      placeholder={<div className="select-placeholder-text">Select the status</div>}
+                      options={StatusList}
                       value={value}
                       onChange={onChange}
                     />
@@ -328,31 +328,6 @@ const ContractsDetails = ({ contractId }: { contractId: string }) => {
             </Col>
             <Col md>
               <Form.Group className="mb-4 mx-4">
-                <div className="d-flex">
-                  <Form.Label className="required-field">
-                    Status
-                  </Form.Label>
-                  <TooltipOverlay content="Select the status." />
-                </div>
-                <Controller
-                  control={control}
-                  name="statusTo"
-                  render={({ field: { onChange, value, ref }}) => (
-                    <Select
-                      ref={ref}
-                      placeholder={<div className="select-placeholder-text">Select the status</div>}
-                      options={StatusList}
-                      value={value}
-                      onChange={onChange}
-                    />
-                  )}
-                />
-              </Form.Group>
-            </Col>
-          </Row>
-          <Row>
-            <Col md>
-              <Form.Group className="mb-4 mx-4">
                 <Form.Label className="d-flex">
                   Contract Expiry Date
                   <span className={`${styles.star_Icon}`}>*</span>
@@ -381,6 +356,29 @@ const ContractsDetails = ({ contractId }: { contractId: string }) => {
           </Row>
           <hr className="mx-3" />
           <Row>
+            <Col md={6}>
+              <Form.Group className="mb-4 mx-4">
+                <div className="d-flex">
+                  <Form.Label className="required-field">
+                    Associated Organization
+                  </Form.Label>
+                  <TooltipOverlay content="Select the associated organization" />
+                </div>
+                <Controller
+                  control={control}
+                  name="partnerOrg"
+                  render={({ field: { onChange, value, ref }}) => (
+                    <Select
+                      ref={ref}
+                      placeholder={<div className="select-placeholder-text">Type to select partner organization</div>}
+                      options={partnerOrgList}
+                      value={value}
+                      onChange={onChange}
+                    />
+                  )}
+                />
+              </Form.Group>
+            </Col>
             <Col md={6}>
               <Form.Group className="mb-4 mx-4">
                 <div className="d-flex">
