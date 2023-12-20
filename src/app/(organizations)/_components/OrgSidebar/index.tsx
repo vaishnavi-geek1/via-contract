@@ -141,8 +141,8 @@ const OrgSidebar = ({ partnerOrgId }: PropType) => {
             </div>
             <span>
               {partnerOrg &&
-                `${partnerOrg?.data.assignedTo.at(0).firstName} ${
-                  partnerOrg?.data.assignedTo.at(0).lastName
+                `${partnerOrg?.data.assignedTo.firstName} ${
+                  partnerOrg?.data.assignedTo.lastName
                 }`}
             </span>
           </div>
