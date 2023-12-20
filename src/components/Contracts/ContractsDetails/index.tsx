@@ -28,10 +28,9 @@ const ContractsDetails = ({ contractId }: { contractId: string }) => {
   const [trackTime, setTrackTime] = useState("yes");
   const { data: contractData } = useGetConDetailsQuery(contractId);
   const { data: contractTypes } = useGetContractsTypesQuery([])
-  const { data: assignees } = useGetAllAssigneesQuery([]);
+  const { data: assignees, isLoading: isLoadingAssignees } = useGetAllAssigneesQuery([]);
   const { data: orgs } = useGetPartnerOrgsQuery(null);
   const { data: contractStatus } = useGetContractStatusQuery(null);
-
   const [ getPrimaryContracts ] = useLazyGetPrimaryContractsQuery();
   const [ primaryContacts, setPrimaryContacts ] = useState([])
   const ContractTypeList = contractTypes?.data?.map(
@@ -40,28 +39,24 @@ const ContractsDetails = ({ contractId }: { contractId: string }) => {
       value: contractsType.id,
     })
   )
-
   const AssigneeList = assignees?.data.userResponseDTOList.map(
     (assignee: any) => ({
       value: assignee.guid,
       label: `${assignee.firstName} ${assignee.lastName}`,
     })
   );
-
   const StatusList = contractStatus?.data.contractStatusResponse.map(
     (status: any) => ({
       value: status.id,
       label: `${status.name}`,
     })
   );
-
   const partnerOrgList = orgs?.data.map(
     (item: any) => ({
       value: item.guid,
       label: `${item.orgName}`,
     })
   );
-
   const contactList = primaryContacts.map(
     (item: any) => ({
       value: item.guid,
@@ -123,12 +118,12 @@ const ContractsDetails = ({ contractId }: { contractId: string }) => {
     let modifyExpiryDate = moment(expiryDate).format('YYYY-MM-DD');
     let modifyConEffectiveDate = moment(contractData?.data?.startDate).format('YYYY-MM-DD');
     let modifyConExpiryDate = moment(contractData?.data?.expiryDate).format('YYYY-MM-DD');
-
+  
     let dataObj = {
       contractName: data?.contractName,
       effectiveDate: effectiveDate ? modifyEffectiveDate : modifyConEffectiveDate,
       expiryDate: expiryDate ? modifyExpiryDate : modifyConExpiryDate,
-      assignedToGuid: contractData?.data?.assignedTo?.guid,
+      assignedToGuid: data?.assignedTo?.value,
       contractType: data?.contractType?.label,
       totalValue: data?.totalValue,
       partnerOrganizationDetails: {
@@ -142,8 +137,7 @@ const ContractsDetails = ({ contractId }: { contractId: string }) => {
       },
       contractStatus: data?.statusTo?.label
     }
-    console.log(contractData,'contractData')
-    console.log(dataObj,'dataObj')
+
     try {
       updateConDetails({ contractId, dataObj }).unwrap();
       toggleShowToast();
@@ -153,6 +147,7 @@ const ContractsDetails = ({ contractId }: { contractId: string }) => {
   };
 
   useEffect(() => {
+  
     let trackBal = contractData?.data?.enableTrackBalance === 1 ? true : false
     const contractTypeSelectedValue = {
       value: contractData?.data?.contractType.id,
@@ -164,8 +159,10 @@ const ContractsDetails = ({ contractId }: { contractId: string }) => {
     }
     const assignedToSelectedValue = {
       value: contractData?.data?.assignedTo.guid,
-      label: `${contractData?.data.assignedTo.firstName} ${contractData?.data.assignedTo.lastName}`,
+      label: `${contractData?.data?.assignedTo.firstName} ${contractData?.data?.assignedTo.lastName}`,
     };
+    console.log(contractData,'contractData?.data')
+    console.log(assignedToSelectedValue,'assignedToSelectedValue')
 
     const contactToSelectedValue = {
       value: contractData?.data?.primaryContactResponse.guid,
@@ -274,12 +271,18 @@ const ContractsDetails = ({ contractId }: { contractId: string }) => {
                   <TooltipOverlay content="Select the internal team member responsible for overseeing this contract." />
                 </div>
                 <Controller
-                  control={control}
                   name="assignedTo"
-                  render={({ field: { onChange, value, ref }}) => (
+                  control={control}
+                  render={({ field: { onChange, value, ref } }: any) => (
                     <Select
-                      ref={ref}
-                      placeholder={<div className="select-placeholder-text">Type to select partner organization</div>}
+                      name="assignedTo"
+                      placeholder={
+                        <div className="select-placeholder-text">
+                          Type to select internal assignee
+                        </div>
+                      }
+                      
+                      isLoading={isLoadingAssignees}
                       options={AssigneeList}
                       value={value}
                       onChange={onChange}
