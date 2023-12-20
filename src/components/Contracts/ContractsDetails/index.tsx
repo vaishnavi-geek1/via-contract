@@ -152,8 +152,6 @@ const ContractsDetails = ({ contractId }: { contractId: string }) => {
     }
   };
 
-  console.log(contractData?.data,'contract data')
-
   useEffect(() => {
     let trackBal = contractData?.data?.enableTrackBalance === 1 ? true : false
     const contractTypeSelectedValue = {
@@ -461,7 +459,7 @@ const ContractsDetails = ({ contractId }: { contractId: string }) => {
                       Automatic Tracking: {onTrackCheck && 'ON' }
                     </p>
                     <div className="form-check form-switch">
-                      <input className="form-check-input" type="checkbox" defaultChecked={onTrackCheck} onChange={inboundToggle} role="switch" id="flexSwitchCheckChecked" />
+                      <input className="form-check-input" type="checkbox" defaultChecked={contractData?.data?.enableTrackBalance} onChange={inboundToggle} role="switch" id="flexSwitchCheckChecked" />
                     </div>
                   </div>
                 </Col>
