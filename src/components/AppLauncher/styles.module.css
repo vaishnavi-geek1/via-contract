@@ -2,8 +2,53 @@
   width: 519px;
 }
 
+.org__settings__btn span {
+  font-size: var(--fs-400);
+}
+.admin__avatar {
+  width: 300px;
+}
+
+
+.admin__avatar span {
+  font-size: var(--fs-400);
+}
+
+.admin__avatar__img {
+  position: relative;
+  width: 75px;
+  height: 75px;
+}
+
+.admin__avatar__img img {
+  border-radius: 50%;
+}
+
+.mobile__menu {
+  border-radius: 0px;
+  width: 100vw;
+  margin-left: -10px !important;
+}
+
 @media (min-width: 768px) and (max-width: 1440px) {
   .app__launcher__container {
     width: 375px;
   }
+
+  .admin__avatar__img {
+    width: 65px;
+    height: 65px;
+  }
+  .admin__avatar {
+    width: 250px;
+  }
+}
+.iconlabel{
+  font-size: var(--fs-500) ;
+  font-weight: 600;
+  color: var(--gray-dark);
+}
+.icon_label_description{
+  font-size: var(--fs-300);
+  color:#666;
 }

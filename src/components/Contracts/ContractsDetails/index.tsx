@@ -128,9 +128,7 @@ const ContractsDetails = ({ contractId }: { contractId: string }) => {
       contractName: data?.contractName,
       effectiveDate: effectiveDate ? modifyEffectiveDate : modifyConEffectiveDate,
       expiryDate: expiryDate ? modifyExpiryDate : modifyConExpiryDate,
-
-      //assignedToGuid: data?.assignedTo,
-      assinedToGuid: "Iac23jriebk4",
+      assignedToGuid: contractData?.data?.assignedTo?.guid,
       contractType: data?.contractType?.label,
       totalValue: data?.totalValue,
       partnerOrganizationDetails: {
@@ -144,7 +142,7 @@ const ContractsDetails = ({ contractId }: { contractId: string }) => {
       },
       contractStatus: data?.statusTo?.label
     }
-
+    console.log(contractData,'contractData')
     console.log(dataObj,'dataObj')
     try {
       updateConDetails({ contractId, dataObj }).unwrap();
@@ -153,8 +151,6 @@ const ContractsDetails = ({ contractId }: { contractId: string }) => {
       console.log(error);
     }
   };
-
-  console.log(contractData?.data,'contract data')
 
   useEffect(() => {
     let trackBal = contractData?.data?.enableTrackBalance === 1 ? true : false
@@ -463,7 +459,7 @@ const ContractsDetails = ({ contractId }: { contractId: string }) => {
                       Automatic Tracking: {onTrackCheck && 'ON' }
                     </p>
                     <div className="form-check form-switch">
-                      <input className="form-check-input" type="checkbox" defaultChecked={!onTrackCheck} onChange={inboundToggle} role="switch" id="flexSwitchCheckChecked" />
+                      <input className="form-check-input" type="checkbox" defaultChecked={contractData?.data?.enableTrackBalance} onChange={inboundToggle} role="switch" id="flexSwitchCheckChecked" />
                     </div>
                   </div>
                 </Col>

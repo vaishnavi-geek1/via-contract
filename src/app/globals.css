@@ -21,6 +21,7 @@
   --info-text: #255a94;
   --success: #2a8a53;
   --black: #373737;
+  --gray-dark: #474747;
   --fs-900: 50px;
   --fs-700: 36px;
   --fs-600: 25px;
@@ -43,6 +44,7 @@
 }
 
 /* BOOTSTRAP ICONS */
+
 
 .bi-grid-3x3-gap-fill {
   color: #666666;
@@ -361,8 +363,15 @@ p {
   font-style: italic; 
 }
 
-
 @media (min-width: 768px) and (max-width: 1440px) {
+  .bi-box-arrow-in-down,
+  .bi-journal-check,
+  .bi-book-half,
+  .bi-globe2,
+  .bi-car-front-fill{
+    color:#373737;
+    font-size:var(--fs-900)
+  }
   .avatar {
     width: 35px;
     height: 35px;
@@ -371,6 +380,17 @@ p {
   .org-logo {
     width: 95px;
     height: 95px;
+  }
+}
+
+@media (max-width: 575px) {
+  .bi-box-arrow-in-down,
+  .bi-journal-check,
+  .bi-book-half,
+  .bi-globe2,
+  .bi-car-front-fill{
+    color:#373737;
+    font-size:var(--fs-600)
   }
 }
 

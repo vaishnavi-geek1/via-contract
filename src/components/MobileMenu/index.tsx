@@ -48,28 +48,32 @@ const MobileMenu = () => {
             );
           })}
         </Stack>
-        <Container className="px-3">
-          <Row className="pt-4">
-            {featureList.map((item) => {
-              return (
-                <Col key={item.label} xs={4}>
-                  <Link
-                    href={`${item.route}`}
-                    className="d-flex flex-column align-items-center text-decoration-none shadow-sm bg-body rounded-3 py-3 mb-4"
-                  >
-                    <i className={item.icon}></i>
-                    <span className="text-center text-dark mt-2">
-                      {item.label}
-                    </span>
-                  </Link>
-                </Col>
-              );
-            })}
-          </Row>
-        </Container>
+
+        <Stack gap={2}>
+          {featureList?.map((item) => {
+            return (
+              <Dropdown.Item
+                key={item.label}
+                className="bg-body"
+              >
+                <Link
+                  className="text-decoration-none text-dark "
+                  href={`${item.route}`}
+                >
+                  <i className={item.icon}></i>
+                
+                  <span className="ps-2">{item.label}</span>
+                  <span className="d-flex ps-4 ms-2">{item.description}</span>
+                  
+                
+                </Link>
+              </Dropdown.Item>
+            );
+          })}
+        </Stack>
         <div className="d-flex justify-content-center align-items-center bg-body py-4 border-top">
           <Link
-            href={`${process.env.NEXT_PUBLIC_SETTINGS_URL}`}
+            href={process.env.NEXT_PUBLIC_SETTINGS_URL!}
             className="d-flex justify-content-center align-items-center border border-dark rounded-3 p-2 flex-grow-1 mx-3 text-decoration-none text-dark"
           >
             <i className="bi bi-gear-fill"></i>
