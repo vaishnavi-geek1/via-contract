@@ -73,8 +73,8 @@
 .menuItem:active span{
     color: var(--secondary-color) !important
 }
-.menuItem span{
-    color:#212529;
+.menuItem:hover{
+    background-color: var(--secondary-lightest) !important
 }
   
 @media (max-width: 1200px) {

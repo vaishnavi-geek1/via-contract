@@ -57,19 +57,23 @@ const ExpiringContracts = () => {
   }, [expiringContracts]);
 
   const onCSVExport = useCallback(() => {
-    gridRef.current!.api.exportDataAsCsv({
+    const params = {
+      fileName: "expiring-contracts",
       processCellCallback: (params: ProcessCellForExportParams) => {
         return params.value;
       },
-    });
+    };
+    gridRef.current!.api.exportDataAsCsv(params);
   }, []);
 
   const onExcelExport = useCallback(() => {
-    gridRef.current!.api.exportDataAsExcel({
+    const params = {
+      fileName: "expiring-contracts",
       processCellCallback: (params: ProcessCellForExportParams) => {
         return params.value;
       },
-    });
+    };
+    gridRef.current!.api.exportDataAsExcel(params);
   }, []);
 
   return (

@@ -50,7 +50,7 @@ const Page = () => {
   const [showAddNoteModal, setShowAddNoteModal] = useState(false);
   const handleCloseAddNoteModal = () => setShowAddNoteModal(false);
   const handleShowAddNoteModal = () => setShowAddNoteModal(true);
-  const { data: contracts,isLoading,isError } = useGetContractsQuery(null);
+  const { data: contracts, isLoading, isError } = useGetContractsQuery(null);
   const { data: conInsights } = useGetContractsInsightsQuery(null);
   const [contractsIds, setContractsIds] = useState<string[]>();
   const [searchText, setSearchText] = useState("");
@@ -125,14 +125,26 @@ const Page = () => {
       headerClass: "contractHead",
       cellStyle: { textAlign: "start" },
     },
-    { field: "contractType", headerName: "Contract Type",headerClass: "contractHead" },
-    { field: "primaryContact", headerName: "Primary Contact",headerClass: "contractHead" },
-    { field: "assignedTo", headerName: "Assigned To",headerClass: "contractHead" },
+    {
+      field: "contractType",
+      headerName: "Contract Type",
+      headerClass: "contractHead",
+    },
+    {
+      field: "primaryContact",
+      headerName: "Primary Contact",
+      headerClass: "contractHead",
+    },
+    {
+      field: "assignedTo",
+      headerName: "Assigned To",
+      headerClass: "contractHead",
+    },
     {
       field: "status",
       headerName: "Contract Status",
       cellRenderer: StatusName,
-      headerClass: "contractHead"
+      headerClass: "contractHead",
     },
   ]);
 
@@ -266,9 +278,9 @@ const Page = () => {
                     <Dropdown.Menu className="w-100">
                       {contractsIds?.length! > 0 ? (
                         <Dropdown.Item
+                          className={`text-dark ${styles.menuItem}`}
                           onClick={handleShowAddNoteModal}
                           disabled={contractsIds?.length! === 0}
-                          className={`${styles.menuItem}`}
                         >
                           <span>
                             <i className="bi bi-file-text pe-2"></i>Add Note
@@ -276,17 +288,15 @@ const Page = () => {
                         </Dropdown.Item>
                       ) : (
                         <OverlayTrigger
-                          placement={'auto'}
+                          placement={"auto"}
                           delay={{ show: 250, hide: 400 }}
                           overlay={
                             <Tooltip>Select at least one contract</Tooltip>
                           }
                         >
                           <div>
-                            <Dropdown.Item className={`${styles.menuItem}`} disabled>
-                              <span>
-                                <i className="bi bi-file-text pe-2"></i>Add Note
-                              </span>
+                            <Dropdown.Item className={`text-dark ${styles.menuItem}`} disabled>
+                              <i className="bi bi-file-text pe-2"></i>Add Note
                             </Dropdown.Item>
                           </div>
                         </OverlayTrigger>
@@ -297,17 +307,17 @@ const Page = () => {
 
                 <div className="mx-2">
                   <Dropdown>
-                    <Dropdown.Toggle variant="primary" id="dropdown-toggle">
+                    <Dropdown.Toggle  variant="primary" id="dropdown-toggle">
                       <span className="fw-bold">
                         <i className="bi bi-plus pe-2"></i>
                         Add Contracts
                       </span>
                     </Dropdown.Toggle>
                     <Dropdown.Menu className="w-100">
-                      <Dropdown.Item className={`${styles.menuItem}`} onClick={handleAddContract}>
+                      <Dropdown.Item className={`text-dark ${styles.menuItem}`} onClick={handleAddContract}>
                         <span>Add Contracts</span>
                       </Dropdown.Item>
-                      <Dropdown.Item className={`${styles.menuItem}`} href="#"><span>Bulk Add</span></Dropdown.Item>
+                      <Dropdown.Item className={`text-dark ${styles.menuItem}`} href="#"><span>Bulk Add</span></Dropdown.Item>
                     </Dropdown.Menu>
                   </Dropdown>
                 </div>
@@ -323,9 +333,7 @@ const Page = () => {
                   Error fetching contracts. Please try again later.
                 </div>
               ) : contracts?.data.length === 0 ? (
-                <div className={styles.fetch__message}>
-                  No Contracts found.
-                </div>
+                <div className={styles.fetch__message}>No Contracts found.</div>
               ) : (
                 <AgGrid
                   gridRef={gridRef}

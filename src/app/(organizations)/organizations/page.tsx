@@ -108,21 +108,25 @@ const Page = () => {
   };
 
   const onCSVExport = useCallback(() => {
-    gridRef.current!.api.exportDataAsCsv({
+    const params = {
+      fileName: "contacts.csv",
       processCellCallback: (params: ProcessCellForExportParams) => {
         const { value } = params;
         return value === undefined || null ? "" : value;
       },
-    });
+    };
+    gridRef.current!.api.exportDataAsCsv(params);
   }, []);
 
   const onExcelExport = useCallback(() => {
-    gridRef.current!.api.exportDataAsExcel({
+    const params = {
+      fileName: "contacts.csv",
       processCellCallback: (params: ProcessCellForExportParams) => {
         const { value } = params;
         return value === undefined || null ? "" : value;
       },
-    });
+    };
+    gridRef.current!.api.exportDataAsExcel(params);
   }, []);
 
   useMemo(() => {
@@ -177,6 +181,7 @@ const Page = () => {
                     <Dropdown.Menu className="w-100">
                       {partnerOrgIds?.length! > 0 ? (
                         <Dropdown.Item
+                          className="text-dark"
                           onClick={handleShowAddNoteModal}
                           disabled={partnerOrgIds?.length! === 0}
                         >
@@ -190,7 +195,7 @@ const Page = () => {
                           }
                         >
                           <div>
-                            <Dropdown.Item disabled>
+                            <Dropdown.Item disabled className="text-dark">
                               <i className="bi bi-file-text pe-2"></i>Add Note
                             </Dropdown.Item>
                           </div>
@@ -221,10 +226,15 @@ const Page = () => {
                       </span>
                     </Dropdown.Toggle>
                     <Dropdown.Menu className="w-100">
-                      <Dropdown.Item onClick={() => handleShowCreateOrg()}>
+                      <Dropdown.Item
+                        className="text-dark"
+                        onClick={() => handleShowCreateOrg()}
+                      >
                         Add Organization
                       </Dropdown.Item>
-                      <Dropdown.Item href="#">Bulk Add</Dropdown.Item>
+                      <Dropdown.Item className="text-dark" href="#">
+                        Bulk Add
+                      </Dropdown.Item>
                     </Dropdown.Menu>
                   </Dropdown>
                 </div>
