@@ -550,11 +550,9 @@ const Page = () => {
                   <option value="" selected disabled>Select Associated Organization</option>
                   {orgs?.data?.map((item: any, i: any) => {
                     return (
-                      <div key={i}>
-                        <option value={item.orgName}>
-                          {item?.orgName}
-                        </option>
-                      </div>
+                      <option key={i} value={item.orgName}>
+                        {item?.orgName}
+                      </option>
                     );
                   })}
                   <option>+ Create a New Organization</option>
