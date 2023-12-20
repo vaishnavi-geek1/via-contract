@@ -281,7 +281,18 @@ const ManageTagsOffcanvas = ({ show, handleClose, handleShow }: PropType) => {
           </div>
         )}
 
-        <div className="d-flex justify-content-end">
+        <div className="d-flex justify-content-between">
+          {showCreateForm ? (
+            <Button
+              variant="link"
+              className={`${styles.new__tag__btn} ${nunito.className}`}
+              onClick={handleCreateTag}
+            >
+              <span>Associate Tag</span>
+            </Button>
+          ) : (
+            <div></div>
+          )}
           {isEdit || (showCreateButton && !showCreateForm) ? (
             <Button
               variant="link"
@@ -292,7 +303,13 @@ const ManageTagsOffcanvas = ({ show, handleClose, handleShow }: PropType) => {
               <span>New Tag</span>
             </Button>
           ) : (
-            ""
+            <Button
+              variant="link"
+              className={`${styles.new__tag__btn} ${nunito.className}`}
+              onClick={() => setShowCreateForm(false)}
+            >
+              <span>Close</span>
+            </Button>
           )}
         </div>
 

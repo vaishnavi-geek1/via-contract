@@ -41,9 +41,9 @@ const OrganizationDetails = ({ partnerOrgId }: { partnerOrgId: string }) => {
   );
 
   const AssignedTo = {
-    value: partnerOrg?.data.assignedTo.at(0).guid,
-    label: `${partnerOrg?.data.assignedTo.at(0).firstName} ${
-      partnerOrg?.data.assignedTo.at(0).lastName
+    value: partnerOrg?.data.assignedTo.guid,
+    label: `${partnerOrg?.data.assignedTo.firstName} ${
+      partnerOrg?.data.assignedTo.lastName
     }`,
   };
 
@@ -147,9 +147,7 @@ const OrganizationDetails = ({ partnerOrgId }: { partnerOrgId: string }) => {
     };
     try {
       const response = await updateOrgDetails(partnerOrgData).unwrap();
-      if (isSuccessUpdate) {
-        toggleShowToast();
-      }
+      toggleShowToast();
     } catch (error) {
       toggleShowToast();
       console.log(error);
