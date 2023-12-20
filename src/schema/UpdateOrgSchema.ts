@@ -1,28 +1,25 @@
 import { z } from "zod";
 
 export const UpdateOrgSchema = z.object({
-  // guid: z.string().uuid(),
-  orgName: z.string().min(1, "Organization Name must be entered").max(255),
+  guid: z.string().optional(),
+  orgName: z
+    .string()
+    .min(1, "Partner Organization Name must be entered")
+    .max(50, "Partner Organization Name must be less than 50 characters"),
   website: z.string().url().optional().or(z.literal("")),
   primaryContact: z.object({
-    guid: z.string().uuid(),
-    firstName: z.string().min(1, "First Name must be entered"),
-    lastName: z.string().min(1, "Last Name must be entered"),
-    email: z.string().email().min(1, "Email must be entered"),
-    contactNumber: z.string().max(255),
-    jobTitle: z.string().max(255),
-    department: z.string().max(255),
+    value: z.string(),
   }),
   tagRequestDTOS: z.object({
-    guid: z.array(z.string().uuid()),
+    guid: z.array(z.string()),
   }),
   address: z.object({
-    // guid: z.string().uuid(),
+    guid: z.string(),
     address1: z.string(),
     address2: z.string(),
     city: z.string(),
     state: z.string(),
     country: z.string(),
   }),
-  assignedTo: z.string().uuid().optional(),
+  assignedTo: z.object({ value: z.string() }),
 });

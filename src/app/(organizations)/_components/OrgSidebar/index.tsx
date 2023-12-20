@@ -147,29 +147,31 @@ const OrgSidebar = ({ partnerOrgId }: PropType) => {
           </div>
         </div>
         <div className="p-4">
-          <Form.Group className="mb-3">
-            <div className="d-flex">
-              <Form.Label>Organization Tags</Form.Label>
-              <TooltipOverlay content="Categorize the organization for internal sorting and reference." />
-            </div>
-            <Row>
-              {partnerOrg?.data.selectedTagResponseList.tagResponseDTOList.map(
-                (tag: Tag) => {
-                  return (
-                    <Col md="auto" key={tag.guid} className="m-1">
-                      <TagComponent
-                        name={tag.name}
-                        emoji={tag.tagEmoji}
-                        bgHexCode={tag.tagColor.bgHexCode}
-                        fontHexCode={tag.tagColor.fontHexCode}
-                      />
-                      {/* <div className={styles.tag__desc}>{tag.description}</div> */}
-                    </Col>
-                  );
-                }
-              )}
-            </Row>
-          </Form.Group>
+          {partnerOrg?.data.selectedTagResponseList.tagResponseDTOList.length > 0 && (
+            <Form.Group className="mb-3">
+              <div className="d-flex">
+                <Form.Label>Organization Tags</Form.Label>
+                <TooltipOverlay content="Categorize the organization for internal sorting and reference." />
+              </div>
+              <Row>
+                {partnerOrg?.data.selectedTagResponseList.tagResponseDTOList.map(
+                  (tag: Tag) => {
+                    return (
+                      <Col md="auto" key={tag.guid} className="m-1">
+                        <TagComponent
+                          name={tag.name}
+                          emoji={tag.tagEmoji}
+                          bgHexCode={tag.tagColor.bgHexCode}
+                          fontHexCode={tag.tagColor.fontHexCode}
+                        />
+                        {/* <div className={styles.tag__desc}>{tag.description}</div> */}
+                      </Col>
+                    );
+                  }
+                )}
+              </Row>
+            </Form.Group>
+          )}
           <div className="border rounded d-flex justify-content-center mb-3">
             <Button variant="link" onClick={() => handleShowManageTags(true)}>
               <span>Manage Tags</span>

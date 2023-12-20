@@ -16,6 +16,10 @@ import ConfirmDeletion from "@/components/common/ConfirmDeletion";
 import Select from "react-select";
 import TagsMultiSelect from "@/components/Tags/TagsMultiSelect";
 import { Tag } from "@/types/tag";
+import { UpdateOrgSchema } from "@/schema/UpdateOrgSchema";
+import { PartnerOrg } from "../../../types/document";
+
+type UpdateOrgSchema = z.infer<typeof UpdateOrgSchema>;
 
 const OrganizationDetails = ({ partnerOrgId }: { partnerOrgId: string }) => {
   const { data: partnerOrg, isLoading } =
@@ -42,9 +46,7 @@ const OrganizationDetails = ({ partnerOrgId }: { partnerOrgId: string }) => {
 
   const AssignedTo = {
     value: partnerOrg?.data.assignedTo.guid,
-    label: `${partnerOrg?.data.assignedTo.firstName} ${
-      partnerOrg?.data.assignedTo.lastName
-    }`,
+    label: `${partnerOrg?.data.assignedTo.firstName} ${partnerOrg?.data.assignedTo.lastName}`,
   };
 
   const PrimaryContact = {
@@ -86,36 +88,27 @@ const OrganizationDetails = ({ partnerOrgId }: { partnerOrgId: string }) => {
     setFocus,
     setValue,
     watch,
-  } = useForm({
-    defaultValues: {
-      orgName: "",
-      assignedTo: AssignedTo,
-      website: "",
-      address: {
-        address1: "",
-        address2: "",
-        city: "",
-        state: "",
-        country: "",
-      },
-      tags: { guid: selectedTags?.map((tag: any) => tag.value) },
-      primaryContact: PrimaryContact,
-    },
+  } = useForm<UpdateOrgSchema>({
     values: {
-      orgName: "",
+      guid: partnerOrg?.data.guid,
+      orgName: partnerOrg?.data.orgName,
       assignedTo: AssignedTo,
-      website: "",
+      website: partnerOrg?.data.website,
       address: {
-        address1: "",
-        address2: "",
-        city: "",
-        state: "",
-        country: "",
+        guid: partnerOrg?.data.addressResponseDTO.guid,
+        address1: partnerOrg?.data.addressResponseDTO.address1,
+        address2: partnerOrg?.data.addressResponseDTO.address2,
+        city: partnerOrg?.data.addressResponseDTO.city,
+        state: partnerOrg?.data.addressResponseDTO.state,
+        country: partnerOrg?.data.addressResponseDTO.country,
       },
-      tags: { guid: selectedTags?.map((tag: any) => tag.value) },
+      tagRequestDTOS: { guid: selectedTags?.map((tag: any) => tag.value) },
       primaryContact: PrimaryContact,
     },
+    resolver: zodResolver(UpdateOrgSchema),
   });
+
+  console.log(errors);
 
   const [showDelete, setShowDelete] = useState(false);
   const handleCloseDelete = () => setShowDelete(false);
@@ -127,6 +120,7 @@ const OrganizationDetails = ({ partnerOrgId }: { partnerOrgId: string }) => {
   };
 
   const onSubmit = async (data: any) => {
+    console.log("partnerOrgId", partnerOrgId);
     const partnerOrgData = {
       guid: partnerOrgId,
       orgName: data.orgName,
@@ -134,7 +128,7 @@ const OrganizationDetails = ({ partnerOrgId }: { partnerOrgId: string }) => {
       primaryContact: {
         guid: data.primaryContact.value,
       },
-      tagRequestDTOS: data.tags,
+      tagRequestDTOS: data.tagRequestDTOS,
       address: {
         guid: partnerOrg?.data.addressResponseDTO.guid,
         address1: data.address.address1,
@@ -153,16 +147,6 @@ const OrganizationDetails = ({ partnerOrgId }: { partnerOrgId: string }) => {
       console.log(error);
     }
   };
-
-  useEffect(() => {
-    setValue("orgName", partnerOrg?.data.orgName);
-    setValue("website", partnerOrg?.data.website);
-    setValue("address.address1", partnerOrg?.data.addressResponseDTO.address1);
-    setValue("address.address2", partnerOrg?.data.addressResponseDTO.address2);
-    setValue("address.city", partnerOrg?.data.addressResponseDTO.city);
-    setValue("address.state", partnerOrg?.data.addressResponseDTO.state);
-    setValue("address.country", partnerOrg?.data.addressResponseDTO.country);
-  });
 
   return (
     <div className="bg-body py-4 my-4 rounded-3 border">
@@ -206,7 +190,7 @@ const OrganizationDetails = ({ partnerOrgId }: { partnerOrgId: string }) => {
                           Type to select internal assignee
                         </div>
                       }
-                      isLoading={isLoading}
+                      isLoading={isLoadingAssignees}
                       options={AssigneeList}
                       value={value}
                       onChange={onChange}
@@ -325,12 +309,12 @@ const OrganizationDetails = ({ partnerOrgId }: { partnerOrgId: string }) => {
                   <TooltipOverlay content="Categorize the organization for internal sorting and reference." />
                 </div>
                 <TagsMultiSelect
-                  name="tags"
+                  name="tagRequestDTOS"
                   control={control}
                   isLoading={isLoading}
                 />
                 <Form.Text className="text-danger">
-                  {errors.tags?.message}
+                  {errors.tagRequestDTOS?.message}
                 </Form.Text>
               </Form.Group>
             </Col>
