@@ -278,11 +278,13 @@ const Page = () => {
                     <Dropdown.Menu className="w-100">
                       {contractsIds?.length! > 0 ? (
                         <Dropdown.Item
-                          className="text-dark"
+                          className={`text-dark ${styles.menuItem}`}
                           onClick={handleShowAddNoteModal}
                           disabled={contractsIds?.length! === 0}
                         >
-                          <i className="bi bi-file-text pe-2"></i>Add Note
+                          <span>
+                            <i className="bi bi-file-text pe-2"></i>Add Note
+                          </span>
                         </Dropdown.Item>
                       ) : (
                         <OverlayTrigger
@@ -293,7 +295,7 @@ const Page = () => {
                           }
                         >
                           <div>
-                            <Dropdown.Item className="text-dark" disabled>
+                            <Dropdown.Item className={`text-dark ${styles.menuItem}`} disabled>
                               <i className="bi bi-file-text pe-2"></i>Add Note
                             </Dropdown.Item>
                           </div>
@@ -312,10 +314,10 @@ const Page = () => {
                       </span>
                     </Dropdown.Toggle>
                     <Dropdown.Menu className="w-100">
-                      <Dropdown.Item className="text-dark" onClick={handleAddContract}>
-                        Add Contracts
+                      <Dropdown.Item className={`text-dark ${styles.menuItem}`} onClick={handleAddContract}>
+                        <span>Add Contracts</span>
                       </Dropdown.Item>
-                      <Dropdown.Item className="text-dark" href="#">Bulk Add</Dropdown.Item>
+                      <Dropdown.Item className={`text-dark ${styles.menuItem}`} href="#"><span>Bulk Add</span></Dropdown.Item>
                     </Dropdown.Menu>
                   </Dropdown>
                 </div>

@@ -65,7 +65,7 @@ const ContractSidebar = ({ contractId }: { contractId: string }) => {
                   </span>
                   <span className={`${styles.link}`}>
                     <i className={`bi bi-link pe-2`}></i>
-                    <Link href={`/organizations/${contractData?.data?.partnerOrg?.guid}`}>  
+                    <Link target="_blank" href={`/organizations/${contractData?.data?.partnerOrg?.guid}`}>  
                       {contractData?.data?.partnerOrg?.name}
                     </Link>
                     <i className="bi bi-box-arrow-up-right ps-2"></i>
@@ -105,7 +105,7 @@ const ContractSidebar = ({ contractId }: { contractId: string }) => {
             <span className={`${nunito.className} ${styles.label}`}>Assigned To</span>
             {contractData?.data?.assignedTo ?
              <p>
-              <span>{contractData?.data?.assignedTo?.[0]?.firstName + ' ' +contractData?.data?.assignedTo?.[0]?.lastName}</span>
+              <span>{contractData?.data?.assignedTo?.firstName + ' ' +contractData?.data?.assignedTo?.lastName}</span>
             </p>: ''}
           </div>
         </div>

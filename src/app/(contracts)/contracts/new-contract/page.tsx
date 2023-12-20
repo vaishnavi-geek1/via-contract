@@ -78,7 +78,7 @@ const Page = () => {
 
   const ContractTypeList = contractTypes?.data?.map((contractsType: any) => ({
     label: contractsType.name,
-    id: contractsType.id,
+    value: contractsType.id,
   }));
 
   useEffect(() => {
@@ -550,11 +550,11 @@ const Page = () => {
                   <option value="" selected disabled>Select Associated Organization</option>
                   {orgs?.data?.map((item: any, i: any) => {
                     return (
-                      <>
-                        <option key={i} value={item.orgName}>
+                      <div key={i}>
+                        <option value={item.orgName}>
                           {item?.orgName}
                         </option>
-                      </>
+                      </div>
                     );
                   })}
                   <option>+ Create a New Organization</option>

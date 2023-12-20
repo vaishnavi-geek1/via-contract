@@ -66,6 +66,13 @@
 .fieldStyle{
     font-weight: 400;
 }
+
+.menuItem:active{
+    background-color: var(--secondary-darkest) !important;
+}
+.menuItem:hover{
+    background-color: var(--secondary-lightest) !important
+}
   
 @media (max-width: 1200px) {
     .input__view {
