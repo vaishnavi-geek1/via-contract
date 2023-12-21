@@ -145,6 +145,7 @@ const ExchangeBalance = ({ contractId }: { contractId: string }) => {
 
   const onCSVExport = useCallback(() => {
     const params = {
+      fileName: "students.csv",
       columnKeys: ["studentName", "studentId", "email", "balanceType", "date","addedBy"],
     };
     gridRef.current!.api.exportDataAsCsv(params);
@@ -152,6 +153,7 @@ const ExchangeBalance = ({ contractId }: { contractId: string }) => {
 
   const onExcelExport = useCallback(() => {
     const params = {
+      fileName: "students.xlsx",
       columnKeys: ["studentName", "studentId", "email", "balanceType", "date","addedBy"],
     };
     gridRef.current!.api.exportDataAsExcel(params);

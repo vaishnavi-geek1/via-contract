@@ -121,7 +121,7 @@ const Page = () => {
 
   const onExcelExport = useCallback(() => {
     const params = {
-      fileName: "contacts.csv",
+      fileName: "contacts.xlsx",
       processCellCallback: (params: ProcessCellForExportParams) => {
         const { value } = params;
         return value === undefined || null ? "" : value;

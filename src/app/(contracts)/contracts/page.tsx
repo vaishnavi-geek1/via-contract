@@ -173,23 +173,25 @@ const Page = () => {
   };
 
   const onCSVExport = useCallback(() => {
-    gridRef.current!.api.exportDataAsCsv({
+    const params = {
+      fileName: "contacts.csv",
       processCellCallback: (params: ProcessCellForExportParams) => {
-        const { value, column } = params;
-        const finalValue = value;
-        return finalValue === undefined || null ? "" : finalValue;
+        const { value } = params;
+        return value === undefined || null ? "" : value;
       },
-    });
+    };
+    gridRef.current!.api.exportDataAsCsv(params);
   }, []);
 
   const onExcelExport = useCallback(() => {
-    gridRef.current!.api.exportDataAsExcel({
+    const params = {
+      fileName: "contacts.xlsx",
       processCellCallback: (params: ProcessCellForExportParams) => {
-        const { value, column } = params;
-        const finalValue = value;
-        return finalValue === undefined || null ? "" : finalValue;
+        const { value } = params;
+        return value === undefined || null ? "" : value;
       },
-    });
+    };
+    gridRef.current!.api.exportDataAsExcel(params);
   }, []);
 
   return (
