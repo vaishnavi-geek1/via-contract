@@ -64,7 +64,7 @@ const Page = () => {
       data?.primaryContactResponse?.firstName +
       " " +
       data?.primaryContactResponse?.lastName;
-    let assignedTo =
+    let assignedTo = data?.assigneeResponseDTO &&
       data?.assigneeResponseDTO?.firstName +
       " " +
       data?.assigneeResponseDTO?.lastName;

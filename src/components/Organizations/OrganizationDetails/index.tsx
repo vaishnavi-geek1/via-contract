@@ -45,17 +45,17 @@ const OrganizationDetails = ({ partnerOrgId }: { partnerOrgId: string }) => {
   );
 
   const AssignedTo = {
-    value: partnerOrg?.data.assignedTo.guid,
-    label: `${partnerOrg?.data.assignedTo.firstName} ${partnerOrg?.data.assignedTo.lastName}`,
+    value: partnerOrg?.data?.assignedTo?.guid,
+    label: `${partnerOrg?.data?.assignedTo?.firstName} ${partnerOrg?.data?.assignedTo?.lastName}`,
   };
 
   const PrimaryContact = {
-    value: partnerOrg?.data.selectedPrimaryContactResponse.guid,
-    label: `${partnerOrg?.data.selectedPrimaryContactResponse.firstName} ${partnerOrg?.data.selectedPrimaryContactResponse.lastName}`,
+    value: partnerOrg?.data?.selectedPrimaryContactResponse?.guid,
+    label: `${partnerOrg?.data?.selectedPrimaryContactResponse?.firstName} ${partnerOrg?.data?.selectedPrimaryContactResponse?.lastName}`,
   };
 
   const selectedTags =
-    partnerOrg?.data.selectedTagResponseList.tagResponseDTOList.map(
+    partnerOrg?.data?.selectedTagResponseList?.tagResponseDTOList.map(
       (tag: Tag) => {
         let tagLabel = tag.name;
         if (tag.tagEmoji !== null && tag.tagEmoji !== undefined) {
@@ -90,12 +90,12 @@ const OrganizationDetails = ({ partnerOrgId }: { partnerOrgId: string }) => {
     watch,
   } = useForm<UpdateOrgSchema>({
     values: {
-      guid: partnerOrg?.data.guid,
+      guid: partnerOrg?.data?.guid,
       orgName: partnerOrg?.data.orgName,
       assignedTo: AssignedTo,
       website: partnerOrg?.data.website,
       address: {
-        guid: partnerOrg?.data.addressResponseDTO.guid,
+        guid: partnerOrg?.data?.addressResponseDTO?.guid,
         address1: partnerOrg?.data.addressResponseDTO.address1,
         address2: partnerOrg?.data.addressResponseDTO.address2,
         city: partnerOrg?.data.addressResponseDTO.city,
@@ -126,11 +126,11 @@ const OrganizationDetails = ({ partnerOrgId }: { partnerOrgId: string }) => {
       orgName: data.orgName,
       website: data.website,
       primaryContact: {
-        guid: data.primaryContact.value,
+        guid: data?.primaryContact?.value,
       },
       tagRequestDTOS: data.tagRequestDTOS,
       address: {
-        guid: partnerOrg?.data.addressResponseDTO.guid,
+        guid: partnerOrg?.data?.addressResponseDTO?.guid,
         address1: data.address.address1,
         address2: data.address.address2,
         city: data.address.city,
