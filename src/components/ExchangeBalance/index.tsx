@@ -115,6 +115,7 @@ const ExchangeBalance = ({ contractId }: { contractId: string }) => {
       suppressMenu: true,
       minWidth: 100,
       cellStyle: { textAlign: "center" },
+      resizable: true
     }),
     []
   );
