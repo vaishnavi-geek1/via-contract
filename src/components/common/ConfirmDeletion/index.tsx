@@ -68,6 +68,20 @@ const ConfirmDeletion = ({
     setFocus("deleteMessage");
   });
 
+  const renderHeader = () => {
+    if(type === "contractNote"){
+      return "Confirm Note Deletion"
+    }else if(type === "contractDocument"){
+      return "Confirm Document Deletion"
+    }else if(type === "contract"){
+      return "Confirm Contract Deletion"
+    }else if(type === "student"){
+      return "Confirm Student Deletion"
+    }else{
+      return "Confirm Deletion"
+    }
+  }
+
   return (
     <>
       <Modal
@@ -78,9 +92,7 @@ const ConfirmDeletion = ({
       >
         <Modal.Header closeButton>
           <Modal.Title className={nunito.className}>
-            {type === "contractNote"
-              ? "Confirm Note Deletion"
-              : "Confirm Deletion"}
+            {renderHeader()}
           </Modal.Title>
         </Modal.Header>
         <Modal.Body>
