@@ -29,6 +29,8 @@ const ContractsDetails = ({ contractId }: { contractId: string }) => {
   const [contactId, setContactId] = useState(null);
   let [contact, setContact] = useState<string | any>('');
   const [associateValue, setAssociateValue] = useState<string | any>('');
+  const [contractNameError, setContractNameError] = useState("");
+  const [primaryContactError, setPrimaryContactError] = useState("");
   const { data: contractData } = useGetConDetailsQuery(contractId);
   const { data: contractTypes } = useGetContractsTypesQuery([])
   const { data: assignees, isLoading: isLoadingAssignees } = useGetAllAssigneesQuery([]);
@@ -122,31 +124,43 @@ const ContractsDetails = ({ contractId }: { contractId: string }) => {
     let modifyExpiryDate = moment(expiryDate).format('YYYY-MM-DD');
     let modifyConEffectiveDate = moment(contractData?.data?.startDate).format('YYYY-MM-DD');
     let modifyConExpiryDate = moment(contractData?.data?.expiryDate).format('YYYY-MM-DD');
-    let dataObj = {
-      contractName: data?.contractName,
-      effectiveDate: effectiveDate ? modifyEffectiveDate : modifyConEffectiveDate,
-      expiryDate: expiryDate ? modifyExpiryDate : modifyConExpiryDate,
-      assignedToGuid: data?.assignedTo?.value,
-      contractType: data?.contractType?.label,
-      totalValue: data?.totalValue,
-      partnerOrganizationDetails: {
-        partnerOrgId: associateValue,
-        primaryContactPersonId: contact
-      },
-      trackBalances: onTrackCheck,
-      balance:{
-        incomingBalance: data?.inComingBalance,
-        outgoingBalance: data?.outGoingBalance
-      },
-      contractStatus: data?.statusTo?.label
-    }
-    try {
-      const response = await updateConDetails({ contractId, dataObj }).unwrap();
-      toggleShowToast();
-    } catch (error) {
-      toggleShowToast();
+    if(!data?.contractName){
+      setContractNameError('Contract Name must be entered')
+    }else if(!contact || contact === ''){
+      setPrimaryContactError('Please select associate primary contact')
+    }else{
+      let dataObj = {
+        contractName: data?.contractName,
+        effectiveDate: effectiveDate ? modifyEffectiveDate : modifyConEffectiveDate,
+        expiryDate: expiryDate ? modifyExpiryDate : modifyConExpiryDate,
+        assignedToGuid: data?.assignedTo?.value,
+        contractType: data?.contractType?.label,
+        totalValue: data?.totalValue,
+        partnerOrganizationDetails: {
+          partnerOrgId: associateValue,
+          primaryContactPersonId: contact
+        },
+        trackBalances: onTrackCheck,
+        balance:{
+          incomingBalance: data?.inComingBalance,
+          outgoingBalance: data?.outGoingBalance
+        },
+        contractStatus: data?.statusTo?.label
+      }
+      try {
+        const response = await updateConDetails({ contractId, dataObj }).unwrap();
+        resetErrors()
+        toggleShowToast();
+      } catch (error) {
+        toggleShowToast();
+      }
     }
   };
+
+  const resetErrors = () => {
+    setContractNameError('')
+    setPrimaryContactError('')
+  }
 
   useEffect(() => {
     let trackBal = contractData?.data?.enableTrackBalance === 1 ? true : false
@@ -219,6 +233,7 @@ const ContractsDetails = ({ contractId }: { contractId: string }) => {
 
   const onChangeContact = (e: any) => {
     setContact(e.target.value);
+    setPrimaryContactError('')
   };
 
   return (
@@ -240,7 +255,7 @@ const ContractsDetails = ({ contractId }: { contractId: string }) => {
                   {...register("contractName")}
                 />
                 <Form.Text className="text-danger">
-                  {/* {errors.orgName?.message} */}
+                  {contractNameError}
                 </Form.Text>
               </Form.Group>
             </Col>
@@ -405,6 +420,9 @@ const ContractsDetails = ({ contractId }: { contractId: string }) => {
                     );
                   })}
                 </Form.Select>
+                <Form.Text className="text-danger">
+                  {primaryContactError}
+                </Form.Text>
               </Form.Group>
             </Col>
           </Row>
