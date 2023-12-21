@@ -1,0 +1,18 @@
+.status__toggle__btn {
+  background-color: transparent;
+  border: 1px solid var(--theme-primary, #446372);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+}
+
+.status__toggle__btn span {
+  font-size: 14px;
+  font-weight: 700;
+  padding: 6px 12px;
+}
+
+.active {
+  background-color: var(--theme-primary, #446372);
+}

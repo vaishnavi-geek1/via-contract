@@ -10,6 +10,7 @@ import { useSearchParams } from "next/navigation";
 import Link from "next/link";
 import ConfirmDeletion from "@/components/common/ConfirmDeletion";
 import { useRouter } from "next/navigation";
+import ContractsFilter from "@/app/(organizations)/_components/ContractsFilter";
 
 const ContractsList = ({ partnerOrgId }: { partnerOrgId: string }) => {
   const {
@@ -30,6 +31,10 @@ const ContractsList = ({ partnerOrgId }: { partnerOrgId: string }) => {
     setDeleteArgs({ contractId });
     setShowDelete(true);
   };
+
+  const [showFilter, setShowFilter] = useState(false);
+  const handleShowFilter = () => setShowFilter(true);
+  const handleCloseFilter = () => setShowFilter(false);
 
   const searchParams = useSearchParams();
 
@@ -118,6 +123,11 @@ const ContractsList = ({ partnerOrgId }: { partnerOrgId: string }) => {
             placeholder="Search Balances"
             handleSearchChange={handleSearchChange}
           />
+          <div className="d-flex d-sm-none align-self-end ps-5">
+            <Button variant="outline-primary" onClick={handleShowFilter}>
+              <i className="bi bi-filter"></i>
+            </Button>
+          </div>
           <Form.Group
             className={`${styles.contract__type__container} mb-2 d-none d-sm-block`}
           >
@@ -279,6 +289,12 @@ const ContractsList = ({ partnerOrgId }: { partnerOrgId: string }) => {
           </div>
         )}
       </div>
+      <ContractsFilter
+        show={showFilter}
+        handleClose={handleCloseFilter}
+        handleFilterChange={handleFilterChange}
+        partnerOrgId={partnerOrgId}
+      />
       <ConfirmDeletion
         show={showDelete}
         handleClose={handleCloseDelete}
