@@ -478,7 +478,7 @@ const ContractsDetails = ({ contractId }: { contractId: string }) => {
                       Automatic Tracking: {onTrackCheck && 'ON' }
                     </p>
                     <div className="form-check form-switch">
-                      <input className="form-check-input" type="checkbox" defaultChecked={contractData?.data?.enableTrackBalance} onChange={inboundToggle} role="switch" id="flexSwitchCheckChecked" />
+                      <input className="form-check-input" type="checkbox" checked={onTrackCheck} onChange={inboundToggle} role="switch" id="flexSwitchCheckChecked" />
                     </div>
                   </div>
                 </Col>

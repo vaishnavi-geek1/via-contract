@@ -182,7 +182,7 @@ export const apiSlice = createApi({
         method: "PUT",
         body: args.dataObj,
       }),
-      invalidatesTags: ["contractsList"],
+      invalidatesTags: ["contractsList","Students"],
     }),
     getConDocuments: builder.query({
       query: (conId) =>
