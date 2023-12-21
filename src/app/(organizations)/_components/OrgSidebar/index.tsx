@@ -83,12 +83,12 @@ const OrgSidebar = ({ partnerOrgId }: PropType) => {
                       >
                         <span className={styles.text__wrap}>
                           {
-                            partnerOrg?.data.selectedPrimaryContactResponse
-                              .firstName
+                            partnerOrg?.data?.selectedPrimaryContactResponse
+                              ?.firstName
                           }{" "}
                           {
-                            partnerOrg?.data.selectedPrimaryContactResponse
-                              .lastName
+                            partnerOrg?.data?.selectedPrimaryContactResponse
+                              ?.lastName
                           }
                         </span>
                         <span>
@@ -141,8 +141,8 @@ const OrgSidebar = ({ partnerOrgId }: PropType) => {
               <span>Assigned To:</span>
             </div>
             <span>
-              {partnerOrg &&
-                `${partnerOrg?.data.assignedTo.firstName} ${partnerOrg?.data.assignedTo.lastName}`}
+              {partnerOrg?.data?.assignedTo &&
+                `${partnerOrg?.data?.assignedTo?.firstName} ${partnerOrg?.data?.assignedTo?.lastName}`}
             </span>
           </div>
         </div>
@@ -154,7 +154,7 @@ const OrgSidebar = ({ partnerOrgId }: PropType) => {
                 <TooltipOverlay content="Categorize the organization for internal sorting and reference." />
               </div>
               <Row>
-                {partnerOrg?.data.selectedTagResponseList.tagResponseDTOList.map(
+                {partnerOrg?.data?.selectedTagResponseList.tagResponseDTOList.map(
                   (tag: Tag) => {
                     return (
                       <Col md="auto" key={tag.guid} className="m-1">
