@@ -118,7 +118,6 @@
 .error{
     color: red;
     text-align: left;
-    width: 500px
 }
 
 @media (max-width: 768px){

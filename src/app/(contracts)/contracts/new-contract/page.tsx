@@ -92,7 +92,7 @@ const Page = () => {
     };
 
     fetchData();
-  }, [associateValue, contactId, getPrimaryContracts]);
+  }, [associateValue, contactId]);
 
   const toggleShowToast = () => {
     setShowToast(!showToast);

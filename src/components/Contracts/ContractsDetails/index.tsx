@@ -27,6 +27,7 @@ const ContractsDetails = ({ contractId }: { contractId: string }) => {
   const [onTrackCheck , setOnTrackCheck] = useState(true)
   const [trackTime, setTrackTime] = useState("yes");
   const [contactId, setContactId] = useState(null);
+  let [contact, setContact] = useState<string | any>('');
   const [associateValue, setAssociateValue] = useState<string | any>('');
   const { data: contractData } = useGetConDetailsQuery(contractId);
   const { data: contractTypes } = useGetContractsTypesQuery([])
@@ -63,12 +64,16 @@ const ContractsDetails = ({ contractId }: { contractId: string }) => {
     })
   );
 
-  const contactList = primaryContacts.map(
-    (item: any) => ({
-      value: item.guid,
-      label: `${item.firstName} ${item.lastName}`,
-    })
-  );
+  useEffect(() => {
+    const fetchData = async () => {
+      if (contractData?.data?.partnerOrg?.guid) {
+        const { data: contacts } = await getPrimaryContracts(contractData?.data?.partnerOrg?.guid).unwrap();
+        setPrimaryContacts(contacts)
+      }
+    };
+
+    fetchData();
+  }, [contractData?.data?.partnerOrg?.guid]);
 
   useEffect(() => {
     const fetchData = async () => {
@@ -117,7 +122,6 @@ const ContractsDetails = ({ contractId }: { contractId: string }) => {
     let modifyExpiryDate = moment(expiryDate).format('YYYY-MM-DD');
     let modifyConEffectiveDate = moment(contractData?.data?.startDate).format('YYYY-MM-DD');
     let modifyConExpiryDate = moment(contractData?.data?.expiryDate).format('YYYY-MM-DD');
-  
     let dataObj = {
       contractName: data?.contractName,
       effectiveDate: effectiveDate ? modifyEffectiveDate : modifyConEffectiveDate,
@@ -127,7 +131,7 @@ const ContractsDetails = ({ contractId }: { contractId: string }) => {
       totalValue: data?.totalValue,
       partnerOrganizationDetails: {
         partnerOrgId: associateValue,
-        primaryContactPersonId: data?.primaryContact?.value
+        primaryContactPersonId: contact
       },
       trackBalances: onTrackCheck,
       balance:{
@@ -136,9 +140,6 @@ const ContractsDetails = ({ contractId }: { contractId: string }) => {
       },
       contractStatus: data?.statusTo?.label
     }
-    console.log(data,'data')
-    console.log(dataObj,'dataObj')
-
     try {
       const response = await updateConDetails({ contractId, dataObj }).unwrap();
       toggleShowToast();
@@ -157,12 +158,10 @@ const ContractsDetails = ({ contractId }: { contractId: string }) => {
       value: contractData?.data?.assignedTo.guid,
       label: `${contractData?.data?.assignedTo.firstName} ${contractData?.data?.assignedTo.lastName}`,
     };
-
     const contactToSelectedValue = {
       value: contractData?.data?.primaryContactResponse.guid,
       label: `${contractData?.data.primaryContactResponse.firstName} ${contractData?.data.primaryContactResponse.lastName}`,
     }
-
     const statusSelectedValue = {
       value: contractData?.data?.contractStatusDTO.id,
       label: `${contractData?.data.contractStatusDTO.name}`,
@@ -173,10 +172,10 @@ const ContractsDetails = ({ contractId }: { contractId: string }) => {
     setValue("outGoingBalance", contractData?.data?.outgoingBalance);
     setValue("contractType", contractTypeSelectedValue);
     setValue("assignedTo", assignedToSelectedValue);
-    setValue("primaryContact", contactToSelectedValue);
     setValue("statusTo", statusSelectedValue);
     setOnTrackCheck(trackBal)
-    setAssociateValue(contractData?.data.partnerOrg.name);
+    setAssociateValue(contractData?.data.partnerOrg.guid);
+    setContact(contactToSelectedValue?.value)
     if(!contractData?.data?.startDate){
       setEffectiveDate(null)
     }else{
@@ -210,14 +209,18 @@ const ContractsDetails = ({ contractId }: { contractId: string }) => {
 
   const onChangeAssociate = (e: any) => {
     let filterContactList = orgs?.data?.filter(
-      (item: any) => item?.orgName === e.target.value
+      (item: any) => item?.guid === e.target.value
     );
     let getContactId = filterContactList?.[0]?.guid;
     setAssociateValue(e.target.value);
     setContactId(getContactId);
+    setContact('')
   };
-  console.log(contractData?.data,'contract data')
-  console.log(associateValue,'associateVal')
+
+  const onChangeContact = (e: any) => {
+    setContact(e.target.value);
+  };
+
   return (
     <div className="bg-body py-4 my-4 rounded-3 border">
       <Form>
@@ -392,19 +395,16 @@ const ContractsDetails = ({ contractId }: { contractId: string }) => {
                   </Form.Label>
                   <TooltipOverlay content="Primary contact for this organization." />
                 </div>
-                <Controller
-                  control={control}
-                  name="primaryContact"
-                  render={({ field: { onChange, value, ref }}) => (
-                    <Select
-                      ref={ref}
-                      placeholder={<div className="select-placeholder-text">Select the primary contact</div>}
-                      options={contactList}
-                      value={value}
-                      onChange={onChange}
-                    />
-                  )}
-                />
+                <Form.Select  value={contact} onChange={(e) => onChangeContact(e)}>
+                  <option value="" selected disabled>Select Primary Contract Contact</option>
+                  {primaryContacts?.map((item: any, i: any) => {
+                    return (
+                      <option key={i} value={item.guid}>
+                        {item?.firstName + " " + item?.lastName}
+                      </option>
+                    );
+                  })}
+                </Form.Select>
               </Form.Group>
             </Col>
           </Row>
