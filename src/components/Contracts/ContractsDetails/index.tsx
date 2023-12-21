@@ -236,6 +236,12 @@ const ContractsDetails = ({ contractId }: { contractId: string }) => {
     setPrimaryContactError('')
   };
 
+  const getMinExpDate = (originalDate:Date) => {
+    let dateObj = new Date(originalDate.getTime());
+    dateObj.setDate(dateObj.getDate() + 1);
+    return dateObj;
+  }
+
   return (
     <div className="bg-body py-4 my-4 rounded-3 border">
       <Form>
@@ -361,7 +367,7 @@ const ContractsDetails = ({ contractId }: { contractId: string }) => {
                   <DatePicker
                     selected={expiryDate}
                     onChange={(date: any) => onChangeExpiry(date)}
-                    minDate={new Date()}
+                    minDate={effectiveDate ? getMinExpDate(effectiveDate) : new Date()}
                     showYearDropdown
                     scrollableMonthYearDropdown
                     placeholderText="MM/DD/YYYY"
