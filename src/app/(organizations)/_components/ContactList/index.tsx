@@ -129,7 +129,7 @@ const ContactList = ({ partnerOrgId }: { partnerOrgId: string }) => {
   const onExcelExport = useCallback(() => {
     const params = {
       columnKeys: ["firstName", "lastName", "email", "jobTitle", "department"],
-      fileName: "contacts.csv",
+      fileName: "contacts.xlsx",
     };
     gridRef.current!.api.exportDataAsExcel(params);
   }, []);
