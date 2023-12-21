@@ -48,6 +48,7 @@ const Page = () => {
       suppressMenu: true,
       minWidth: 100,
       cellStyle: { textAlign: "center" },
+      resizable: true
     }),
     []
   );

@@ -66,6 +66,7 @@ const ContactList = ({ partnerOrgId }: { partnerOrgId: string }) => {
       suppressMenu: true,
       minWidth: 100,
       cellStyle: { textAlign: "center" },
+      resizable: true
     }),
     []
   );
