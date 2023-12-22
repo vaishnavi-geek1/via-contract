@@ -69,16 +69,11 @@ const ConfirmDeletion = ({
   });
 
   const renderHeader = () => {
-    if(type === "contractNote"){
+    if(type === "contractNote" || type === "note"){
       return "Confirm Note Deletion"
-    }else if(type === "contractDocument"){
-      return "Confirm Document Deletion"
-    }else if(type === "contract"){
-      return "Confirm Contract Deletion"
-    }else if(type === "student"){
-      return "Confirm Student Deletion"
-    }else{
-      return "Confirm Deletion"
+    }
+    else{
+      return `Confirm ${type} Deletion`
     }
   }
 

@@ -226,7 +226,7 @@ const ExchangeBalance = ({ contractId }: { contractId: string }) => {
         item="student"
         title="student"
         message="Student Deleted"
-        type="student"
+        type="Student"
       />
     </section>
   );

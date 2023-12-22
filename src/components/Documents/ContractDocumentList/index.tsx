@@ -170,7 +170,7 @@ const ContractDocumentList = ({
         item="document"
         title="Documents"
         message="Document Deleted"
-        type="contractDocument"
+        type="Document"
       />
       <AddDocument
         show={showAddDocument}

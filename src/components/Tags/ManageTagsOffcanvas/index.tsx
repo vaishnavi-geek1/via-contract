@@ -508,6 +508,7 @@ const ManageTagsOffcanvas = ({ show, handleClose, handleShow }: PropType) => {
           item="tag"
           title="Organization Tags"
           message="Tag Deleted"
+          type="Tag"
         />
       </Offcanvas.Body>
     </Offcanvas>
