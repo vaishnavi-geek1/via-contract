@@ -592,7 +592,7 @@ const ContractsDetails = ({ contractId }: { contractId: string }) => {
         title="Contract"
         message="Contract Deleted"
         redirectPath="/contracts"
-        type="contract"
+        type="Contract"
       />
       <ToastNotification
         show={showToast}

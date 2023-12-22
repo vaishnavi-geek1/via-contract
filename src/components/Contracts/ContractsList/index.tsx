@@ -320,7 +320,7 @@ const ContractsList = ({ partnerOrgId }: { partnerOrgId: string }) => {
         item="contract"
         title="Contracts"
         message="Contract Deleted"
-        type="contract"
+        type="Contract"
       />
     </section>
   );

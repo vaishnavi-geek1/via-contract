@@ -292,7 +292,6 @@ const Page = () => {
     return dateObj;
   }
 
-  console.log(effectiveDate,'effectiveDate')
   const renderStepOne = () => {
     return (
       <>

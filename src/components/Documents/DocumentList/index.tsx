@@ -159,7 +159,7 @@ const DocumentList = ({ partnerOrgId }: { partnerOrgId: string }) => {
         item="document"
         title="Documents"
         message="Document Deleted"
-        type="orgDocument"
+        type="Document"
       />
       <AddDocument
         show={showAddDocument}

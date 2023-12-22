@@ -153,7 +153,7 @@ const NotesList = ({ partnerOrgId }: { partnerOrgId: string }) => {
         item="note"
         title="Internal Note"
         message="Note Deleted"
-        type="note"
+        type="Note"
       />
     </section>
   );

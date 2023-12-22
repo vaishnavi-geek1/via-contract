@@ -197,7 +197,7 @@ const ContactList = ({ partnerOrgId }: { partnerOrgId: string }) => {
         item="contact"
         title="Contacts"
         message="Contact Deleted"
-        type="contact"
+        type="Contact"
       />
     </div>
   );
