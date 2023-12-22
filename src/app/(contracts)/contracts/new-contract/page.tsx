@@ -14,6 +14,7 @@ import {
   useAddContractsMutation,
   useGetAllAssigneesQuery,
   useGetContractsTypesQuery,
+  useGetPartnerOrgDetailsQuery,
   useGetPartnerOrgsQuery,
   useLazyGetPrimaryContractsQuery,
   useUploadConDocumentsMutation,
@@ -65,9 +66,12 @@ const Page = () => {
   const { data: contractTypes } = useGetContractsTypesQuery([]);
   const [getPrimaryContracts] = useLazyGetPrimaryContractsQuery();
   const [uploadConDocuments ,{isLoading: isUploading, isSuccess: isUploaded}] = useUploadConDocumentsMutation();
+  let partnerOrgId = typeof window !== "undefined" && window?.location?.href?.split('=')?.[1];
+  const { data: partnerOrg } = useGetPartnerOrgDetailsQuery(partnerOrgId);
   let contractResGuid: any = addConRes;
   let contractId: any = contractResGuid?.data?.guid;
   let valueRef:any = inputRef.current
+  let primaryContact:any = primaryContacts?.[0];
 
   const AssigneeList = assignees?.data?.userResponseDTOList.map(
     (assignee: any) => ({
@@ -93,6 +97,24 @@ const Page = () => {
 
     fetchData();
   }, [associateValue, contactId]);
+
+  useEffect(() => {
+    const fetchData = async () => {
+      if (partnerOrgId) {
+        const { data: contacts } = await getPrimaryContracts(
+          partnerOrgId
+        ).unwrap();
+        setPrimaryContacts(contacts);
+      }
+    };
+
+    fetchData();
+  }, [partnerOrgId]);
+
+  useEffect(() => {
+    setAssociateValue(partnerOrg?.data?.orgName);
+    setContact(primaryContact?.guid)
+  }, [partnerOrg,primaryContact]);
 
   const toggleShowToast = () => {
     setShowToast(!showToast);
