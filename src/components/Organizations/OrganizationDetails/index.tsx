@@ -395,6 +395,7 @@ const OrganizationDetails = ({ partnerOrgId }: { partnerOrgId: string }) => {
         title="Partner Organization"
         message="Organization Deleted"
         redirectPath="/organizations"
+        type="organization"
       />
       <ToastNotification
         show={showToast}
