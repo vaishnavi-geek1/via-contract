@@ -45,7 +45,7 @@ const OrganizationDetails = ({ partnerOrgId }: { partnerOrgId: string }) => {
   );
 
   const AssignedTo = {
-    value: partnerOrg?.data?.assignedTo?.guid,
+    value: partnerOrg?.data?.assignedTo?.guid ,
     label: `${partnerOrg?.data?.assignedTo?.firstName} ${partnerOrg?.data?.assignedTo?.lastName}`,
   };
 
@@ -92,7 +92,7 @@ const OrganizationDetails = ({ partnerOrgId }: { partnerOrgId: string }) => {
     values: {
       guid: partnerOrg?.data?.guid,
       orgName: partnerOrg?.data.orgName,
-      assignedTo: AssignedTo,
+      assignedTo: partnerOrg?.data?.assignedTo?.guid && AssignedTo,
       website: partnerOrg?.data.website,
       address: {
         guid: partnerOrg?.data?.addressResponseDTO?.guid,
@@ -103,12 +103,10 @@ const OrganizationDetails = ({ partnerOrgId }: { partnerOrgId: string }) => {
         country: partnerOrg?.data.addressResponseDTO.country,
       },
       tagRequestDTOS: { guid: selectedTags?.map((tag: any) => tag.value) },
-      primaryContact: PrimaryContact,
+      primaryContact: partnerOrg?.data?.selectedPrimaryContactResponse?.guid && PrimaryContact,
     },
     resolver: zodResolver(UpdateOrgSchema),
   });
-
-  console.log(errors);
 
   const [showDelete, setShowDelete] = useState(false);
   const handleCloseDelete = () => setShowDelete(false);
