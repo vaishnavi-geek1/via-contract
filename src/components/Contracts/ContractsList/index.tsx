@@ -1,5 +1,5 @@
 import Search from "@/components/common/Forms/Search";
-import { Badge, Button, ButtonGroup, Card, Form } from "react-bootstrap";
+import { Badge, Button, ButtonGroup, Card, Form,Dropdown } from "react-bootstrap";
 import styles from "./styles.module.css";
 import { useEffect, useState } from "react";
 import {
@@ -115,6 +115,11 @@ const ContractsList = ({ partnerOrgId }: { partnerOrgId: string }) => {
       );
     }
   };
+
+  const handleAddContract = () => {
+    router.push(`/contracts/new-contract?orgId=${partnerOrgId}`);
+  }
+
   return (
     <section>
       <div className="d-flex align-items-end justify-content-between">
@@ -140,7 +145,8 @@ const ContractsList = ({ partnerOrgId }: { partnerOrgId: string }) => {
           </Form.Group>
         </div>
         <div className="d-none d-sm-block ms-3">
-          <ButtonGroup className="mb-2">
+          <div className="d-flex">
+            <ButtonGroup className="mb-2">
             <Link
               className={`${styles.status__toggle__btn} rounded-start ${
                 status === "all" ? `${styles.active} text-light` : ""
@@ -177,7 +183,16 @@ const ContractsList = ({ partnerOrgId }: { partnerOrgId: string }) => {
             >
               <span>Expired</span>
             </Link>
-          </ButtonGroup>
+            </ButtonGroup>
+            <div className="mx-2">
+              <Dropdown.Toggle  variant="primary" id="dropdown-toggle" onClick={handleAddContract}>
+                <span className="fw-bold">
+                  <i className="bi bi-plus pe-2"></i>
+                  Add Contracts
+                </span>
+              </Dropdown.Toggle>
+            </div>
+          </div>
         </div>
       </div>
       <div>

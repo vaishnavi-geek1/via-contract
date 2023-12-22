@@ -25,7 +25,7 @@ const RecentOrgs = () => {
   const [rowData, setRowData] = useState([{}]);
 
   const _mapOrgs = (data: any) => {
-    let assignedTo =
+    let assignedTo = data?.assignedTo &&
       data?.assignedTo?.firstName + " " + data?.assignedTo?.lastName;
     let recentOrg = {
       orgName: data?.orgName,

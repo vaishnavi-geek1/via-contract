@@ -24,7 +24,6 @@ const OrgSidebar = ({ partnerOrgId }: PropType) => {
     setShowManageTags(val);
   };
   const handleCloseManageTags = () => setShowManageTags(false);
-
   return (
     <aside className={`${styles.sidebar} d-none d-lg-block mb-4 h-100`}>
       <div className="h-100">
@@ -141,8 +140,9 @@ const OrgSidebar = ({ partnerOrgId }: PropType) => {
               <span>Assigned To:</span>
             </div>
             <span>
-              {partnerOrg?.data?.assignedTo &&
-                `${partnerOrg?.data?.assignedTo?.firstName} ${partnerOrg?.data?.assignedTo?.lastName}`}
+              {partnerOrg?.data?.assignedTo ?
+                `${partnerOrg?.data?.assignedTo?.firstName} ${partnerOrg?.data?.assignedTo?.lastName}`
+              : `NA`}
             </span>
           </div>
         </div>
@@ -183,11 +183,20 @@ const OrgSidebar = ({ partnerOrgId }: PropType) => {
                 Address
               </span>
               <div className="d-flex flex-column">
-                <span>{partnerOrg?.data.addressResponseDTO.address1}</span>
-                <span>{partnerOrg?.data.addressResponseDTO.address2}</span>
-                <span>{partnerOrg?.data.addressResponseDTO.city}</span>
-                <span>{partnerOrg?.data.addressResponseDTO.state}</span>
-                <span>{partnerOrg?.data.addressResponseDTO.country}</span>
+                {partnerOrg?.data.addressResponseDTO.address1 ||
+                 partnerOrg?.data.addressResponseDTO.address2  || 
+                 partnerOrg?.data.addressResponseDTO.city ||
+                 partnerOrg?.data.addressResponseDTO.state ||
+                 partnerOrg?.data.addressResponseDTO.country ?
+                 <>
+                  <span>{partnerOrg?.data.addressResponseDTO.address1}</span>
+                  <span>{partnerOrg?.data.addressResponseDTO.address2}</span>
+                  <span>{partnerOrg?.data.addressResponseDTO.city}</span>
+                  <span>{partnerOrg?.data.addressResponseDTO.state}</span>
+                  <span>{partnerOrg?.data.addressResponseDTO.country}</span>
+                  </>
+                  : `NA`
+                }
               </div>
             </div>
           )}
