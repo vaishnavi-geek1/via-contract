@@ -26,7 +26,7 @@ const RecentOrgs = () => {
 
   const _mapOrgs = (data: any) => {
     let assignedTo =
-      data?.assignedTo.firstName + " " + data?.assignedTo.lastName;
+      data?.assignedTo?.firstName + " " + data?.assignedTo?.lastName;
     let recentOrg = {
       orgName: data?.orgName,
       activeContractTypes: data?.contractType,
