@@ -61,7 +61,7 @@ const Page = () => {
       }
     );
     let activeContractTypes = Array.from(contractTypeSet).join(", ");
-    let primaryContact =
+    let primaryContact = data?.primaryContactResponse?.firstName && 
       data?.primaryContactResponse?.firstName +
       " " +
       data?.primaryContactResponse?.lastName;
