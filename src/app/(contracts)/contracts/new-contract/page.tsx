@@ -98,23 +98,23 @@ const Page = () => {
     fetchData();
   }, [associateValue, contactId]);
 
-  useEffect(() => {
-    const fetchData = async () => {
-      if (partnerOrgId) {
-        const { data: contacts } = await getPrimaryContracts(
-          partnerOrgId
-        ).unwrap();
-        setPrimaryContacts(contacts);
-      }
-    };
+  // useEffect(() => {
+  //   const fetchData = async () => {
+  //     if (partnerOrgId) {
+  //       const { data: contacts } = await getPrimaryContracts(
+  //         partnerOrgId
+  //       ).unwrap();
+  //       setPrimaryContacts(contacts);
+  //     }
+  //   };
 
-    fetchData();
-  }, [partnerOrgId]);
+  //   fetchData();
+  // }, [partnerOrgId]);
 
-  useEffect(() => {
-    setAssociateValue(partnerOrg?.data?.orgName);
-    setContact(primaryContact?.guid)
-  }, [partnerOrg,primaryContact]);
+  // useEffect(() => {
+  //   setAssociateValue(partnerOrg?.data?.orgName);
+  //   setContact(primaryContact?.guid)
+  // }, [partnerOrg,primaryContact]);
 
   const toggleShowToast = () => {
     setShowToast(!showToast);
