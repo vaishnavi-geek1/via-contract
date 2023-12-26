@@ -94,6 +94,7 @@ const TagsMultiSelect = ({
           variant="link"
           className="text-decoration-none"
           onClick={() => handleShowManageTags(true)}
+          onTouchStart={() => handleShowManageTags(true)}
         >
           <i className="bi bi-pencil pe-2"></i>
 
