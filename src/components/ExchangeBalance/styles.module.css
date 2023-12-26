@@ -4,3 +4,9 @@
     justify-content: center;
     height: 64vh;
 }
+
+@media (max-width: 640px) {
+    .icons{
+        padding:5px;
+    }
+}
