@@ -113,17 +113,19 @@ const ContractDocumentList = ({
 
   return (
     <section>
-      <div className="d-flex align-items-end justify-content-between">
+      <div className="d-xl-flex d-lg-flex d-sm-flex align-items-end justify-content-between">
         <Search
           placeholder="Search Documents"
           handleSearchChange={handleSearchChange}
         />
-        <Button onClick={() => handleShowAddDocument()}>
+        <div className="my-4">
+          <Button onClick={() => handleShowAddDocument()}>
             <span className="fw-bold">
               <i className="bi bi-plus pe-2"></i>
               Add Documents
             </span>
-        </Button>
+          </Button>
+        </div>
       </div>
       {isLoading ? (
         <div className={styles.fetch__message}>Loading. Please wait...</div>

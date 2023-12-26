@@ -255,7 +255,7 @@ const Page = () => {
                 placeholder="Search Contracts"
                 handleSearchChange={handleSearchChange}
               />
-              <div className="d-flex justify-content-between flex-grow-1 align-items-center">
+              <div className="d-xl-flex d-lg-flex d-sm-flex justify-content-between flex-grow-1 align-items-center">
                 <div>
                   {/* <span className="fw-bold">
                   <i className="bi bi-plus"></i> Save View
