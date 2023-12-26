@@ -9,6 +9,7 @@ import { NoteSchema } from "@/schema/NoteSchema";
 import Image from "next/image";
 import ToastNotification from "@/components/common/ToastNotification";
 import { useLazyGetConDocumentsQuery, useUploadConDocumentsMutation } from "@/store/features/api/apiSlice";
+import FileUpload from "@/components/FileUpload";
 
 type PropType = {
   show: boolean;
@@ -131,7 +132,7 @@ const AddDocument = ({ show, handleClose , contractId }: PropType) => {
                     <h6>Select Your contract documents to add.</h6>
                   </Form.Label>
                 </div>
-                <>
+                {/* <>
                   <button
                       type="button"
                       onClick={handleUpload}
@@ -163,7 +164,9 @@ const AddDocument = ({ show, handleClose , contractId }: PropType) => {
                     multiple
                   />
                   <p className={`${styles.error}`}>{uploadErr}</p>
-                </>
+                </> */}
+
+                <FileUpload />
               </Form.Group>
             </Form>
             <div className="d-flex align-items-center gap-3 justify-content-end">
