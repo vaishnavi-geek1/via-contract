@@ -146,9 +146,9 @@ const AddDocument = ({ show, handleClose , contractId }: PropType) => {
                     </div>
                   </button>
                   
-                  <div className="d-flex mt-2">
+                  <div className="d-flex mt-2 flex-wrap">
                     {fileArr?.map((item:any,i:any) => {
-                      return <div className="border rounded p-3" key={i}>
+                      return <div className="border rounded p-3 my-1 mx-1" key={i}>
                         {item} 
                         <i className={`bi bi-trash-fill px-2 pt-1 ${styles.deleteIcon}`} onClick={() => onDelete(item,i)}></i>
                       </div>
