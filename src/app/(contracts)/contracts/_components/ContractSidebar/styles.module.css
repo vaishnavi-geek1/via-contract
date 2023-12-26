@@ -49,3 +49,7 @@
 .link a{
   text-decoration: none;
 }
+
+.text__wrap {
+  word-break: break-all;
+}
