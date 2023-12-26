@@ -14,6 +14,7 @@ import {
 } from "@/store/features/api/apiSlice";
 import ContractDocumentList from "@/components/Documents/ContractDocumentList";
 import Header from "@/components/Header";
+import ContractInfoMobile from "../_components/ContractInfoMobile";
 
 const Page = ({
   params,
@@ -22,10 +23,9 @@ const Page = ({
   params: { contractId: string; name: string };
   searchParams: { [key: string]: string };
 }) => {
-  const selectedTab = searchParams.tab;
-
   const { contractId } = params;
   const { data: contractData } = useGetConDetailsQuery(contractId);
+  const selectedTab = searchParams.tab ? searchParams.tab : (contractData?.data?.contractType?.id === 1 ? "documents" : "exchange-balance");
   const { data: balanceList } = useGetExchangeBalanceQuery(contractId);
   let tabBalance = {
     incomingBal: balanceList?.data?.incomingStudent,
@@ -156,9 +156,10 @@ const Page = ({
       <main className="d-flex">
         <ContractSidebar contractId={contractId} />
         <div className="container-fluid px-4 w-100 bg-light">
+          <ContractInfoMobile contractId={contractId} />
           <div className="mt-2 d-xl-flex d-lg-flex d-sm-flex justify-content-between">
             <div>
-              <Breadcrumb className="pt-3">
+              <Breadcrumb className="pt-3 d-none d-sm-block">
                 <Breadcrumb.Item href="/">Home</Breadcrumb.Item>
                 <Breadcrumb.Item href="/contracts">Contracts</Breadcrumb.Item>
                 <Breadcrumb.Item href="#" active>
