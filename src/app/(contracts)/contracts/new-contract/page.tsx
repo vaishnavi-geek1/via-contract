@@ -287,11 +287,11 @@ const Page = () => {
       setUploadErr('')
       for (let i = 0; i < files.length; i++) {
         let checkFileSize = (files[i].size / 1024) / 1024
-        if(checkFileSize <= 10 && files[i]?.type != 'text/plain'){
+        if(checkFileSize <= 10 && files[i].type !='text/plain' && files[i].type !='application/rtf' && files[i].type != 'application/vnd.openxmlformats-officedocument.presentationml.presentation'){
           fileArr.push(files[i].name)
           uploadFileArr.push(e.target.files[i])
         }else{
-          if(files[i]?.type == 'text/plain'){
+          if(files[i].type !='text/plain' || files[i].type !='application/rtf' || files[i].type != 'application/vnd.openxmlformats-officedocument.presentationml.presentation'){
             setUploadErr('The file you choose is not valid, kindly choose File Types: .doc, .docx, .pdf, .xls, .xlsx, .csv, .png, .jpeg')
           }else{
             setUploadErr('File size is greater than maximum limit')
