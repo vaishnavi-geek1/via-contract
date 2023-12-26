@@ -88,8 +88,8 @@ const ContractSidebar = ({ contractId }: { contractId: string }) => {
                     <div className="d-flex align-items-start">
                       {contractData?.data?.primaryContactResponse?.firstName && <i className="bi bi-person-circle pe-2"></i>}
                       <div className={`d-flex flex-column ${styles.link}`}>
-                        <span>{contractData?.data?.primaryContactResponse?.firstName + ' ' + contractData?.data?.primaryContactResponse?.lastName}</span>
-                        <Link href="#">{contractData?.data?.primaryContactResponse?.email}</Link>
+                        <span className={`${styles.text__wrap}`}>{contractData?.data?.primaryContactResponse?.firstName + ' ' + contractData?.data?.primaryContactResponse?.lastName}</span>
+                        <Link href="#" className={`${styles.text__wrap}`}>{contractData?.data?.primaryContactResponse?.email}</Link>
                         <span className="mb-3">{contractData?.data?.primaryContactResponse?.contactNumber}</span>
                       </div>
                     </div>
