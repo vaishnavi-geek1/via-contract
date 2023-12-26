@@ -18,10 +18,10 @@ const Actions = (params: any) => {
   const { studentId, handleShowStudentSec, handleShowDelete } = params.value;
   return (
     <>
-      <Button variant="" onClick={() => handleShowStudentSec(studentId)}>
+      <Button className={`${styles.icons}`} variant="" onClick={() => handleShowStudentSec(studentId)}>
         <i className="bi bi-pencil-fill pe-2"></i>
       </Button>
-      <Button variant="" onClick={() => handleShowDelete(studentId)}>
+      <Button className={`${styles.icons}`} variant="" onClick={() => handleShowDelete(studentId)}>
         <i className="bi bi-trash-fill"></i>
       </Button>
     </>
