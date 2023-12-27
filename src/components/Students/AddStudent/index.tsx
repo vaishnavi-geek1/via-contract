@@ -181,6 +181,7 @@ const AddStudent = ({ show, handleClose,contractId,studentId }: PropType) => {
                 <Form.Label className="required-field d-flex">Balance Type
                 <TooltipOverlay content="Enter the balance type" /></Form.Label>
               </div>
+              
               <Controller
                 control={control}
                 name="balanceType"
