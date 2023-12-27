@@ -1,0 +1,53 @@
+import React, { useCallback, useState } from 'react';
+import { useDropzone, FileWithPath } from 'react-dropzone';
+import styles from "./styles.module.css";
+import Image from 'next/image';
+
+interface FileUploadProps {
+  onFilesChange: (files: FileWithPath[]) => void;
+  error?: string;
+}
+
+const FileUpload: React.FC<FileUploadProps> = ({ onFilesChange,error }) => {
+  const [files, setFiles] = useState<FileWithPath[]>([]);
+
+  const onDrop = useCallback((acceptedFiles: FileWithPath[]) => {
+    setFiles(acceptedFiles);
+    onFilesChange(acceptedFiles);
+  }, [onFilesChange]);
+
+  const { getRootProps, getInputProps } = useDropzone({
+    onDrop,
+  });
+
+  const onDelete = (item:any) => {
+    console.log(item,'item')
+    setFiles([...files.filter((data:any) => data !== item)]);
+  }
+
+  return (
+    <div>
+        <div {...getRootProps()} className={`bg-light border rounded w-100 ${styles.uploadButton}`}>
+            <input {...getInputProps()} />
+            <Image src="/icon-wrapper.png" fill alt="avatar" className={`uploadImg`} />
+            <div className="w-100">
+                <p className="mt-3">Click or drag files to this area to upload</p>
+                <h6 className={`${styles.fileuploadTxt}`}>Accepted File Types: .doc, .docx, .pdf, .xls, .xlsx, .csv, .png, .jpeg 
+                    <p className={`${styles.fileuploadTxt} mt-1`}>Maximum file size 10MB.</p>
+                </h6>
+            </div>
+        </div>
+        <div className="d-flex mt-2 flex-wrap">
+            {files?.map((item:any,i:any) => {
+                return <div className="border rounded p-3 my-1 mx-1" key={i}>
+                    {item?.name} 
+                    <i className={`bi bi-trash-fill px-2 pt-1 ${styles.deleteIcon}`} onClick={() => onDelete(item)}></i>
+                </div>
+            })}
+        </div>
+        <p className={`${styles.error}`}>{error}</p>
+    </div>
+  );
+};
+
+export default FileUpload;
