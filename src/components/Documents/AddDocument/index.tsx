@@ -6,7 +6,6 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { useEffect, useRef, useState } from "react";
 import { on } from "events";
 import { NoteSchema } from "@/schema/NoteSchema";
-import Image from "next/image";
 import ToastNotification from "@/components/common/ToastNotification";
 import { useLazyGetConDocumentsQuery, useUploadConDocumentsMutation } from "@/store/features/api/apiSlice";
 import FileUpload from "@/components/FileUpload";
@@ -44,12 +43,9 @@ const AddDocument = ({ show, handleClose , contractId }: PropType) => {
 }, [documentList]);
 
   const handleFilesChange = (files: File[]) => {
-    console.log('Selected files:', files);
- 
     setUploadErr('')
     for (let i = 0; i < files.length; i++) {
       let checkFileSize = (files[i].size / 1024) / 1024
-      console.log(checkFileSize,'checkFileSize checkFileSize')
       if(checkFileSize <= 10 && files[i].type !='text/plain' && files[i].type !='application/rtf' && files[i].type != 'application/vnd.openxmlformats-officedocument.presentationml.presentation'){
         uploadFileArr.push(files[i])
       }else{
@@ -63,7 +59,6 @@ const AddDocument = ({ show, handleClose , contractId }: PropType) => {
     setUploadFileArr(uploadFileArr)
   };
 
-  console.log(uploadFileArr,'uploadFileArr')
   const uploadDocuments = async () => {
     let uploadData:any = uploadFileArr    
     let formData = new FormData();
@@ -97,6 +92,11 @@ const AddDocument = ({ show, handleClose , contractId }: PropType) => {
     setUploadErr('')
   };
 
+  const onDelete = (item:any) => {
+    setUploadFileArr([...uploadFileArr.filter((data:any) => data?.name !== item?.name)])
+    setUploadErr('')
+  }
+
   return (
     <>
         <Offcanvas className={`${styles.documentModal}`} placement="end" show={show} onHide={onCancel} backdrop="static">
@@ -112,7 +112,12 @@ const AddDocument = ({ show, handleClose , contractId }: PropType) => {
                     <h6>Select Your contract documents to add.</h6>
                   </Form.Label>
                 </div>
-                <FileUpload onFilesChange={handleFilesChange} error={uploadErr} />
+                <FileUpload 
+                  onFilesChange={handleFilesChange}
+                  onFileDelete={(item:any) => onDelete(item)} 
+                  error={uploadErr} 
+                  filesList={uploadFileArr} 
+                />
               </Form.Group>
             </Form>
             <div className="d-flex align-items-center gap-3 justify-content-end">
@@ -122,7 +127,7 @@ const AddDocument = ({ show, handleClose , contractId }: PropType) => {
               <Button
                 variant="primary"
                 onClick={uploadDocuments}
-                disabled={isLoading || !fileArr?.length}
+                disabled={isLoading}
               >
                 {isLoading ? (
                   <>

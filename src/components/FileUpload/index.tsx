@@ -5,10 +5,12 @@ import Image from 'next/image';
 
 interface FileUploadProps {
   onFilesChange: (files: FileWithPath[]) => void;
+  onFileDelete: (files: FileWithPath[]) => void;
   error?: string;
+  filesList: any;
 }
 
-const FileUpload: React.FC<FileUploadProps> = ({ onFilesChange,error }) => {
+const FileUpload: React.FC<FileUploadProps> = ({ onFilesChange, onFileDelete, error, filesList }) => {
   const [files, setFiles] = useState<FileWithPath[]>([]);
 
   const onDrop = useCallback((acceptedFiles: FileWithPath[]) => {
@@ -19,11 +21,6 @@ const FileUpload: React.FC<FileUploadProps> = ({ onFilesChange,error }) => {
   const { getRootProps, getInputProps } = useDropzone({
     onDrop,
   });
-
-  const onDelete = (item:any) => {
-    console.log(item,'item')
-    setFiles([...files.filter((data:any) => data !== item)]);
-  }
 
   return (
     <div>
@@ -38,10 +35,10 @@ const FileUpload: React.FC<FileUploadProps> = ({ onFilesChange,error }) => {
             </div>
         </div>
         <div className="d-flex mt-2 flex-wrap">
-            {files?.map((item:any,i:any) => {
+            {filesList?.map((item:any,i:any) => {
                 return <div className="border rounded p-3 my-1 mx-1" key={i}>
                     {item?.name} 
-                    <i className={`bi bi-trash-fill px-2 pt-1 ${styles.deleteIcon}`} onClick={() => onDelete(item)}></i>
+                    <i className={`bi bi-trash-fill px-2 pt-1 ${styles.deleteIcon}`} onClick={() => onFileDelete(item)}></i>
                 </div>
             })}
         </div>
