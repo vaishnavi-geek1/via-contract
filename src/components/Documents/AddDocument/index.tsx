@@ -6,9 +6,9 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { useEffect, useRef, useState } from "react";
 import { on } from "events";
 import { NoteSchema } from "@/schema/NoteSchema";
-import Image from "next/image";
 import ToastNotification from "@/components/common/ToastNotification";
 import { useLazyGetConDocumentsQuery, useUploadConDocumentsMutation } from "@/store/features/api/apiSlice";
+import FileUpload from "@/components/FileUpload";
 
 type PropType = {
   show: boolean;
@@ -19,8 +19,6 @@ type PropType = {
 type NoteSchema = z.infer<typeof NoteSchema>;
 
 const AddDocument = ({ show, handleClose , contractId }: PropType) => {
-  const [file, setFile] = useState<File | null>(null);
-  const [fileArr, setFileArr] = useState<string | any>([]);
   const [uploadErr, setUploadErr] = useState<string | any>('');
   const [uploadFileArr, setUploadFileArr] = useState<string | any>([])
   const [documentList, setDocumentList] = useState<string | any>(null);
@@ -44,27 +42,21 @@ const AddDocument = ({ show, handleClose , contractId }: PropType) => {
     fetchData();
 }, [documentList]);
 
-  const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    if (e.target.files) {
-      const files = e.target.files;
-      setFile(e.target.files[0]);
-      setUploadErr('')
-      for (let i = 0; i < files.length; i++) {
-        let checkFileSize = (files[i].size / 1024) / 1024
-        if(checkFileSize <= 10 && files[i].type !='text/plain' && files[i].type !='application/rtf' && files[i].type != 'application/vnd.openxmlformats-officedocument.presentationml.presentation'){
-          fileArr.push(files[i].name)
-          uploadFileArr.push(e.target.files[i])
+  const handleFilesChange = (files: File[]) => {
+    setUploadErr('')
+    for (let i = 0; i < files.length; i++) {
+      let checkFileSize = (files[i].size / 1024) / 1024
+      if(checkFileSize <= 10 && files[i].type !='text/plain' && files[i].type !='application/rtf' && files[i].type != 'application/vnd.openxmlformats-officedocument.presentationml.presentation'){
+        uploadFileArr.push(files[i])
+      }else{
+        if(files[i].type != 'text/plain' || files[i].type !='application/rtf' || files[i].type != 'application/vnd.openxmlformats-officedocument.presentationml.presentation'){
+          setUploadErr('The file you choose is not valid, kindly choose File Types: .doc, .docx, .pdf, .xls, .xlsx, .csv, .png, .jpeg')
         }else{
-          if(files[i].type !='text/plain' || files[i].type !='application/rtf' || files[i].type != 'application/vnd.openxmlformats-officedocument.presentationml.presentation'){
-            setUploadErr('The file you choose is not valid, kindly choose File Types: .doc, .docx, .pdf, .xls, .xlsx, .csv, .png, .jpeg')
-          }else{
-            setUploadErr('File size is greater than maximum limit')
-          }
+          setUploadErr('File size is greater than maximum limit')
         }
       }
-      setFileArr(fileArr)
-      setUploadFileArr(uploadFileArr)
     }
+    setUploadFileArr(uploadFileArr)
   };
 
   const uploadDocuments = async () => {
@@ -93,28 +85,17 @@ const AddDocument = ({ show, handleClose , contractId }: PropType) => {
     setShowToast(!showToast);
   };
 
-  const handleUpload = async(e:any) => {
-    inputRef.current?.click();
-  };
-
-  const onDelete = (item:any,i:any) => {
-    setFileArr([...fileArr.filter((data:any) => data !== item)]);
-    setUploadFileArr([...uploadFileArr.filter((data:any) => data?.name !== item)])
-    handleReset();
-  }
-
-  const handleReset = () => {
-    valueRef.value = null
-    setUploadErr('')
-  };
-
   const onCancel = () => {
     reset();
-    setFileArr([])
     setUploadFileArr([])
     handleClose();
     setUploadErr('')
   };
+
+  const onDelete = (item:any) => {
+    setUploadFileArr([...uploadFileArr.filter((data:any) => data?.name !== item?.name)])
+    setUploadErr('')
+  }
 
   return (
     <>
@@ -131,39 +112,12 @@ const AddDocument = ({ show, handleClose , contractId }: PropType) => {
                     <h6>Select Your contract documents to add.</h6>
                   </Form.Label>
                 </div>
-                <>
-                  <button
-                      type="button"
-                      onClick={handleUpload}
-                      className={`bg-light border rounded w-100 ${styles.uploadButton}`}
-                  >
-                    <Image src="/icon-wrapper.png" fill alt="avatar" className={`uploadImg`} />
-                    <div className="w-100">
-                      <p className="mt-3">Click or drag files to this area to upload</p>
-                      <h6 className={`${styles.fileuploadTxt}`}>Accepted File Types: .doc, .docx, .pdf, .xls, .xlsx, .csv, .png, .jpeg 
-                        <p className={`${styles.fileuploadTxt} mt-1`}>Maximum file size 10MB.</p>
-                      </h6>
-                    </div>
-                  </button>
-                  
-                  <div className="d-flex mt-2 flex-wrap">
-                    {fileArr?.map((item:any,i:any) => {
-                      return <div className="border rounded p-3 my-1 mx-1" key={i}>
-                        {item} 
-                        <i className={`bi bi-trash-fill px-2 pt-1 ${styles.deleteIcon}`} onClick={() => onDelete(item,i)}></i>
-                      </div>
-                    })}
-                  </div>
-                  <input
-                    ref={inputRef}
-                    onChange={handleFileChange}
-                    className="d-none"
-                    type="file"
-                    accept="image/*,.doc, .docx, .pdf, .xls, .xlsx, .csv"
-                    multiple
-                  />
-                  <p className={`${styles.error}`}>{uploadErr}</p>
-                </>
+                <FileUpload 
+                  onFilesChange={handleFilesChange}
+                  onFileDelete={(item:any) => onDelete(item)} 
+                  error={uploadErr} 
+                  filesList={uploadFileArr} 
+                />
               </Form.Group>
             </Form>
             <div className="d-flex align-items-center gap-3 justify-content-end">
@@ -173,7 +127,7 @@ const AddDocument = ({ show, handleClose , contractId }: PropType) => {
               <Button
                 variant="primary"
                 onClick={uploadDocuments}
-                disabled={isLoading || !fileArr?.length}
+                disabled={isLoading}
               >
                 {isLoading ? (
                   <>
