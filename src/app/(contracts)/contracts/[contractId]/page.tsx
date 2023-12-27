@@ -198,7 +198,7 @@ const Page = ({
             </Tabs>
           </div>
 
-          <div className={`${styles.tabs__container} d-block d-lg-none h-100`}>
+          <div className={`${styles.tabs__container} d-block d-lg-none`}>
             <Dropdown className="d-flex justify-content-center my-4">
               <Dropdown.Toggle
                 variant="primary"
