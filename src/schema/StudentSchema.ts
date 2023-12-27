@@ -1,7 +1,7 @@
 import { z } from "zod";
 
 export const StudentSchema = z.object({
-    balanceType: z.string().min(1, "Balance Type must be entered"),
+    balanceType: z.string({  required_error: "Balance Type must be entered"}),
     studentEntrySourceId:z.string().optional(), 
     studentInfo: z.object({
         firstName: z.string()
