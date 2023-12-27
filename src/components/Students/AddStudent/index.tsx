@@ -16,6 +16,7 @@ import ToastNotification from "@/components/common/ToastNotification";
 import styles from "./styles.module.css";
 import Select from "react-select";
 import { StudentSchema } from "@/schema/StudentSchema";
+import TooltipOverlay from "@/components/common/TooltipOverlay";
 
 type PropType = {
   show: boolean;
@@ -126,6 +127,7 @@ const AddStudent = ({ show, handleClose,contractId,studentId }: PropType) => {
     handleClose();
   };
 
+  console.log(errors,'errors')
   return (
     <>
       <Offcanvas placement="end" show={show} onHide={onCancel}>
@@ -134,7 +136,7 @@ const AddStudent = ({ show, handleClose,contractId,studentId }: PropType) => {
         </Offcanvas.Header>
         <Offcanvas.Body>
           <Form>
-            <h6 className={`${styles.studentHead}`}>Enter the required information below to add a student to this contact balance.<span>Adding a student will not notify them.</span></h6>
+            <h6 className={`${styles.studentHead}`}>Enter the required information below to add a student to this contract balance. <span>Adding a student will not notify them.</span></h6>
 
             <Form.Group className="mb-3">
             <div className="d-flex">
@@ -176,7 +178,8 @@ const AddStudent = ({ show, handleClose,contractId,studentId }: PropType) => {
 
             <Form.Group className="mb-3">
               <div className="d-flex">
-                <Form.Label className="required-field">Balance Type</Form.Label>
+                <Form.Label className="required-field d-flex">Balance Type
+                <TooltipOverlay content="Enter the balance type" /></Form.Label>
               </div>
               <Controller
                 control={control}
@@ -184,7 +187,7 @@ const AddStudent = ({ show, handleClose,contractId,studentId }: PropType) => {
                 render={({ field: { onChange, value, ref }}) => (
                   <Select
                     ref={ref}
-                    placeholder={<div className="select-placeholder-text">Type to select internal assignee</div>}
+                    placeholder={<div className="select-placeholder-text">Select Balance Type</div>}
                     value={balanceList?.find((item:any) => Number(item?.value) === Number(value))}
                     options={balanceList}
                     onChange={(e:any) => onChange(e.value.toString())}
@@ -199,7 +202,9 @@ const AddStudent = ({ show, handleClose,contractId,studentId }: PropType) => {
             <FormDivider label="Additional Information" />
        
             <Form.Group className="mb-3">
-              <Form.Label>Student Id</Form.Label>
+              <Form.Label className="d-flex">Student Id
+                <TooltipOverlay content="Enter the student id" />
+              </Form.Label>
               <Form.Control
                 className="mb-1"
                 placeholder="Enter Student Id"
@@ -208,7 +213,9 @@ const AddStudent = ({ show, handleClose,contractId,studentId }: PropType) => {
             </Form.Group>
 
             <Form.Group className="mb-3">
-              <Form.Label>Primary Major</Form.Label>
+              <Form.Label className="d-flex">Primary Major
+                <TooltipOverlay content="Enter the primary major" />
+              </Form.Label>
               <Form.Control
                 className="mb-1"
                 placeholder="Enter Student's Major"
@@ -217,7 +224,9 @@ const AddStudent = ({ show, handleClose,contractId,studentId }: PropType) => {
             </Form.Group>
 
             <Form.Group className="mb-3">
-              <Form.Label>Primary Minor</Form.Label>
+              <Form.Label className="d-flex">Primary Minor
+                <TooltipOverlay content="Enter the primary minor" />
+              </Form.Label>
               <Form.Control
                 className="mb-1"
                 placeholder="Enter Student's Minor"
@@ -226,19 +235,23 @@ const AddStudent = ({ show, handleClose,contractId,studentId }: PropType) => {
             </Form.Group>
 
             <Form.Group className="mb-3">
-              <Form.Label>GPA</Form.Label>
+              <Form.Label className="d-flex">GPA
+                <TooltipOverlay content="Enter the gpa" />
+              </Form.Label>
               <Form.Control
                 className="mb-1"
-                placeholder="Enter Student's Major"
+                placeholder="Enter Student's GPA"
                 {...register("studentInfo.gpa")}
               />
             </Form.Group>
 
             <Form.Group className="mb-3">
-              <Form.Label>Home Campus</Form.Label>
+              <Form.Label className="d-flex">Home Campus
+                <TooltipOverlay content="Enter the home campus" />
+              </Form.Label>
               <Form.Control
                 className="mb-1"
-                placeholder="Enter Student's Major"
+                placeholder="Enter Student's Home Campus"
                 {...register("studentInfo.homeCampus")}
               />
             </Form.Group>
@@ -246,7 +259,7 @@ const AddStudent = ({ show, handleClose,contractId,studentId }: PropType) => {
            
             <div className="d-flex align-items-center gap-3 justify-content-end">
               <Button variant="outline-primary" onClick={onCancel}>
-                Cancel
+                <span>Cancel</span>
               </Button>
               <Button
                 variant="primary"
