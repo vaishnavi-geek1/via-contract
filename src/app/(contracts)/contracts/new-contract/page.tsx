@@ -59,7 +59,6 @@ const Page = () => {
   const [addConRes, setAddConRes] = useState("");
   const { data: orgs } = useGetPartnerOrgsQuery(null);
   const [showToast, setShowToast] = useState(false);
-  const [file, setFile] = useState<File | null>(null);
   const [uploadErr, setUploadErr] = useState<string | any>('');
   const [uploadFileArr, setUploadFileArr] = useState<string | any>([])
   const { data: assignees } = useGetAllAssigneesQuery<any>([]);
@@ -70,7 +69,6 @@ const Page = () => {
   const { data: partnerOrg } = useGetPartnerOrgDetailsQuery(partnerOrgId);
   let contractResGuid: any = addConRes;
   let contractId: any = contractResGuid?.data?.guid;
-  let valueRef:any = inputRef.current
   let primaryContact:any = primaryContacts?.[0];
 
   const AssigneeList = assignees?.data?.userResponseDTOList.map(
@@ -98,23 +96,25 @@ const Page = () => {
     fetchData();
   }, [associateValue, contactId]);
 
-  // useEffect(() => {
-  //   const fetchData = async () => {
-  //     if (partnerOrgId) {
-  //       const { data: contacts } = await getPrimaryContracts(
-  //         partnerOrgId
-  //       ).unwrap();
-  //       setPrimaryContacts(contacts);
-  //     }
-  //   };
+  useEffect(() => {
+    const fetchData = async () => {
+      if (partnerOrgId != undefined) {
+        const { data: contacts } = await getPrimaryContracts(
+          partnerOrgId
+        ).unwrap();
+        setPrimaryContacts(contacts);
+      }
+    };
 
-  //   fetchData();
-  // }, [partnerOrgId]);
+    fetchData();
+  }, [partnerOrgId]);
 
-  // useEffect(() => {
-  //   setAssociateValue(partnerOrg?.data?.orgName);
-  //   setContact(primaryContact?.guid)
-  // }, [partnerOrg,primaryContact]);
+  useEffect(() => {
+    if(partnerOrgId != undefined){
+      setAssociateValue(partnerOrg?.data?.orgName);
+      setContact(primaryContact?.guid)
+    }
+  }, [partnerOrg,primaryContact]);
 
   const toggleShowToast = () => {
     setShowToast(!showToast);
