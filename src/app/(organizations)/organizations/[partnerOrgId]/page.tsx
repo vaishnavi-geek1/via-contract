@@ -1,6 +1,6 @@
 "use client";
 
-import { Breadcrumb, Dropdown, Tab, Tabs } from "react-bootstrap";
+import { Breadcrumb, Dropdown, Tab, Tabs, Button } from "react-bootstrap";
 import styles from "./styles.module.css";
 import OrgSidebar from "../../_components/OrgSidebar";
 import NotesList from "@/components/Notes/NotesList";
@@ -65,7 +65,7 @@ const Page = ({
       <Header />
       <main className="d-flex">
         <OrgSidebar partnerOrgId={partnerOrgId} />
-        <div className="container-fluid px-4 w-100 bg-light">
+        <div className="container-fluid px-4 w-100 vh-100 bg-light">
           <OrgInfoMobile partnerOrgId={partnerOrgId} />
           <Breadcrumb className="pt-3 d-none d-sm-block">
             <Breadcrumb.Item href="/">Home</Breadcrumb.Item>
@@ -158,6 +158,13 @@ const Page = ({
           </div>
         </div>
       </main>
+      <div className="d-block d-md-none p-4 bg-body shadow border-top d-flex align-items-center justify-content-center sticky-bottom">
+        <Button variant="outline-primary" href="/organizations">
+          <i className="bi bi-chevron-left pe-2"></i>
+
+          <span>All Organizations</span>
+        </Button>
+      </div>
     </>
   );
 };

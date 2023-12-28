@@ -119,7 +119,7 @@ const OrgInfoMobile = ({ partnerOrgId }: { partnerOrgId: string }) => {
             </div>
           </div>
           {extended && (
-            <div className="pt-4 mt-2">
+            <div className="pt-4 mt-2 border-top">
               <div className="d-flex">
                 <span>Assigned To:</span>
               </div>
@@ -184,15 +184,17 @@ const OrgInfoMobile = ({ partnerOrgId }: { partnerOrgId: string }) => {
           <div className="text-center">
             <Button
               variant="link"
-              className={nunito.className}
+              className={`${nunito.className} ${styles.view__more__btn}`}
               onClick={() => setExtended(!extended)}
             >
-              {!extended ? "View More" : "View Less"}
-              {!extended ? (
-                <i className="bi bi-chevron-down ps-2"></i>
-              ) : (
-                <i className="bi bi-chevron-up ps-2"></i>
-              )}
+              <span>
+                {!extended ? "View More" : "View Less"}
+                {!extended ? (
+                  <i className="bi bi-chevron-down ps-2"></i>
+                ) : (
+                  <i className="bi bi-chevron-up ps-2"></i>
+                )}
+              </span>
             </Button>
           </div>
         </Card.Body>
