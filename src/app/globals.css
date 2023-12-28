@@ -31,7 +31,7 @@
   --fs-200: 12px;
 }
 
-@media (min-width: 768px) and (max-width: 1440px) {
+/* @media (min-width: 768px) and (max-width: 1440px) {
   :root {
     --fs-900: 35px;
     --fs-700: 28px;
@@ -41,7 +41,7 @@
     --fs-300: 10px;
     --fs-200: 8px;
   }
-}
+} */
 
 /* BOOTSTRAP ICONS */
 
@@ -148,6 +148,10 @@
 
 .btn-link-primary {
   color: var(--theme-primary) !important;
+}
+
+.btn-danger span {
+  font-size: var(--fs-400);
 }
 
 .btn-link-danger {

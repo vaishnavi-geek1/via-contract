@@ -69,13 +69,12 @@ const ConfirmDeletion = ({
   });
 
   const renderHeader = () => {
-    if(type === "contractNote" || type === "note"){
-      return "Confirm Note Deletion"
+    if (type === "contractNote" || type === "note") {
+      return "Confirm Note Deletion";
+    } else {
+      return `Confirm ${type} Deletion`;
     }
-    else{
-      return `Confirm ${type} Deletion`
-    }
-  }
+  };
 
   return (
     <>
@@ -144,8 +143,12 @@ const ConfirmDeletion = ({
                 <Form.Text className={styles.errorLogo}>Required</Form.Text>
               )}
               <div className="py-4 px-5 d-flex align-items-center justify-content-center gap-5">
-                <Button variant="" onClick={handleClose}>
-                  Cancel
+                <Button
+                  variant="link"
+                  className="text-decoration-none"
+                  onClick={handleClose}
+                >
+                  <span>Cancel</span>
                 </Button>
                 <Button
                   type="submit"

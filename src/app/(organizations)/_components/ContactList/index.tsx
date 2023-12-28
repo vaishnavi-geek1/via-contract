@@ -65,8 +65,8 @@ const ContactList = ({ partnerOrgId }: { partnerOrgId: string }) => {
       filter: "agTextColumnFilter",
       suppressMenu: true,
       minWidth: 100,
-      cellStyle: { textAlign: "center" },
-      resizable: true
+      headerClass: "contractHead",
+      resizable: true,
     }),
     []
   );
@@ -111,6 +111,7 @@ const ContactList = ({ partnerOrgId }: { partnerOrgId: string }) => {
         handleShowAddContact: handleShowAddContact,
         handleShowDelete: handleShowDelete,
       }),
+      minWidth: 130,
     },
   ]);
 
@@ -136,14 +137,14 @@ const ContactList = ({ partnerOrgId }: { partnerOrgId: string }) => {
 
   return (
     <div className="my-3">
-      <div className="d-xl-flex d-lg-flex align-items-end justify-content-between">
-        <div className="d-xl-flex d-lg-flex d-sm-flex align-items-center justify-content-between">
+      <div className="d-block d-sm-flex align-items-end justify-content-between">
+        <div className="d-block d-sm-flex align-items-center justify-content-between mb-sm-0 mb-3">
           <Search
             placeholder="Search Contacts"
             handleSearchChange={handleSearchChange}
           />
         </div>
-        <div className="d-xl-flex d-lg-flex d-sm-flex align-items-center justify-content-between">
+        <div className="d-flex align-items-center gap-2">
           <div>
             <ExportGridButton
               onCSVExport={onCSVExport}

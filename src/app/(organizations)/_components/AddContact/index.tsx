@@ -128,9 +128,10 @@ const AddContact = ({
           <Form>
             <Form.Group className="mb-3">
               <div className="d-flex">
-                <Form.Label className="required-field">First Name</Form.Label>
+                <Form.Label htmlFor="firstName" className="required-field">First Name</Form.Label>
               </div>
               <Form.Control
+                id="firstName"
                 className="mb-1"
                 placeholder="Enter First Name"
                 {...register("firstName")}
@@ -141,9 +142,10 @@ const AddContact = ({
             </Form.Group>
             <Form.Group className="mb-3">
               <div className="d-flex">
-                <Form.Label className="required-field">Last Name</Form.Label>
+                <Form.Label htmlFor="lastName" className="required-field">Last Name</Form.Label>
               </div>
               <Form.Control
+                id="lastName"
                 className="mb-1"
                 placeholder="Enter Last Name"
                 {...register("lastName")}
@@ -153,8 +155,9 @@ const AddContact = ({
               </Form.Text>
             </Form.Group>
             <Form.Group className="mb-3">
-              <Form.Label className="required-field">Email</Form.Label>
+              <Form.Label htmlFor="email" className="required-field">Email</Form.Label>
               <Form.Control
+                id="email"
                 className="mb-1"
                 placeholder="Enter Email Address"
                 {...register("email")}
@@ -165,10 +168,11 @@ const AddContact = ({
             </Form.Group>
             <Form.Group className="mb-3">
               <div className="d-flex">
-                <Form.Label>Job Title</Form.Label>
+                <Form.Label htmlFor="jobTitle">Job Title</Form.Label>
                 <TooltipOverlay content="Specify the job title or role of the primary contact." />
               </div>
               <Form.Control
+                id="jobTitle"
                 className="mb-1"
                 placeholder="Enter Job Title"
                 {...register("jobTitle")}
@@ -179,9 +183,10 @@ const AddContact = ({
             </Form.Group>
             <Form.Group className="mb-3">
               <div className="d-flex">
-                <Form.Label>Phone Number</Form.Label>
+                <Form.Label htmlFor="phoneNumber">Phone Number</Form.Label>
               </div>
               <Form.Control
+                id="phoneNumber"
                 className="mb-1"
                 placeholder="Enter Phone Number"
                 {...register("contactNumber")}
@@ -192,11 +197,12 @@ const AddContact = ({
             </Form.Group>
             <Form.Group className="mb-3">
               <div className="d-flex">
-                <Form.Label>Department</Form.Label>
+                <Form.Label htmlFor="department">Department</Form.Label>
                 <TooltipOverlay content="The department linked with the primary contact for this organization" />
               </div>
 
               <Form.Control
+                id="department"
                 placeholder="Enter Department"
                 {...register("department")}
               />
@@ -204,7 +210,7 @@ const AddContact = ({
                 {errors.department?.message}
               </Form.Text>
             </Form.Group>
-            <div className="d-flex align-items-center gap-3 justify-content-end">
+            <div className="d-flex align-items-center gap-3 justify-content-md-end justify-content-between">
               <Button variant="outline-primary" onClick={onCancel}>
                 Cancel
               </Button>
