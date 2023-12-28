@@ -47,3 +47,8 @@
 .text__wrap {
   word-break: break-all;
 }
+
+.view__more__btn {
+  font-size: 15px;
+  font-weight: 700;
+}

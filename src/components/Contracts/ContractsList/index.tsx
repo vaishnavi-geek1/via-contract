@@ -1,5 +1,12 @@
 import Search from "@/components/common/Forms/Search";
-import { Badge, Button, ButtonGroup, Card, Form,Dropdown } from "react-bootstrap";
+import {
+  Badge,
+  Button,
+  ButtonGroup,
+  Card,
+  Form,
+  Dropdown,
+} from "react-bootstrap";
 import styles from "./styles.module.css";
 import { useEffect, useState } from "react";
 import {
@@ -118,7 +125,7 @@ const ContractsList = ({ partnerOrgId }: { partnerOrgId: string }) => {
 
   const handleAddContract = () => {
     router.push(`/contracts/new-contract?orgId=${partnerOrgId}`);
-  }
+  };
 
   return (
     <section>
@@ -128,11 +135,7 @@ const ContractsList = ({ partnerOrgId }: { partnerOrgId: string }) => {
             placeholder="Search Balances"
             handleSearchChange={handleSearchChange}
           />
-          <div className="d-flex d-sm-none align-self-end ps-5">
-            <Button variant="outline-primary" onClick={handleShowFilter}>
-              <i className="bi bi-filter"></i>
-            </Button>
-          </div>
+
           <Form.Group
             className={`${styles.contract__type__container} mb-2 d-none d-sm-block`}
           >
@@ -144,48 +147,57 @@ const ContractsList = ({ partnerOrgId }: { partnerOrgId: string }) => {
             </Form.Select>
           </Form.Group>
         </div>
+        <div className="d-flex d-sm-none align-self-end">
+          <Button variant="outline-primary" onClick={handleShowFilter}>
+            <i className="bi bi-filter"></i>
+          </Button>
+        </div>
         <div className="d-none d-sm-block ms-3">
           <div className="d-flex">
             <ButtonGroup className="mb-2">
-            <Link
-              className={`${styles.status__toggle__btn} rounded-start ${
-                status === "all" ? `${styles.active} text-light` : ""
-              }`}
-              replace={true}
-              href={{
-                pathname: `${partnerOrgId}`,
-                query: { tab: "contracts", type: type, status: "all" },
-              }}
-            >
-              <span>All</span>
-            </Link>
-            <Link
-              className={`${styles.status__toggle__btn} ${
-                status === "active" ? `${styles.active} text-light` : ""
-              }`}
-              replace={true}
-              href={{
-                pathname: `${partnerOrgId}`,
-                query: { tab: "contracts", type: type, status: "active" },
-              }}
-            >
-              <span>Active</span>
-            </Link>
-            <Link
-              className={`${styles.status__toggle__btn} rounded-end ${
-                status === "expired" ? `${styles.active} text-light` : ""
-              }`}
-              replace={true}
-              href={{
-                pathname: `${partnerOrgId}`,
-                query: { tab: "contracts", type: type, status: "expired" },
-              }}
-            >
-              <span>Expired</span>
-            </Link>
+              <Link
+                className={`${styles.status__toggle__btn} rounded-start ${
+                  status === "all" ? `${styles.active} text-light` : ""
+                }`}
+                replace={true}
+                href={{
+                  pathname: `${partnerOrgId}`,
+                  query: { tab: "contracts", type: type, status: "all" },
+                }}
+              >
+                <span>All</span>
+              </Link>
+              <Link
+                className={`${styles.status__toggle__btn} ${
+                  status === "active" ? `${styles.active} text-light` : ""
+                }`}
+                replace={true}
+                href={{
+                  pathname: `${partnerOrgId}`,
+                  query: { tab: "contracts", type: type, status: "active" },
+                }}
+              >
+                <span>Active</span>
+              </Link>
+              <Link
+                className={`${styles.status__toggle__btn} rounded-end ${
+                  status === "expired" ? `${styles.active} text-light` : ""
+                }`}
+                replace={true}
+                href={{
+                  pathname: `${partnerOrgId}`,
+                  query: { tab: "contracts", type: type, status: "expired" },
+                }}
+              >
+                <span>Expired</span>
+              </Link>
             </ButtonGroup>
             <div className="mx-2">
-              <Dropdown.Toggle  variant="primary" id="dropdown-toggle" onClick={handleAddContract}>
+              <Dropdown.Toggle
+                variant="primary"
+                id="dropdown-toggle"
+                onClick={handleAddContract}
+              >
                 <span className="fw-bold">
                   <i className="bi bi-plus pe-2"></i>
                   Add Contracts
@@ -252,16 +264,16 @@ const ContractsList = ({ partnerOrgId }: { partnerOrgId: string }) => {
                       </div>
                       <div className="mx-2 mx-sm-4 mb-2 mb-sm-0">
                         <div
-                          className={`${styles.label__container} d-flex flex-column`}
+                          className={`${styles.label__container} d-flex flex-column `}
                         >
                           <span className={styles.label}>Assigned To:</span>
                           <span>{`${contract.assignedTo.firstName} ${contract.assignedTo.lastName}`}</span>
                         </div>
                       </div>
                     </div>
-                    <div className="mx-2 mx-sm-4 d-flex align-items-center gap-4">
+                    <div className="mx-2 mx-sm-4 d-flex align-items-center gap-4 justify-content-between">
                       {contract.contractType.id === 2 && (
-                        <>
+                        <div className="d-flex gap-4">
                           <div>
                             <span className={styles.label}>Incoming</span>
                             <div className={styles.in__out__status}>
@@ -274,7 +286,7 @@ const ContractsList = ({ partnerOrgId }: { partnerOrgId: string }) => {
                               <span>{contract.outgoingBalance}</span>
                             </div>
                           </div>
-                        </>
+                        </div>
                       )}
                       <div className="d-flex">
                         <Button
@@ -293,7 +305,10 @@ const ContractsList = ({ partnerOrgId }: { partnerOrgId: string }) => {
                             pathname: `/contracts/${contract.guid}`,
                           }}
                         >
-                          <span>View</span>
+                          <span className="d-none d-sm-block">View</span>
+                          <span className="d-block d-md-none">
+                            <i className="bi bi-eye-fill px-1"></i>
+                          </span>
                         </Link>
                       </div>
                     </div>
