@@ -332,7 +332,7 @@ const Page = () => {
               <Form.Label className="d-flex">
                 Contract Effective Date
                 <span className={`${styles.star_Icon}`}>*</span>
-                <TooltipOverlay placement={position} placement={position} content="Set the start date from which the contract becomes active." />
+                <TooltipOverlay placement={position} content="Set the start date from which the contract becomes active." />
               </Form.Label>
               <div className={`${styles.contractDropdown}`}>
                 <DatePicker
