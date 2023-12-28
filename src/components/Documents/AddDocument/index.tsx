@@ -67,7 +67,11 @@ const AddDocument = ({ show, handleClose , contractId }: PropType) => {
     });
 
     try{
+      if(!uploadFileArr?.length){
+        setUploadErr('Upload atleast one document')
+      }
       if(uploadFileArr?.length){
+        setUploadErr('')
         const response = await uploadConDocuments({
           formData,
           contractId,
