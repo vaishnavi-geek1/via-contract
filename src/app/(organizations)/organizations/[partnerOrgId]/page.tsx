@@ -65,7 +65,7 @@ const Page = ({
       <Header />
       <main className="d-flex">
         <OrgSidebar partnerOrgId={partnerOrgId} />
-        <div className="container-fluid px-4 w-100 vh-100 bg-light">
+        <div className="container-fluid px-4 w-100  bg-light">
           <OrgInfoMobile partnerOrgId={partnerOrgId} />
           <Breadcrumb className="pt-3 d-none d-sm-block">
             <Breadcrumb.Item href="/">Home</Breadcrumb.Item>
