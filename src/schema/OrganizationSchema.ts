@@ -8,11 +8,13 @@ export const OrganizationSchema = z.object({
   assignedTo: z.string().optional().or(z.literal("")),
   website: z
     .string()
-    .url("Invalid URL")
-    // .regex(
-    //   new RegExp(""),
-    //   "Invalid URL"
-    // )
+    // .url("Invalid URL")
+    .regex(
+      new RegExp(
+        /^(?:https?:\/\/(?:www\.)?|www\.)[a-z0-9]+(?:[-.][a-z0-9]+)*\.[a-z]{2,5}(?::[0-9]{1,5})?(?:\/\S*)?$/
+      ),
+      "Invalid URL"
+    )
     .or(z.literal("")),
   primaryContactDTO: z.object({
     firstName: z.string().min(1, "First Name must be entered"),
