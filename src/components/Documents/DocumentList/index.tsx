@@ -106,6 +106,89 @@ const DocumentList = ({ partnerOrgId }: { partnerOrgId: string }) => {
     );
   };
 
+  const renderMobDocumentsView = (document: any) => {
+    return (
+      <ListGroup.Item
+        className="rounded mb-3"
+        key={document.guid}
+      >
+        <Row className="bg-body px-2 py-1 mb-1">
+          <div
+            className={`${nunito.className} ${styles.label__name} ${styles.documentHead} bg-body px-2 py-2`}
+          >
+            <div className="d-flex align-items-center justify-content-start">
+              <span>File Download</span>
+            </div>
+          </div>
+          <Col className="d-flex align-items-center justify-content-start">
+            <div className={`${styles.icon__container} me-2`}>
+              <span>
+                <i className="bi bi-file-earmark-text-fill"></i>
+              </span>
+            </div>
+            <div>
+              <a
+                href={`https://ms-api.via-trm-staging.com/cms/contracts/v1/admin-orgs/1/partner-orgs/${document?.partnerOrg?.guid}/contract/${document?.contract?.guid}/documents/${document?.guid}/download`}
+                target="_blank"
+                rel="noreferrer"
+                className={`${styles.file__name} me-2 my-1`}
+                download
+              >
+                <span className="">{document.name}</span>
+                <i className="bi bi-file-earmark-arrow-down-fill ps-2"></i>
+              </a>
+              <div className={`${styles.file__size} mx-2 my-1`}>
+                <span>
+                  {document?.documentSize} {document?.documentSizetype}
+                </span>
+              </div>
+            </div>
+          </Col>
+        </Row>
+        <Row className="bg-body px-2 py-1 mb-1">
+          <div
+            className={`${nunito.className} ${styles.label__name} ${styles.documentHead} bg-body px-2 py-2`}
+          >
+            <div className="d-flex align-items-center justify-content-start">
+              <span>Associated Contract</span>
+            </div>
+          </div>
+          <Col
+            className={`${styles.contract__name} d-flex align-items-center justify-content-start`}
+          >
+            <span>{document.contract.name}</span>
+          </Col>
+        </Row>
+        <Row className="bg-body px-2 py-1 mb-1">
+          <div
+            className={`${nunito.className} ${styles.label__name} ${styles.documentHead} bg-body px-2 py-2`}
+          >
+            <div className="d-flex align-items-center justify-content-start">
+              <span>Date Uploaded</span>
+            </div>
+          </div>
+          <Col
+            className={`${styles.contract__name} d-flex align-items-center justify-content-start`}
+          >
+            <span>{document.metaData.createDate}</span>
+          </Col>
+        </Row>
+        <Row className="bg-body px-2 py-1 mb-1">
+          <Col className="d-flex align-items-center justify-content-start">
+            <Button
+              variant="outline-danger"
+              onClick={() =>
+                handleShowDelete(document?.contract?.guid, document.guid)
+              }
+            >
+              <i className="bi bi-trash-fill"></i>
+            </Button>
+          </Col>
+        </Row>
+      </ListGroup.Item>
+    );
+  };
+
   return (
     <section>
       <div className="d-flex align-items-end justify-content-between">
@@ -123,31 +206,40 @@ const DocumentList = ({ partnerOrgId }: { partnerOrgId: string }) => {
       ) : searchResults.length === 0 ? (
         <div className={styles.fetch__message}>No documents found.</div>
       ) : (
-        <div className="my-4">
-          <ListGroup>
-            <ListGroup.Item className="border-top-0 border-start-0 border-end-0">
-              <Row
-                className={`${nunito.className} ${styles.label__name} bg-body px-2 py-2`}
-              >
-                <Col className="d-flex align-items-center justify-content-start">
-                  <span>File Download</span>
-                </Col>
-                <Col className="d-flex align-items-center justify-content-center">
-                  <span>Associated Contract</span>
-                </Col>
-                <Col className="d-flex align-items-center justify-content-center">
-                  <span>Date Uploaded</span>
-                </Col>
-                <Col className="d-flex align-items-center justify-content-end">
-                  <span>Delete</span>
-                </Col>
-              </Row>
-            </ListGroup.Item>
-            {searchResults?.map((document: Document) => {
-              return <>{renderDocumentsView(document)}</>;
-            })}
-          </ListGroup>
-        </div>
+        <>
+          <div className="my-4 d-none d-md-block">
+            <ListGroup>
+              <ListGroup.Item className="border-top-0 border-start-0 border-end-0">
+                <Row
+                  className={`${nunito.className} ${styles.label__name} bg-body px-2 py-2`}
+                >
+                  <Col className="d-flex align-items-center justify-content-start">
+                    <span>File Download</span>
+                  </Col>
+                  <Col className="d-flex align-items-center justify-content-center">
+                    <span>Associated Contract</span>
+                  </Col>
+                  <Col className="d-flex align-items-center justify-content-center">
+                    <span>Date Uploaded</span>
+                  </Col>
+                  <Col className="d-flex align-items-center justify-content-end">
+                    <span>Delete</span>
+                  </Col>
+                </Row>
+              </ListGroup.Item>
+              {searchResults?.map((document: Document) => {
+                return <>{renderDocumentsView(document)}</>;
+              })}
+            </ListGroup>
+          </div>
+          <div className="my-4 d-block d-md-none">
+            <ListGroup>
+              {searchResults?.map((document: any) => {
+                return <>{renderMobDocumentsView(document)}</>;
+              })}
+            </ListGroup>
+          </div>
+        </>
       )}
       <ConfirmDeletion
         show={showDelete}
