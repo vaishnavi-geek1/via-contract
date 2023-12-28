@@ -10,7 +10,7 @@ const AdminAvatar = () => {
 
   return (
     <Dropdown>
-      <Dropdown.Toggle variant="link" id="dropdown-toggle">
+      <Dropdown.Toggle variant="link" id="dropdown-toggle" className="header-toggle">
         <div className="avatar">
           <Image src={data?.avatar} alt="avatar" fill className="rounded-5" />
         </div>
