@@ -307,7 +307,7 @@ const Page = () => {
             <Form.Label className="d-flex">
               Contract Name
               <span className={`${styles.star_Icon}`}>*</span>
-              <TooltipOverlay content="Enter the contract name" />
+              <TooltipOverlay content="Give a descriptive name of the contract for easy identification." />
             </Form.Label>
             <Form.Control
               className="mb-1"
@@ -323,7 +323,7 @@ const Page = () => {
               <Form.Label className="d-flex">
                 Contract Effective Date
                 <span className={`${styles.star_Icon}`}>*</span>
-                <TooltipOverlay content="Enter the contract effective date" />
+                <TooltipOverlay content="Set the start date from which the contract becomes active." />
               </Form.Label>
               <div className={`${styles.contractDropdown}`}>
                 <DatePicker
@@ -346,7 +346,7 @@ const Page = () => {
               <Form.Label className="d-flex">
                 Contract Expiry Date
                 <span className={`${styles.star_Icon}`}>*</span>
-                <TooltipOverlay content="Enter the contract expiry date" />
+                <TooltipOverlay content="Specify the date when this contract will expire." />
               </Form.Label>
               <div className={`${styles.contractDropdown}`}>
                 <DatePicker
@@ -371,7 +371,7 @@ const Page = () => {
           <Form.Group className="mt-4">
             <div className="d-flex">
               <Form.Label className="required-field">Assigned To</Form.Label>
-              <TooltipOverlay content="Enter the contract assigned to" />
+              <TooltipOverlay content="Select the internal team member responsible for overseeing this contract." />
             </div>
             <Controller
               control={control}
@@ -381,7 +381,7 @@ const Page = () => {
                   ref={field.ref}
                   placeholder={
                     <div className="select-placeholder-text">
-                      Type to select internal assignee
+                      Select Assigned To
                     </div>
                   }
                   options={AssigneeList}
@@ -401,7 +401,7 @@ const Page = () => {
                   <Form.Label className="required-field">
                     Contract Type
                   </Form.Label>
-                  <TooltipOverlay content="Enter the contract type" />
+                  <TooltipOverlay content="Choose the type of contract, such as exchange or general. Exchange contracts will allow you to track balances." />
                 </div>
                 <Controller
                   control={control}
@@ -423,7 +423,7 @@ const Page = () => {
             <Col md={6}>
               <Form.Label className="d-flex">
                 Total Value
-                <TooltipOverlay content="Enter the contract total value" />
+                <TooltipOverlay content="Enter the financial value of the contract." />
               </Form.Label>
               <div className={`${styles.input__view}`}>
                 <Form.Control
@@ -451,7 +451,7 @@ const Page = () => {
                 </Col>
 
                 <Col md={10} className="px-0">
-                  <h6 className={`${open_sans.className}`}>Track Balances</h6>
+                  <h6 className={`${open_sans.className}`}>Track Balances?</h6>
                   <p className={`${open_sans.className}`}>
                     Tracking balances will enable you to associate this contract
                     to programs or terms and automatically pull student counts
@@ -481,8 +481,9 @@ const Page = () => {
                     <>
                       <Row className="mt-4 mb-4">
                         <Col md={4}>
-                          <Form.Label>Incoming Balance</Form.Label>
-                          <i className={`bi bi-info-circle ${styles.info}`}></i>
+                          <Form.Label className="d-flex">Incoming Balance
+                            <TooltipOverlay content="Record the count of incoming students under this contract." />
+                          </Form.Label>
                           <div className={`${styles.input__view}`}>
                             <Form.Control
                               className="mb-1"
@@ -495,8 +496,9 @@ const Page = () => {
                           </Form.Text>
                         </Col>
                         <Col md={4}>
-                          <Form.Label>Outgoing Balance</Form.Label>
-                          <i className={`bi bi-info-circle ${styles.info}`}></i>
+                          <Form.Label className="d-flex">Outgoing Balance
+                            <TooltipOverlay content="Record the count of outgoing students under this contract." />
+                          </Form.Label>
                           <div className={`${styles.input__view}`}>
                             <input
                               placeholder="3"
@@ -552,7 +554,7 @@ const Page = () => {
               <Form.Label className="d-flex">
                 Associated Partner Organization
                 <span className={`${styles.star_Icon}`}>*</span>
-                <TooltipOverlay content="Enter the contract partner organization" />
+                <TooltipOverlay content="Link the contract to a partner organization." />
               </Form.Label>
               <div className={`${styles.input__view}`}>
                 <Form.Select 
@@ -580,11 +582,11 @@ const Page = () => {
             <div className="mt-4">
               <Form.Label className="d-flex">
                 Contract Primary Contact
-                <TooltipOverlay content="Enter the contract primary contact" />
+                <TooltipOverlay content="Specify the date when this contract will expire." />
               </Form.Label>
               <div className={`${styles.input__view}`}>
                 <Form.Select  value={contact} onChange={(e) => onChangeContact(e)}>
-                  <option value="" selected disabled>Select Primary Contract Contact</option>
+                  <option value="" selected disabled>Select Primary Contact</option>
                   {primaryContacts?.map((item: any, i: any) => {
                     return (
                       <option key={i} value={item.guid}>
@@ -655,7 +657,7 @@ const Page = () => {
             Go Back to Contracts
           </Button>
           <Button onClick={() => renderRedirection()}>
-            Go to Contracts <i className="bi bi-arrow-right-short"></i>
+            Go to Contract <i className="bi bi-arrow-right-short"></i>
           </Button>
         </div>
       </Col>
