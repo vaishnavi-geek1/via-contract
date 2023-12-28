@@ -158,7 +158,7 @@ const Page = ({
           </div>
         </div>
       </main>
-      <div className="d-block d-md-none p-4 bg-body shadow border-top d-flex align-items-center justify-content-center sticky-bottom">
+      <div className="d-block d-lg-none p-4 bg-body shadow border-top d-flex align-items-center justify-content-center sticky-bottom">
         <Button variant="outline-primary" href="/organizations">
           <i className="bi bi-chevron-left pe-2"></i>
 

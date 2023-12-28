@@ -156,7 +156,7 @@ const Page = () => {
           </div>
           <div className="my-3">
             <div className="d-xl-flex d-lg-flex align-items-end justify-content-between">
-              <div className="d-xl-flex d-lg-flex d-sm-flex align-items-center justify-content-between">
+              <div className="d-xl-flex d-lg-flex d-sm-flex align-items-center justify-content-between mb-md-0 mb-3">
                 <Search
                   placeholder="Search Organizations"
                   handleSearchChange={handleSearchChange}
