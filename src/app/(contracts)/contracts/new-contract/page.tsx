@@ -41,6 +41,7 @@ type ContractSchema = z.infer<typeof ContractSchema>;
 
 const Page = () => {
   const router = useRouter();
+  const [position, setPosition] = useState<string | any>('');
   const inputRef = useRef<HTMLInputElement>(null);
   const [showCreateOrg, setShowCreateOrg] = useState(false);
   const [expiryDate, setExpiryDate] = useState(null);
@@ -82,6 +83,14 @@ const Page = () => {
     label: contractsType.name,
     value: contractsType.id,
   }));
+
+  useEffect(() => {
+    if (window?.innerWidth < 640) {
+      setPosition('bottom')
+    }else{
+      setPosition('right')
+    }
+  }, [position]);
 
   useEffect(() => {
     const fetchData = async () => {
@@ -307,7 +316,7 @@ const Page = () => {
             <Form.Label className="d-flex">
               Contract Name
               <span className={`${styles.star_Icon}`}>*</span>
-              <TooltipOverlay content="Give a descriptive name of the contract for easy identification." />
+              <TooltipOverlay placement={position} content="Give a descriptive name of the contract for easy identification." />
             </Form.Label>
             <Form.Control
               className="mb-1"
@@ -323,7 +332,7 @@ const Page = () => {
               <Form.Label className="d-flex">
                 Contract Effective Date
                 <span className={`${styles.star_Icon}`}>*</span>
-                <TooltipOverlay content="Set the start date from which the contract becomes active." />
+                <TooltipOverlay placement={position} placement={position} content="Set the start date from which the contract becomes active." />
               </Form.Label>
               <div className={`${styles.contractDropdown}`}>
                 <DatePicker
@@ -346,7 +355,7 @@ const Page = () => {
               <Form.Label className="d-flex">
                 Contract Expiry Date
                 <span className={`${styles.star_Icon}`}>*</span>
-                <TooltipOverlay content="Specify the date when this contract will expire." />
+                <TooltipOverlay placement={position} content="Specify the date when this contract will expire." />
               </Form.Label>
               <div className={`${styles.contractDropdown}`}>
                 <DatePicker
@@ -371,7 +380,7 @@ const Page = () => {
           <Form.Group className="mt-4">
             <div className="d-flex">
               <Form.Label className="required-field">Assigned To</Form.Label>
-              <TooltipOverlay content="Select the internal team member responsible for overseeing this contract." />
+              <TooltipOverlay placement={position} content="Select the internal team member responsible for overseeing this contract." />
             </div>
             <Controller
               control={control}
@@ -401,7 +410,7 @@ const Page = () => {
                   <Form.Label className="required-field">
                     Contract Type
                   </Form.Label>
-                  <TooltipOverlay content="Choose the type of contract, such as exchange or general. Exchange contracts will allow you to track balances." />
+                  <TooltipOverlay placement={position} content="Choose the type of contract, such as exchange or general. Exchange contracts will allow you to track balances." />
                 </div>
                 <Controller
                   control={control}
@@ -423,7 +432,7 @@ const Page = () => {
             <Col md={6}>
               <Form.Label className="d-flex">
                 Total Value
-                <TooltipOverlay content="Enter the financial value of the contract." />
+                <TooltipOverlay placement={position} content="Enter the financial value of the contract." />
               </Form.Label>
               <div className={`${styles.input__view}`}>
                 <Form.Control
@@ -482,7 +491,7 @@ const Page = () => {
                       <Row className="mt-4 mb-4">
                         <Col md={4}>
                           <Form.Label className="d-flex">Incoming Balance
-                            <TooltipOverlay content="Record the count of incoming students under this contract." />
+                            <TooltipOverlay placement={position} content="Record the count of incoming students under this contract." />
                           </Form.Label>
                           <div className={`${styles.input__view}`}>
                             <Form.Control
@@ -497,7 +506,7 @@ const Page = () => {
                         </Col>
                         <Col md={4}>
                           <Form.Label className="d-flex">Outgoing Balance
-                            <TooltipOverlay content="Record the count of outgoing students under this contract." />
+                            <TooltipOverlay placement={position} content="Record the count of outgoing students under this contract." />
                           </Form.Label>
                           <div className={`${styles.input__view}`}>
                             <input
@@ -554,7 +563,7 @@ const Page = () => {
               <Form.Label className="d-flex">
                 Associated Partner Organization
                 <span className={`${styles.star_Icon}`}>*</span>
-                <TooltipOverlay content="Link the contract to a partner organization." />
+                <TooltipOverlay placement={position} content="Link the contract to a partner organization." />
               </Form.Label>
               <div className={`${styles.input__view}`}>
                 <Form.Select 
@@ -569,7 +578,7 @@ const Page = () => {
                       </option>
                     );
                   })}
-                  <option>+ Create a New Organization</option>
+                  <option className={`${styles.createlink}`}>+ Create a New Organization</option>
                 </Form.Select>
               </div>
               {(!associateValue || associateValue === null) && (
@@ -582,7 +591,7 @@ const Page = () => {
             <div className="mt-4">
               <Form.Label className="d-flex">
                 Contract Primary Contact
-                <TooltipOverlay content="Specify the date when this contract will expire." />
+                <TooltipOverlay placement={position} content="Specify the date when this contract will expire." />
               </Form.Label>
               <div className={`${styles.input__view}`}>
                 <Form.Select  value={contact} onChange={(e) => onChangeContact(e)}>

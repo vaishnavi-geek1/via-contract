@@ -120,14 +120,22 @@
     text-align: left;
 }
 
+.createlink{
+    color: var(--info-text, #255A94);
+    font-size: 16px;;
+    font-weight: 600;
+    text-decoration: underline;
+    margin: 10px 0;
+}
+
+.createlink span{
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background-color: red;
+}
+
 @media (max-width: 768px){
-    .stepperBar{
-        height: 30px;
-        position: relative;
-        top: -2px;
-        border-bottom: none;
-        border-left: 2px solid #999999;
-    }
 
     .title,.contract_form,.button{
         margin: 0;
@@ -144,5 +152,15 @@
     .finalBtns button{
         width: 100%;
         margin: 10px 0;
+    }
+}
+
+@media (max-width: 570px){
+    .stepperBar{
+        height: 30px;
+        position: relative;
+        top: -2px;
+        border-bottom: none;
+        border-left: 2px solid #999999;
     }
 }
