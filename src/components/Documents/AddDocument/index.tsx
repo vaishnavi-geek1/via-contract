@@ -65,16 +65,20 @@ const AddDocument = ({ show, handleClose , contractId }: PropType) => {
     uploadData.forEach((file:any, i:any) => {
       formData.append(`document`, file, file.name);
     });
+
     try{
-      const response = await uploadConDocuments({
-        formData,
-        contractId,
-      }).unwrap();
-      if(response?.status === 'Success'){
-        setDocumentList(response?.data)
-        toggleShowToast();
-        onCancel()
+      if(uploadFileArr?.length){
+        const response = await uploadConDocuments({
+          formData,
+          contractId,
+        }).unwrap();
+        if(response?.status === 'Success'){
+          setDocumentList(response?.data)
+          toggleShowToast();
+          onCancel()
+        }
       }
+      
     }catch(error){
       toggleShowToast();
     }
@@ -105,7 +109,7 @@ const AddDocument = ({ show, handleClose , contractId }: PropType) => {
           </Offcanvas.Header>
           <Offcanvas.Body>
             <Form>
-              <Form.Group className="mb-4">
+              <Form.Group className="mb-4 mx-4">
                 <div className="d-flex">
                   <Form.Label className={`${styles.label}`}>
                     <h5>Upload Documents</h5>

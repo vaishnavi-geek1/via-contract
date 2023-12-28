@@ -28,6 +28,7 @@ import moment from "moment";
 import Select from "react-select";
 import CreateOrganization from "@/components/Organizations/CreateOrganization";
 import Header from "@/components/Header";
+import FileUpload from "@/components/FileUpload";
 
 type PropType = {
   show: boolean;
@@ -59,7 +60,6 @@ const Page = () => {
   const { data: orgs } = useGetPartnerOrgsQuery(null);
   const [showToast, setShowToast] = useState(false);
   const [file, setFile] = useState<File | null>(null);
-  const [fileArr, setFileArr] = useState<string | any>([]);
   const [uploadErr, setUploadErr] = useState<string | any>('');
   const [uploadFileArr, setUploadFileArr] = useState<string | any>([])
   const { data: assignees } = useGetAllAssigneesQuery<any>([]);
@@ -248,11 +248,7 @@ const Page = () => {
       formData,
       contractId,
     }).unwrap();
-    console.log(response, "responseresponse");
-  };
-
-  const handleUpload = async (e: any) => {
-    inputRef.current?.click();
+    
   };
 
   const resetForm = () => {
@@ -270,43 +266,31 @@ const Page = () => {
     router.push(contractResGuid?.data?.guid);
   };
 
-  const onDelete = (item: any, i: any) => {
-    setFileArr([...fileArr.filter((data: any) => data !== item)]);
-    setUploadFileArr([...uploadFileArr.filter((data:any) => data?.name !== item)])
-    handleReset();
-  };
-
   const onRedirection = () => {
     router.push("/contracts")
   }
 
-  const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    if (e.target.files) {
-      const files = e.target.files;
-      setFile(e.target.files[0]);
-      setUploadErr('')
-      for (let i = 0; i < files.length; i++) {
-        let checkFileSize = (files[i].size / 1024) / 1024
-        if(checkFileSize <= 10 && files[i].type !='text/plain' && files[i].type !='application/rtf' && files[i].type != 'application/vnd.openxmlformats-officedocument.presentationml.presentation'){
-          fileArr.push(files[i].name)
-          uploadFileArr.push(e.target.files[i])
+  const handleFilesChange = (files: File[]) => {
+    setUploadErr('')
+    for (let i = 0; i < files.length; i++) {
+      let checkFileSize = (files[i].size / 1024) / 1024
+      if(checkFileSize <= 10 && files[i].type !='text/plain' && files[i].type !='application/rtf' && files[i].type != 'application/vnd.openxmlformats-officedocument.presentationml.presentation'){
+        uploadFileArr.push(files[i])
+      }else{
+        if(files[i].type != 'text/plain' || files[i].type !='application/rtf' || files[i].type != 'application/vnd.openxmlformats-officedocument.presentationml.presentation'){
+          setUploadErr('The file you choose is not valid, kindly choose File Types: .doc, .docx, .pdf, .xls, .xlsx, .csv, .png, .jpeg')
         }else{
-          if(files[i].type !='text/plain' || files[i].type !='application/rtf' || files[i].type != 'application/vnd.openxmlformats-officedocument.presentationml.presentation'){
-            setUploadErr('The file you choose is not valid, kindly choose File Types: .doc, .docx, .pdf, .xls, .xlsx, .csv, .png, .jpeg')
-          }else{
-            setUploadErr('File size is greater than maximum limit')
-          }
+          setUploadErr('File size is greater than maximum limit')
         }
       }
-      setFileArr(fileArr)
-      setUploadFileArr(uploadFileArr)
     }
+    setUploadFileArr(uploadFileArr)
   };
 
-  const handleReset = () => {
-    valueRef.value = null
+  const onDelete = (item:any) => {
+    setUploadFileArr([...uploadFileArr.filter((data:any) => data?.name !== item?.name)])
     setUploadErr('')
-  };
+  }
 
   const getMinExpDate = (originalDate:Date) => {
     let dateObj = new Date(originalDate.getTime());
@@ -624,63 +608,19 @@ const Page = () => {
 
   const renderStepTwo = () => {
     return (
-      <Col lg={9} className="mx-auto">
+      <Col lg={10} className="mx-auto">
         <h5 className="mt-5 mb-2">Upload Contract Documents</h5>
         <p className={`${nunito.className} mb-0`}>
           Select your contract documents and upload, or select ‘Next’ to skip
           and add later.
         </p>
         <div className="my-4">
-          <>
-            <button
-              type="button"
-              onClick={handleUpload}
-              className={`bg-light border rounded w-100 ${styles.uploadButton}`}
-            >
-              <Image
-                src="/icon-wrapper.png"
-                fill
-                alt="avatar"
-                className={`uploadImg`}
-              />
-              <div className="w-100">
-                <p className="mt-3">
-                  Click or drag files to this area to upload
-                </p>
-                <h6 className={`${styles.fileuploadTxt}`}>
-                  Accepted File Types: .doc, .docx, .pdf, .xls, .xlsx, .csv,
-                  .png, .jpeg
-                  <p className={`${styles.fileuploadTxt} mt-1`}>
-                    Maximum file size 10MB.
-                  </p>
-                </h6>
-              </div>
-            </button>
-            <p className={`${styles.error}`}>{uploadErr}</p>
-
-            <div className="d-flex mt-2">
-              {fileArr?.map((item: any, i: any) => {
-                return (
-                  <div className="border rounded p-3" key={i}>
-                    {item}
-                    <i
-                      className={`bi bi-trash-fill px-2 pt-1 ${styles.deleteIcon}`}
-                      onClick={() => onDelete(item, i)}
-                    ></i>
-                  </div>
-                );
-              })}
-            </div>
-
-            <input
-              ref={inputRef}
-              onChange={handleFileChange}
-              className="d-none"
-              type="file"
-              accept="image/*,.doc, .docx, .pdf, .xls, .xlsx, .csv"
-              multiple
-            />
-          </>
+          <FileUpload 
+            onFilesChange={handleFilesChange}
+            onFileDelete={(item:any) => onDelete(item)} 
+            error={uploadErr} 
+            filesList={uploadFileArr} 
+          />
         </div>
       </Col>
     );
@@ -784,13 +724,15 @@ const Page = () => {
               <Row>
                 <Col lg={10} className="mx-auto">
                   {activeStep !== 3 && (
-                    <Button
-                      variant="outline-secondary"
-                      onClick={onBackClick}
-                      className={`mt-3 ${styles.button}`}
-                    >
-                      <i className="bi bi-arrow-left-short"></i>Back
-                    </Button>
+                    <div className={`${styles.conBtn}`}>
+                      <Button
+                        variant="outline-secondary"
+                        onClick={onBackClick}
+                        className={`mt-3 ${styles.button}`}
+                      >
+                        <i className="bi bi-arrow-left-short"></i>Back
+                      </Button>
+                    </div>
                   )}
 
                   {activeStep === 1

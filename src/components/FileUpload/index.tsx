@@ -28,7 +28,7 @@ const FileUpload: React.FC<FileUploadProps> = ({ onFilesChange, onFileDelete, er
             <input {...getInputProps()} />
             <Image src="/icon-wrapper.png" fill alt="avatar" className={`uploadImg`} />
             <div className="w-100">
-                <p className="mt-3">Click or drag files to this area to upload</p>
+                <p className={`mt-3 ${styles.text}`}>Click or drag files to this area to upload</p>
                 <h6 className={`${styles.fileuploadTxt}`}>Accepted File Types: .doc, .docx, .pdf, .xls, .xlsx, .csv, .png, .jpeg 
                     <p className={`${styles.fileuploadTxt} mt-1`}>Maximum file size 10MB.</p>
                 </h6>
