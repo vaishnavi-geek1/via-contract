@@ -331,6 +331,10 @@ p {
   height: 50px;
 }
 
+#dropdown-toggle{
+  padding: 0px;
+}
+
 .org-logo {
   position: relative;
   width: 120px;
