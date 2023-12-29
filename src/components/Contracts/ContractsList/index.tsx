@@ -124,7 +124,8 @@ const ContractsList = ({ partnerOrgId }: { partnerOrgId: string }) => {
   };
 
   const handleAddContract = () => {
-    router.push(`/contracts/new-contract?orgId=${partnerOrgId}`);
+    window.open(`/contracts/new-contract?orgId=${partnerOrgId}`)
+    //router.push(`/contracts/new-contract?orgId=${partnerOrgId}`);
   };
 
   return (
