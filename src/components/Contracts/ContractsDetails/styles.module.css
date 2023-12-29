@@ -10,6 +10,7 @@
 .contractDropdown svg{
     right: 5px;
     top: 2px;
+    pointer-events: none;
 }
 
 .balanceImg{
