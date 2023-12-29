@@ -693,7 +693,9 @@ const Page = () => {
             onClick={() => onRedirection()}
             variant="outline-secondary"
           >
-            Go Back to Contracts
+            <span className="fw-bold">
+              Go Back to Contracts
+            </span>
           </Button>
           <Button onClick={() => renderRedirection()}>
             Go to Contract <i className="bi bi-arrow-right-short"></i>
@@ -771,7 +773,9 @@ const Page = () => {
                         onClick={onBackClick}
                         className={`mt-3 ${styles.button}`}
                       >
-                        <i className="bi bi-arrow-left-short"></i>Back
+                        <span className="fw-bold">
+                          <i className="bi bi-arrow-left-short"></i>Back
+                        </span>
                       </Button>
                     </div>
                   )}
@@ -788,7 +792,9 @@ const Page = () => {
                         variant="outline-secondary"
                         onClick={() => router.push("/contracts")}
                       >
-                        Cancel
+                        <span className="fw-bold">
+                          Cancel
+                        </span>
                       </Button>
                       {activeStep === 1 ? (
                         <Button onClick={handleSubmit(onSubmit)} disabled={isLoading}>
