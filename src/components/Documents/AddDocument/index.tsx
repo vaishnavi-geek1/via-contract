@@ -46,10 +46,10 @@ const AddDocument = ({ show, handleClose , contractId }: PropType) => {
     setUploadErr('')
     for (let i = 0; i < files.length; i++) {
       let checkFileSize = (files[i].size / 1024) / 1024
-      if(checkFileSize <= 10 && files[i].type !='text/plain' && files[i].type !='application/rtf' && files[i].type != 'application/vnd.openxmlformats-officedocument.presentationml.presentation'){
+      if(checkFileSize <= 10 && files[i].type !='text/plain' && files[i].type !='application/rtf' && files[i].type != 'application/vnd.openxmlformats-officedocument.presentationml.presentation' && files[i].type != 'application/vnd.ms-powerpoint'){
         uploadFileArr.push(files[i])
       }else{
-        if(files[i].type != 'text/plain' || files[i].type !='application/rtf' || files[i].type != 'application/vnd.openxmlformats-officedocument.presentationml.presentation'){
+        if(files[i].type != 'text/plain' || files[i].type !='application/rtf' || files[i].type != 'application/vnd.openxmlformats-officedocument.presentationml.presentation' || files[i].type != 'application/vnd.ms-powerpoint'){
           setUploadErr('The file you choose is not valid, kindly choose File Types: .doc, .docx, .pdf, .xls, .xlsx, .csv, .png, .jpeg')
         }else{
           setUploadErr('File size is greater than maximum limit')
