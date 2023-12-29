@@ -55,6 +55,7 @@ const Page = () => {
   const [effectiveDateError, setEffectiveDateError] = useState("");
   const [expiryDateError, setExpiryDateError] = useState("");
   const [associateValueError, setAssociateValueError] = useState("");
+  const [contactValueError, setContactValueError] = useState("");
   const [primaryContacts, setPrimaryContacts] = useState([]);
   const [addContract, { isLoading, isSuccess }] = useAddContractsMutation();
   const [addConRes, setAddConRes] = useState("");
@@ -192,18 +193,40 @@ const Page = () => {
     resolver: zodResolver(ContractSchema),
   });
 
+  useEffect(() => {
+    if(errors?.assignedTo|| errors?.contractName || errors?.contractType){
+      if (!effectiveDate || effectiveDate === null) {
+        setEffectiveDateError("Contract effective date is required");
+      } 
+      if (!expiryDate || expiryDate === null) {
+        setExpiryDateError("Contract expiry date is required");
+      } 
+      if (!associateValue || associateValue === null) {
+        setAssociateValueError("Associated partner organization is required");
+      } 
+      if (!contact || contact === null) {
+        setContactValueError("Contract primary contact is required");
+      }
+    }
+  }, [errors?.assignedTo, errors?.contractName, errors?.contractType]);
+
   let checkContractType = watch("contractType");
   const onSubmit: SubmitHandler<ContractSchema> = async (data) => {
     let partnerOrgGuid = orgs?.data?.filter((item:any) => item?.orgName === associateValue)
     let effectiveDateFormat = moment(effectiveDate).toISOString();
     let expiryDateFormat = moment(expiryDate).toISOString();
     if (!effectiveDate || effectiveDate === null) {
-      setEffectiveDateError("required");
-    } else if (!expiryDate || expiryDate === null) {
-      setExpiryDateError("required");
-    } else if (!associateValue || associateValue === null) {
-      setAssociateValueError("required");
-    } else {
+      setEffectiveDateError("Contract effective date is required");
+    } 
+    if (!expiryDate || expiryDate === null) {
+      setExpiryDateError("Contract expiry date is required");
+    } 
+    if (!associateValue || associateValue === null) {
+      setAssociateValueError("Associated partner organization is required");
+    } 
+    if (!contact || contact === null) {
+      setContactValueError("Contract primary contact is required");
+    }else {
       let checkSelectedPartnerDetail: any[] = primaryContacts?.filter(
         (item: any) => item?.guid === contact
       );
@@ -269,6 +292,7 @@ const Page = () => {
     setEffectiveDateError("");
     setExpiryDateError("")
     setAssociateValueError("");
+    setContactValueError("")
   };
 
   const renderRedirection = () => {
@@ -591,6 +615,7 @@ const Page = () => {
             <div className="mt-4">
               <Form.Label className="d-flex">
                 Contract Primary Contact
+                <span className={`${styles.star_Icon}`}>*</span>
                 <TooltipOverlay placement={position} content="Specify the date when this contract will expire." />
               </Form.Label>
               <div className={`${styles.input__view}`}>
@@ -604,6 +629,11 @@ const Page = () => {
                     );
                   })}
                 </Form.Select>
+                {(!contact || contact === null) && (
+                  <Form.Text className="text-danger">
+                    {contactValueError}
+                  </Form.Text>
+                )}
               </div>
 
               <CreateOrganization
