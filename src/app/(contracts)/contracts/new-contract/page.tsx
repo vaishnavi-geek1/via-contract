@@ -304,29 +304,16 @@ const Page = () => {
   }
 
   const handleFilesChange = (files: File[]) => {
-    setUploadErr('')
+    if(files?.length === 0){
+      setUploadErr('The file you choose is not valid, kindly choose File Types: .doc, .docx, .pdf, .xls, .xlsx, .csv, .png, .jpeg')
+    }
     for (let i = 0; i < files.length; i++) {
       let checkFileSize = (files[i].size / 1024) / 1024
-      if(checkFileSize <= 10 && files[i].type !='text/plain' && files[i].type !='application/rtf' 
-        && files[i].type != 'application/vnd.openxmlformats-officedocument.presentationml.presentation' && 
-        files[i].type != 'application/vnd.oasis.opendocument.text' &&
-        files[i].type != 'application/vnd.ms-powerpoint' &&
-        files[i].type != 'audio/mpeg' && files[i].type != 'audio/mp3' && files[i].type != 'audio/wav' &&
-        files[i].type != 'video/mp4' && files[i].type != 'video/webm' && files[i].type != 'application/octet-stream'
-      ){
+      if(checkFileSize <= 10){
         uploadFileArr.push(files[i])
-      }else{
-        if(checkFileSize <= 10 && (files[i].type != 'text/plain' || files[i].type !='application/rtf' || 
-        files[i].type != 'application/vnd.openxmlformats-officedocument.presentationml.presentation' || 
-        files[i].type != 'application/vnd.oasis.opendocument.text' ||
-        files[i].type != 'application/vnd.ms-powerpoint' ||
-        files[i].type != 'audio/mpeg' || files[i].type != 'audio/mp3' || files[i].type != 'audio/wav' || 
-        files[i].type != 'video/mp4' || files[i].type != 'video/webm' || files[i].type != 'application/octet-stream')
-      ){
-          setUploadErr('The file you choose is not valid, kindly choose File Types: .doc, .docx, .pdf, .xls, .xlsx, .csv, .png, .jpeg')
-        }else{
-          setUploadErr('File size is greater than maximum limit')
-        }
+      }
+      if(checkFileSize > 10){
+        setUploadErr('File size is greater than maximum limit')
       }
     }
     setUploadFileArr(uploadFileArr)
