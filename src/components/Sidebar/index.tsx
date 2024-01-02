@@ -45,8 +45,8 @@ const SidebarNav = () => {
             >
               Via University
             </h6>
-            <div className="ps-3 w-50 pe-5">
-              <div className={`${styles.feature__label} text-center py-1`}>
+            <div className="ms-3 d-flex">
+              <div className={`${styles.feature__label} px-3 py-1`}>
                 <span>Contracts</span>
               </div>
             </div>
