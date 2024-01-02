@@ -157,7 +157,7 @@ const OrganizationDetails = ({ partnerOrgId }: { partnerOrgId: string }) => {
                   <Form.Label className="required-field">
                     Partner Organization Name
                   </Form.Label>
-                  <TooltipOverlay content="Enter the full legal name of the organization" />
+                  <TooltipOverlay placement="top" content="Enter the full legal name of the organization" />
                 </div>
                 <Form.Control
                   className="mb-1"
