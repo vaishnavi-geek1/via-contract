@@ -12,7 +12,13 @@ interface FileUploadProps {
 
 const FileUpload: React.FC<FileUploadProps> = ({ onFilesChange, onFileDelete, error, filesList }) => {
   const [files, setFiles] = useState<FileWithPath[]>([]);
-  const allowedFileTypes:any = ['image/jpeg', 'image/png', 'application/pdf', 'application/msword', 'application/vnd.ms-excel'];
+  const allowedFileTypes:any = {
+    'image/jpeg': [], 
+    'image/png':[], 
+    'application/pdf':[], 
+    'application/msword':[], 
+    'application/vnd.ms-excel':[]};
+
   const onDrop = useCallback((acceptedFiles: FileWithPath[]) => {
     setFiles(acceptedFiles);
     onFilesChange(acceptedFiles);
@@ -20,7 +26,7 @@ const FileUpload: React.FC<FileUploadProps> = ({ onFilesChange, onFileDelete, er
 
   const { getRootProps, getInputProps } = useDropzone({
     onDrop,
-    accept: allowedFileTypes.join(','),
+    accept: allowedFileTypes,
   });
 
   return (
