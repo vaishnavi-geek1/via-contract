@@ -78,9 +78,9 @@ const OrgSidebar = ({ partnerOrgId }: PropType) => {
                     <div className="d-flex align-items-start">
                       <i className="bi bi-person-circle pe-2"></i>
                       <div
-                        className={`${styles.contact__name} d-flex flex-column`}
+                        className={`${styles.contact__name} ${styles.text__wrap} d-flex flex-column`}
                       >
-                        <span className={styles.text__wrap}>
+                        <span>
                           {
                             partnerOrg?.data?.selectedPrimaryContactResponse
                               ?.firstName
@@ -178,7 +178,7 @@ const OrgSidebar = ({ partnerOrgId }: PropType) => {
             </Button>
           </div>
           {partnerOrg?.data.addressResponseDTO && (
-            <div>
+            <div className={styles.text__wrap}>
               <span className={`${nunito.className} ${styles.label}`}>
                 Address
               </span>

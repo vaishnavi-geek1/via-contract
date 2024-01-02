@@ -7,16 +7,6 @@
   position: sticky;
 }
 
-.org__img {
-  position: relative;
-  width: 96px;
-  height: 96px;
-}
-
-.org__img img {
-  border-radius: 100px;
-}
-
 .edit__details__btn {
   border: 1px solid #446372;
   border-radius: 3.2px;
@@ -45,7 +35,7 @@
 }
 
 .text__wrap {
-  word-break: break-all;
+  overflow-wrap: anywhere;
 }
 
 .view__more__btn {
