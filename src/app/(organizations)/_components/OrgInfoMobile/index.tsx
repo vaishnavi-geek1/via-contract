@@ -65,8 +65,8 @@ const OrgInfoMobile = ({ partnerOrgId }: { partnerOrgId: string }) => {
                 </span>
                 <div className="d-flex align-items-start">
                   <i className="bi bi-person-circle pe-2"></i>
-                  <div className={`${styles.contact__name} d-flex flex-column`}>
-                    <span className={styles.text__wrap}>
+                  <div className={`${styles.contact__name} ${styles.text__wrap} d-flex flex-column`}>
+                    <span>
                       {
                         partnerOrg?.data.selectedPrimaryContactResponse
                           .firstName
@@ -136,7 +136,7 @@ const OrgInfoMobile = ({ partnerOrgId }: { partnerOrgId: string }) => {
                 <Form.Group className="mb-3">
                   <div className="d-flex">
                     <Form.Label>Organization Tags</Form.Label>
-                    <TooltipOverlay content="Categorize the organization for internal sorting and reference." />
+                    <TooltipOverlay placement="top" content="Categorize the organization for internal sorting and reference." />
                   </div>
                   <Row>
                     {partnerOrg?.data.selectedTagResponseList.tagResponseDTOList.map(
