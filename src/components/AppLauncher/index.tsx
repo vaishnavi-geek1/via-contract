@@ -26,16 +26,17 @@ const AppLauncher = () => {
                 <Col key={item.label} md={6}>
                   <Link
                     href={`${item.route}`}
-                    className={` ${styles.app__launcher__link} d-flex flex-column  py-xxl-2 py-xl-2 text-decoration-none`}
+                    className={` ${styles.app__launcher__link} d-flex flex-column py-3 text-decoration-none`}
+                    aria-label={item.label}
                   >
-                    <i className={item.icon}></i>
+                    {item.icon}
                     <span className={` mt-xxl-2 mt-xl-1 ${styles.iconlabel} ${nunito.className}`}>
                       {item.label}
                     </span>
                     <span className={`  mt-xxl-2 mt-xl-1 ${styles.icon_label_description}`}>
                       {item.description}
                     </span>
-                  </Link>
+                </Link>
                 </Col>
               );
             })}
