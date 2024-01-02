@@ -132,10 +132,12 @@ const Page = () => {
 
   const onChangeEffective = (date: any) => {
     setEffectiveDate(date);
+    setExpiryDateError("");
   };
 
   const onChangeExpiry = (date: any) => {
     setExpiryDate(date);
+    setExpiryDateError("");
   };
 
   const onChangeAssociate = (e: any) => {
@@ -215,6 +217,11 @@ const Page = () => {
     let partnerOrgGuid = orgs?.data?.filter((item:any) => item?.orgName === associateValue)
     let effectiveDateFormat = moment(effectiveDate).toISOString();
     let expiryDateFormat = moment(expiryDate).toISOString();
+    let isPassExpiry:any = expiryDateFormat < effectiveDateFormat
+    if (isPassExpiry !== undefined && isPassExpiry) {
+      setExpiryDateError("Expiry date should be greater than effective date");
+      return 
+    }
     if (!effectiveDate || effectiveDate === null) {
       setEffectiveDateError("Contract effective date is required");
     } 
@@ -367,11 +374,9 @@ const Page = () => {
                   className="border rounded"
                   showIcon
                 />
-                {(!effectiveDate || effectiveDate === null) && (
-                  <Form.Text className="text-danger">
-                    {effectiveDateError}
-                  </Form.Text>
-                )}
+                <Form.Text className="text-danger">
+                  {effectiveDateError}
+                </Form.Text>
               </div>
             </Col>
             <Col lg={6}>
@@ -391,11 +396,9 @@ const Page = () => {
                   className="border rounded"
                   showIcon
                 />
-                {(!expiryDate || expiryDate === null) && (
-                  <Form.Text className="text-danger">
-                    {expiryDateError}
-                  </Form.Text>
-                )}
+                <Form.Text className="text-danger">
+                  {expiryDateError}
+                </Form.Text>
               </div>
             </Col>
           </Row>
