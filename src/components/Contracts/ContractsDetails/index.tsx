@@ -28,6 +28,7 @@ const ContractsDetails = ({ contractId }: { contractId: string }) => {
   const [trackTime, setTrackTime] = useState("yes");
   const [contactId, setContactId] = useState(null);
   let [contact, setContact] = useState<string | any>('');
+  const [expiryDateError, setExpiryDateError] = useState("");
   const [associateValue, setAssociateValue] = useState<string | any>('');
   const [contractNameError, setContractNameError] = useState("");
   const [primaryContactError, setPrimaryContactError] = useState("");
@@ -113,10 +114,12 @@ const ContractsDetails = ({ contractId }: { contractId: string }) => {
 
   const onChangeEffective = (date: any) => {
     setEffectiveDate(date);
+    setExpiryDateError("");
   };
 
   const onChangeExpiry = (date: any) => {
     setExpiryDate(date);
+    setExpiryDateError("");
   };
 
   const onSubmit = async (data: any) => {
@@ -124,6 +127,11 @@ const ContractsDetails = ({ contractId }: { contractId: string }) => {
     let modifyExpiryDate = moment(expiryDate).format('YYYY-MM-DD');
     let modifyConEffectiveDate = moment(contractData?.data?.startDate).format('YYYY-MM-DD');
     let modifyConExpiryDate = moment(contractData?.data?.expiryDate).format('YYYY-MM-DD');
+    let isPassExpiry:any = modifyExpiryDate < modifyEffectiveDate
+    if (isPassExpiry !== undefined && isPassExpiry) {
+      setExpiryDateError("Expiry date should be greater than effective date");
+      return 
+    }
     if(!data?.contractName){
       setContractNameError('Contract Name must be entered')
     }else if(!contact || contact === ''){
@@ -374,6 +382,9 @@ const ContractsDetails = ({ contractId }: { contractId: string }) => {
                     className="border rounded"
                     showIcon
                   />
+                  <Form.Text className="text-danger">
+                    {expiryDateError}
+                  </Form.Text>
                 </div>
               </Form.Group>
             </Col>
