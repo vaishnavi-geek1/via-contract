@@ -1,10 +1,10 @@
-.search__icon {
-  position: absolute;
-  right: 15px;
-  top: 10px;
-}
-
 .search__container {
   max-width: 245px;
   position: relative;
+}
+
+.search__container .search__icon {
+  position: absolute;
+  right: 15px;
+  top: 10px;
 }

@@ -140,8 +140,8 @@ const ContractsList = ({ partnerOrgId }: { partnerOrgId: string }) => {
           <Form.Group
             className={`${styles.contract__type__container} mb-2 d-none d-sm-block`}
           >
-            <Form.Label aria-label="contract-type">Contract Type</Form.Label>
-            <Form.Select aria-label="contract-type" defaultValue={"all"} onChange={handleFilterChange}>
+            <Form.Label aria-label="contract-type" htmlFor="contract-type">Contract Type</Form.Label>
+            <Form.Select id="contract-type" aria-label="contract-type" defaultValue={"all"} onChange={handleFilterChange}>
               <option value="all">All</option>
               <option value="general">General</option>
               <option value="exchange">Exchange</option>

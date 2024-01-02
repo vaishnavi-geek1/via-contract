@@ -140,18 +140,18 @@ const OrgSidebar = ({ partnerOrgId }: PropType) => {
               <span>Assigned To:</span>
             </div>
             <span>
-              {partnerOrg?.data?.assignedTo ?
-                `${partnerOrg?.data?.assignedTo?.firstName} ${partnerOrg?.data?.assignedTo?.lastName}`
-              : `NA`}
+              {partnerOrg?.data?.assignedTo
+                ? `${partnerOrg?.data?.assignedTo?.firstName} ${partnerOrg?.data?.assignedTo?.lastName}`
+                : `NA`}
             </span>
           </div>
         </div>
         <div className="p-4">
-          {partnerOrg?.data.selectedTagResponseList.tagResponseDTOList.length > 0 && (
-            <Form.Group className="mb-3">
-              <div className="d-flex">
-                <Form.Label>Organization Tags</Form.Label>
-                <TooltipOverlay content="Categorize the organization for internal sorting and reference." />
+          {partnerOrg?.data.selectedTagResponseList.tagResponseDTOList.length >
+            0 && (
+            <div className="mb-3">
+              <div className="mb-2">
+                <span>Organization Tags</span>
               </div>
               <Row>
                 {partnerOrg?.data?.selectedTagResponseList.tagResponseDTOList.map(
@@ -170,7 +170,7 @@ const OrgSidebar = ({ partnerOrgId }: PropType) => {
                   }
                 )}
               </Row>
-            </Form.Group>
+            </div>
           )}
           <div className="border rounded d-flex justify-content-center mb-3">
             <Button variant="link" onClick={() => handleShowManageTags(true)}>
@@ -184,19 +184,20 @@ const OrgSidebar = ({ partnerOrgId }: PropType) => {
               </span>
               <div className="d-flex flex-column">
                 {partnerOrg?.data.addressResponseDTO.address1 ||
-                 partnerOrg?.data.addressResponseDTO.address2  || 
-                 partnerOrg?.data.addressResponseDTO.city ||
-                 partnerOrg?.data.addressResponseDTO.state ||
-                 partnerOrg?.data.addressResponseDTO.country ?
-                 <>
-                  <span>{partnerOrg?.data.addressResponseDTO.address1}</span>
-                  <span>{partnerOrg?.data.addressResponseDTO.address2}</span>
-                  <span>{partnerOrg?.data.addressResponseDTO.city}</span>
-                  <span>{partnerOrg?.data.addressResponseDTO.state}</span>
-                  <span>{partnerOrg?.data.addressResponseDTO.country}</span>
+                partnerOrg?.data.addressResponseDTO.address2 ||
+                partnerOrg?.data.addressResponseDTO.city ||
+                partnerOrg?.data.addressResponseDTO.state ||
+                partnerOrg?.data.addressResponseDTO.country ? (
+                  <>
+                    <span>{partnerOrg?.data.addressResponseDTO.address1}</span>
+                    <span>{partnerOrg?.data.addressResponseDTO.address2}</span>
+                    <span>{partnerOrg?.data.addressResponseDTO.city}</span>
+                    <span>{partnerOrg?.data.addressResponseDTO.state}</span>
+                    <span>{partnerOrg?.data.addressResponseDTO.country}</span>
                   </>
-                  : `NA`
-                }
+                ) : (
+                  `NA`
+                )}
               </div>
             </div>
           )}
