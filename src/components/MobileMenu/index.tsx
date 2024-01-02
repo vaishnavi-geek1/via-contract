@@ -56,11 +56,11 @@ const MobileMenu = () => {
                 key={item.label}
                 className="bg-body px-4"
               >
-                <Link
+                 <Link
                   className="text-decoration-none text-dark "
                   href={`${item.route}`}
                 >
-                  <i className={item.icon}></i>
+                  {item.iconsmall}
                 
                   <span className="ps-2">{item.label}</span>
                   <span className={`d-flex ps-4 ms-2 ${styles.description}`}>{item.description}</span>
