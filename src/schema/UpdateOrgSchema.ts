@@ -5,7 +5,7 @@ export const UpdateOrgSchema = z.object({
   orgName: z
     .string()
     .min(1, "Partner Organization Name must be entered")
-    .max(50, "Partner Organization Name must be less than 50 characters"),
+    .max(50, "Partner Organization Name must be less than 80 characters"),
   website: z.string().url().optional().or(z.literal("")),
   primaryContact: z.object({ value: z.string() }),
   tagRequestDTOS: z.object({
@@ -13,11 +13,11 @@ export const UpdateOrgSchema = z.object({
   }),
   address: z.object({
     guid: z.string(),
-    address1: z.string(),
-    address2: z.string(),
-    city: z.string(),
-    state: z.string(),
-    country: z.string(),
+    address1: z.string().max(80, "Address 1 must be less than 80 characters"),
+    address2: z.string().max(80, "Address 2 must be less than 80 characters"),
+    city: z.string().max(30, "City must be less than 30 characters"),
+    state: z.string().max(30, "State must be less than 30 characters"),
+    country: z.string().max(30, "Country must be less than 30 characters"),
   }),
   assignedTo: z.object({ value: z.string() }),
 });
