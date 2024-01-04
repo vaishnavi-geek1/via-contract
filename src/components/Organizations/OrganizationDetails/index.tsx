@@ -37,7 +37,7 @@ const OrganizationDetails = ({ partnerOrgId }: { partnerOrgId: string }) => {
   const { data: contacts, isLoading: isContactLoading } =
     useGetAllContactsQuery(partnerOrgId);
 
-  const AssigneeList = assignees?.data.userResponseDTOList.map(
+  const AssigneeList = assignees?.data.map(
     (assignee: any) => ({
       value: assignee.guid,
       label: `${assignee.firstName} ${assignee.lastName}`,
