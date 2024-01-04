@@ -54,7 +54,7 @@ const ContractsDetails = ({ contractId }: { contractId: string }) => {
       value: contractsType.id,
     })
   )
-  const AssigneeList = assignees?.data.userResponseDTOList.map(
+  const AssigneeList = assignees?.data.map(
     (assignee: any) => ({
       value: assignee.guid,
       label: `${assignee.firstName} ${assignee.lastName}`,

@@ -73,7 +73,7 @@ const Page = () => {
   let contractId: any = contractResGuid?.data?.guid;
   let primaryContact:any = primaryContacts?.[0];
 
-  const AssigneeList = assignees?.data?.userResponseDTOList.map(
+  const AssigneeList = assignees?.data.map(
     (assignee: any) => ({
       value: assignee.guid,
       label: `${assignee.firstName} ${assignee.lastName}`,
