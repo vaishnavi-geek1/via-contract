@@ -27,12 +27,12 @@ export const apiSlice = createApi({
       }),
     }),
     getPartnerOrgs: builder.query({
-      query: () => `/cms/contracts/v1/admin-orgs/1/partner-orgs`,
+      query: () => `/cms/contracts/v1/admin-orgs/ORGf857fb7d8/partner-orgs`,
       providesTags: ["partnerOrgs"],
     }),
     addOrganization: builder.mutation({
       query: (organization) => ({
-        url: `/cms/contracts/v1/admin-orgs/1/partner-orgs`,
+        url: `/cms/contracts/v1/admin-orgs/ORGf857fb7d8/partner-orgs`,
         method: "POST",
         body: organization,
       }),
@@ -40,12 +40,12 @@ export const apiSlice = createApi({
     }),
     getPartnerOrgDetails: builder.query({
       query: (partnerOrgId) =>
-        `/cms/contracts/v1/admin-orgs/1/partner-orgs/${partnerOrgId}`,
+        `/cms/contracts/v1/admin-orgs/ORGf857fb7d8/partner-orgs/${partnerOrgId}`,
       providesTags: ["partnerOrgs"],
     }),
     updatePartnerOrgDetails: builder.mutation({
       query: (partnerOrg) => ({
-        url: `/cms/contracts/v1/admin-orgs/1/partner-orgs`,
+        url: `/cms/contracts/v1/admin-orgs/ORGf857fb7d8/partner-orgs`,
         method: "PUT",
         body: partnerOrg,
       }),
@@ -53,29 +53,29 @@ export const apiSlice = createApi({
     }),
     deletePartnerOrg: builder.mutation({
       query: (arg) => ({
-        url: `/cms/contracts/v1/admin-orgs/1/partner-orgs/${arg.partnerOrgId}`,
+        url: `/cms/contracts/v1/admin-orgs/ORGf857fb7d8/partner-orgs/${arg.partnerOrgId}`,
         method: "DELETE",
       }),
       invalidatesTags: ["partnerOrgs"],
     }),
     getAllOrgContracts: builder.query({
       query: (partnerOrgId) =>
-        `/cms/contracts/v1/admin-orgs/1/partner-orgs/${partnerOrgId}/contracts`,
+        `/cms/contracts/v1/admin-orgs/ORGf857fb7d8/partner-orgs/${partnerOrgId}/contracts`,
       providesTags: ["contractsList"],
     }),
     getOrgNotes: builder.query({
       query: (partnerOrgId) =>
-        `/cms/contracts/v1/admin-orgs/1/partner-orgs/${partnerOrgId}/all-notes`,
+        `/cms/contracts/v1/admin-orgs/ORGf857fb7d8/partner-orgs/${partnerOrgId}/all-notes`,
       providesTags: ["OrgNotes"],
     }),
     getOrgNote: builder.query({
       query: (arg) =>
-        `/cms/contracts/v1/admin-orgs/1/partner-orgs/${arg.partnerOrgId}/user-notes/${arg.orgNoteId}`,
+        `/cms/contracts/v1/admin-orgs/ORGf857fb7d8/partner-orgs/${arg.partnerOrgId}/user-notes/${arg.orgNoteId}`,
       providesTags: ["OrgNotes"],
     }),
     addOrgNotes: builder.mutation({
       query: (note) => ({
-        url: `/cms/contracts/v1/admin-orgs/1/partner-org-notes`,
+        url: `/cms/contracts/v1/admin-orgs/ORGf857fb7d8/partner-org-notes`,
         method: "POST",
         body: note,
       }),
@@ -83,7 +83,7 @@ export const apiSlice = createApi({
     }),
     updateOrgNote: builder.mutation({
       query: (arg) => ({
-        url: `/cms/contracts/v1/admin-orgs/1/partner-orgs/${arg.partnerOrgId}/user-notes`,
+        url: `/cms/contracts/v1/admin-orgs/ORGf857fb7d8/partner-orgs/${arg.partnerOrgId}/user-notes`,
         method: "PUT",
         body: arg.note,
       }),
@@ -91,14 +91,14 @@ export const apiSlice = createApi({
     }),
     deleteOrgNote: builder.mutation({
       query: (arg) => ({
-        url: `/cms/contracts/v1/admin-orgs/1/partner-orgs/${arg.partnerOrgId}/user-notes/${arg.noteId}`,
+        url: `/cms/contracts/v1/admin-orgs/ORGf857fb7d8/partner-orgs/${arg.partnerOrgId}/user-notes/${arg.noteId}`,
         method: "DELETE",
       }),
       invalidatesTags: ["OrgNotes"],
     }),
     addContracts: builder.mutation({
       query: (contract) => ({
-        url: `/cms/contracts/v1/admin-orgs/1/contracts`,
+        url: `/cms/contracts/v1/admin-orgs/ORGf857fb7d8/contracts`,
         method: "POST",
         body: contract,
       }),
@@ -106,7 +106,7 @@ export const apiSlice = createApi({
     }),
     uploadConDocuments: builder.mutation({
       query: (arg) => ({
-        url: `/cms/contracts/v1/admin-orgs/1/contracts/${arg?.contractId}/upload`,
+        url: `/cms/contracts/v1/admin-orgs/ORGf857fb7d8/contracts/${arg?.contractId}/upload`,
         method: "POST",
         body: arg.formData,
       }),
@@ -114,7 +114,7 @@ export const apiSlice = createApi({
     }),
     addConNotes: builder.mutation({
       query: (note) => ({
-        url: `/cms/contracts/v1/admin-orgs/1/contract-notes`,
+        url: `/cms/contracts/v1/admin-orgs/ORGf857fb7d8/contract-notes`,
         method: "POST",
         body: note,
       }),
@@ -122,31 +122,31 @@ export const apiSlice = createApi({
     }),
     deleteContract: builder.mutation({
       query: (arg) => ({
-        url: `/cms/contracts/v1/admin-orgs/1/contracts/${arg.contractId}`,
+        url: `/cms/contracts/v1/admin-orgs/ORGf857fb7d8/contracts/${arg.contractId}`,
         method: "DELETE",
       }),
       invalidatesTags: ["contractsList", "OrgNotes"],
     }),
     getConNotes: builder.query({
       query: (contractId) =>
-        `/cms/contracts/v1/admin-orgs/1/contract-notes/${contractId}`,
+        `/cms/contracts/v1/admin-orgs/ORGf857fb7d8/contract-notes/${contractId}`,
       providesTags: ["contractNotes"],
     }),
     getConNoteDetails: builder.query({
       query: (arg) =>
-        `/cms/contracts/v1/admin-orgs/1/contracts/${arg.contractId}/contract-notes/${arg.conNoteId}`,
+        `/cms/contracts/v1/admin-orgs/ORGf857fb7d8/contracts/${arg.contractId}/contract-notes/${arg.conNoteId}`,
       providesTags: ["contractNotes"],
     }),
     deleteConNote: builder.mutation({
       query: (arg) => ({
-        url: `/cms/contracts/v1/admin-orgs/1/contracts/${arg.contractId}/contract-notes/${arg.conNoteId}`,
+        url: `/cms/contracts/v1/admin-orgs/ORGf857fb7d8/contracts/${arg.contractId}/contract-notes/${arg.conNoteId}`,
         method: "DELETE",
       }),
       invalidatesTags: ["contractNotes"],
     }),
     updateConNote: builder.mutation({
       query: (arg) => ({
-        url: `/cms/contracts/v1/admin-orgs/1/contracts/${arg.contractId}/contract-notes`,
+        url: `/cms/contracts/v1/admin-orgs/ORGf857fb7d8/contracts/${arg.contractId}/contract-notes`,
         method: "PUT",
         body: arg.note,
       }),
@@ -154,31 +154,31 @@ export const apiSlice = createApi({
     }),
     getConDetails: builder.query({
       query: (contractId) =>
-        `/cms/contracts/v1/admin-orgs/1/contracts/${contractId}`,
+        `/cms/contracts/v1/admin-orgs/ORGf857fb7d8/contracts/${contractId}`,
       providesTags: ["contractsList"],
     }),
     getContracts: builder.query({
-      query: () => `/cms/contracts/v1/admin-orgs/1/contracts`,
+      query: () => `/cms/contracts/v1/admin-orgs/ORGf857fb7d8/contracts`,
       providesTags: ["contractsList"],
     }),
 
     getContractStatus: builder.query({
-      query: () => `/cms/contracts/v1/admin-orgs/1/contract-status`,
+      query: () => `/cms/contracts/v1/admin-orgs/ORGf857fb7d8/contract-status`,
       providesTags: ["contractsList"],
     }),
 
     getPrimaryContracts: builder.query({
       query: (arg) =>
-        `/cms/contracts/v1/admin-orgs/1/partner-orgs/${arg}/primary-contact`,
+        `/cms/contracts/v1/admin-orgs/ORGf857fb7d8/partner-orgs/${arg}/primary-contact`,
       providesTags: ["contractsList"],
     }),
     getContractsInsights: builder.query({
-      query: () => `/cms/contracts/v1/admin-orgs/1/contracts-insights`,
+      query: () => `/cms/contracts/v1/admin-orgs/ORGf857fb7d8/contracts-insights`,
       providesTags: ["contractsList"],
     }),
     updateConDetails: builder.mutation({
       query: (args) => ({
-        url: `/cms/contracts/v1/admin-orgs/1/contracts/${args.contractId}`,
+        url: `/cms/contracts/v1/admin-orgs/ORGf857fb7d8/contracts/${args.contractId}`,
         method: "PUT",
         body: args.dataObj,
       }),
@@ -186,30 +186,30 @@ export const apiSlice = createApi({
     }),
     getConDocuments: builder.query({
       query: (conId) =>
-        `/cms/contracts/v1/admin-orgs/1/contracts/${conId}/documents`,
+        `/cms/contracts/v1/admin-orgs/ORGf857fb7d8/contracts/${conId}/documents`,
       providesTags: ["Documents"],
     }),
 
     getContractsTypes: builder.query({
-      query: () => `/cms/contracts/v1/admin-orgs/1/contracts/contract-types`,
+      query: () => `/cms/contracts/v1/admin-orgs/ORGf857fb7d8/contracts/contract-types`,
       providesTags: ["contractsList"],
     }),
     getAllAssignees: builder.query({
-      query: () => `/cms/contracts/v1/admin-orgs/1/assignee`,
+      query: () => `/cms/contracts/v1/admin-orgs/ORGf857fb7d8/assignee`,
     }),
     getAllContacts: builder.query({
       query: (partnerOrgId) =>
-        `/cms/contracts/v1/admin-orgs/1/partner-orgs/${partnerOrgId}/contacts`,
+        `/cms/contracts/v1/admin-orgs/ORGf857fb7d8/partner-orgs/${partnerOrgId}/contacts`,
       providesTags: ["Contacts"],
     }),
     getContact: builder.query({
       query: (arg) =>
-        `/cms/contracts/v1/admin-orgs/1/partner-orgs/${arg.partnerOrgId}/contacts/${arg.contactId}`,
+        `/cms/contracts/v1/admin-orgs/ORGf857fb7d8/partner-orgs/${arg.partnerOrgId}/contacts/${arg.contactId}`,
       providesTags: ["Contacts"],
     }),
     addContact: builder.mutation({
       query: (arg) => ({
-        url: `/cms/contracts/v1/admin-orgs/1/partner-orgs/${arg.partnerOrgId}/contacts`,
+        url: `/cms/contracts/v1/admin-orgs/ORGf857fb7d8/partner-orgs/${arg.partnerOrgId}/contacts`,
         method: "POST",
         body: arg.contact,
       }),
@@ -217,7 +217,7 @@ export const apiSlice = createApi({
     }),
     updateContact: builder.mutation({
       query: (arg) => ({
-        url: `/cms/contracts/v1/admin-orgs/1/partner-orgs/${arg.partnerOrgId}/contacts`,
+        url: `/cms/contracts/v1/admin-orgs/ORGf857fb7d8/partner-orgs/${arg.partnerOrgId}/contacts`,
         method: "PUT",
         body: arg.contact,
       }),
@@ -225,7 +225,7 @@ export const apiSlice = createApi({
     }),
     deleteContact: builder.mutation({
       query: (arg) => ({
-        url: `/cms/contracts/v1/admin-orgs/1/partner-orgs/${arg.partnerOrgId}/contacts/${arg.contactId}`,
+        url: `/cms/contracts/v1/admin-orgs/ORGf857fb7d8/partner-orgs/${arg.partnerOrgId}/contacts/${arg.contactId}`,
         method: "DELETE",
       }),
       invalidatesTags: ["Contacts", "partnerOrgs"],
@@ -237,14 +237,14 @@ export const apiSlice = createApi({
     }),
     deleteOrgDocument: builder.mutation({
       query: (arg) => ({
-        url: `/cms/contracts/v1/admin-orgs/1/partner-orgs/${arg.partnerOrgId}/contract/${arg.contractId}/documents/${arg.documentId}`,
+        url: `/cms/contracts/v1/admin-orgs/ORGf857fb7d8/partner-orgs/${arg.partnerOrgId}/contract/${arg.contractId}/documents/${arg.documentId}`,
         method: "DELETE",
       }),
       invalidatesTags: ["Documents"],
     }),
     addStudents: builder.mutation({
       query: (arg) => ({
-        url: `/cms/contracts/v1/admin-orgs/1/contracts/${arg?.contractId}/exchange-balance/student`,
+        url: `/cms/contracts/v1/admin-orgs/ORGf857fb7d8/contracts/${arg?.contractId}/exchange-balance/student`,
         method: "POST",
         body: arg?.data,
       }),
@@ -252,27 +252,27 @@ export const apiSlice = createApi({
     }),
     getStudents: builder.query({
       query: (contractId) =>
-        `/cms/contracts/v1/admin-orgs/1/contracts/${contractId}/exchange-balance/student`,
+        `/cms/contracts/v1/admin-orgs/ORGf857fb7d8/contracts/${contractId}/exchange-balance/student`,
       providesTags: ["Students"],
     }),
     getStudent: builder.query({
       query: (arg) =>
-        `/cms/contracts/v1/admin-orgs/1/contracts/${arg.contractId}/exchange-balance/student/${arg.studentId}`,
+        `/cms/contracts/v1/admin-orgs/ORGf857fb7d8/contracts/${arg.contractId}/exchange-balance/student/${arg.studentId}`,
       providesTags: ["Students"],
     }),
     getBalanceType: builder.query({
       query: (contractId) =>
-        `/cms/contracts/v1/admin-orgs/1/contracts/${contractId}/exchange-balance/balance-type`,
+        `/cms/contracts/v1/admin-orgs/ORGf857fb7d8/contracts/${contractId}/exchange-balance/balance-type`,
       providesTags: ["Students"],
     }),
     getExchangeBalance: builder.query({
       query: (contractId) =>
-        `/cms/contracts/v1/admin-orgs/1/contracts/${contractId}/exchange-balance`,
+        `/cms/contracts/v1/admin-orgs/ORGf857fb7d8/contracts/${contractId}/exchange-balance`,
       providesTags: ["Students"],
     }),
     updateStudent: builder.mutation({
       query: (arg) => ({
-        url: `/cms/contracts/v1/admin-orgs/1/contracts/${arg?.contractId}/exchange-balance/student`,
+        url: `/cms/contracts/v1/admin-orgs/ORGf857fb7d8/contracts/${arg?.contractId}/exchange-balance/student`,
         method: "PUT",
         body: arg?.data,
       }),
@@ -280,18 +280,18 @@ export const apiSlice = createApi({
     }),
     deleteStudent: builder.mutation({
       query: (arg) => ({
-        url: `/cms/contracts/v1/admin-orgs/1/contracts/${arg.contractId}/exchange-balance/student`,
+        url: `/cms/contracts/v1/admin-orgs/ORGf857fb7d8/contracts/${arg.contractId}/exchange-balance/student`,
         method: "DELETE",
         body: arg.data,
       }),
       invalidatesTags: ["Students"],
     }),
     getAllTags: builder.query({
-      query: () => `/cms/contracts/v1/admin-orgs/1/tags`,
+      query: () => `/cms/contracts/v1/admin-orgs/ORGf857fb7d8/tags`,
       providesTags: ["Tags"],
     }),
     getTag: builder.query({
-      query: (tagId) => `/cms//contracts/v1/admin-orgs/1/tag/${tagId}`,
+      query: (tagId) => `/cms//contracts/v1/admin-orgs/ORGf857fb7d8/tag/${tagId}`,
       providesTags: ["Tags"],
     }),
     getTagColors: builder.query({
@@ -300,7 +300,7 @@ export const apiSlice = createApi({
     }),
     addTag: builder.mutation({
       query: (tag) => ({
-        url: `/cms/contracts/v1/admin-orgs/1/tags`,
+        url: `/cms/contracts/v1/admin-orgs/ORGf857fb7d8/tags`,
         method: "POST",
         body: tag,
       }),
@@ -308,7 +308,7 @@ export const apiSlice = createApi({
     }),
     updateTag: builder.mutation({
       query: (tag) => ({
-        url: `/cms/contracts/v1/admin-orgs/1/tags`,
+        url: `/cms/contracts/v1/admin-orgs/ORGf857fb7d8/tags`,
         method: "PUT",
         body: tag,
       }),
@@ -316,35 +316,35 @@ export const apiSlice = createApi({
     }),
     deleteTag: builder.mutation({
       query: (arg) => ({
-        url: `/cms/contracts/v1/admin-orgs/1/tags/${arg.tagId}`,
+        url: `/cms/contracts/v1/admin-orgs/ORGf857fb7d8/tags/${arg.tagId}`,
         method: "DELETE",
       }),
       invalidatesTags: ["Tags", "partnerOrgs"],
     }),
     getExpiringContracts: builder.query({
-      query: () => `/cms/contracts/v1/admin-orgs/1/expiring-contracts?count=5`,
+      query: () => `/cms/contracts/v1/admin-orgs/ORGf857fb7d8/expiring-contracts?count=5`,
       providesTags: ["contractsList"],
     }),
     getBalanceTracker: builder.query({
-      query: () => `/cms/contracts/v1/admin-orgs/1/exchange-balances`,
+      query: () => `/cms/contracts/v1/admin-orgs/ORGf857fb7d8/exchange-balances`,
       providesTags: ["contractsList"],
     }),
     getActiveContracts: builder.query({
-      query: () => `/cms/contracts/v1/admin-orgs/1/contract-count`,
+      query: () => `/cms/contracts/v1/admin-orgs/ORGf857fb7d8/contract-count`,
       providesTags: ["contractsList"],
     }),
     getRecentContracts: builder.query({
       query: () =>
-        `/cms/contracts/v1/admin-orgs/1/recently-modified-contracts?count=5`,
+        `/cms/contracts/v1/admin-orgs/ORGf857fb7d8/recently-modified-contracts?count=5`,
       providesTags: ["contractsList"],
     }),
     getRecentOrgs: builder.query({
       query: () =>
-        `/cms/contracts/v1/admin-orgs/1/recently-added-partner-orgs?count=5`,
+        `/cms/contracts/v1/admin-orgs/ORGf857fb7d8/recently-added-partner-orgs?count=5`,
       providesTags: ["partnerOrgs"],
     }),
     getContractsOrgsCount: builder.query({
-      query: () => `/cms/contracts/v1/admin-orgs/1/count`,
+      query: () => `/cms/contracts/v1/admin-orgs/ORGf857fb7d8/count`,
       providesTags: ["contractsList", "partnerOrgs"],
     }),
   }),
