@@ -53,7 +53,7 @@ export default function ClientFeatureList() {
 
   const mappedArray = ClientFeatureListData.map((item) => ({
     ...item,
-    hasAccess: data?.client_feature_list[item.name],
+    hasAccess: data?.data?.userDetails?.organizationDetails?.organizationProducts[item.name],
   }));
   return mappedArray;
 }

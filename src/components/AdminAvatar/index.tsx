@@ -7,7 +7,6 @@ import { nunito } from "@/app/fonts";
 
 const AdminAvatar = () => {
   const { data } = useGetCurrentUserQuery(null);
-
   return (
     <Dropdown>
       <Dropdown.Toggle variant="link" id="dropdown-toggle" className="header-toggle">
@@ -25,10 +24,10 @@ const AdminAvatar = () => {
             <Image src={data?.avatar} fill alt="avatar" />
           </div>
           <span className={` ${nunito.className} pt-2 fw-bold`}>
-            {`Hi, ${data?.user.first_name} ${data?.user.last_name}`}
+            {`Hi, ${data?.data?.userDetails?.firstName} ${data?.data?.userDetails?.lastName}`}
           </span>
           <span className="pb-2">
-            {data?.user.admin_sign_in ? "Super User" : "Student"}
+            {data?.data?.viaAuthResponse.admin_sign_in ? "Super User" : "Student"}
           </span>
           <Button
             variant="link"
