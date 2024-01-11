@@ -12,11 +12,7 @@ export const metadata: Metadata = {
   title: "Contracts",
 };
 
-export default function RootLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
+const RootLayout = ({children}: {children: React.ReactNode;}) => {
   return (
     <GlobalProvider>
       <html lang="en">
@@ -28,3 +24,5 @@ export default function RootLayout({
     </GlobalProvider>
   );
 }
+
+export default RootLayout

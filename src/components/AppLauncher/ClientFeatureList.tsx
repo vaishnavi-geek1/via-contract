@@ -7,7 +7,6 @@ import ViaTravel from "@/svg/Product Type=Via Travel";
 
 export default function ClientFeatureList() {
   const { data } = useGetCurrentUserQuery(null);
-
   const ClientFeatureListData = [
     {
       icon: <ViaGlobal width="40px" height="40px"/>,
