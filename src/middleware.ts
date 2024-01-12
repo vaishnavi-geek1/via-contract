@@ -9,7 +9,7 @@ export async function middleware(request: NextRequest) {
     const parsedToken = JSON.parse(token?.value as unknown as string);
     const userId = request.cookies.get("user_id");
     const apiResponse = await fetch(
-      `${process.env.NEXT_PUBLIC_API_BASEURL}/aas/v2/user/${userId}/auth`,
+      `${process.env.NEXT_PUBLIC_API_BASEURL}/aas/v1/user/61992/auth`,
       {
         headers: {
           "X-User-Email": parsedToken["X-User-Email"],
@@ -21,25 +21,15 @@ export async function middleware(request: NextRequest) {
     );
 
     const data = await apiResponse.json();
-    response.cookies.set(
-      "orgId",
-      data?.data?.userDetails?.organizationDetails?.guid
-    );
 
     if (!data?.admin_sign_in || !data?.client_feature_list.contracts) {
       return NextResponse.redirect(new URL("/restrict-access", request.url));
     }
-    } else {
+  } else {
     return NextResponse.redirect(
       new URL(process.env.NEXT_PUBLIC_LOGIN_URL!, request.url)
     );
   }
-
-  // response.cookies.set(
-  //   "token",
-  //   '{"X-User-Email":"akshaykumar+admin@via-trm.com","X-User-Token":"VyRvWypuxEhy2spQDxjB","Content-Type":"application/json","Accept":"application/json"}'
-  // );
-  // return
   return response;
 }
 
