@@ -7,7 +7,6 @@ import ViaTravel from "@/svg/Product Type=Via Travel";
 
 export default function ClientFeatureList() {
   const { data } = useGetCurrentUserQuery(null);
-
   const ClientFeatureListData = [
     {
       icon: <ViaGlobal width="40px" height="40px"/>,
@@ -53,7 +52,7 @@ export default function ClientFeatureList() {
 
   const mappedArray = ClientFeatureListData.map((item) => ({
     ...item,
-    hasAccess: data?.client_feature_list[item.name],
+    hasAccess: data?.data?.userDetails?.organizationDetails?.organizationProducts[item.name],
   }));
   return mappedArray;
 }
