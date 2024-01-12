@@ -3,6 +3,7 @@ import { createApi, fetchBaseQuery } from "@reduxjs/toolkit/query/react";
 
 const { token, userId, orgId } = cookie;
 console.log(orgId,'orgId')
+console.log(userId,'userId')
 
 export const apiSlice = createApi({
   reducerPath: "api",
@@ -24,7 +25,7 @@ export const apiSlice = createApi({
     getCurrentUser: builder.query({
       query: () => ({
         headers: token,
-        url: `/aas/v2/user/61992/auth`,
+        url: `/aas/v2/user/${userId}/auth`,
       }),
     }),
     getPartnerOrgs: builder.query({
