@@ -12,16 +12,16 @@ import {Cookies}  from 'react-cookie'
 const Page = () => {
   const data = ClientFeatureList();
   const { currentData } = useGetCurrentUserQuery(null);
-  const cookies = new Cookies();
-  useEffect(()=>{
-      if(currentData){
-        const orgId = cookies.get("orgId");
-        if(!orgId){
-          cookies.set("orgId",currentData?.data?.userDetails?.organizationDetails?.guid)
-        }
-      }
+  // const cookies = new Cookies();
+  // useEffect(()=>{
+  //     if(currentData){
+  //       const orgId = cookies.get("orgId");
+  //       if(!orgId){
+  //         cookies.set("orgId",currentData?.data?.userDetails?.organizationDetails?.guid)
+  //       }
+  //     }
     
-  },[currentData]);
+  // },[currentData]);
   return (
     <div className={`${styles.bg__page} vh-100 p-5 d-flex align-items-center justify-content-center`}>
       <div className="">
