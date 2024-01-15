@@ -6,8 +6,32 @@ import { Button, Navbar } from "react-bootstrap";
 import AdminAvatar from "../AdminAvatar";
 import AppLauncher from "../AppLauncher";
 import MobileMenu from "../MobileMenu";
+import { useDispatch } from "react-redux";
+import { useGetCurrentUserQuery } from "@/store/features/api/apiSlice";
+import { useEffect } from "react";
+import { userDetailAuth } from "@/store/features/api/authSlice";
 
 const Header = () => {
+  const dispatch = useDispatch();
+  const { data, isLoading } = useGetCurrentUserQuery(null);
+  useEffect(() => {
+    if (data) {
+      document.documentElement.style.setProperty(
+        "--quaternary-dark",
+        data?.data?.userDetails?.organizationDetails?.branding?.primaryColor
+      );
+      dispatch(userDetailAuth(data?.data?.userDetails));
+    }
+  }, [data, dispatch]);
+  if (isLoading) {
+    return (
+      <>
+        <div className="d-flex justify-content-center align-items-center mx-3 p-4 bg-body rounded-4 vh-100">
+          Loading. Please wait...
+        </div>
+      </>
+    );
+  }
   return (
     <header>
       <Navbar
