@@ -2,12 +2,12 @@ import {Cookies}  from 'react-cookie';
 const cookies = new Cookies();
 const token = cookies.get('token')
 const userId = cookies.get('user_id')
-const orgId = cookies.get('orgId')
+const org_id = cookies.get("orgId");
 
 const cookie = {
   token,
   userId,
-  orgId
+  org_id,
 }
 
 export default cookie;
