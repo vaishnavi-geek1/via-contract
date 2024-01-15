@@ -5,23 +5,10 @@ import { Col, Container, Row } from "react-bootstrap";
 import Link from "next/link";
 import { nunito } from "@/app/fonts";
 import ClientFeatureList from "@/components/AppLauncher/ClientFeatureList";
-import { useEffect } from "react";
-import { useGetCurrentUserQuery } from "@/store/features/api/apiSlice";
-import {Cookies}  from 'react-cookie'
 
 const Page = () => {
   const data = ClientFeatureList();
-  const { currentData } = useGetCurrentUserQuery(null);
-  // const cookies = new Cookies();
-  // useEffect(()=>{
-  //     if(currentData){
-  //       const orgId = cookies.get("orgId");
-  //       if(!orgId){
-  //         cookies.set("orgId",currentData?.data?.userDetails?.organizationDetails?.guid)
-  //       }
-  //     }
-    
-  // },[currentData]);
+
   return (
     <div className={`${styles.bg__page} vh-100 p-5 d-flex align-items-center justify-content-center`}>
       <div className="">
