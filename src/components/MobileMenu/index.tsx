@@ -50,7 +50,7 @@ const MobileMenu = () => {
         </Stack>
 
         <Stack gap={2}>
-          {featureList?.map((item) => {
+          {featureList?.map((item:any) => {
             return (
               <Dropdown.Item
                 key={item.label}

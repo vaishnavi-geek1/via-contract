@@ -3,13 +3,14 @@
 import { Col, Container, Dropdown, Row } from "react-bootstrap";
 import styles from "./styles.module.css";
 import Link from "next/link";
-import { useGetCurrentUserQuery } from "@/store/features/api/apiSlice";
 import ClientFeatureList from "./ClientFeatureList";
 import { nunito } from "@/app/fonts";
+import { useSelector } from "react-redux";
 
 const AppLauncher = () => {
-  const { data } = useGetCurrentUserQuery(null);
   const featureList = ClientFeatureList();
+  const { userDetailAuth } = useSelector((store: any) => store.userAuth);
+
   return (
     <Dropdown>
       <Dropdown.Toggle variant="link" id="dropdown-toggle">
@@ -21,28 +22,33 @@ const AppLauncher = () => {
       <Dropdown.Menu className={`${styles.app__launcher__container} shadow`}>
         <Container className="pb-xxl-4 pb-xl-2">
           <Row className="p-xxl-4 p-xl-2">
-            {featureList?.map((item) => {
-              return (
-                <Col key={item.label} md={6}>
-                  <Link
-                    href={`${item.route}`}
-                    className={` ${styles.app__launcher__link} d-flex flex-column py-3 text-decoration-none`}
-                    aria-label={item.label}
-                  >
-                    {item.icon}
-                    <span className={` mt-xxl-2 mt-xl-1 ${styles.iconlabel} ${nunito.className}`}>
-                      {item.label}
-                    </span>
-                    <span className={`  mt-xxl-2 mt-xl-1 ${styles.icon_label_description}`}>
-                      {item.description}
-                    </span>
-                </Link>
-                </Col>
-              );
-            })}
+            {featureList?.map((item:any) => {
+              if (item.status=="ACTIVE" && item.name!="SETTINGS") {
+                return (
+                  <Col key={item.label} md={6}>
+                    <Link
+                        href={`https://${item.subDomain}`}
+                        className={` ${styles.app__launcher__link} d-flex flex-column py-3 text-decoration-none`}
+                        aria-label={item.label}
+                    >
+                        {item.icon}
+                        <span className={` mt-xxl-2 mt-xl-1 ${styles.iconlabel} ${nunito.className}`}>
+                            {item.label}
+                        </span>
+                        <span className={`  mt-xxl-2 mt-xl-1 ${styles.icon_label_description}`}>
+                            {item.description}
+                        </span>
+                    </Link>
+                  </Col>
+                );
+              }
+              else {
+                  return false;
+              }
+          })}
           </Row>
         </Container>
-        {data?.admin_access ? (
+        {userDetailAuth?.organizationDetails?.productFeatures?.organizationProduct ? (
           <div className="border-top d-flex justify-content-end p-xxl-4 p-xl-3">
             <Link
               href={`${process.env.NEXT_PUBLIC_SETTINGS_URL}`}
@@ -53,7 +59,7 @@ const AppLauncher = () => {
             </Link>
           </div>
         ) : (
-            ""
+          ""
         )}
       </Dropdown.Menu>
     </Dropdown>
