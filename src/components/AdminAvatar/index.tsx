@@ -2,21 +2,18 @@ import { Button, Dropdown } from "react-bootstrap";
 import styles from "./styles.module.css";
 import Image from "next/image";
 import Link from "next/link";
-import { useGetCurrentUserQuery } from "@/store/features/api/apiSlice";
 import { nunito } from "@/app/fonts";
+import { useSelector } from "react-redux";
 
 const AdminAvatar = () => {
-  const { data } = useGetCurrentUserQuery(null);
+  const { viaAuthResponse } = useSelector((store: any) => store.viaAuthDetail);
+  const { userDetailAuth } = useSelector((store: any) => store.userAuth);
+
   return (
     <Dropdown>
-      <Dropdown.Toggle variant="link" id="dropdown-toggle" className="header-toggle">
+      <Dropdown.Toggle variant="link" id="dropdown-toggle" className="header-toggle pe-0">
         <div className="avatar">
-          <Image
-            src={data?.data?.viaAuthResponse?.avatar}
-            alt="avatar"
-            fill
-            className="rounded-5"
-          />
+          <Image src={viaAuthResponse?.avatar} alt="avatar" fill className="rounded-5" />
         </div>
       </Dropdown.Toggle>
 
@@ -26,13 +23,13 @@ const AdminAvatar = () => {
       >
         <div className="d-flex flex-column align-items-center my-3">
           <div className={`mb-2 ${styles.admin__avatar__img}`}>
-            <Image src={data?.avatar} fill alt="avatar" />
+            <Image src={viaAuthResponse?.avatar} fill alt="avatar" />
           </div>
           <span className={` ${nunito.className} pt-2 fw-bold`}>
-            {`Hi, ${data?.data?.userDetails?.firstName} ${data?.data?.userDetails?.lastName}`}
+            {userDetailAuth ? `Hi, ${userDetailAuth?.firstName} ${userDetailAuth?.lastName}` : ""}
           </span>
           <span className="pb-2">
-            {data?.data?.viaAuthResponse.admin_sign_in ? "Super User" : "Student"}
+            {viaAuthResponse?.user?.admin_sign_in ? "Super User" : "Student"}
           </span>
           <Button
             variant="link"

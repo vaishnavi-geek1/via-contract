@@ -10,6 +10,7 @@ import { useDispatch } from "react-redux";
 import { useGetCurrentUserQuery } from "@/store/features/api/apiSlice";
 import { useEffect } from "react";
 import { userDetailAuth } from "@/store/features/api/authSlice";
+import { viaAuthResponse } from "@/store/features/api/authViaSlice";
 
 const Header = () => {
   const dispatch = useDispatch();
@@ -21,6 +22,7 @@ const Header = () => {
         data?.data?.userDetails?.organizationDetails?.branding?.primaryColor
       );
       dispatch(userDetailAuth(data?.data?.userDetails));
+      dispatch(viaAuthResponse(data?.data?.viaAuthResponse));
     }
   }, [data, dispatch]);
   if (isLoading) {

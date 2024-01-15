@@ -50,25 +50,30 @@ const MobileMenu = () => {
         </Stack>
 
         <Stack gap={2}>
-          {featureList?.map((item:any) => {
-            return (
-              <Dropdown.Item
-                key={item.label}
-                className="bg-body px-4"
-              >
-                 <Link
-                  className="text-decoration-none text-dark "
-                  href={`${item.route}`}
+          {featureList?.map((item: any) => {
+            if (item.status=="ACTIVE" && item.name!="SETTINGS") {
+              return (
+                <Dropdown.Item
+                  key={item.label}
+                  className="bg-body px-4"
                 >
-                  {item.iconsmall}
-                
-                  <span className="ps-2">{item.label}</span>
-                  <span className={`d-flex ps-4 ms-2 ${styles.description}`}>{item.description}</span>
-                  
-                
-                </Link>
-              </Dropdown.Item>
-            );
+                  <Link
+                    className="text-decoration-none text-dark "
+                    href={`https://${item.subDomain}`}
+                  >
+                    {item.iconsmall}
+
+                    <span className="ps-2">{item.label}</span>
+                    <span className={`d-flex ps-4 ms-2 ${styles.description}`}>{item.description}</span>
+
+
+                  </Link>
+                </Dropdown.Item>
+              );
+            }
+            else {
+              return false;
+            }
           })}
         </Stack>
         <div className="d-flex justify-content-center align-items-center bg-body py-4 border-top">
