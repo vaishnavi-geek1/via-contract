@@ -8,8 +8,9 @@ export async function middleware(request: NextRequest) {
     const token = request.cookies.get("token");
     const parsedToken = JSON.parse(token?.value as unknown as string);
     const userId = request.cookies.get("user_id");
+    console.log(userId?.value,'userId?.value')
     const apiResponse = await fetch(
-      `${process.env.NEXT_PUBLIC_API_BASEURL}/aas/v1/user/61992/auth`,
+      `${process.env.NEXT_PUBLIC_API_BASEURL}/aas/v2/user/${userId?.value}/auth`,
       {
         headers: {
           "X-User-Email": parsedToken["X-User-Email"],
@@ -21,10 +22,22 @@ export async function middleware(request: NextRequest) {
     );
 
     const data = await apiResponse.json();
-
-    if (!data?.admin_sign_in || !data?.client_feature_list.contracts) {
-      return NextResponse.redirect(new URL("/restrict-access", request.url));
+    try {
+      response.cookies.set(
+        "orgId",
+        data?.data?.userDetails?.organizationDetails?.guid,
+        {
+          path: "/",
+          expires: new Date(Date.now() + 86400000),
+        }
+      );
+    } catch (error) {
+      console.error("Error setting cookie:", error);
     }
+
+    // if (!data?.admin_sign_in || !data?.client_feature_list.contracts) {
+    //   return NextResponse.redirect(new URL("/restrict-access", request.url));
+    // }
   } else {
     return NextResponse.redirect(
       new URL(process.env.NEXT_PUBLIC_LOGIN_URL!, request.url)
@@ -33,13 +46,13 @@ export async function middleware(request: NextRequest) {
   return response;
 }
 
-export const config = {
-  matcher: [
-    "/dashboard/",
-    "/dashboard/(.*)",
-    "/contracts",
-    "/contracts/(.*)",
-    "/organizations",
-    "/organizations/(.*)",
-  ],
-};
+// export const config = {
+//   matcher: [
+//     "/dashboard/",
+//     "/dashboard/(.*)",
+//     "/contracts",
+//     "/contracts/(.*)",
+//     "/organizations",
+//     "/organizations/(.*)",
+//   ],
+// };
