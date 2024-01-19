@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { nunito } from "@/app/fonts";
 import { useSelector } from "react-redux";
+import UserDefault from "@/svg/UserDefault";
 
 const AdminAvatar = () => {
   const { viaAuthResponse } = useSelector((store: any) => store.viaAuthDetail);
@@ -13,7 +14,16 @@ const AdminAvatar = () => {
     <Dropdown>
       <Dropdown.Toggle variant="link" id="dropdown-toggle" className="header-toggle pe-0">
         <div className="avatar">
-          <Image src={viaAuthResponse?.avatar} alt="avatar" fill className="rounded-5" />
+          {viaAuthResponse?.avatar ? (
+            <Image
+              src={viaAuthResponse?.avatar}
+              alt="avatar"
+              fill
+              className="rounded-5"
+            />
+          ): (
+            <UserDefault />
+          )}
         </div>
       </Dropdown.Toggle>
 
@@ -29,10 +39,11 @@ const AdminAvatar = () => {
             {userDetailAuth ? `Hi, ${userDetailAuth?.firstName} ${userDetailAuth?.lastName}` : ""}
           </span>
           <span className="pb-2">
-            {viaAuthResponse?.user?.admin_sign_in ? "Super User" : "Student"}
+            {userDetailAuth?.permissionGroup?.label}
           </span>
           <Button
             variant="link"
+            href={process.env.NEXT_PUBLIC_ACCOUNT_SETTINGS_URL!}
             className="my-2 py-1 px-3 d-flex align-items-center bg-body text-decoration-none text-dark"
           >
             <i className="bi bi-gear-fill"></i>

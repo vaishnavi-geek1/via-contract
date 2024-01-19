@@ -27,7 +27,8 @@ const AppLauncher = () => {
                 return (
                   <Col key={item.label} md={6}>
                     <Link
-                        href={`https://${item.subDomain}`}
+                        target="_blank"
+                        href={`https://${item.productLink}`}
                         className={` ${styles.app__launcher__link} d-flex flex-column py-3 text-decoration-none`}
                         aria-label={item.label}
                     >

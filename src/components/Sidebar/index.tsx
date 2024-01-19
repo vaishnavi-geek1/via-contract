@@ -9,10 +9,13 @@ import Link from "next/link";
 import { useSidebarContext } from "@/context/SidebarContext";
 import { SideNavData } from "./SideNavData";
 import { usePathname } from "next/navigation";
+import { useSelector } from "react-redux";
+import UserDefault from "@/svg/UserDefault";
 
 const SidebarNav = () => {
   const { isOpen, toggleIsOpen } = useSidebarContext();
   const currentPath = usePathname();
+  const { userDetailAuth } = useSelector((store: any) => store.userAuth);
 
   return (
     <aside className={`sidebar d-none d-md-block`} data-collapse={isOpen}>
@@ -38,12 +41,26 @@ const SidebarNav = () => {
           </div>
           <div className={` pb-3 ${isOpen ? "d-block" : "d-none"}`}>
             <div className="ms-3 org-logo">
-              <Image fill src={OrgLogo} alt="organization logo" />
+              {userDetailAuth?.organizationDetails?.organizationProducts?.find(
+                (feature: any) => feature.name === "CONTRACTS"
+              )?.logoURI ? (
+                <Image
+                  fill
+                  src={
+                    userDetailAuth?.organizationDetails?.organizationProducts?.find(
+                      (feature: any) => feature.name === "CONTRACTS"
+                    )?.logoURI
+                  }
+                  alt="organization logo"
+                />
+              ) : (
+                <UserDefault />
+              )}
             </div>
             <h6
               className={`${nunito.className} ${styles.uni__name} ps-3 pt-3 mb-2`}
             >
-              Via University
+              {userDetailAuth?.organizationDetails?.name}
             </h6>
             <div className="ms-3 d-flex">
               <div className={`${styles.feature__label} px-3 py-1`}>
