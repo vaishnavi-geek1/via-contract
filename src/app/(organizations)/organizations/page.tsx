@@ -144,7 +144,7 @@ const Page = () => {
         <div className="container-fluid px-4 w-100 bg-light">
           <Breadcrumb className="pt-3">
             <Breadcrumb.Item href="/">Home</Breadcrumb.Item>
-            <Breadcrumb.Item active>Organizations</Breadcrumb.Item>
+            <Breadcrumb.Item active>Partner Organizations</Breadcrumb.Item>
           </Breadcrumb>
           <div className="mt-4">
             <h1 className={`${nunito.className} page-title`}>
@@ -233,7 +233,7 @@ const Page = () => {
                       >
                         Add Organization
                       </Dropdown.Item>
-                      <Dropdown.Item className="text-dark" href="#">
+                      <Dropdown.Item className="text-dark" href="/organizations/bulk-add">
                         Bulk Add
                       </Dropdown.Item>
                     </Dropdown.Menu>

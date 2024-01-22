@@ -70,7 +70,7 @@ const Page = ({
           <Breadcrumb className="pt-3 d-none d-sm-block">
             <Breadcrumb.Item href="/">Home</Breadcrumb.Item>
             <Breadcrumb.Item href="/organizations">
-              Organizations
+              Partner Organizations
             </Breadcrumb.Item>
             <Breadcrumb.Item href="#" active>
               {partnerOrg?.data.orgName}

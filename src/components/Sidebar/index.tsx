@@ -46,11 +46,11 @@ const SidebarNav = () => {
               )?.logoURI ? (
                 <Image
                   fill
-                  src={
+                  src={`${process.env.NEXT_PUBLIC_API_BASEURL}${
                     userDetailAuth?.organizationDetails?.organizationProducts?.find(
                       (feature: any) => feature.name === "CONTRACTS"
                     )?.logoURI
-                  }
+                  }`}
                   alt="organization logo"
                 />
               ) : (

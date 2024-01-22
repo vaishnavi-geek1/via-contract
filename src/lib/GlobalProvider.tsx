@@ -1,4 +1,4 @@
-"use client"
+"use client";
 
 import AgGridKey from "@/components/AgGridKey";
 import { SidebarContextProvider } from "@/context/SidebarContext";
