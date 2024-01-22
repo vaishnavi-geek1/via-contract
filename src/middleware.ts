@@ -8,7 +8,6 @@ export async function middleware(request: NextRequest) {
     const token = request.cookies.get("token");
     const parsedToken = JSON.parse(token?.value as unknown as string);
     const userId = request.cookies.get("user_id");
-    console.log(userId?.value,'userId?.value')
     const apiResponse = await fetch(
       `${process.env.NEXT_PUBLIC_API_BASEURL}/aas/v2/user/${userId?.value}/auth`,
       {
@@ -16,7 +15,7 @@ export async function middleware(request: NextRequest) {
           "X-User-Email": parsedToken["X-User-Email"],
           "X-User-Token": parsedToken["X-User-Token"],
           "Content-Type": "application/json",
-          "Accept": "application/json",
+          Accept: "application/json",
         },
       }
     );
@@ -35,9 +34,13 @@ export async function middleware(request: NextRequest) {
       console.error("Error setting cookie:", error);
     }
 
-    // if (!data?.admin_sign_in || !data?.client_feature_list.contracts) {
-    //   return NextResponse.redirect(new URL("/restrict-access", request.url));
-    // }
+    if (
+      !data?.data?.userDetails?.organizationDetails?.organizationProducts?.find(
+        (product: any) => product?.name === "CONTRACTS"
+      ).allocated
+    ) {
+      return NextResponse.redirect(new URL("/restrict-access", request.url));
+    }
   } else {
     return NextResponse.redirect(
       new URL(process.env.NEXT_PUBLIC_LOGIN_URL!, request.url)

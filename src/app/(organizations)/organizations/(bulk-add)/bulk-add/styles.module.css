@@ -1,0 +1,26 @@
+.bulk__step__one {
+  background-color: #255a94;
+  color: #fff;
+  height: 24px;
+  padding: 0px 7px;
+  border-radius: 64px;
+}
+
+.bulk__step__two {
+  background-color: #999999;
+  color: #fff;
+  height: 24px;
+  padding: 0px 7px;
+  border-radius: 64px;
+}
+
+.bulk__step__one,
+.bulk__step__two span {
+  font-weight: 600;
+}
+
+.divider {
+  size: 1px;
+  width: 154px;
+  color: #999999;
+}
