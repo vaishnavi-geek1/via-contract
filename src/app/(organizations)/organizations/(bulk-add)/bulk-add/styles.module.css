@@ -1,22 +1,27 @@
-.bulk__step__one {
-  background-color: #255a94;
+.bulk__step {
   color: #fff;
+  width: 24px;
   height: 24px;
-  padding: 0px 7px;
-  border-radius: 64px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 50%;
 }
 
-.bulk__step__two {
-  background-color: #999999;
-  color: #fff;
-  height: 24px;
-  padding: 0px 7px;
-  border-radius: 64px;
-}
-
-.bulk__step__one,
-.bulk__step__two span {
+.bulk__step span {
   font-weight: 600;
+}
+
+.step__pending {
+  background-color: #255a94;
+}
+
+.step__active {
+  background-color: #999999;
+}
+
+.step__completed {
+  background-color: #2A8A53;
 }
 
 .divider {

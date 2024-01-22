@@ -13,6 +13,10 @@ import ReviewCSV from "./_components/ReviewCSV";
 const Page = () => {
   const [activeStep, setActiveStep] = useState(1);
 
+  const onClickNext = () => {
+    if (activeStep < 2) setActiveStep(activeStep + 1);
+  };
+
   return (
     <>
       <Header />
@@ -37,19 +41,45 @@ const Page = () => {
           <div className="bg-body mt-3 mb-5 rounded-4 shadow">
             <div className="border-bottom d-flex align-items-center gap-3 p-3">
               <div className={`${nunito.className} d-flex`}>
-                <div className={styles.bulk__step__one}>1</div>
+                {activeStep === 1 ? (
+                  <div
+                    className={`${styles.bulk__step} ${styles.step__active}`}
+                  >
+                    1
+                  </div>
+                ) : (
+                  (activeStep === 2 || activeStep === 3) && (
+                    <div
+                      className={`${styles.bulk__step} ${styles.step__completed}`}
+                    >
+                      <span>
+                        <i className="bi bi-check"></i>
+                      </span>
+                    </div>
+                  )
+                )}
                 <span className="fw-bold ps-2">Upload CSV</span>
               </div>
               <hr className={styles.divider} />
               <div className="d-flex">
-                <div className={styles.bulk__step__two}>2</div>
+                <div className={`${styles.bulk__step} ${styles.step__pending}`}>
+                  2
+                </div>
                 <span className="fw-bold ps-2">CSV Review</span>
               </div>
             </div>
             <div className="d-flex justify-content-center">
               <div className="p-4 w-75">
                 <div className="d-flex justify-content-start">
-                  <Button variant="outline-primary" href="/organizations">
+                  <Button
+                    variant="outline-primary"
+                    href={activeStep === 1 ? "/organizations" : ""}
+                    onClick={
+                      activeStep > 1
+                        ? () => setActiveStep(activeStep - 1)
+                        : () => {}
+                    }
+                  >
                     <i className="bi bi-chevron-left pe-1"></i>
                     <span className="fw-bold">Back</span>
                   </Button>
@@ -65,7 +95,7 @@ const Page = () => {
                   <Button variant="outline-primary" href="/organizations">
                     <span>Cancle</span>
                   </Button>
-                  <Button variant="primary" onClick={() => setActiveStep(2)}>
+                  <Button variant="primary" onClick={onClickNext}>
                     <span>Next</span>
                     <i className="bi bi-chevron-right ps-1"></i>
                   </Button>
