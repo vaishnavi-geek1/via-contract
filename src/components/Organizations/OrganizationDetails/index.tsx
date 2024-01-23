@@ -37,16 +37,20 @@ const OrganizationDetails = ({ partnerOrgId }: { partnerOrgId: string }) => {
   const { data: contacts, isLoading: isContactLoading } =
     useGetAllContactsQuery(partnerOrgId);
 
-  const AssigneeList = assignees?.data.map(
-    (assignee: any) => ({
-      value: assignee.guid,
-      label: `${assignee.firstName} ${assignee.lastName}`,
-    })
-  );
+  const AssigneeList = assignees?.data.map((assignee: any) => ({
+    value: assignee.guid,
+    label:
+      assignee.firstName.length > 1
+        ? `${assignee.email} (${assignee.firstName} ${assignee.lastName})`
+        : `${assignee.email}`,
+  }));
 
   const AssignedTo = {
-    value: partnerOrg?.data?.assignedTo?.guid ,
-    label: `${partnerOrg?.data?.assignedTo?.firstName} ${partnerOrg?.data?.assignedTo?.lastName}`,
+    value: partnerOrg?.data?.assignedTo?.guid,
+    label:
+      partnerOrg?.data?.assignedTo?.firstName.length > 1
+        ? `${partnerOrg?.data?.assignedTo?.email} (${partnerOrg?.data?.assignedTo?.firstName} ${partnerOrg?.data?.assignedTo?.lastName})`
+        : `${partnerOrg?.data?.assignedTo?.email}`,
   };
 
   const PrimaryContact = {
@@ -103,7 +107,9 @@ const OrganizationDetails = ({ partnerOrgId }: { partnerOrgId: string }) => {
         country: partnerOrg?.data.addressResponseDTO.country,
       },
       tagRequestDTOS: { guid: selectedTags?.map((tag: any) => tag.value) },
-      primaryContact: partnerOrg?.data?.selectedPrimaryContactResponse?.guid && PrimaryContact,
+      primaryContact:
+        partnerOrg?.data?.selectedPrimaryContactResponse?.guid &&
+        PrimaryContact,
     },
     resolver: zodResolver(UpdateOrgSchema),
   });
@@ -157,7 +163,10 @@ const OrganizationDetails = ({ partnerOrgId }: { partnerOrgId: string }) => {
                   <Form.Label className="required-field">
                     Partner Organization Name
                   </Form.Label>
-                  <TooltipOverlay placement="top" content="Enter the full legal name of the organization" />
+                  <TooltipOverlay
+                    placement="top"
+                    content="Enter the full legal name of the organization"
+                  />
                 </div>
                 <Form.Control
                   className="mb-1"

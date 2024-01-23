@@ -28,12 +28,13 @@ const CreateOrganization = ({ show, handleClose }: PropType) => {
   const [addOrg, { isLoading, isSuccess }] = useAddOrganizationMutation();
   const { data: assignees } = useGetAllAssigneesQuery([]);
 
-  const AssigneeList = assignees?.data.map(
-    (assignee: any) => ({
-      value: assignee.guid,
-      label: `${assignee.firstName} ${assignee.lastName}`,
-    })
-  );
+  const AssigneeList = assignees?.data.map((assignee: any) => ({
+    value: assignee.guid,
+    label:
+      assignee.firstName.length > 1
+        ? `${assignee.email} (${assignee.firstName} ${assignee.lastName})`
+        : `${assignee.email}`,
+  }));
 
   const [orgResponse, setOrgResponse] = useState({
     data: {
@@ -243,7 +244,9 @@ const CreateOrganization = ({ show, handleClose }: PropType) => {
             <FormDivider label="Primary Contact" />
             <Form.Group className="mb-3">
               <div className="d-flex">
-                <Form.Label htmlFor="first-name" className="required-field">First Name</Form.Label>
+                <Form.Label htmlFor="first-name" className="required-field">
+                  First Name
+                </Form.Label>
               </div>
               <Form.Control
                 id="first-name"
@@ -256,7 +259,9 @@ const CreateOrganization = ({ show, handleClose }: PropType) => {
               </Form.Text>
             </Form.Group>
             <Form.Group className="mb-3">
-              <Form.Label htmlFor="last-name" className="required-field">Last Name</Form.Label>
+              <Form.Label htmlFor="last-name" className="required-field">
+                Last Name
+              </Form.Label>
               <Form.Control
                 id="last-name"
                 className="mb-1"
@@ -268,7 +273,9 @@ const CreateOrganization = ({ show, handleClose }: PropType) => {
               </Form.Text>
             </Form.Group>
             <Form.Group className="mb-3">
-              <Form.Label htmlFor="email" className="required-field">Email</Form.Label>
+              <Form.Label htmlFor="email" className="required-field">
+                Email
+              </Form.Label>
               <Form.Control
                 id="email"
                 className="mb-1"

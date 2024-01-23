@@ -16,7 +16,7 @@ import {
 } from "@/store/features/api/apiSlice";
 import ToastNotification from "@/components/common/ToastNotification";
 import ConfirmDeletion from "@/components/common/ConfirmDeletion";
-import Select from 'react-select';
+import Select from "react-select";
 import DatePicker from "react-datepicker";
 import "react-datepicker/dist/react-datepicker.css";
 import { open_sans } from "@/app/fonts";
@@ -24,21 +24,22 @@ import moment from "moment";
 
 const ContractsDetails = ({ contractId }: { contractId: string }) => {
   const [trackBalance, setTrackBalance] = useState("yes");
-  const [onTrackCheck , setOnTrackCheck] = useState(true)
+  const [onTrackCheck, setOnTrackCheck] = useState(true);
   const [trackTime, setTrackTime] = useState("yes");
   const [contactId, setContactId] = useState(null);
-  let [contact, setContact] = useState<string | any>('');
+  let [contact, setContact] = useState<string | any>("");
   const [expiryDateError, setExpiryDateError] = useState("");
-  const [associateValue, setAssociateValue] = useState<string | any>('');
+  const [associateValue, setAssociateValue] = useState<string | any>("");
   const [contractNameError, setContractNameError] = useState("");
   const [primaryContactError, setPrimaryContactError] = useState("");
   const { data: contractData } = useGetConDetailsQuery(contractId);
-  const { data: contractTypes } = useGetContractsTypesQuery([])
-  const { data: assignees, isLoading: isLoadingAssignees } = useGetAllAssigneesQuery([]);
+  const { data: contractTypes } = useGetContractsTypesQuery([]);
+  const { data: assignees, isLoading: isLoadingAssignees } =
+    useGetAllAssigneesQuery([]);
   const { data: orgs } = useGetPartnerOrgsQuery(null);
   const { data: contractStatus } = useGetContractStatusQuery(null);
-  const [ getPrimaryContracts ] = useLazyGetPrimaryContractsQuery();
-  const [ primaryContacts, setPrimaryContacts ] = useState([])
+  const [getPrimaryContracts] = useLazyGetPrimaryContractsQuery();
+  const [primaryContacts, setPrimaryContacts] = useState([]);
   const [
     updateConDetails,
     { isLoading: isLoadingUpate, isSuccess: isSuccessUpdate },
@@ -48,18 +49,17 @@ const ContractsDetails = ({ contractId }: { contractId: string }) => {
     deleteContract,
     { isLoading: isLoadingDelete, isSuccess: isSuccessDelete },
   ] = useDeleteContractMutation();
-  const ContractTypeList = contractTypes?.data?.map(
-    (contractsType: any) => ({
-      label: contractsType.name,
-      value: contractsType.id,
-    })
-  )
-  const AssigneeList = assignees?.data.map(
-    (assignee: any) => ({
-      value: assignee.guid,
-      label: `${assignee.firstName} ${assignee.lastName}`,
-    })
-  );
+  const ContractTypeList = contractTypes?.data?.map((contractsType: any) => ({
+    label: contractsType.name,
+    value: contractsType.id,
+  }));
+  const AssigneeList = assignees?.data.map((assignee: any) => ({
+    value: assignee.guid,
+    label:
+      assignee.firstName.length > 1
+        ? `${assignee.email} (${assignee.firstName} ${assignee.lastName})`
+        : `${assignee.email}`,
+  }));
   const StatusList = contractStatus?.data.contractStatusResponse.map(
     (status: any) => ({
       value: status.id,
@@ -70,8 +70,10 @@ const ContractsDetails = ({ contractId }: { contractId: string }) => {
   useEffect(() => {
     const fetchData = async () => {
       if (contractData?.data?.partnerOrg?.guid) {
-        const { data: contacts } = await getPrimaryContracts(contractData?.data?.partnerOrg?.guid).unwrap();
-        setPrimaryContacts(contacts)
+        const { data: contacts } = await getPrimaryContracts(
+          contractData?.data?.partnerOrg?.guid
+        ).unwrap();
+        setPrimaryContacts(contacts);
       }
     };
 
@@ -123,41 +125,50 @@ const ContractsDetails = ({ contractId }: { contractId: string }) => {
   };
 
   const onSubmit = async (data: any) => {
-    let modifyEffectiveDate = moment(effectiveDate).format('YYYY-MM-DD');
-    let modifyExpiryDate = moment(expiryDate).format('YYYY-MM-DD');
-    let modifyConEffectiveDate = moment(contractData?.data?.startDate).format('YYYY-MM-DD');
-    let modifyConExpiryDate = moment(contractData?.data?.expiryDate).format('YYYY-MM-DD');
-    let isPassExpiry:any = modifyExpiryDate < modifyEffectiveDate
+    let modifyEffectiveDate = moment(effectiveDate).format("YYYY-MM-DD");
+    let modifyExpiryDate = moment(expiryDate).format("YYYY-MM-DD");
+    let modifyConEffectiveDate = moment(contractData?.data?.startDate).format(
+      "YYYY-MM-DD"
+    );
+    let modifyConExpiryDate = moment(contractData?.data?.expiryDate).format(
+      "YYYY-MM-DD"
+    );
+    let isPassExpiry: any = modifyExpiryDate < modifyEffectiveDate;
     if (isPassExpiry !== undefined && isPassExpiry) {
       setExpiryDateError("Expiry date should be greater than effective date");
-      return 
+      return;
     }
-    if(!data?.contractName){
-      setContractNameError('Contract Name must be entered')
-    }else if(!contact || contact === ''){
-      setPrimaryContactError('Please select associate primary contact')
-    }else{
+    if (!data?.contractName) {
+      setContractNameError("Contract Name must be entered");
+    } else if (!contact || contact === "") {
+      setPrimaryContactError("Please select associate primary contact");
+    } else {
       let dataObj = {
         contractName: data?.contractName,
-        effectiveDate: effectiveDate ? modifyEffectiveDate : modifyConEffectiveDate,
+        effectiveDate: effectiveDate
+          ? modifyEffectiveDate
+          : modifyConEffectiveDate,
         expiryDate: expiryDate ? modifyExpiryDate : modifyConExpiryDate,
         assignedToGuid: data?.assignedTo?.value,
         contractType: data?.contractType?.label,
         totalValue: data?.totalValue,
         partnerOrganizationDetails: {
           partnerOrgId: associateValue,
-          primaryContactPersonId: contact
+          primaryContactPersonId: contact,
         },
         trackBalances: onTrackCheck,
-        balance:{
+        balance: {
           incomingBalance: data?.inComingBalance,
-          outgoingBalance: data?.outGoingBalance
+          outgoingBalance: data?.outGoingBalance,
         },
-        contractStatus: data?.statusTo?.label
-      }
+        contractStatus: data?.statusTo?.label,
+      };
       try {
-        const response = await updateConDetails({ contractId, dataObj }).unwrap();
-        resetErrors()
+        const response = await updateConDetails({
+          contractId,
+          dataObj,
+        }).unwrap();
+        resetErrors();
         toggleShowToast();
       } catch (error) {
         toggleShowToast();
@@ -166,28 +177,30 @@ const ContractsDetails = ({ contractId }: { contractId: string }) => {
   };
 
   const resetErrors = () => {
-    setContractNameError('')
-    setPrimaryContactError('')
-  }
+    setContractNameError("");
+    setPrimaryContactError("");
+  };
 
   useEffect(() => {
-    let trackBal = contractData?.data?.enableTrackBalance === 1 ? true : false
+    let trackBal = contractData?.data?.enableTrackBalance === 1 ? true : false;
     const contractTypeSelectedValue = {
       value: contractData?.data?.contractType.id,
       label: `${contractData?.data.contractType.name}`,
-    }
+    };
     const assignedToSelectedValue = {
       value: contractData?.data?.assignedTo.guid,
-      label: `${contractData?.data?.assignedTo.firstName} ${contractData?.data?.assignedTo.lastName}`,
+      label: contractData?.data?.assignedTo?.firstName.length > 1
+      ? `${contractData?.data?.assignedTo?.email} (${contractData?.data?.assignedTo?.firstName} ${contractData?.data?.assignedTo?.lastName})`
+      : `${contractData?.data?.assignedTo?.email}`,
     };
     const contactToSelectedValue = {
       value: contractData?.data?.primaryContactResponse.guid,
       label: `${contractData?.data.primaryContactResponse.firstName} ${contractData?.data.primaryContactResponse.lastName}`,
-    }
+    };
     const statusSelectedValue = {
       value: contractData?.data?.contractStatusDTO.id,
       label: `${contractData?.data.contractStatusDTO.name}`,
-    }
+    };
     setValue("contractName", contractData?.data?.contractName);
     setValue("totalValue", contractData?.data.totalValue);
     setValue("inComingBalance", contractData?.data?.incomingBalance);
@@ -195,26 +208,25 @@ const ContractsDetails = ({ contractId }: { contractId: string }) => {
     setValue("contractType", contractTypeSelectedValue);
     setValue("assignedTo", assignedToSelectedValue);
     setValue("statusTo", statusSelectedValue);
-    setOnTrackCheck(trackBal)
+    setOnTrackCheck(trackBal);
     setAssociateValue(contractData?.data.partnerOrg.guid);
-    setContact(contactToSelectedValue?.value)
-    if(!contractData?.data?.startDate){
-      setEffectiveDate(null)
-    }else{
+    setContact(contactToSelectedValue?.value);
+    if (!contractData?.data?.startDate) {
+      setEffectiveDate(null);
+    } else {
       var start = contractData?.data?.startDate;
-      var modifyStart:any = moment(start, "MMM D, YYYY").toDate();
-      setEffectiveDate(modifyStart)
+      var modifyStart: any = moment(start, "MMM D, YYYY").toDate();
+      setEffectiveDate(modifyStart);
     }
 
-    if(!contractData?.data?.expiryDate){
-      setExpiryDate(null)
-    }else{
+    if (!contractData?.data?.expiryDate) {
+      setExpiryDate(null);
+    } else {
       var end = contractData?.data?.expiryDate;
-      var modifyEnd:any = moment(end, "MMM D, YYYY").toDate();
-      setExpiryDate(modifyEnd)
+      var modifyEnd: any = moment(end, "MMM D, YYYY").toDate();
+      setExpiryDate(modifyEnd);
     }
-
-  },[contractData]);
+  }, [contractData]);
 
   const handleOptionChange = (e: any, type: string) => {
     if (type === "balance") {
@@ -226,8 +238,8 @@ const ContractsDetails = ({ contractId }: { contractId: string }) => {
   };
 
   const inboundToggle = () => {
-    setOnTrackCheck(!onTrackCheck)
-  }
+    setOnTrackCheck(!onTrackCheck);
+  };
 
   const onChangeAssociate = (e: any) => {
     let filterContactList = orgs?.data?.filter(
@@ -236,19 +248,19 @@ const ContractsDetails = ({ contractId }: { contractId: string }) => {
     let getContactId = filterContactList?.[0]?.guid;
     setAssociateValue(e.target.value);
     setContactId(getContactId);
-    setContact('')
+    setContact("");
   };
 
   const onChangeContact = (e: any) => {
     setContact(e.target.value);
-    setPrimaryContactError('')
+    setPrimaryContactError("");
   };
 
-  const getMinExpDate = (originalDate:Date) => {
+  const getMinExpDate = (originalDate: Date) => {
     let dateObj = new Date(originalDate.getTime());
     dateObj.setDate(dateObj.getDate() + 1);
     return dateObj;
-  }
+  };
 
   return (
     <div className="bg-body py-4 my-4 rounded-3 border">
@@ -276,18 +288,20 @@ const ContractsDetails = ({ contractId }: { contractId: string }) => {
             <Col md>
               <Form.Group className="mb-4 mx-4">
                 <div className="d-flex">
-                  <Form.Label className="required-field">
-                    Status
-                  </Form.Label>
+                  <Form.Label className="required-field">Status</Form.Label>
                   <TooltipOverlay content="Select the status." />
                 </div>
                 <Controller
                   control={control}
                   name="statusTo"
-                  render={({ field: { onChange, value, ref }}) => (
+                  render={({ field: { onChange, value, ref } }) => (
                     <Select
                       ref={ref}
-                      placeholder={<div className="select-placeholder-text">Select the status</div>}
+                      placeholder={
+                        <div className="select-placeholder-text">
+                          Select the status
+                        </div>
+                      }
                       options={StatusList}
                       value={value}
                       onChange={onChange}
@@ -317,7 +331,6 @@ const ContractsDetails = ({ contractId }: { contractId: string }) => {
                           Type to select internal assignee
                         </div>
                       }
-                      
                       isLoading={isLoadingAssignees}
                       options={AssigneeList}
                       value={value}
@@ -375,7 +388,9 @@ const ContractsDetails = ({ contractId }: { contractId: string }) => {
                   <DatePicker
                     selected={expiryDate}
                     onChange={(date: any) => onChangeExpiry(date)}
-                    minDate={effectiveDate ? getMinExpDate(effectiveDate) : new Date()}
+                    minDate={
+                      effectiveDate ? getMinExpDate(effectiveDate) : new Date()
+                    }
                     showYearDropdown
                     scrollableMonthYearDropdown
                     placeholderText="MM/DD/YYYY"
@@ -404,11 +419,13 @@ const ContractsDetails = ({ contractId }: { contractId: string }) => {
                   <span className={`${styles.star_Icon}`}>*</span>
                   <TooltipOverlay content="Enter the contract partner organization" />
                 </Form.Label>
-                <Form.Select 
+                <Form.Select
                   onChange={(e) => onChangeAssociate(e)}
                   value={associateValue}
                 >
-                  <option value="" selected disabled>Select Associated Organization</option>
+                  <option value="" selected disabled>
+                    Select Associated Organization
+                  </option>
                   {orgs?.data?.map((item: any, i: any) => {
                     return (
                       <option key={i} value={item.guid}>
@@ -427,8 +444,13 @@ const ContractsDetails = ({ contractId }: { contractId: string }) => {
                   </Form.Label>
                   <TooltipOverlay content="Primary contact for this organization." />
                 </div>
-                <Form.Select  value={contact} onChange={(e) => onChangeContact(e)}>
-                  <option value="" selected disabled>Select Primary Contract Contact</option>
+                <Form.Select
+                  value={contact}
+                  onChange={(e) => onChangeContact(e)}
+                >
+                  <option value="" selected disabled>
+                    Select Primary Contract Contact
+                  </option>
                   {primaryContacts?.map((item: any, i: any) => {
                     return (
                       <option key={i} value={item.guid}>
@@ -453,18 +475,24 @@ const ContractsDetails = ({ contractId }: { contractId: string }) => {
             <Col md={6}>
               <Form.Group className="mt-1 mx-4">
                 <div className="d-flex">
-                  <Form.Label className="required-field">Contract Type</Form.Label>
+                  <Form.Label className="required-field">
+                    Contract Type
+                  </Form.Label>
                   <TooltipOverlay content="Enter the contract type" />
                 </div>
 
                 <Controller
                   control={control}
                   name="contractType"
-                  render={({ field: { onChange, value, ref }}) => (
+                  render={({ field: { onChange, value, ref } }) => (
                     <>
                       <Select
                         ref={ref}
-                        placeholder={<div className="select-placeholder-text">Select Contract Type</div>}
+                        placeholder={
+                          <div className="select-placeholder-text">
+                            Select Contract Type
+                          </div>
+                        }
                         value={value}
                         options={ContractTypeList}
                         onChange={onChange}
@@ -475,8 +503,8 @@ const ContractsDetails = ({ contractId }: { contractId: string }) => {
               </Form.Group>
             </Col>
           </Row>
-          
-          {(checkContractType?.label !== 'General') &&
+
+          {checkContractType?.label !== "General" && (
             <>
               <Row className="mx-auto mt-5">
                 <Col md={1} className="px-0">
@@ -489,23 +517,33 @@ const ContractsDetails = ({ contractId }: { contractId: string }) => {
                 </Col>
 
                 <Col md={10} className="px-0">
-                  <h6 className={`${open_sans.className} d-flex`}>Balance Tracking<TooltipOverlay content="Enter the balace track" /></h6>
+                  <h6 className={`${open_sans.className} d-flex`}>
+                    Balance Tracking
+                    <TooltipOverlay content="Enter the balace track" />
+                  </h6>
                   <div className="d-flex">
                     <p className={`${open_sans.className} pe-3`}>
-                      Automatic Tracking: {onTrackCheck && 'ON' }
+                      Automatic Tracking: {onTrackCheck && "ON"}
                     </p>
                     <div className="form-check form-switch">
-                      <input className="form-check-input" type="checkbox" checked={onTrackCheck} onChange={inboundToggle} role="switch" id="flexSwitchCheckChecked" />
+                      <input
+                        className="form-check-input"
+                        type="checkbox"
+                        checked={onTrackCheck}
+                        onChange={inboundToggle}
+                        role="switch"
+                        id="flexSwitchCheckChecked"
+                      />
                     </div>
                   </div>
                 </Col>
               </Row>
-                        
-              {onTrackCheck ?
+
+              {onTrackCheck ? (
                 <>
                   <Row className="mt-4 mb-4 mx-3">
                     <Col md={3}>
-                      <Form.Label className="d-flex"> 
+                      <Form.Label className="d-flex">
                         Incoming Balance
                         <TooltipOverlay content="Enter the incoming balance" />
                       </Form.Label>
@@ -522,7 +560,7 @@ const ContractsDetails = ({ contractId }: { contractId: string }) => {
                         Outgoing Balance
                         <TooltipOverlay content="Enter the outcoming balance" />
                       </Form.Label>
-                      
+
                       <div className={`${styles.input__view}`}>
                         <input
                           placeholder="3"
@@ -532,7 +570,7 @@ const ContractsDetails = ({ contractId }: { contractId: string }) => {
                       </div>
                     </Col>
                   </Row>
-              
+
                   <Row>
                     <h6 className="mx-4 mb-2">Track By</h6>
                     <Form.Group
@@ -555,11 +593,12 @@ const ContractsDetails = ({ contractId }: { contractId: string }) => {
                       />
                     </Form.Group>
                   </Row>
-                  </>
-                : ''}
+                </>
+              ) : (
+                ""
+              )}
             </>
-          }
-          
+          )}
         </Container>
       </Form>
       <div className="d-flex align-items-center justify-content-between mt-5">
@@ -596,7 +635,7 @@ const ContractsDetails = ({ contractId }: { contractId: string }) => {
         show={showDelete}
         handleClose={handleCloseDelete}
         handleDelete={deleteContract}
-        deleteArgs={{contractId}}
+        deleteArgs={{ contractId }}
         isLoading={isLoadingDelete}
         isSuccess={isSuccessDelete}
         item="contract"
