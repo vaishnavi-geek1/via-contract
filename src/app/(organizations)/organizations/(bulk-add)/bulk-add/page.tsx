@@ -5,8 +5,9 @@ import styles from "./styles.module.css";
 import Header from "@/components/Header";
 import Sidebar from "@/components/Sidebar";
 import Link from "next/link";
+import Image from "next/image";
 import React, { useState } from "react";
-import { Breadcrumb, Button } from "react-bootstrap";
+import { Breadcrumb, Button, Col } from "react-bootstrap";
 import UploadCSV from "./_components/UploadCSV";
 import ReviewCSV from "./_components/ReviewCSV";
 
@@ -14,7 +15,7 @@ const Page = () => {
   const [activeStep, setActiveStep] = useState(1);
 
   const onClickNext = () => {
-    if (activeStep < 2) setActiveStep(activeStep + 1);
+    if (activeStep < 3) setActiveStep(activeStep + 1);
   };
 
   return (
@@ -25,7 +26,10 @@ const Page = () => {
         <div className="container-fluid px-4 w-100 bg-light">
           <Breadcrumb className="pt-3">
             <Breadcrumb.Item href="/">Home</Breadcrumb.Item>
-            <Breadcrumb.Item active>Partner Organizations</Breadcrumb.Item>
+            <Breadcrumb.Item href="/organizations">
+              Partner Organizations
+            </Breadcrumb.Item>
+            <Breadcrumb.Item active>Bulk Add Organizations</Breadcrumb.Item>
           </Breadcrumb>
           <div className="mt-4">
             <h1 className={`${nunito.className} page-title`}>
@@ -62,9 +66,23 @@ const Page = () => {
               </div>
               <hr className={styles.divider} />
               <div className="d-flex">
-                <div className={`${styles.bulk__step} ${styles.step__pending}`}>
-                  2
-                </div>
+                {activeStep === 1 || activeStep === 2 ? (
+                  <div
+                    className={`${styles.bulk__step} ${styles.step__active}`}
+                  >
+                    2
+                  </div>
+                ) : (
+                  activeStep === 3 && (
+                    <div
+                      className={`${styles.bulk__step} ${styles.step__completed}`}
+                    >
+                      <span>
+                        <i className="bi bi-check"></i>
+                      </span>
+                    </div>
+                  )
+                )}
                 <span className="fw-bold ps-2">CSV Review</span>
               </div>
             </div>
@@ -88,6 +106,27 @@ const Page = () => {
                   <UploadCSV />
                 ) : activeStep === 2 ? (
                   <ReviewCSV />
+                ) : activeStep === 3 ? (
+                  <Col lg={8} className="mx-auto">
+                    <Image
+                      src="/success.png"
+                      fill
+                      alt="avatar"
+                      className={`${styles.successImg}`}
+                    />
+                    <div className="mx-auto w-100">
+                      <h5 className="mt-4 mb-2 d-flex justify-content-center">
+                        52 Organizations Created!
+                      </h5>
+                    </div>
+                    <div
+                      className={`mt-5 mb-5 d-flex justify-content-center gap-4 ${styles.finalBtns}`}
+                    >
+                      <Button variant="outline-primary" href="/organizations">
+                        <span>Go Back to Organizations</span>
+                      </Button>
+                    </div>
+                  </Col>
                 ) : (
                   <></>
                 )}

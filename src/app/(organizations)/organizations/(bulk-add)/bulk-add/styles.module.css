@@ -29,3 +29,9 @@
   width: 154px;
   color: #999999;
 }
+
+.successImg{
+  height:85px !important;
+  position: relative !important;
+  object-fit: contain;
+}
