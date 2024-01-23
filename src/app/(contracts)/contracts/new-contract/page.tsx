@@ -3,7 +3,7 @@
 import { nunito, open_sans } from "@/app/fonts";
 import styles from "./styles.module.css";
 import Sidebar from "@/components/Sidebar";
-import { Col, Row, Form, Button, Breadcrumb,Spinner } from "react-bootstrap";
+import { Col, Row, Form, Button, Breadcrumb, Spinner } from "react-bootstrap";
 import DatePicker from "react-datepicker";
 import "react-datepicker/dist/react-datepicker.css";
 import { useEffect, useRef, useState } from "react";
@@ -41,13 +41,13 @@ type ContractSchema = z.infer<typeof ContractSchema>;
 
 const Page = () => {
   const router = useRouter();
-  const [position, setPosition] = useState<string | any>('');
+  const [position, setPosition] = useState<string | any>("");
   const inputRef = useRef<HTMLInputElement>(null);
   const [showCreateOrg, setShowCreateOrg] = useState(false);
   const [expiryDate, setExpiryDate] = useState(null);
   const [effectiveDate, setEffectiveDate] = useState(null);
-  const [associateValue, setAssociateValue] = useState<string | any>('');
-  let [contact, setContact] = useState<string | any>('');
+  const [associateValue, setAssociateValue] = useState<string | any>("");
+  let [contact, setContact] = useState<string | any>("");
   const [trackBalance, setTrackBalance] = useState("yes");
   const [trackTime, setTrackTime] = useState("yes");
   const [contactId, setContactId] = useState(null);
@@ -61,24 +61,29 @@ const Page = () => {
   const [addConRes, setAddConRes] = useState("");
   const { data: orgs } = useGetPartnerOrgsQuery(null);
   const [showToast, setShowToast] = useState(false);
-  const [uploadErr, setUploadErr] = useState<string | any>('');
-  const [uploadFileArr, setUploadFileArr] = useState<string | any>([])
+  const [uploadErr, setUploadErr] = useState<string | any>("");
+  const [uploadFileArr, setUploadFileArr] = useState<string | any>([]);
   const { data: assignees } = useGetAllAssigneesQuery<any>([]);
   const { data: contractTypes } = useGetContractsTypesQuery([]);
   const [getPrimaryContracts] = useLazyGetPrimaryContractsQuery();
-  const [uploadConDocuments ,{isLoading: isUploading, isSuccess: isUploaded}] = useUploadConDocumentsMutation();
-  let partnerOrgId = typeof window !== "undefined" && window?.location?.href?.split('=')?.[1];
+  const [
+    uploadConDocuments,
+    { isLoading: isUploading, isSuccess: isUploaded },
+  ] = useUploadConDocumentsMutation();
+  let partnerOrgId =
+    typeof window !== "undefined" && window?.location?.href?.split("=")?.[1];
   const { data: partnerOrg } = useGetPartnerOrgDetailsQuery(partnerOrgId);
   let contractResGuid: any = addConRes;
   let contractId: any = contractResGuid?.data?.guid;
-  let primaryContact:any = primaryContacts?.[0];
+  let primaryContact: any = primaryContacts?.[0];
 
-  const AssigneeList = assignees?.data.map(
-    (assignee: any) => ({
-      value: assignee.guid,
-      label: `${assignee.firstName} ${assignee.lastName}`,
-    })
-  );
+  const AssigneeList = assignees?.data.map((assignee: any) => ({
+    value: assignee.guid,
+    label:
+      assignee.firstName.length > 1
+        ? `${assignee.email} (${assignee.firstName} ${assignee.lastName})`
+        : `${assignee.email}`,
+  }));
 
   const ContractTypeList = contractTypes?.data?.map((contractsType: any) => ({
     label: contractsType.name,
@@ -87,9 +92,9 @@ const Page = () => {
 
   useEffect(() => {
     if (window?.innerWidth < 640) {
-      setPosition('bottom')
-    }else{
-      setPosition('right')
+      setPosition("bottom");
+    } else {
+      setPosition("right");
     }
   }, [position]);
 
@@ -120,11 +125,11 @@ const Page = () => {
   }, [partnerOrgId]);
 
   useEffect(() => {
-    if(partnerOrgId != undefined){
+    if (partnerOrgId != undefined) {
       setAssociateValue(partnerOrg?.data?.orgName);
-      setContact(primaryContact?.guid)
+      setContact(primaryContact?.guid);
     }
-  }, [partnerOrg,primaryContact]);
+  }, [partnerOrg, primaryContact]);
 
   const toggleShowToast = () => {
     setShowToast(!showToast);
@@ -148,8 +153,8 @@ const Page = () => {
     let getContactId = filterContactList?.[0]?.guid;
     if (createNewOrg) {
       setShowCreateOrg(true);
-      setContact('');
-      setAssociateValue('');
+      setContact("");
+      setAssociateValue("");
       setContactId(null);
     } else {
       setAssociateValue(e.target.value);
@@ -159,8 +164,8 @@ const Page = () => {
 
   const handleCloseCreateOrg = () => {
     setShowCreateOrg(!showCreateOrg);
-    setAssociateValue('')
-    setContact('')
+    setAssociateValue("");
+    setContact("");
   };
 
   const onBackClick = () => {
@@ -196,16 +201,16 @@ const Page = () => {
   });
 
   useEffect(() => {
-    if(errors?.assignedTo|| errors?.contractName || errors?.contractType){
+    if (errors?.assignedTo || errors?.contractName || errors?.contractType) {
       if (!effectiveDate || effectiveDate === null) {
         setEffectiveDateError("Contract effective date is required");
-      } 
+      }
       if (!expiryDate || expiryDate === null) {
         setExpiryDateError("Contract expiry date is required");
-      } 
+      }
       if (!associateValue || associateValue === null) {
         setAssociateValueError("Associated partner organization is required");
-      } 
+      }
       if (!contact || contact === null) {
         setContactValueError("Contract primary contact is required");
       }
@@ -214,26 +219,28 @@ const Page = () => {
 
   let checkContractType = watch("contractType");
   const onSubmit: SubmitHandler<ContractSchema> = async (data) => {
-    let partnerOrgGuid = orgs?.data?.filter((item:any) => item?.orgName === associateValue)
+    let partnerOrgGuid = orgs?.data?.filter(
+      (item: any) => item?.orgName === associateValue
+    );
     let effectiveDateFormat = moment(effectiveDate).toISOString();
     let expiryDateFormat = moment(expiryDate).toISOString();
-    let isPassExpiry:any = expiryDateFormat < effectiveDateFormat
+    let isPassExpiry: any = expiryDateFormat < effectiveDateFormat;
     if (isPassExpiry !== undefined && isPassExpiry) {
       setExpiryDateError("Expiry date should be greater than effective date");
-      return 
+      return;
     }
     if (!effectiveDate || effectiveDate === null) {
       setEffectiveDateError("Contract effective date is required");
-    } 
+    }
     if (!expiryDate || expiryDate === null) {
       setExpiryDateError("Contract expiry date is required");
-    } 
+    }
     if (!associateValue || associateValue === null) {
       setAssociateValueError("Associated partner organization is required");
-    } 
+    }
     if (!contact || contact === null) {
       setContactValueError("Contract primary contact is required");
-    }else {
+    } else {
       let checkSelectedPartnerDetail: any[] = primaryContacts?.filter(
         (item: any) => item?.guid === contact
       );
@@ -245,7 +252,7 @@ const Page = () => {
         expiryDate: expiryDateFormat,
         contractType: data?.contractType,
         totalValue: data?.totalValue,
-        trackBalances: trackBalance === 'yes' ? true : false,
+        trackBalances: trackBalance === "yes" ? true : false,
         balance: {
           incomingBalance: data?.inComingBalance,
           outgoingBalance: data?.outGoingBalance,
@@ -277,9 +284,9 @@ const Page = () => {
   };
 
   const uploadDocuments = async () => {
-    let uploadData:any = uploadFileArr    
+    let uploadData: any = uploadFileArr;
     let formData = new FormData();
-    uploadData.forEach((file:any, i:any) => {
+    uploadData.forEach((file: any, i: any) => {
       formData.append(`document`, file, file.name);
     });
 
@@ -287,7 +294,6 @@ const Page = () => {
       formData,
       contractId,
     }).unwrap();
-    
   };
 
   const resetForm = () => {
@@ -297,9 +303,9 @@ const Page = () => {
     setAssociateValue(null);
     setContact(null);
     setEffectiveDateError("");
-    setExpiryDateError("")
+    setExpiryDateError("");
     setAssociateValueError("");
-    setContactValueError("")
+    setContactValueError("");
   };
 
   const renderRedirection = () => {
@@ -307,35 +313,39 @@ const Page = () => {
   };
 
   const onRedirection = () => {
-    router.push("/contracts")
-  }
-
-  const handleFilesChange = (files: File[]) => {
-    if(files?.length === 0){
-      setUploadErr('The file you choose is not valid, kindly choose File Types: .doc, .docx, .pdf, .xls, .xlsx, .csv, .png, .jpeg')
-    }
-    for (let i = 0; i < files.length; i++) {
-      let checkFileSize = (files[i].size / 1024) / 1024
-      if(checkFileSize <= 10){
-        uploadFileArr.push(files[i])
-      }
-      if(checkFileSize > 10){
-        setUploadErr('File size is greater than maximum limit')
-      }
-    }
-    setUploadFileArr(uploadFileArr)
+    router.push("/contracts");
   };
 
-  const onDelete = (item:any) => {
-    setUploadFileArr([...uploadFileArr.filter((data:any) => data?.name !== item?.name)])
-    setUploadErr('')
-  }
+  const handleFilesChange = (files: File[]) => {
+    if (files?.length === 0) {
+      setUploadErr(
+        "The file you choose is not valid, kindly choose File Types: .doc, .docx, .pdf, .xls, .xlsx, .csv, .png, .jpeg"
+      );
+    }
+    for (let i = 0; i < files.length; i++) {
+      let checkFileSize = files[i].size / 1024 / 1024;
+      if (checkFileSize <= 10) {
+        uploadFileArr.push(files[i]);
+      }
+      if (checkFileSize > 10) {
+        setUploadErr("File size is greater than maximum limit");
+      }
+    }
+    setUploadFileArr(uploadFileArr);
+  };
 
-  const getMinExpDate = (originalDate:Date) => {
+  const onDelete = (item: any) => {
+    setUploadFileArr([
+      ...uploadFileArr.filter((data: any) => data?.name !== item?.name),
+    ]);
+    setUploadErr("");
+  };
+
+  const getMinExpDate = (originalDate: Date) => {
     let dateObj = new Date(originalDate.getTime());
     dateObj.setDate(dateObj.getDate() + 1);
     return dateObj;
-  }
+  };
 
   const renderStepOne = () => {
     return (
@@ -346,7 +356,10 @@ const Page = () => {
             <Form.Label className="d-flex">
               Contract Name
               <span className={`${styles.star_Icon}`}>*</span>
-              <TooltipOverlay placement={position} content="Give a descriptive name of the contract for easy identification." />
+              <TooltipOverlay
+                placement={position}
+                content="Give a descriptive name of the contract for easy identification."
+              />
             </Form.Label>
             <Form.Control
               className="mb-1"
@@ -362,7 +375,10 @@ const Page = () => {
               <Form.Label className="d-flex">
                 Contract Effective Date
                 <span className={`${styles.star_Icon}`}>*</span>
-                <TooltipOverlay placement={position} content="Set the start date from which the contract becomes active." />
+                <TooltipOverlay
+                  placement={position}
+                  content="Set the start date from which the contract becomes active."
+                />
               </Form.Label>
               <div className={`${styles.contractDropdown}`}>
                 <DatePicker
@@ -383,22 +399,25 @@ const Page = () => {
               <Form.Label className="d-flex">
                 Contract Expiry Date
                 <span className={`${styles.star_Icon}`}>*</span>
-                <TooltipOverlay placement={position} content="Specify the date when this contract will expire." />
+                <TooltipOverlay
+                  placement={position}
+                  content="Specify the date when this contract will expire."
+                />
               </Form.Label>
               <div className={`${styles.contractDropdown}`}>
                 <DatePicker
                   selected={expiryDate}
                   onChange={(date: any) => onChangeExpiry(date)}
-                  minDate={effectiveDate ? getMinExpDate(effectiveDate) : new Date()}
+                  minDate={
+                    effectiveDate ? getMinExpDate(effectiveDate) : new Date()
+                  }
                   showYearDropdown
                   scrollableMonthYearDropdown
                   placeholderText="MM/DD/YYYY"
                   className="border rounded"
                   showIcon
                 />
-                <Form.Text className="text-danger">
-                  {expiryDateError}
-                </Form.Text>
+                <Form.Text className="text-danger">{expiryDateError}</Form.Text>
               </div>
             </Col>
           </Row>
@@ -406,7 +425,10 @@ const Page = () => {
           <Form.Group className="mt-4">
             <div className="d-flex">
               <Form.Label className="required-field">Assigned To</Form.Label>
-              <TooltipOverlay placement={position} content="Select the internal team member responsible for overseeing this contract." />
+              <TooltipOverlay
+                placement={position}
+                content="Select the internal team member responsible for overseeing this contract."
+              />
             </div>
             <Controller
               control={control}
@@ -436,7 +458,10 @@ const Page = () => {
                   <Form.Label className="required-field">
                     Contract Type
                   </Form.Label>
-                  <TooltipOverlay placement={position} content="Choose the type of contract, such as exchange or general. Exchange contracts will allow you to track balances." />
+                  <TooltipOverlay
+                    placement={position}
+                    content="Choose the type of contract, such as exchange or general. Exchange contracts will allow you to track balances."
+                  />
                 </div>
                 <Controller
                   control={control}
@@ -444,7 +469,11 @@ const Page = () => {
                   render={({ field }) => (
                     <Select
                       ref={field.ref}
-                      placeholder={<div className="select-placeholder-text">Select Contract Type</div>}
+                      placeholder={
+                        <div className="select-placeholder-text">
+                          Select Contract Type
+                        </div>
+                      }
                       options={ContractTypeList}
                       onChange={(e: any) => field.onChange(e.label)}
                     />
@@ -458,7 +487,10 @@ const Page = () => {
             <Col md={6}>
               <Form.Label className="d-flex">
                 Total Value
-                <TooltipOverlay placement={position} content="Enter the financial value of the contract." />
+                <TooltipOverlay
+                  placement={position}
+                  content="Enter the financial value of the contract."
+                />
               </Form.Label>
               <div className={`${styles.input__view}`}>
                 <Form.Control
@@ -516,8 +548,12 @@ const Page = () => {
                     <>
                       <Row className="mt-4 mb-4">
                         <Col md={4}>
-                          <Form.Label className="d-flex">Incoming Balance
-                            <TooltipOverlay placement={position} content="Record the count of incoming students under this contract." />
+                          <Form.Label className="d-flex">
+                            Incoming Balance
+                            <TooltipOverlay
+                              placement={position}
+                              content="Record the count of incoming students under this contract."
+                            />
                           </Form.Label>
                           <div className={`${styles.input__view}`}>
                             <Form.Control
@@ -531,8 +567,12 @@ const Page = () => {
                           </Form.Text>
                         </Col>
                         <Col md={4}>
-                          <Form.Label className="d-flex">Outgoing Balance
-                            <TooltipOverlay placement={position} content="Record the count of outgoing students under this contract." />
+                          <Form.Label className="d-flex">
+                            Outgoing Balance
+                            <TooltipOverlay
+                              placement={position}
+                              content="Record the count of outgoing students under this contract."
+                            />
                           </Form.Label>
                           <div className={`${styles.input__view}`}>
                             <input
@@ -589,14 +629,19 @@ const Page = () => {
               <Form.Label className="d-flex">
                 Associated Partner Organization
                 <span className={`${styles.star_Icon}`}>*</span>
-                <TooltipOverlay placement={position} content="Link the contract to a partner organization." />
+                <TooltipOverlay
+                  placement={position}
+                  content="Link the contract to a partner organization."
+                />
               </Form.Label>
               <div className={`${styles.input__view}`}>
-                <Form.Select 
+                <Form.Select
                   onChange={(e) => onChangeAssociate(e)}
                   value={associateValue}
                 >
-                  <option value="" selected disabled>Select Associated Organization</option>
+                  <option value="" selected disabled>
+                    Select Associated Organization
+                  </option>
                   {orgs?.data?.map((item: any, i: any) => {
                     return (
                       <option key={i} value={item.orgName}>
@@ -604,7 +649,9 @@ const Page = () => {
                       </option>
                     );
                   })}
-                  <option className={`${styles.createlink}`}>+ Create a New Organization</option>
+                  <option className={`${styles.createlink}`}>
+                    + Create a New Organization
+                  </option>
                 </Form.Select>
               </div>
               {(!associateValue || associateValue === null) && (
@@ -618,11 +665,19 @@ const Page = () => {
               <Form.Label className="d-flex">
                 Contract Primary Contact
                 <span className={`${styles.star_Icon}`}>*</span>
-                <TooltipOverlay placement={position} content="Specify the date when this contract will expire." />
+                <TooltipOverlay
+                  placement={position}
+                  content="Specify the date when this contract will expire."
+                />
               </Form.Label>
               <div className={`${styles.input__view}`}>
-                <Form.Select  value={contact} onChange={(e) => onChangeContact(e)}>
-                  <option value="" selected disabled>Select Primary Contact</option>
+                <Form.Select
+                  value={contact}
+                  onChange={(e) => onChangeContact(e)}
+                >
+                  <option value="" selected disabled>
+                    Select Primary Contact
+                  </option>
                   {primaryContacts?.map((item: any, i: any) => {
                     return (
                       <option key={i} value={item.guid}>
@@ -658,11 +713,11 @@ const Page = () => {
           and add later.
         </p>
         <div className="my-4">
-          <FileUpload 
+          <FileUpload
             onFilesChange={handleFilesChange}
-            onFileDelete={(item:any) => onDelete(item)} 
-            error={uploadErr} 
-            filesList={uploadFileArr} 
+            onFileDelete={(item: any) => onDelete(item)}
+            error={uploadErr}
+            filesList={uploadFileArr}
           />
         </div>
       </Col>
@@ -691,13 +746,8 @@ const Page = () => {
         <div
           className={`mt-5 mb-5 d-flex justify-content-center gap-4 ${styles.finalBtns}`}
         >
-          <Button
-            onClick={() => onRedirection()}
-            variant="outline-secondary"
-          >
-            <span className="fw-bold">
-              Go Back to Contracts
-            </span>
+          <Button onClick={() => onRedirection()} variant="outline-secondary">
+            <span className="fw-bold">Go Back to Contracts</span>
           </Button>
           <Button onClick={() => renderRedirection()}>
             Go to Contract <i className="bi bi-arrow-right-short"></i>
@@ -789,17 +839,20 @@ const Page = () => {
                     : renderFinalStep()}
 
                   {activeStep !== 3 && (
-                    <div className={`mt-5 d-flex justify-content-end gap-4 ${styles.conBtn}`}>
+                    <div
+                      className={`mt-5 d-flex justify-content-end gap-4 ${styles.conBtn}`}
+                    >
                       <Button
                         variant="outline-secondary"
                         onClick={() => router.push("/contracts")}
                       >
-                        <span className="fw-bold">
-                          Cancel
-                        </span>
+                        <span className="fw-bold">Cancel</span>
                       </Button>
                       {activeStep === 1 ? (
-                        <Button onClick={handleSubmit(onSubmit)} disabled={isLoading}>
+                        <Button
+                          onClick={handleSubmit(onSubmit)}
+                          disabled={isLoading}
+                        >
                           {isLoading ? (
                             <>
                               <Spinner
@@ -809,14 +862,21 @@ const Page = () => {
                                 role="status"
                                 aria-hidden="true"
                               />
-                              <span className="ps-2">Next <i className="bi bi-arrow-right-short"></i></span>
+                              <span className="ps-2">
+                                Next <i className="bi bi-arrow-right-short"></i>
+                              </span>
                             </>
-                          ): (
-                            <span>Next <i className="bi bi-arrow-right-short"></i></span>
+                          ) : (
+                            <span>
+                              Next <i className="bi bi-arrow-right-short"></i>
+                            </span>
                           )}
                         </Button>
                       ) : (
-                        <Button onClick={() => handleUploadSubmit()} disabled={isUploading}>
+                        <Button
+                          onClick={() => handleUploadSubmit()}
+                          disabled={isUploading}
+                        >
                           {isUploading ? (
                             <>
                               <Spinner
@@ -826,11 +886,15 @@ const Page = () => {
                                 role="status"
                                 aria-hidden="true"
                               />
-                              <span className="ps-2">Next <i className="bi bi-arrow-right-short"></i></span>
+                              <span className="ps-2">
+                                Next <i className="bi bi-arrow-right-short"></i>
+                              </span>
                             </>
-                          ):
-                          <span>Next <i className="bi bi-arrow-right-short"></i></span>
-                          }
+                          ) : (
+                            <span>
+                              Next <i className="bi bi-arrow-right-short"></i>
+                            </span>
+                          )}
                         </Button>
                       )}
                     </div>
