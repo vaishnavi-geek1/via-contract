@@ -64,7 +64,13 @@ const SidebarNav = () => {
             </h6>
             <div className="ms-3 d-flex">
               <div className={`${styles.feature__label} px-3 py-1`}>
-                <span>Contracts</span>
+                <span>
+                  {
+                    userDetailAuth?.organizationDetails?.organizationProducts?.find(
+                      (feature: any) => feature.name === "CONTRACTS"
+                    )?.label
+                  }
+                </span>
               </div>
             </div>
           </div>
