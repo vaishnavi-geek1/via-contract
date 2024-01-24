@@ -44,7 +44,7 @@ const OrgActivityLog = ({ partnerOrgId }: { partnerOrgId: string }) => {
 
   const onCSVExport = useCallback(() => {
     const params = {
-      fileName: "contacts.csv",
+      fileName: "activity-log.csv",
       processCellCallback: (params: ProcessCellForExportParams) => {
         const { value } = params;
         return value === undefined || null ? "" : value;
@@ -55,7 +55,7 @@ const OrgActivityLog = ({ partnerOrgId }: { partnerOrgId: string }) => {
 
   const onExcelExport = useCallback(() => {
     const params = {
-      fileName: "contacts.xlsx",
+      fileName: "activity-log.xlsx",
       processCellCallback: (params: ProcessCellForExportParams) => {
         const { value } = params;
         return value === undefined || null ? "" : value;
