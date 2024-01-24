@@ -180,6 +180,7 @@ const DocumentList = ({ partnerOrgId }: { partnerOrgId: string }) => {
               onClick={() =>
                 handleShowDelete(document?.contract?.guid, document.guid)
               }
+              aria-label="delete document"
             >
               <i className="bi bi-trash-fill"></i>
             </Button>
