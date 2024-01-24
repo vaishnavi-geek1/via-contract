@@ -359,19 +359,6 @@ p {
   object-fit: contain;
 }
 
-::-webkit-input-placeholder,.select-placeholder-text {
-  font-style: italic;
-}
-:-moz-placeholder {
-  font-style: italic;  
-}
-::-moz-placeholder {
-  font-style: italic;  
-}
-:-ms-input-placeholder {  
-  font-style: italic; 
-}
-
 @media (min-width: 768px) and (max-width: 1440px) {
   .bi-box-arrow-in-down,
   .bi-journal-check,

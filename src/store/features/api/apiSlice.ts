@@ -1,9 +1,9 @@
 import cookie from "@/lib/cookie";
 import { createApi, fetchBaseQuery } from "@reduxjs/toolkit/query/react";
 
-const { token, userId, org_id  } = cookie;
-console.log(org_id ,'orgId')
-console.log(userId,'userId')
+const { token, userId, org_id } = cookie;
+console.log(org_id, "orgId");
+console.log(userId, "userId");
 
 export const apiSlice = createApi({
   reducerPath: "api",
@@ -184,7 +184,7 @@ export const apiSlice = createApi({
         method: "PUT",
         body: args.dataObj,
       }),
-      invalidatesTags: ["contractsList","Students"],
+      invalidatesTags: ["contractsList", "Students"],
     }),
     getConDocuments: builder.query({
       query: (conId) =>
@@ -193,7 +193,8 @@ export const apiSlice = createApi({
     }),
 
     getContractsTypes: builder.query({
-      query: () => `/cms/contracts/v1/admin-orgs/${org_id}/contracts/contract-types`,
+      query: () =>
+        `/cms/contracts/v1/admin-orgs/${org_id}/contracts/contract-types`,
       providesTags: ["contractsList"],
     }),
     getAllAssignees: builder.query({
@@ -324,7 +325,8 @@ export const apiSlice = createApi({
       invalidatesTags: ["Tags", "partnerOrgs"],
     }),
     getExpiringContracts: builder.query({
-      query: () => `/cms/contracts/v1/admin-orgs/${org_id}/expiring-contracts?count=5`,
+      query: () =>
+        `/cms/contracts/v1/admin-orgs/${org_id}/expiring-contracts?count=5`,
       providesTags: ["contractsList"],
     }),
     getBalanceTracker: builder.query({
@@ -348,6 +350,10 @@ export const apiSlice = createApi({
     getContractsOrgsCount: builder.query({
       query: () => `/cms/contracts/v1/admin-orgs/${org_id}/count`,
       providesTags: ["contractsList", "partnerOrgs"],
+    }),
+    getOrgActivities: builder.query({
+      query: () => `/uas/activity/v1/organizations/${org_id}/activities`,
+      providesTags: ["partnerOrgs"],
     }),
   }),
 });
@@ -410,4 +416,5 @@ export const {
   useGetRecentContractsQuery,
   useGetRecentOrgsQuery,
   useGetContractsOrgsCountQuery,
+  useGetOrgActivitiesQuery,
 } = apiSlice;

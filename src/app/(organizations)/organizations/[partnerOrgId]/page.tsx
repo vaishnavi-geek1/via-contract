@@ -14,6 +14,7 @@ import OrgInfoMobile from "../../_components/OrgInfoMobile";
 import ContactList from "../../_components/ContactList";
 import DocumentList from "@/components/Documents/DocumentList";
 import Header from "@/components/Header";
+import OrgActivityLog from "@/components/Activity/OrgActivityLog";
 
 const Page = ({
   params,
@@ -41,7 +42,7 @@ const Page = ({
     {
       label: "Activity Log",
       eventKey: "activity-log",
-      content: "Tab content for Activity Log",
+      content: <OrgActivityLog partnerOrgId={partnerOrgId} />,
     },
     {
       label: "Notes",
