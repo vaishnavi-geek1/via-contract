@@ -353,7 +353,16 @@ export const apiSlice = createApi({
     }),
     getOrgActivities: builder.query({
       query: () => `/uas/activity/v1/organizations/${org_id}/activities`,
-      providesTags: ["partnerOrgs"],
+      providesTags: [
+        "partnerOrgs",
+        "Contacts",
+        "OrgNotes",
+        "Documents",
+        "contractsList",
+        "contractNotes",
+        "Students",
+        "Tags",
+      ],
     }),
   }),
 });
