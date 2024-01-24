@@ -50,7 +50,7 @@ const AdminAvatar = () => {
               ? `Hi, ${userDetailAuth?.firstName} ${userDetailAuth?.lastName}`
               : ""}
           </span>
-          <span className="pb-2">{userDetailAuth?.permissionGroup?.label}</span>
+          <span className="pb-2">{userDetailAuth?.permissionGroup?.name}</span>
           <Button
             variant="link"
             href={process.env.NEXT_PUBLIC_ACCOUNT_SETTINGS_URL!}
