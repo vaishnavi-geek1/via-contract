@@ -315,7 +315,7 @@ const ManageTagsOffcanvas = ({ show, handleClose, handleShow }: PropType) => {
               <span>Close</span>
             </Button>
           )}
-        </div>
+      </div>
 
         {showCreateForm && (
           <div className="p-2 my-3 border">
@@ -325,8 +325,9 @@ const ManageTagsOffcanvas = ({ show, handleClose, handleShow }: PropType) => {
               </div>
               {isEdit && (
                 <Button
-                  variant="link-danger"
-                  className={styles.delete__tag__btn}
+                  tabIndex={0}
+                  variant="link"
+                  className={`${styles.delete__tag__btn} text-decoration-none`}
                   onClick={() => handleShowDelete(tagID)}
                 >
                   <span>
