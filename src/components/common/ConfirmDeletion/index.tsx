@@ -64,9 +64,9 @@ const ConfirmDeletion = ({
     setIsButtonDisabled(inputValue !== "DELETE");
   };
 
-  useEffect(() => {
-    setFocus("deleteMessage");
-  });
+  // useEffect(() => {
+  //   setFocus("deleteMessage");
+  // });
 
   const renderHeader = () => {
     if (type === "contractNote" || type === "note") {
