@@ -27,20 +27,19 @@ export async function middleware(request: NextRequest) {
         data?.data?.userDetails?.organizationDetails?.guid,
         {
           path: "/",
-          expires: new Date(Date.now() + 86400000),
         }
       );
     } catch (error) {
       console.error("Error setting cookie:", error);
     }
 
-    if (
-      !data?.data?.userDetails?.organizationDetails?.organizationProducts?.find(
-        (product: any) => product?.name === "CONTRACTS"
-      ).allocated
-    ) {
-      return NextResponse.redirect(new URL("/restrict-access", request.url));
-    }
+    // if (
+    //   !data?.data?.userDetails?.organizationDetails?.organizationProducts?.find(
+    //     (product: any) => product?.name === "CONTRACTS"
+    //   ).allocated
+    // ) {
+    //   return NextResponse.redirect(new URL("/restrict-access", request.url));
+    // }
   } else {
     return NextResponse.redirect(
       new URL(process.env.NEXT_PUBLIC_LOGIN_URL!, request.url)
