@@ -1,0 +1,114 @@
+.page__title {
+    font-weight: 400;
+    font-size: var(--fs-700);
+    color: var(--theme-dark);
+}
+
+.title,.contract_form,.button{
+    margin: 0 4px;
+}
+
+.create_contract_con{
+    border-radius: 15px;
+    background: var(--white, #FFF);
+    box-shadow: 0px 4px 15px 0px rgba(0, 0, 0, 0.15);
+    padding: 20px
+}
+
+.back_btn{
+    color: var(--secondary-darkest, #446372);
+    font-family: Nunito;
+    font-size: var(--fs-500);
+}
+
+.count{
+    width:20px;
+    height:20px;
+    background: #999999;
+    color: var(--white, #FFF);
+    border-radius: 50%;
+    font-size: var(--fs-300);
+    align-items: center;
+    justify-content: center;
+    display: flex;
+    margin-right: 8px;
+}
+
+.activeCount{
+    background: var(--borderSecondaryColor);
+}
+
+.succesCount{
+    background: var(--themePrimaryBg);
+}
+
+.succesCount i{
+    font-size: 20px;
+    position: relative;
+    top: 1px;
+}
+
+.stepperBar{
+    width: 150px;
+    position: relative;
+    margin: 0 10px;
+    bottom:10px;
+    border-bottom: 2px solid #999999;
+    border-left:none;
+}
+
+.balanceImg{
+    height: 50px !important;
+    position: relative !important;
+    object-fit: contain;
+}
+
+.successImg{
+    height:85px !important;
+    position: relative !important;
+    object-fit: contain;
+}
+
+.contractRadio{
+    font-size: var(--fs-500);
+}
+
+.conBtn button, .conBtn span{
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.deleteIcon{
+    cursor: pointer;
+}
+
+.error{
+    color: red;
+    text-align: left;
+}
+
+@media (max-width: 768px){
+
+    .title,.contract_form,.button{
+        margin: 0;
+    }
+
+    .finalBtns{
+        display: inline-block !important
+    }
+
+    .finalBtns button{
+        width: 100%;
+        margin: 10px 0;
+    }
+}
+
+@media (max-width: 570px){
+    .stepperBar{
+        height: 30px;
+        position: relative;
+        top: -2px;
+        border-bottom: none;
+        border-left: 2px solid #999999;
+    }
+}

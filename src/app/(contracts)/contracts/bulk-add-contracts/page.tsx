@@ -5,9 +5,191 @@ import styles from "./styles.module.css";
 import Sidebar from "@/components/Sidebar";
 import { Col, Row, Form, Button, Breadcrumb, Spinner } from "react-bootstrap";
 import "react-datepicker/dist/react-datepicker.css";
+import { useEffect, useState } from "react";
+import { useRouter } from "next/navigation";
+import Image from "next/image";
+import {
+  useUploadConDocumentsMutation,
+} from "@/store/features/api/apiSlice";
+import { SubmitHandler, useForm, Controller } from "react-hook-form";
+import { z } from "zod";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { ContractSchema } from "@/schema/ContractSchema";
+import ToastNotification from "@/components/common/ToastNotification";
 import Header from "@/components/Header";
+import FileUpload from "@/components/FileUpload";
+
+type PropType = {
+  show: boolean;
+  handleClose: () => void;
+  conResponse?: any;
+  conIds?: any;
+};
+
+type ContractSchema = z.infer<typeof ContractSchema>;
 
 const Page = () => {
+  const router = useRouter();
+  const [position, setPosition] = useState<string | any>("");
+  const [activeStep, setActiveStep] = useState(1);
+  const [showToast, setShowToast] = useState(false);
+  const [uploadErr, setUploadErr] = useState<string | any>("");
+  const [uploadFileArr, setUploadFileArr] = useState<string | any>([]);
+  const [
+    uploadConDocuments,
+    { isLoading: isUploading, isSuccess: isUploaded },
+  ] = useUploadConDocumentsMutation();
+
+
+  useEffect(() => {
+    if (window?.innerWidth < 640) {
+      setPosition("bottom");
+    } else {
+      setPosition("right");
+    }
+  }, [position]);
+
+  const toggleShowToast = () => {
+    setShowToast(!showToast);
+  };
+
+  const onBackClick = () => {
+    if (activeStep <= 1) {
+      router.push("/contracts");
+    }
+    setActiveStep(activeStep - 1);
+    resetForm();
+  };
+
+  const {
+    control,
+    formState: { errors, isSubmitSuccessful },
+    handleSubmit,
+    reset,
+    watch,
+  } = useForm<ContractSchema>({
+    resolver: zodResolver(ContractSchema),
+  });
+
+  const onSubmit: SubmitHandler<ContractSchema> = async (data) => {
+   
+  };
+
+  const handleUploadSubmit = async () => {
+    uploadDocuments();
+    setActiveStep(activeStep + 1);
+  };
+
+  console.log(activeStep,'activeStep')
+
+  const uploadDocuments = async () => {
+    let uploadData: any = uploadFileArr;
+    let formData = new FormData();
+    uploadData.forEach((file: any, i: any) => {
+      formData.append(`document`, file, file.name);
+    });
+
+    const response = await uploadConDocuments({
+      formData,
+    }).unwrap();
+  };
+
+  const resetForm = () => {
+    reset();
+  };
+
+//   const renderRedirection = () => {
+//     router.push(contractResGuid?.data?.guid);
+//   };
+
+  const onRedirection = () => {
+    router.push("/contracts");
+  };
+
+  const handleFilesChange = (files: File[]) => {
+    if (files?.length === 0) {
+      setUploadErr(
+        "The file you choose is not valid, kindly choose File Types: .doc, .docx, .pdf, .xls, .xlsx, .csv, .png, .jpeg"
+      );
+    }
+    for (let i = 0; i < files.length; i++) {
+      let checkFileSize = files[i].size / 1024 / 1024;
+      if (checkFileSize <= 10) {
+        uploadFileArr.push(files[i]);
+      }
+      if (checkFileSize > 10) {
+        setUploadErr("File size is greater than maximum limit");
+      }
+    }
+    setUploadFileArr(uploadFileArr);
+  };
+
+  const onDelete = (item: any) => {
+    setUploadFileArr([
+      ...uploadFileArr.filter((data: any) => data?.name !== item?.name),
+    ]);
+    setUploadErr("");
+  };
+
+  const renderStepOne = () => {
+    return (
+      <Col lg={10} className="mx-auto">
+        <h5 className="mt-5 mb-2">Upload Contract CSV</h5>
+        <p className={`${nunito.className} mb-0`}>
+            Select your contract CSV document and upload. Download CSV template
+        </p>
+        <div className="my-4">
+          <FileUpload
+            onFilesChange={handleFilesChange}
+            onFileDelete={(item: any) => onDelete(item)}
+            error={uploadErr}
+            filesList={uploadFileArr}
+          />
+        </div>
+      </Col>
+    );
+  };
+
+  const renderStepTwo = () => {
+    return (
+        <Col lg={10} className="mx-auto">
+            <h5 className="mt-5 mb-2">Upload Contract Documents</h5>
+        </Col>
+    )
+  }
+
+  const renderFinalStep = () => {
+    return (
+      <Col lg={8} className="mx-auto">
+        <Image
+          src="/success.png"
+          fill
+          alt="avatar"
+          className={`${styles.successImg}`}
+        />
+        <div className="mx-auto w-100">
+          <h5 className="mt-4 mb-2 d-flex justify-content-center">
+            Contract Created!
+          </h5>
+          <h6
+            className={`${nunito.className} mb-0 d-flex justify-content-center`}
+          >
+            Select what you’d like to do next.
+          </h6>
+        </div>
+        <div
+          className={`mt-5 mb-5 d-flex justify-content-center gap-4 ${styles.finalBtns}`}
+        >
+          <Button onClick={() => onRedirection()} variant="outline-secondary">
+            <span className="fw-bold">Go Back to Contracts</span>
+          </Button>
+          {/* <Button onClick={() => renderRedirection()}>
+            Go to Contract <i className="bi bi-arrow-right-short"></i>
+          </Button> */}
+        </div>
+      </Col>
+    );
+  };
 
   return (
     <>
@@ -28,14 +210,134 @@ const Page = () => {
                 Bulk Add Contracts
               </h1>
               <span className="">
-                Bulk upload contracts using a CSV. Learn more about bulk adding contracts.
+                Bulk upload contracts using a CSV. Learn more about bulk adding contracts. 
               </span>
             </div>
           </div>
 
           <div className="d-xl-flex d-lg-flex d-sm-flex justify-content-between">
             <div className={`mt-5 w-100 ${styles.create_contract_con}`}>
-              test
+              <div className="d-xl-flex d-lg-flex d-sm-flex">
+                <div className="d-flex">
+                  {activeStep === 1 ? (
+                    <div className={`${styles.count} ${styles.activeCount}`}>
+                      1
+                    </div>
+                  ) : (
+                    (activeStep === 2 || activeStep === 3) && (
+                      <div className={`${styles.count} ${styles.succesCount}`}>
+                        <i className="bi bi-check"></i>
+                      </div>
+                    )
+                  )}
+                  <span>Upload CSV</span>
+                </div>
+                <div className={`${styles.stepperBar}`}></div>
+                <div className="d-flex">
+                  {activeStep === 1 || activeStep === 2 ? (
+                    <div className={`${styles.count}`}>
+                      2
+                    </div>
+                  ) : (
+                    activeStep === 3 && (
+                      <div className={`${styles.count} ${styles.succesCount}`}>
+                        <i className="bi bi-check"></i>
+                      </div>
+                    )
+                  )}
+                  <span>Contract Documents </span>
+                </div>
+              </div>
+              <hr></hr>
+
+              <Row>
+                <Col lg={10} className="mx-auto">
+                  {activeStep !== 3 && (
+                    <div className={`${styles.conBtn}`}>
+                      <Button
+                        variant="outline-secondary"
+                        onClick={onBackClick}
+                        className={`mt-3 ${styles.button}`}
+                      >
+                        <span className="fw-bold">
+                          <i className="bi bi-arrow-left-short"></i>Back
+                        </span>
+                      </Button>
+                    </div>
+                  )}
+
+                  {activeStep === 1
+                    ? renderStepOne()
+                    : activeStep === 2
+                    ? renderStepTwo()
+                    : renderFinalStep()}
+
+                  {activeStep !== 3 && (
+                    <div
+                      className={`mt-5 d-flex justify-content-end gap-4 ${styles.conBtn}`}
+                    >
+                      <Button
+                        variant="outline-secondary"
+                        onClick={() => router.push("/contracts")}
+                      >
+                        <span className="fw-bold">Cancel</span>
+                      </Button>
+                      {activeStep === 1 ? (
+                        <Button
+                          onClick={handleSubmit(onSubmit)}
+                          //disabled={isLoading}
+                        >
+                          {/* {isLoading ? (
+                            <>
+                              <Spinner
+                                as="span"
+                                animation="border"
+                                size="sm"
+                                role="status"
+                                aria-hidden="true"
+                              />
+                              <span className="ps-2">
+                                Next <i className="bi bi-arrow-right-short"></i>
+                              </span>
+                            </>
+                          ) : (
+                            <span>
+                              Next <i className="bi bi-arrow-right-short"></i>
+                            </span>
+                          )} */}
+                          <span>
+                              Next <i className="bi bi-arrow-right-short"></i>
+                            </span>
+                        </Button>
+                      ) : (
+                        <Button
+                          onClick={() => handleUploadSubmit()}
+                          disabled={isUploading}
+                        >
+                          {isUploading ? (
+                            <>
+                              <Spinner
+                                as="span"
+                                animation="border"
+                                size="sm"
+                                role="status"
+                                aria-hidden="true"
+                              />
+                              <span className="ps-2">
+                                Next <i className="bi bi-arrow-right-short"></i>
+                              </span>
+                            </>
+                          ) : (
+                            <span>
+                              Next <i className="bi bi-arrow-right-short"></i>
+                            </span>
+                          )}
+                        </Button>
+                      )}
+                    </div>
+                  )}
+                </Col>
+              </Row>
             </div>
           </div>
         </div>
