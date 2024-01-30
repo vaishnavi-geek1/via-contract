@@ -50,19 +50,6 @@ export default function ClientFeatureList() {
         };
       }
     );
-  const customSort = (a: any, b: any) => {
-    const labelA = a.label.toUpperCase().split(" ");
-    const labelB = b.label.toUpperCase().split(" ");
 
-    for (let i = 0; i < Math.min(labelA.length, labelB.length); i++) {
-      if (labelA[i] !== labelB[i]) {
-        return labelA[i].localeCompare(labelB[i]);
-      }
-    }
-
-    return labelA.length - labelB.length;
-  };
-  const sortedArray = matchedIcons?.sort(customSort);
-
-  return sortedArray;
+  return matchedIcons;
 }
