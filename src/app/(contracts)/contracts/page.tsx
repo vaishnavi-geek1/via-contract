@@ -161,6 +161,10 @@ const Page = () => {
     router.push("/contracts/new-contract");
   };
 
+  const handleBulkAddContract = (params: any) => {
+    router.push("/contracts/bulk-add-contracts");
+  };
+
   const handleSearchChange = (e: any) => {
     setSearchText(e.target.value);
   };
@@ -320,7 +324,7 @@ const Page = () => {
                       <Dropdown.Item className={`text-dark ${styles.menuItem}`} onClick={handleAddContract}>
                         <span>Add Contracts</span>
                       </Dropdown.Item>
-                      <Dropdown.Item className={`text-dark ${styles.menuItem}`} href="#"><span>Bulk Add</span></Dropdown.Item>
+                      <Dropdown.Item className={`text-dark ${styles.menuItem}`} onClick={handleBulkAddContract}><span>Bulk Add</span></Dropdown.Item>
                     </Dropdown.Menu>
                   </Dropdown>
                 </div>
