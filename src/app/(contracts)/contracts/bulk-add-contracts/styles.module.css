@@ -87,6 +87,16 @@
     text-align: left;
 }
 
+.label__name {
+    font-size: 14px;
+    font-weight: 900;
+    color: #373737;
+}
+
+.contract__name {
+    font-size: 14px;
+}
+
 @media (max-width: 768px){
 
     .title,.contract_form,.button{

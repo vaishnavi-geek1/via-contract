@@ -3,7 +3,7 @@
 import { nunito } from "@/app/fonts";
 import styles from "./styles.module.css";
 import Sidebar from "@/components/Sidebar";
-import { Col, Row, Form, Button, Breadcrumb, Spinner } from "react-bootstrap";
+import { Col, Row, Form, Button, Breadcrumb, Spinner, ListGroup } from "react-bootstrap";
 import "react-datepicker/dist/react-datepicker.css";
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
@@ -18,6 +18,7 @@ import { ContractSchema } from "@/schema/ContractSchema";
 import ToastNotification from "@/components/common/ToastNotification";
 import Header from "@/components/Header";
 import FileUpload from "@/components/FileUpload";
+import { ViewData } from "./data";
 
 type PropType = {
   show: boolean;
@@ -71,16 +72,14 @@ const Page = () => {
     resolver: zodResolver(ContractSchema),
   });
 
-  const onSubmit: SubmitHandler<ContractSchema> = async (data) => {
-   
+  const onSubmit = () => {
+    setActiveStep(activeStep + 1);
   };
 
   const handleUploadSubmit = async () => {
     uploadDocuments();
     setActiveStep(activeStep + 1);
   };
-
-  console.log(activeStep,'activeStep')
 
   const uploadDocuments = async () => {
     let uploadData: any = uploadFileArr;
@@ -97,10 +96,6 @@ const Page = () => {
   const resetForm = () => {
     reset();
   };
-
-//   const renderRedirection = () => {
-//     router.push(contractResGuid?.data?.guid);
-//   };
 
   const onRedirection = () => {
     router.push("/contracts");
@@ -131,12 +126,46 @@ const Page = () => {
     setUploadErr("");
   };
 
+  const renderContractsView = (item: any) => {
+    console.log(item,'2176')
+      return (
+      <ListGroup.Item
+        className="border-start-0 border-end-0 "
+      >
+        <Row className="bg-body px-2 py-1 mb-1">
+          <div
+            className={`${nunito.className} ${styles.label__name} ${styles.documentHead} bg-body px-2 py-2`}
+          >
+            <div className="d-flex align-items-center justify-content-start">
+              <span>{item.label}</span>
+            </div>
+          </div>
+          <Col
+            className={`${styles.contract__name} d-flex align-items-center justify-content-center`}
+          >
+            <span>{item.org}</span>
+          </Col>
+          <Col
+            className={`${styles.contract__name} d-flex align-items-center justify-content-center`}
+          >
+            <span>{item.type}</span>
+          </Col>
+          <Col
+            className={`${styles.contract__name} d-flex align-items-center justify-content-center`}
+          >
+            <span>{item.assignedTo}</span>
+          </Col>
+        </Row>
+      </ListGroup.Item>
+    )
+  };
+
   const renderStepOne = () => {
     return (
       <Col lg={10} className="mx-auto">
         <h5 className="mt-5 mb-2">Upload Contract CSV</h5>
         <p className={`${nunito.className} mb-0`}>
-            Select your contract CSV document and upload. Download CSV template
+          Select your contract CSV document and upload. Download CSV template
         </p>
         <div className="my-4">
           <FileUpload
@@ -153,7 +182,15 @@ const Page = () => {
   const renderStepTwo = () => {
     return (
         <Col lg={10} className="mx-auto">
-            <h5 className="mt-5 mb-2">Upload Contract Documents</h5>
+            <h5 className="mt-5 mb-2">Review Contract CSV Import</h5>
+            <p className={`${nunito.className} mb-0`}>
+              Review your CSV Field Mappings and select ‘Import’ to create contracts.
+            </p>
+            <div className="my-4">
+              {ViewData?.map((document: any) => {
+                return <>{renderContractsView(document)}</>;
+              })}
+            </div>
         </Col>
     )
   }
@@ -183,9 +220,6 @@ const Page = () => {
           <Button onClick={() => onRedirection()} variant="outline-secondary">
             <span className="fw-bold">Go Back to Contracts</span>
           </Button>
-          {/* <Button onClick={() => renderRedirection()}>
-            Go to Contract <i className="bi bi-arrow-right-short"></i>
-          </Button> */}
         </div>
       </Col>
     );
@@ -284,7 +318,7 @@ const Page = () => {
                       </Button>
                       {activeStep === 1 ? (
                         <Button
-                          onClick={handleSubmit(onSubmit)}
+                          onClick={onSubmit}
                           //disabled={isLoading}
                         >
                           {/* {isLoading ? (
@@ -305,7 +339,7 @@ const Page = () => {
                               Next <i className="bi bi-arrow-right-short"></i>
                             </span>
                           )} */}
-                          <span>
+                            <span>
                               Next <i className="bi bi-arrow-right-short"></i>
                             </span>
                         </Button>
