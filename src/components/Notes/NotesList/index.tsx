@@ -108,14 +108,19 @@ const NotesList = ({ partnerOrgId }: { partnerOrgId: string }) => {
                   {note.notesType === "1" && (
                     <div className="d-flex align-items-center">
                       <Button
-                        variant="link-danger"
+                        role="button"
+                        variant="link"
+                        className="btn-link-danger"
                         onClick={() => handleShowDelete(note.guid)}
                       >
-                        <i className="bi bi-trash-fill pe-2"></i>
-                        <span className="d-none d-sm-inline">Delete</span>
+                        <span className="d-none d-sm-inline">
+                          <i className="bi bi-trash-fill pe-2"></i>
+                          Delete
+                        </span>
                       </Button>
                       <Button
-                        variant="link-primary"
+                        variant="link"
+                        className="btn-link-primary"
                         onClick={() => handleShowAddNoteModal(note.guid)}
                       >
                         <i className="bi bi-pencil-fill pe-2"></i>

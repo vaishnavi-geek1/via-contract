@@ -6,7 +6,7 @@
   --shadowColor: #ffffff;
   --borderPrimaryColor: #bc8c3f;
   --borderSecondaryColor: #255a94;
-  --borderTerceryColor: #A887AF;
+  --borderTerceryColor: #a887af;
   --themePrimaryBg: #2a8a53;
   --themeSecondaryBg: #666666;
   --textPrimary-color: #000000;
@@ -45,7 +45,6 @@
 } */
 
 /* BOOTSTRAP ICONS */
-
 
 .bi-grid-3x3-gap-fill {
   color: #666666;
@@ -149,6 +148,7 @@
 
 .btn-link-primary {
   color: var(--theme-primary) !important;
+  text-decoration: none !important;
 }
 
 .btn-danger span {
@@ -157,6 +157,7 @@
 
 .btn-link-danger {
   color: var(--theme-danger) !important;
+  text-decoration: none !important;
 }
 
 .btn-link-danger span {
@@ -281,37 +282,37 @@ p {
   transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
 }
 
-.activeGrey{
+.activeGrey {
   border: 2px solid #999999;
 }
 
-.warningLight{
-  border: 2px solid var(--warning-light, #DDAF64);
+.warningLight {
+  border: 2px solid var(--warning-light, #ddaf64);
 }
 
-.activeGreen{
-  border: 2px solid  var(--success, #2A8A53);
+.activeGreen {
+  border: 2px solid var(--success, #2a8a53);
 }
 
-.activePurple{
-  border: 2px solid  var(--borderTerceryColor, #A887AF);
+.activePurple {
+  border: 2px solid var(--borderTerceryColor, #a887af);
 }
 
-.progress >div{
+.progress > div {
   width: 100%;
 }
 
-.activeGrey div >div >div{
+.activeGrey div > div > div {
   background-color: #999999 !important;
 }
-.warningLight div >div >div{
-  background-color: var(--warning-light, #DDAF64) !important;
+.warningLight div > div > div {
+  background-color: var(--warning-light, #ddaf64) !important;
 }
-.activeGreen div >div >div{
-  background-color:  var(--success, #2A8A53) !important;
+.activeGreen div > div > div {
+  background-color: var(--success, #2a8a53) !important;
 }
-.activePurple div >div >div{
-  background-color: var(--borderTerceryColor, #A887AF) !important;
+.activePurple div > div > div {
+  background-color: var(--borderTerceryColor, #a887af) !important;
 }
 
 [data-collapse="false"] {
@@ -336,7 +337,7 @@ p {
   height: 50px;
 }
 
-.header-toggle{
+.header-toggle {
   padding: 0px;
 }
 
@@ -364,9 +365,9 @@ p {
   .bi-journal-check,
   .bi-book-half,
   .bi-globe2,
-  .bi-car-front-fill{
-    color:#373737;
-    font-size:var(--fs-900)
+  .bi-car-front-fill {
+    color: #373737;
+    font-size: var(--fs-900);
   }
   .avatar {
     width: 35px;
@@ -384,9 +385,9 @@ p {
   .bi-journal-check,
   .bi-book-half,
   .bi-globe2,
-  .bi-car-front-fill{
-    color:#373737;
-    font-size:var(--fs-600)
+  .bi-car-front-fill {
+    color: #373737;
+    font-size: var(--fs-600);
   }
 }
 
