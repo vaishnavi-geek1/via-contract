@@ -21,6 +21,10 @@
     font-size: var(--fs-500);
 }
 
+.documentHead{
+    background: #F8F8F8;
+}
+
 .count{
     width:20px;
     height:20px;
@@ -95,6 +99,38 @@
 
 .contract__name {
     font-size: 14px;
+}
+
+.table >div{
+    border-radius: 15px;
+    border: 1px solid #BABFC7;
+}
+
+.column{
+    border-right-color: #BABFC7;
+    border-right-style: solid;
+}
+
+.BottomSection{
+    background: var(--warning-bkgd, #FFEFD4);
+}
+
+.BottomSection span,.BottomSection p{
+    color: #4D4D4D;
+    font-size: 16px;
+}
+
+.BottomSections{
+    border-left-color:transparent !important
+}
+
+.BottomSection span{
+    font-weight: 600;
+    padding-top: 5px;
+}
+
+.BottomSection p{
+    font-weight: 400;
 }
 
 @media (max-width: 768px){

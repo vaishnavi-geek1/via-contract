@@ -1,6 +1,6 @@
 "use client";
 
-import { nunito } from "@/app/fonts";
+import { nunito, open_sans } from "@/app/fonts";
 import styles from "./styles.module.css";
 import Sidebar from "@/components/Sidebar";
 import { Col, Row, Form, Button, Breadcrumb, Spinner, ListGroup } from "react-bootstrap";
@@ -19,6 +19,8 @@ import ToastNotification from "@/components/common/ToastNotification";
 import Header from "@/components/Header";
 import FileUpload from "@/components/FileUpload";
 import { ViewData } from "./data";
+import Info from "@/svg/info";
+import LeftInfoSidebar from "@/svg/leftInfoSidebar";
 
 type PropType = {
   show: boolean;
@@ -131,29 +133,29 @@ const Page = () => {
       <ListGroup.Item
         className="border-start-0 border-end-0 "
       >
-        <Row className="bg-body px-2 py-1 mb-1">
+        <Row className="bg-body px-2">
           <Col
-            className={`${styles.contract__name} d-flex align-items-start justify-content-center`}
+            className={`${styles.contract__name} d-flex align-items-start justify-content-start`}
           >
             <span>{item.label}</span>
           </Col>
           <Col
-            className={`${styles.contract__name} d-flex align-items-start justify-content-center`}
+            className={`${styles.contract__name} d-flex align-items-start justify-content-start`}
           >
             <span>{item.org}</span>
           </Col>
           <Col
-            className={`${styles.contract__name} d-flex align-items-start justify-content-center`}
+            className={`${styles.contract__name} d-flex align-items-start justify-content-start`}
           >
             <span>{item.type}</span>
           </Col>
           <Col
-            className={`${styles.contract__name} d-flex align-items-start justify-content-center`}
+            className={`${styles.contract__name} d-flex align-items-start justify-content-start`}
           >
             <span>{item.assignedTo}</span>
           </Col>
           <Col
-            className={`${styles.contract__name} d-flex align-items-start justify-content-center`}
+            className={`${styles.contract__name} d-flex align-items-start justify-content-start`}
           >
             <span>{item.effectiveDate}</span>
           </Col>
@@ -188,25 +190,25 @@ const Page = () => {
             <p className={`${nunito.className} mb-0`}>
               Review your CSV Field Mappings and select ‘Import’ to create contracts.
             </p>
-            <div className="my-4">
+            <div className={`my-4 ${styles.table}`}>
               <ListGroup>
                 <ListGroup.Item className="border-top-0 border-start-0 border-end-0">
                   <Row
-                    className={`${nunito.className} ${styles.label__name} ${styles.documentHead} bg-body px-2 py-2`}
+                    className={`${nunito.className} ${styles.label__name} ${styles.documentHead} bg-body px-2`}
                   >
-                    <Col className="d-flex align-items-center justify-content-start">
+                    <Col className={`d-flex align-items-center justify-content-start ${styles.column}`}>
                       <span>Contract Name</span>
                     </Col>
-                    <Col className="d-flex align-items-center justify-content-center">
+                    <Col className={`d-flex align-items-center justify-content-start ${styles.column}`}>
                       <span>Partner Organization</span>
                     </Col>
-                    <Col className="d-flex align-items-center justify-content-center">
+                    <Col className={`d-flex align-items-center justify-content-start ${styles.column}`}>
                       <span>Contract Type</span>
                     </Col>
-                    <Col className="d-flex align-items-center justify-content-end">
+                    <Col className={`d-flex align-items-center justify-content-start ${styles.column}`}>
                       <span>Assigned To</span>
                     </Col>
-                    <Col className="d-flex align-items-center justify-content-end">
+                    <Col className={`d-flex align-items-center justify-content-start`}>
                       <span>Effective Date</span>
                     </Col>
                   </Row>
@@ -215,6 +217,15 @@ const Page = () => {
                     return <>{renderContractsView(document)}</>;
                   })}
               </ListGroup>
+
+              <div className={`my-3 d-flex align-items-center ${styles.BottomSection} ${styles.BottomSections}`}>
+                <LeftInfoSidebar width="24" height="64" />
+                <Info width="45" height="45" />
+                <div className={`py-2 px-2`}>
+                  <span className={`${open_sans.className}`}>2 unmatched fields detected</span>
+                  <p className="mb-0">Please review to ensure all neccessary columns or rows are matched correctly.</p>
+                </div>
+              </div>
             </div>
         </Col>
     )
