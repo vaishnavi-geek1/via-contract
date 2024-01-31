@@ -29,8 +29,12 @@ const ExportGridButton = ({
     >
       <DropdownButton
         role="button"
-        aria-label="export"
-        title={<i className="bi bi-cloud-download-fill text-dark"></i>}
+        title={
+          <i
+            aria-label="export"
+            className="bi bi-cloud-download-fill text-dark"
+          ></i>
+        }
         align="end"
         variant="link"
         id="dropdown-toggle"

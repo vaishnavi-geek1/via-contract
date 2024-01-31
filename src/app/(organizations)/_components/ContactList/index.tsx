@@ -11,15 +11,16 @@ import {
 import ConfirmDeletion from "@/components/common/ConfirmDeletion";
 import { AgGridReact } from "ag-grid-react";
 import ExportGridButton from "@/components/common/ExportGridButton";
+import { SuppressKeyboardEventParams } from "ag-grid-community";
 
 const Actions = (params: any) => {
   const { contactId, handleShowAddContact, handleShowDelete } = params.value;
   return (
     <>
-      <Button variant="" onClick={() => handleShowAddContact(contactId)}>
-        <i className="bi bi-pencil-fill pe-2"></i>
+      <Button className="py-0" variant="link" onClick={() => handleShowAddContact(contactId)}>
+        <i className="bi bi-pencil-fill text-dark"></i>
       </Button>
-      <Button variant="" onClick={() => handleShowDelete(contactId)}>
+      <Button className="py-0" variant="link" onClick={() => handleShowDelete(contactId)}>
         <i className="bi bi-trash-fill"></i>
       </Button>
     </>
@@ -67,6 +68,7 @@ const ContactList = ({ partnerOrgId }: { partnerOrgId: string }) => {
       minWidth: 100,
       headerClass: "contractHead",
       resizable: true,
+      suppressKeyboardEvent: true,
     }),
     []
   );
