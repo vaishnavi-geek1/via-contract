@@ -11,15 +11,16 @@ import {
 import ConfirmDeletion from "@/components/common/ConfirmDeletion";
 import { AgGridReact } from "ag-grid-react";
 import ExportGridButton from "@/components/common/ExportGridButton";
+import { SuppressKeyboardEventParams } from "ag-grid-community";
 
 const Actions = (params: any) => {
   const { contactId, handleShowAddContact, handleShowDelete } = params.value;
   return (
     <>
-      <Button variant="" onClick={() => handleShowAddContact(contactId)}>
-        <i className="bi bi-pencil-fill pe-2"></i>
+      <Button className="py-0" variant="link" onClick={() => handleShowAddContact(contactId)}>
+        <i className="bi bi-pencil-fill text-dark"></i>
       </Button>
-      <Button variant="" onClick={() => handleShowDelete(contactId)}>
+      <Button className="py-0" variant="link" onClick={() => handleShowDelete(contactId)}>
         <i className="bi bi-trash-fill"></i>
       </Button>
     </>
@@ -59,6 +60,66 @@ const ContactList = ({ partnerOrgId }: { partnerOrgId: string }) => {
 
   const gridRef = useRef<AgGridReact>(null);
 
+  function suppressNavigation(params: SuppressKeyboardEventParams) {
+  // var KEY_A = 'A';
+  // var KEY_C = 'C';
+  // var KEY_V = 'V';
+  // var KEY_D = 'D';
+  // var KEY_PAGE_UP = 'PageUp';
+  // var KEY_PAGE_DOWN = 'PageDown';
+  var KEY_TAB = 'Tab';
+  // var KEY_LEFT = 'ArrowLeft';
+  // var KEY_UP = 'ArrowUp';
+  // var KEY_RIGHT = 'ArrowRight';
+  // var KEY_DOWN = 'ArrowDown';
+  // var KEY_F2 = 'F2';
+  // var KEY_BACKSPACE = 'Backspace';
+  // var KEY_ESCAPE = 'Escape';
+  // var KEY_SPACE = ' ';
+  // var KEY_DELETE = 'Delete';
+  // var KEY_PAGE_HOME = 'Home';
+  // var KEY_PAGE_END = 'End';
+  var event = params.event;
+  var key = event.key;
+  var keysToSuppress = [
+    // KEY_PAGE_UP,
+    // KEY_PAGE_DOWN,
+    KEY_TAB,
+    // KEY_F2,
+    // KEY_ESCAPE,
+  ];
+  // var editingKeys = [
+  //   KEY_LEFT,
+  //   KEY_RIGHT,
+  //   KEY_UP,
+  //   KEY_DOWN,
+  //   KEY_BACKSPACE,
+  //   KEY_DELETE,
+  //   KEY_SPACE,
+  //   KEY_PAGE_HOME,
+  //   KEY_PAGE_END,
+  // ];
+  // if (event.ctrlKey || event.metaKey) {
+  //   keysToSuppress.push(KEY_A);
+  //   keysToSuppress.push(KEY_V);
+  //   keysToSuppress.push(KEY_C);
+  //   keysToSuppress.push(KEY_D);
+  // }
+  // if (!params.editing) {
+  //   keysToSuppress = keysToSuppress.concat(editingKeys);
+  // }
+  // if (
+  //   params.column.getId() === 'actions' &&
+  //   (key === KEY_UP || key === KEY_DOWN)
+  // ) {
+  //   return false;
+  // }
+  var suppress = keysToSuppress.some(function (suppressedKey) {
+    return suppressedKey === key || key.toUpperCase() === suppressedKey;
+  });
+  return suppress;
+}
+
   const defaultColDef = useMemo(
     () => ({
       flex: 1,
@@ -67,6 +128,7 @@ const ContactList = ({ partnerOrgId }: { partnerOrgId: string }) => {
       minWidth: 100,
       headerClass: "contractHead",
       resizable: true,
+      suppressKeyboardEvent: true,
     }),
     []
   );

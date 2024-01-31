@@ -103,6 +103,7 @@ const AgGrid = (props: GridType) => {
         sideBar={sideBar}
         statusBar={statusBar}
         quickFilterText={quickFilterText}
+        suppressRowClickSelection={true}
       />
     </div>
   );
