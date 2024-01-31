@@ -2,6 +2,7 @@
     font-size: 14px;
     font-weight: 400;
     margin-bottom: 20px;
+    color: var(--Gray-600, #6C757D);
 }
 
 .deleteIcon{
