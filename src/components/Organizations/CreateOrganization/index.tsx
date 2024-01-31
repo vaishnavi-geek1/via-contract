@@ -119,7 +119,7 @@ const CreateOrganization = ({ show, handleClose }: PropType) => {
             </Form.Group>
             <Form.Group className="mb-3">
               <div className="d-flex">
-                <Form.Label>Assigned To</Form.Label>
+                <Form.Label htmlFor="assignedTo">Assigned To</Form.Label>
                 <TooltipOverlay content="Select the internal team member responsible for overseeing this organization." />
               </div>
               <Controller
@@ -127,6 +127,7 @@ const CreateOrganization = ({ show, handleClose }: PropType) => {
                 name="assignedTo"
                 render={({ field }) => (
                   <Select
+                    id="assignedTo"
                     aria-label="Type to select internal assignee"
                     ref={field.ref}
                     placeholder={
@@ -309,7 +310,7 @@ const CreateOrganization = ({ show, handleClose }: PropType) => {
             <FormDivider label="Additional Information" />
             <Form.Group className="mb-3">
               <div className="d-flex">
-                <Form.Label>Organization Tags</Form.Label>
+                <Form.Label htmlFor="tags">Organization Tags</Form.Label>
                 <TooltipOverlay content="Categorize the organization for internal sorting and reference." />
               </div>
               <TagsMultiSelect
