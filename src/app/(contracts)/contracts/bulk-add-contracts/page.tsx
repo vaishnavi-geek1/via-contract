@@ -127,33 +127,35 @@ const Page = () => {
   };
 
   const renderContractsView = (item: any) => {
-    console.log(item,'2176')
-      return (
+    return (
       <ListGroup.Item
         className="border-start-0 border-end-0 "
       >
         <Row className="bg-body px-2 py-1 mb-1">
-          <div
-            className={`${nunito.className} ${styles.label__name} ${styles.documentHead} bg-body px-2 py-2`}
-          >
-            <div className="d-flex align-items-center justify-content-start">
-              <span>{item.label}</span>
-            </div>
-          </div>
           <Col
-            className={`${styles.contract__name} d-flex align-items-center justify-content-center`}
+            className={`${styles.contract__name} d-flex align-items-start justify-content-center`}
+          >
+            <span>{item.label}</span>
+          </Col>
+          <Col
+            className={`${styles.contract__name} d-flex align-items-start justify-content-center`}
           >
             <span>{item.org}</span>
           </Col>
           <Col
-            className={`${styles.contract__name} d-flex align-items-center justify-content-center`}
+            className={`${styles.contract__name} d-flex align-items-start justify-content-center`}
           >
             <span>{item.type}</span>
           </Col>
           <Col
-            className={`${styles.contract__name} d-flex align-items-center justify-content-center`}
+            className={`${styles.contract__name} d-flex align-items-start justify-content-center`}
           >
             <span>{item.assignedTo}</span>
+          </Col>
+          <Col
+            className={`${styles.contract__name} d-flex align-items-start justify-content-center`}
+          >
+            <span>{item.effectiveDate}</span>
           </Col>
         </Row>
       </ListGroup.Item>
@@ -187,9 +189,32 @@ const Page = () => {
               Review your CSV Field Mappings and select ‘Import’ to create contracts.
             </p>
             <div className="my-4">
-              {ViewData?.map((document: any) => {
-                return <>{renderContractsView(document)}</>;
-              })}
+              <ListGroup>
+                <ListGroup.Item className="border-top-0 border-start-0 border-end-0">
+                  <Row
+                    className={`${nunito.className} ${styles.label__name} ${styles.documentHead} bg-body px-2 py-2`}
+                  >
+                    <Col className="d-flex align-items-center justify-content-start">
+                      <span>Contract Name</span>
+                    </Col>
+                    <Col className="d-flex align-items-center justify-content-center">
+                      <span>Partner Organization</span>
+                    </Col>
+                    <Col className="d-flex align-items-center justify-content-center">
+                      <span>Contract Type</span>
+                    </Col>
+                    <Col className="d-flex align-items-center justify-content-end">
+                      <span>Assigned To</span>
+                    </Col>
+                    <Col className="d-flex align-items-center justify-content-end">
+                      <span>Effective Date</span>
+                    </Col>
+                  </Row>
+                </ListGroup.Item>
+                  {ViewData?.map((document: any) => {
+                    return <>{renderContractsView(document)}</>;
+                  })}
+              </ListGroup>
             </div>
         </Col>
     )

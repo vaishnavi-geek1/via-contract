@@ -1,37 +1,44 @@
 export const ViewData = [
     {
         label: "Contract Name", 
-        org: 'test',
-        type: 'test1',
-        assignedTo: 'jagdjhas',
-        effectiveDate: 'asjhgdjshdg'
+        org: 'Org Name',
+        type: 'Exchange',
+        assignedTo: 'Alfredo Levin',
+        effectiveDate: '11/12/2024'
     },
-    // {
-    //     label: "Partner Organisation", 
-    //     org: 'test',
-    //     type: 'test1',
-    //     assignedTo: 'jagdjhas',
-    //     effectiveDate: 'asjhgdjshdg'
-    // },
-    // {
-    //     label: "Contract Type", 
-    //     org: 'test',
-    //     type: 'test1',
-    //     assignedTo: 'jagdjhas',
-    //     effectiveDate: 'asjhgdjshdg'
-    // },
-    // {
-    //     label: "Assigned To", 
-    //     org: 'test',
-    //     type: 'test1',
-    //     assignedTo: 'jagdjhas',
-    //     effectiveDate: 'asjhgdjshdg'
-    // },
-    // {
-    //     label: "Effective Date", 
-    //     org: 'test',
-    //     type: 'test1',
-    //     assignedTo: 'jagdjhas',
-    //     effectiveDate: 'asjhgdjshdg'
-    // }
+    {
+        label: "Contract Name", 
+        org: 'Org Name',
+        type: 'Exchange',
+        assignedTo: 'Alfredo Levin',
+        effectiveDate: '11/12/2024'
+    },
+    {
+        label: "Contract Name", 
+        org: 'Org Name',
+        type: 'Exchange',
+        assignedTo: 'Alfredo Levin',
+        effectiveDate: '11/12/2024'
+    },
+    {
+        label: "Contract Name", 
+        org: 'Org Name',
+        type: 'Exchange',
+        assignedTo: 'Alfredo Levin',
+        effectiveDate: '11/12/2024'
+    },
+    {
+        label: "Contract Name", 
+        org: 'Org Name',
+        type: 'Exchange',
+        assignedTo: 'Alfredo Levin',
+        effectiveDate: '11/12/2024'
+    },
+    {
+        label: "Contract Name", 
+        org: 'Org Name',
+        type: 'Exchange',
+        assignedTo: 'Alfredo Levin',
+        effectiveDate: '11/12/2024'
+    },
 ]
