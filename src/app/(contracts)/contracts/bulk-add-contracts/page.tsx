@@ -177,6 +177,7 @@ const Page = () => {
             onFileDelete={(item: any) => onDelete(item)}
             error={uploadErr}
             filesList={uploadFileArr}
+            pageType="bulkAdd"
           />
         </div>
       </Col>
@@ -242,13 +243,11 @@ const Page = () => {
         />
         <div className="mx-auto w-100">
           <h5 className="mt-4 mb-2 d-flex justify-content-center">
-            Contract Created!
+            52 Contracts Created!
           </h5>
-          <h6
-            className={`${nunito.className} mb-0 d-flex justify-content-center`}
-          >
-            Select what you’d like to do next.
-          </h6>
+          <p className={`${styles.finalText} ${open_sans.className}`}>
+            The following lines of data failed to import: 3,5.
+          </p>
         </div>
         <div
           className={`mt-5 mb-5 d-flex justify-content-center gap-4 ${styles.finalBtns}`}
@@ -260,6 +259,33 @@ const Page = () => {
       </Col>
     );
   };
+
+  const renderStepper = () => {
+    if(activeStep === 1){
+      return <>
+        <div className={`${styles.count}`}>
+          2
+        </div>
+        <span>Contract Documents </span>
+      </>
+    }
+    if(activeStep === 2){
+      return <>
+        <div className={`${styles.count} ${styles.activeCount}`}>
+          2
+        </div>
+        <span>CSV Review </span>
+      </>
+    }
+    if(activeStep === 3){
+      return <>
+        <div className={`${styles.count} ${styles.succesCount}`}>
+          <i className="bi bi-check"></i>
+        </div>
+        <span>Contract Documents</span>
+      </>
+    }
+  }
 
   return (
     <>
@@ -300,22 +326,11 @@ const Page = () => {
                       </div>
                     )
                   )}
-                  <span>Upload CSV</span>
+                  {activeStep === 1 || activeStep === 2 ? <span>Upload CSV</span> : <span>Contract Information</span>}
                 </div>
                 <div className={`${styles.stepperBar}`}></div>
                 <div className="d-flex">
-                  {activeStep === 1 || activeStep === 2 ? (
-                    <div className={`${styles.count}`}>
-                      2
-                    </div>
-                  ) : (
-                    activeStep === 3 && (
-                      <div className={`${styles.count} ${styles.succesCount}`}>
-                        <i className="bi bi-check"></i>
-                      </div>
-                    )
-                  )}
-                  <span>Contract Documents </span>
+                  {renderStepper()}
                 </div>
               </div>
               <hr></hr>

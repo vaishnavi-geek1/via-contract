@@ -124,6 +124,10 @@
     border-left-color:transparent !important
 }
 
+.BottomSections >div{
+    border-radius: 10px;
+}
+
 .BottomSection span{
     font-weight: 600;
     padding-top: 5px;
@@ -131,6 +135,17 @@
 
 .BottomSection p{
     font-weight: 400;
+}
+
+.finalText{
+    color: var(--Gray-White, #FFF);
+    font-size: 14px;
+    font-style: normal;
+    font-weight: 400;
+    padding:12px;
+    border-radius: 5px;
+    text-align: center;
+    background: var(--tertiary-dark);
 }
 
 @media (max-width: 768px){
