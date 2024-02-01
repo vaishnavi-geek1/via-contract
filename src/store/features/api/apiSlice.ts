@@ -1,12 +1,16 @@
 import cookie from "@/lib/cookie";
 import { createApi, fetchBaseQuery } from "@reduxjs/toolkit/query/react";
 
-const { token, userId, org_id } = cookie;
+const { token, userId, orgId } = cookie;
 
 export const apiSlice = createApi({
   reducerPath: "api",
   baseQuery: fetchBaseQuery({
     baseUrl: process.env.NEXT_PUBLIC_API_BASEURL,
+    headers: {
+      orgId: orgId,
+      userId: userId,
+    },
   }),
   tagTypes: [
     "partnerOrgs",
@@ -28,21 +32,13 @@ export const apiSlice = createApi({
     }),
     getPartnerOrgs: builder.query({
       query: () => ({
-        headers: {
-          orgId: org_id,
-          userId: userId,
-        },
-        url: `/cms/contracts/v1/admin-orgs/${org_id}/partner-orgs`,
+        url: `/cms/contracts/v1/admin-orgs/${orgId}/partner-orgs`,
       }),
       providesTags: ["partnerOrgs"],
     }),
     addOrganization: builder.mutation({
       query: (organization) => ({
-        headers: {
-          orgId: org_id,
-          userId: userId,
-        },
-        url: `/cms/contracts/v1/admin-orgs/${org_id}/partner-orgs`,
+        url: `/cms/contracts/v1/admin-orgs/${orgId}/partner-orgs`,
         method: "POST",
         body: organization,
       }),
@@ -50,21 +46,13 @@ export const apiSlice = createApi({
     }),
     getPartnerOrgDetails: builder.query({
       query: (partnerOrgId) => ({
-        headers: {
-          orgId: org_id,
-          userId: userId,
-        },
-        url: `/cms/contracts/v1/admin-orgs/${org_id}/partner-orgs/${partnerOrgId}`,
+        url: `/cms/contracts/v1/admin-orgs/${orgId}/partner-orgs/${partnerOrgId}`,
       }),
       providesTags: ["partnerOrgs"],
     }),
     updatePartnerOrgDetails: builder.mutation({
       query: (partnerOrg) => ({
-        headers: {
-          orgId: org_id,
-          userId: userId,
-        },
-        url: `/cms/contracts/v1/admin-orgs/${org_id}/partner-orgs`,
+        url: `/cms/contracts/v1/admin-orgs/${orgId}/partner-orgs`,
         method: "PUT",
         body: partnerOrg,
       }),
@@ -72,52 +60,32 @@ export const apiSlice = createApi({
     }),
     deletePartnerOrg: builder.mutation({
       query: (arg) => ({
-        headers: {
-          orgId: org_id,
-          userId: userId,
-        },
-        url: `/cms/contracts/v1/admin-orgs/${org_id}/partner-orgs/${arg.partnerOrgId}`,
+        url: `/cms/contracts/v1/admin-orgs/${orgId}/partner-orgs/${arg.partnerOrgId}`,
         method: "DELETE",
       }),
       invalidatesTags: ["partnerOrgs"],
     }),
     getAllOrgContracts: builder.query({
       query: (partnerOrgId) => ({
-        headers: {
-          orgId: org_id,
-          userId: userId,
-        },
-        url: `/cms/contracts/v1/admin-orgs/${org_id}/partner-orgs/${partnerOrgId}/contracts`,
+        url: `/cms/contracts/v1/admin-orgs/${orgId}/partner-orgs/${partnerOrgId}/contracts`,
       }),
       providesTags: ["contractsList"],
     }),
     getOrgNotes: builder.query({
       query: (partnerOrgId) => ({
-        headers: {
-          orgId: org_id,
-          userId: userId,
-        },
-        url: `/cms/contracts/v1/admin-orgs/${org_id}/partner-orgs/${partnerOrgId}/all-notes`,
+        url: `/cms/contracts/v1/admin-orgs/${orgId}/partner-orgs/${partnerOrgId}/all-notes`,
       }),
       providesTags: ["OrgNotes"],
     }),
     getOrgNote: builder.query({
       query: (arg) => ({
-        headers: {
-          orgId: org_id,
-          userId: userId,
-        },
-        url: `/cms/contracts/v1/admin-orgs/${org_id}/partner-orgs/${arg.partnerOrgId}/user-notes/${arg.orgNoteId}`,
+        url: `/cms/contracts/v1/admin-orgs/${orgId}/partner-orgs/${arg.partnerOrgId}/user-notes/${arg.orgNoteId}`,
       }),
       providesTags: ["OrgNotes"],
     }),
     addOrgNotes: builder.mutation({
       query: (note) => ({
-        headers: {
-          orgId: org_id,
-          userId: userId,
-        },
-        url: `/cms/contracts/v1/admin-orgs/${org_id}/partner-org-notes`,
+        url: `/cms/contracts/v1/admin-orgs/${orgId}/partner-org-notes`,
         method: "POST",
         body: note,
       }),
@@ -125,11 +93,7 @@ export const apiSlice = createApi({
     }),
     updateOrgNote: builder.mutation({
       query: (arg) => ({
-        headers: {
-          orgId: org_id,
-          userId: userId,
-        },
-        url: `/cms/contracts/v1/admin-orgs/${org_id}/partner-orgs/${arg.partnerOrgId}/user-notes`,
+        url: `/cms/contracts/v1/admin-orgs/${orgId}/partner-orgs/${arg.partnerOrgId}/user-notes`,
         method: "PUT",
         body: arg.note,
       }),
@@ -137,22 +101,14 @@ export const apiSlice = createApi({
     }),
     deleteOrgNote: builder.mutation({
       query: (arg) => ({
-        headers: {
-          orgId: org_id,
-          userId: userId,
-        },
-        url: `/cms/contracts/v1/admin-orgs/${org_id}/partner-orgs/${arg.partnerOrgId}/user-notes/${arg.noteId}`,
+        url: `/cms/contracts/v1/admin-orgs/${orgId}/partner-orgs/${arg.partnerOrgId}/user-notes/${arg.noteId}`,
         method: "DELETE",
       }),
       invalidatesTags: ["OrgNotes"],
     }),
     addContracts: builder.mutation({
       query: (contract) => ({
-        headers: {
-          orgId: org_id,
-          userId: userId,
-        },
-        url: `/cms/contracts/v1/admin-orgs/${org_id}/contracts`,
+        url: `/cms/contracts/v1/admin-orgs/${orgId}/contracts`,
         method: "POST",
         body: contract,
       }),
@@ -160,11 +116,7 @@ export const apiSlice = createApi({
     }),
     uploadConDocuments: builder.mutation({
       query: (arg) => ({
-        headers: {
-          orgId: org_id,
-          userId: userId,
-        },
-        url: `/cms/contracts/v1/admin-orgs/${org_id}/contracts/${arg?.contractId}/upload`,
+        url: `/cms/contracts/v1/admin-orgs/${orgId}/contracts/${arg?.contractId}/upload`,
         method: "POST",
         body: arg.formData,
       }),
@@ -172,11 +124,7 @@ export const apiSlice = createApi({
     }),
     addConNotes: builder.mutation({
       query: (note) => ({
-        headers: {
-          orgId: org_id,
-          userId: userId,
-        },
-        url: `/cms/contracts/v1/admin-orgs/${org_id}/contract-notes`,
+        url: `/cms/contracts/v1/admin-orgs/${orgId}/contract-notes`,
         method: "POST",
         body: note,
       }),
@@ -184,53 +132,33 @@ export const apiSlice = createApi({
     }),
     deleteContract: builder.mutation({
       query: (arg) => ({
-        headers: {
-          orgId: org_id,
-          userId: userId,
-        },
-        url: `/cms/contracts/v1/admin-orgs/${org_id}/contracts/${arg.contractId}`,
+        url: `/cms/contracts/v1/admin-orgs/${orgId}/contracts/${arg.contractId}`,
         method: "DELETE",
       }),
       invalidatesTags: ["contractsList", "OrgNotes"],
     }),
     getConNotes: builder.query({
       query: (contractId) => ({
-        headers: {
-          orgId: org_id,
-          userId: userId,
-        },
-        url: `/cms/contracts/v1/admin-orgs/${org_id}/contract-notes/${contractId}`,
+        url: `/cms/contracts/v1/admin-orgs/${orgId}/contract-notes/${contractId}`,
       }),
       providesTags: ["contractNotes"],
     }),
     getConNoteDetails: builder.query({
       query: (arg) => ({
-        headers: {
-          orgId: org_id,
-          userId: userId,
-        },
-        url: `/cms/contracts/v1/admin-orgs/${org_id}/contracts/${arg.contractId}/contract-notes/${arg.conNoteId}`,
+        url: `/cms/contracts/v1/admin-orgs/${orgId}/contracts/${arg.contractId}/contract-notes/${arg.conNoteId}`,
       }),
       providesTags: ["contractNotes"],
     }),
     deleteConNote: builder.mutation({
       query: (arg) => ({
-        headers: {
-          orgId: org_id,
-          userId: userId,
-        },
-        url: `/cms/contracts/v1/admin-orgs/${org_id}/contracts/${arg.contractId}/contract-notes/${arg.conNoteId}`,
+        url: `/cms/contracts/v1/admin-orgs/${orgId}/contracts/${arg.contractId}/contract-notes/${arg.conNoteId}`,
         method: "DELETE",
       }),
       invalidatesTags: ["contractNotes"],
     }),
     updateConNote: builder.mutation({
       query: (arg) => ({
-        headers: {
-          orgId: org_id,
-          userId: userId,
-        },
-        url: `/cms/contracts/v1/admin-orgs/${org_id}/contracts/${arg.contractId}/contract-notes`,
+        url: `/cms/contracts/v1/admin-orgs/${orgId}/contracts/${arg.contractId}/contract-notes`,
         method: "PUT",
         body: arg.note,
       }),
@@ -238,63 +166,39 @@ export const apiSlice = createApi({
     }),
     getConDetails: builder.query({
       query: (contractId) => ({
-        headers: {
-          orgId: org_id,
-          userId: userId,
-        },
-        url: `/cms/contracts/v1/admin-orgs/${org_id}/contracts/${contractId}`,
+        url: `/cms/contracts/v1/admin-orgs/${orgId}/contracts/${contractId}`,
       }),
       providesTags: ["contractsList"],
     }),
     getContracts: builder.query({
       query: () => ({
-        headers: {
-          orgId: org_id,
-          userId: userId,
-        },
-        url: `/cms/contracts/v1/admin-orgs/${org_id}/contracts`,
+        url: `/cms/contracts/v1/admin-orgs/${orgId}/contracts`,
       }),
       providesTags: ["contractsList"],
     }),
 
     getContractStatus: builder.query({
       query: () => ({
-        headers: {
-          orgId: org_id,
-          userId: userId,
-        },
-        url: `/cms/contracts/v1/admin-orgs/${org_id}/contract-status`,
+        url: `/cms/contracts/v1/admin-orgs/${orgId}/contract-status`,
       }),
       providesTags: ["contractsList"],
     }),
 
     getPrimaryContracts: builder.query({
       query: (arg) => ({
-        headers: {
-          orgId: org_id,
-          userId: userId,
-        },
-        url: `/cms/contracts/v1/admin-orgs/${org_id}/partner-orgs/${arg}/primary-contact`,
+        url: `/cms/contracts/v1/admin-orgs/${orgId}/partner-orgs/${arg}/primary-contact`,
       }),
       providesTags: ["contractsList"],
     }),
     getContractsInsights: builder.query({
       query: () => ({
-        headers: {
-          orgId: org_id,
-          userId: userId,
-        },
-        url: `/cms/contracts/v1/admin-orgs/${org_id}/contracts-insights`,
+        url: `/cms/contracts/v1/admin-orgs/${orgId}/contracts-insights`,
       }),
       providesTags: ["contractsList"],
     }),
     updateConDetails: builder.mutation({
       query: (args) => ({
-        headers: {
-          orgId: org_id,
-          userId: userId,
-        },
-        url: `/cms/contracts/v1/admin-orgs/${org_id}/contracts/${args.contractId}`,
+        url: `/cms/contracts/v1/admin-orgs/${orgId}/contracts/${args.contractId}`,
         method: "PUT",
         body: args.dataObj,
       }),
@@ -302,61 +206,37 @@ export const apiSlice = createApi({
     }),
     getConDocuments: builder.query({
       query: (conId) => ({
-        headers: {
-          orgId: org_id,
-          userId: userId,
-        },
-        url: `/cms/contracts/v1/admin-orgs/${org_id}/contracts/${conId}/documents`,
+        url: `/cms/contracts/v1/admin-orgs/${orgId}/contracts/${conId}/documents`,
       }),
       providesTags: ["Documents"],
     }),
 
     getContractsTypes: builder.query({
       query: () => ({
-        headers: {
-          orgId: org_id,
-          userId: userId,
-        },
-        url: `/cms/contracts/v1/admin-orgs/${org_id}/contracts/contract-types`,
+        url: `/cms/contracts/v1/admin-orgs/${orgId}/contracts/contract-types`,
       }),
       providesTags: ["contractsList"],
     }),
     getAllAssignees: builder.query({
       query: () => ({
-        headers: {
-          orgId: org_id,
-          userId: userId,
-        },
-        url: `/cms/contracts/v1/admin-orgs/${org_id}/assignee`,
+        url: `/cms/contracts/v1/admin-orgs/${orgId}/assignee`,
       }),
     }),
     getAllContacts: builder.query({
       query: (partnerOrgId) => ({
-        headers: {
-          orgId: org_id,
-          userId: userId,
-        },
-        url: `/cms/contracts/v1/admin-orgs/${org_id}/partner-orgs/${partnerOrgId}/contacts`,
+        url: `/cms/contracts/v1/admin-orgs/${orgId}/partner-orgs/${partnerOrgId}/contacts`,
       }),
       providesTags: ["Contacts"],
     }),
     getContact: builder.query({
       query: (arg) => ({
-        headers: {
-          orgId: org_id,
-          userId: userId,
-        },
-        url: `/cms/contracts/v1/admin-orgs/${org_id}/partner-orgs/${arg.partnerOrgId}/contacts/${arg.contactId}`,
+        url: `/cms/contracts/v1/admin-orgs/${orgId}/partner-orgs/${arg.partnerOrgId}/contacts/${arg.contactId}`,
       }),
       providesTags: ["Contacts"],
     }),
     addContact: builder.mutation({
       query: (arg) => ({
-        headers: {
-          orgId: org_id,
-          userId: userId,
-        },
-        url: `/cms/contracts/v1/admin-orgs/${org_id}/partner-orgs/${arg.partnerOrgId}/contacts`,
+        url: `/cms/contracts/v1/admin-orgs/${orgId}/partner-orgs/${arg.partnerOrgId}/contacts`,
         method: "POST",
         body: arg.contact,
       }),
@@ -364,11 +244,7 @@ export const apiSlice = createApi({
     }),
     updateContact: builder.mutation({
       query: (arg) => ({
-        headers: {
-          orgId: org_id,
-          userId: userId,
-        },
-        url: `/cms/contracts/v1/admin-orgs/${org_id}/partner-orgs/${arg.partnerOrgId}/contacts`,
+        url: `/cms/contracts/v1/admin-orgs/${orgId}/partner-orgs/${arg.partnerOrgId}/contacts`,
         method: "PUT",
         body: arg.contact,
       }),
@@ -376,43 +252,27 @@ export const apiSlice = createApi({
     }),
     deleteContact: builder.mutation({
       query: (arg) => ({
-        headers: {
-          orgId: org_id,
-          userId: userId,
-        },
-        url: `/cms/contracts/v1/admin-orgs/${org_id}/partner-orgs/${arg.partnerOrgId}/contacts/${arg.contactId}`,
+        url: `/cms/contracts/v1/admin-orgs/${orgId}/partner-orgs/${arg.partnerOrgId}/contacts/${arg.contactId}`,
         method: "DELETE",
       }),
       invalidatesTags: ["Contacts", "partnerOrgs"],
     }),
     getOrgDocuments: builder.query({
       query: (partnerOrgId) => ({
-        headers: {
-          orgId: org_id,
-          userId: userId,
-        },
-        url: `/cms/contracts/v1/admin-orgs/${org_id}/partner-orgs/${partnerOrgId}/documents`,
+        url: `/cms/contracts/v1/admin-orgs/${orgId}/partner-orgs/${partnerOrgId}/documents`,
       }),
       providesTags: ["Documents"],
     }),
     deleteOrgDocument: builder.mutation({
       query: (arg) => ({
-        headers: {
-          orgId: org_id,
-          userId: userId,
-        },
-        url: `/cms/contracts/v1/admin-orgs/${org_id}/partner-orgs/${arg.partnerOrgId}/contract/${arg.contractId}/documents/${arg.documentId}`,
+        url: `/cms/contracts/v1/admin-orgs/${orgId}/partner-orgs/${arg.partnerOrgId}/contract/${arg.contractId}/documents/${arg.documentId}`,
         method: "DELETE",
       }),
       invalidatesTags: ["Documents"],
     }),
     addStudents: builder.mutation({
       query: (arg) => ({
-        headers: {
-          orgId: org_id,
-          userId: userId,
-        },
-        url: `/cms/contracts/v1/admin-orgs/${org_id}/contracts/${arg?.contractId}/exchange-balance/student`,
+        url: `/cms/contracts/v1/admin-orgs/${orgId}/contracts/${arg?.contractId}/exchange-balance/student`,
         method: "POST",
         body: arg?.data,
       }),
@@ -420,51 +280,31 @@ export const apiSlice = createApi({
     }),
     getStudents: builder.query({
       query: (contractId) => ({
-        headers: {
-          orgId: org_id,
-          userId: userId,
-        },
-        url: `/cms/contracts/v1/admin-orgs/${org_id}/contracts/${contractId}/exchange-balance/student`,
+        url: `/cms/contracts/v1/admin-orgs/${orgId}/contracts/${contractId}/exchange-balance/student`,
       }),
       providesTags: ["Students"],
     }),
     getStudent: builder.query({
       query: (arg) => ({
-        headers: {
-          orgId: org_id,
-          userId: userId,
-        },
-        url: `/cms/contracts/v1/admin-orgs/${org_id}/contracts/${arg.contractId}/exchange-balance/student/${arg.studentId}`,
+        url: `/cms/contracts/v1/admin-orgs/${orgId}/contracts/${arg.contractId}/exchange-balance/student/${arg.studentId}`,
       }),
       providesTags: ["Students"],
     }),
     getBalanceType: builder.query({
       query: (contractId) => ({
-        headers: {
-          orgId: org_id,
-          userId: userId,
-        },
-        url: `/cms/contracts/v1/admin-orgs/${org_id}/contracts/${contractId}/exchange-balance/balance-type`,
+        url: `/cms/contracts/v1/admin-orgs/${orgId}/contracts/${contractId}/exchange-balance/balance-type`,
       }),
       providesTags: ["Students"],
     }),
     getExchangeBalance: builder.query({
       query: (contractId) => ({
-        headers: {
-          orgId: org_id,
-          userId: userId,
-        },
-        url: `/cms/contracts/v1/admin-orgs/${org_id}/contracts/${contractId}/exchange-balance`,
+        url: `/cms/contracts/v1/admin-orgs/${orgId}/contracts/${contractId}/exchange-balance`,
       }),
       providesTags: ["Students"],
     }),
     updateStudent: builder.mutation({
       query: (arg) => ({
-        headers: {
-          orgId: org_id,
-          userId: userId,
-        },
-        url: `/cms/contracts/v1/admin-orgs/${org_id}/contracts/${arg?.contractId}/exchange-balance/student`,
+        url: `/cms/contracts/v1/admin-orgs/${orgId}/contracts/${arg?.contractId}/exchange-balance/student`,
         method: "PUT",
         body: arg?.data,
       }),
@@ -472,11 +312,7 @@ export const apiSlice = createApi({
     }),
     deleteStudent: builder.mutation({
       query: (arg) => ({
-        headers: {
-          orgId: org_id,
-          userId: userId,
-        },
-        url: `/cms/contracts/v1/admin-orgs/${org_id}/contracts/${arg.contractId}/exchange-balance/student`,
+        url: `/cms/contracts/v1/admin-orgs/${orgId}/contracts/${arg.contractId}/exchange-balance/student`,
         method: "DELETE",
         body: arg.data,
       }),
@@ -484,41 +320,25 @@ export const apiSlice = createApi({
     }),
     getAllTags: builder.query({
       query: () => ({
-        headers: {
-          orgId: org_id,
-          userId: userId,
-        },
-        url: `/cms/contracts/v1/admin-orgs/${org_id}/tags`,
+        url: `/cms/contracts/v1/admin-orgs/${orgId}/tags`,
       }),
       providesTags: ["Tags"],
     }),
     getTag: builder.query({
       query: (tagId) => ({
-        headers: {
-          orgId: org_id,
-          userId: userId,
-        },
-        url: `/cms//contracts/v1/admin-orgs/${org_id}/tag/${tagId}`,
+        url: `/cms//contracts/v1/admin-orgs/${orgId}/tag/${tagId}`,
       }),
       providesTags: ["Tags"],
     }),
     getTagColors: builder.query({
       query: () => ({
-        headers: {
-          orgId: org_id,
-          userId: userId,
-        },
         url: `/cms/contracts/v1/admin-orgs/tag/colors`,
       }),
       providesTags: ["Tags"],
     }),
     addTag: builder.mutation({
       query: (tag) => ({
-        headers: {
-          orgId: org_id,
-          userId: userId,
-        },
-        url: `/cms/contracts/v1/admin-orgs/${org_id}/tags`,
+        url: `/cms/contracts/v1/admin-orgs/${orgId}/tags`,
         method: "POST",
         body: tag,
       }),
@@ -526,11 +346,7 @@ export const apiSlice = createApi({
     }),
     updateTag: builder.mutation({
       query: (tag) => ({
-        headers: {
-          orgId: org_id,
-          userId: userId,
-        },
-        url: `/cms/contracts/v1/admin-orgs/${org_id}/tags`,
+        url: `/cms/contracts/v1/admin-orgs/${orgId}/tags`,
         method: "PUT",
         body: tag,
       }),
@@ -538,82 +354,50 @@ export const apiSlice = createApi({
     }),
     deleteTag: builder.mutation({
       query: (arg) => ({
-        headers: {
-          orgId: org_id,
-          userId: userId,
-        },
-        url: `/cms/contracts/v1/admin-orgs/${org_id}/tags/${arg.tagId}`,
+        url: `/cms/contracts/v1/admin-orgs/${orgId}/tags/${arg.tagId}`,
         method: "DELETE",
       }),
       invalidatesTags: ["Tags", "partnerOrgs"],
     }),
     getExpiringContracts: builder.query({
       query: () => ({
-        headers: {
-          orgId: org_id,
-          userId: userId,
-        },
-        url: `/cms/contracts/v1/admin-orgs/${org_id}/expiring-contracts?count=5`,
+        url: `/cms/contracts/v1/admin-orgs/${orgId}/expiring-contracts?count=5`,
       }),
       providesTags: ["contractsList"],
     }),
     getBalanceTracker: builder.query({
       query: () => ({
-        headers: {
-          orgId: org_id,
-          userId: userId,
-        },
-        url: `/cms/contracts/v1/admin-orgs/${org_id}/exchange-balances`,
+        url: `/cms/contracts/v1/admin-orgs/${orgId}/exchange-balances`,
       }),
       providesTags: ["contractsList"],
     }),
     getActiveContracts: builder.query({
       query: () => ({
-        headers: {
-          orgId: org_id,
-          userId: userId,
-        },
-        url: `/cms/contracts/v1/admin-orgs/${org_id}/contract-count`,
+        url: `/cms/contracts/v1/admin-orgs/${orgId}/contract-count`,
       }),
       providesTags: ["contractsList"],
     }),
     getRecentContracts: builder.query({
       query: () => ({
-        headers: {
-          orgId: org_id,
-          userId: userId,
-        },
-        url: `/cms/contracts/v1/admin-orgs/${org_id}/recently-modified-contracts?count=5`,
+        url: `/cms/contracts/v1/admin-orgs/${orgId}/recently-modified-contracts?count=5`,
       }),
       providesTags: ["contractsList"],
     }),
     getRecentOrgs: builder.query({
       query: () => ({
-        headers: {
-          orgId: org_id,
-          userId: userId,
-        },
-        url: `/cms/contracts/v1/admin-orgs/${org_id}/recently-added-partner-orgs?count=5`,
+        url: `/cms/contracts/v1/admin-orgs/${orgId}/recently-added-partner-orgs?count=5`,
       }),
       providesTags: ["partnerOrgs"],
     }),
     getContractsOrgsCount: builder.query({
       query: () => ({
-        headers: {
-          orgId: org_id,
-          userId: userId,
-        },
-        url: `/cms/contracts/v1/admin-orgs/${org_id}/count`,
+        url: `/cms/contracts/v1/admin-orgs/${orgId}/count`,
       }),
       providesTags: ["contractsList", "partnerOrgs"],
     }),
     getOrgActivities: builder.query({
       query: () => ({
-        headers: {
-          orgId: org_id,
-          userId: userId,
-        },
-        url: `/uas/activity/v1/organizations/${org_id}/activities`,
+        url: `/uas/activity/v1/organizations/${orgId}/activities`,
       }),
       providesTags: [
         "partnerOrgs",
