@@ -34,7 +34,7 @@ export async function middleware(request: NextRequest) {
     }
 
     if (
-      data?.data?.userDetails?.organizationDetails?.organizationProducts?.find(
+      !data?.data?.userDetails?.organizationDetails?.organizationProducts?.find(
         (product: any) => product?.name === "CONTRACTS"
       ).allocated
     ) {
