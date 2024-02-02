@@ -15,7 +15,7 @@ export async function middleware(request: NextRequest) {
           "X-User-Email": parsedToken["X-User-Email"],
           "X-User-Token": parsedToken["X-User-Token"],
           "Content-Type": "application/json",
-          Accept: "application/json",
+          "Accept": "application/json",
         },
       }
     );
@@ -33,13 +33,14 @@ export async function middleware(request: NextRequest) {
       console.error("Error setting cookie:", error);
     }
 
-    // if (
-    //   !data?.data?.userDetails?.organizationDetails?.organizationProducts?.find(
-    //     (product: any) => product?.name === "CONTRACTS"
-    //   ).allocated
-    // ) {
-    //   return NextResponse.redirect(new URL("/restrict-access", request.url));
-    // }
+    if (
+      !data?.data?.userDetails?.organizationDetails?.organizationProducts?.find(
+        (product: any) => product?.name === "CONTRACTS"
+      ).allocated
+    ) {
+      return NextResponse.redirect(new URL("/restrict-access", request.url));
+    }
+    
   } else {
     return NextResponse.redirect(
       new URL(process.env.NEXT_PUBLIC_LOGIN_URL!, request.url)
@@ -48,13 +49,13 @@ export async function middleware(request: NextRequest) {
   return response;
 }
 
-// export const config = {
-//   matcher: [
-//     "/dashboard/",
-//     "/dashboard/(.*)",
-//     "/contracts",
-//     "/contracts/(.*)",
-//     "/organizations",
-//     "/organizations/(.*)",
-//   ],
-// };
+export const config = {
+  matcher: [
+    "/dashboard/",
+    "/dashboard/(.*)",
+    "/contracts",
+    "/contracts/(.*)",
+    "/organizations",
+    "/organizations/(.*)",
+  ],
+};

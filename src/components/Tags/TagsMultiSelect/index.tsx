@@ -91,7 +91,6 @@ const TagsMultiSelect = ({
     return (
       <div>
         <Button
-          tabIndex={0}
           variant="link"
           className="text-decoration-none"
           onClick={() => handleShowManageTags(true)}
