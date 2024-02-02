@@ -216,7 +216,7 @@ const ManageTagsOffcanvas = ({ show, handleClose, handleShow }: PropType) => {
       }
       return (
         <div className="color-input-check" key={color.orderId}>
-          <label tabIndex={0} style={labelStyle}>
+          <label tabIndex={0} style={labelStyle} aria-label="Select tag color">
             <Controller
               control={control}
               name="colorId"
@@ -244,7 +244,7 @@ const ManageTagsOffcanvas = ({ show, handleClose, handleShow }: PropType) => {
         <div className="d-flex justify-content-center">
           <Form.Group className="position-relative w-100 mb-1">
             <Form.Control
-              placeholder="Search Application Tags"
+              placeholder="Search Organization Tags"
               onChange={handleSearchChange}
             />
             <div className={styles.search__icon}>
@@ -377,6 +377,7 @@ const ManageTagsOffcanvas = ({ show, handleClose, handleShow }: PropType) => {
               <Form.Label className={styles.form__label}>Emoji</Form.Label>
               {!selectedEmojis && (
                 <Button
+                  aria-label="Emoji"
                   variant="link"
                   className={`${styles.emoji__btn} mb-3`}
                   onClick={toggleEmojiPicker}

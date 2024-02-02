@@ -1,21 +1,37 @@
 .bg__page {
-  background-color: #EEE;
+  background-color: #FFFFFF;
 }
 
 .feature__container {
-  width: 808px;
-  height: 622px;
+  width: 927px;
+  height: 418px;
 }
 
 .feature__icon {
-  width: 235px;
-  height: 235px;
+  width: 273px;
+  height: 182px;
+  display: flex;
+  flex-direction: column;
 }
 
-.feature__icon span {
-  font-size: var(--fs-500);
+.label {
+  font-size: 21px;
+  font-weight: 600;
 }
 
-.feature__icon p {
-  font-size: var(--fs-400);
+.desc {
+  font-size: 14px;
 }
+
+.footer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  overflow: hidden;
+}
+/* 
+.footer__bar {
+  height: 33px;
+  fill: #446372 !important;
+  background-color: #446372 !important;
+} */

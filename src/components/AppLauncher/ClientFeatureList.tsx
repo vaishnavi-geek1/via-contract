@@ -37,7 +37,7 @@ export default function ClientFeatureList() {
   ];
 
   const matchedIcons =
-    userDetailAuth?.organizationDetails?.organizationProducts?.map(
+    userDetailAuth?.organizationDetails?.organizationProducts?.filter((product: any) => product.name !== "SETTINGS").map(
       (item: any) => {
         const matchingIcon = ClientFeatureListData.find(
           (localIcon) => localIcon.name === item.name
