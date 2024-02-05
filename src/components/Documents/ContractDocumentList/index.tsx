@@ -98,6 +98,7 @@ const ContractDocumentList = ({
           <Col className="d-flex align-items-center justify-content-end">
             <Button
               variant="outline-danger"
+              aria-label="delete"
               onClick={() =>
                 handleShowDelete(document.partnerOrg.guid,document?.contract?.guid, document.guid)
               }

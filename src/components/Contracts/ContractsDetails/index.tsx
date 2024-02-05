@@ -25,7 +25,7 @@ import moment from "moment";
 const ContractsDetails = ({ contractId }: { contractId: string }) => {
   const [trackBalance, setTrackBalance] = useState("yes");
   const [onTrackCheck, setOnTrackCheck] = useState(true);
-  const [trackTime, setTrackTime] = useState("alltime");
+  const [trackTime, setTrackTime] = useState("All Time");
   const [contactId, setContactId] = useState(null);
   let [contact, setContact] = useState<string | any>("");
   const [expiryDateError, setExpiryDateError] = useState("");
@@ -162,7 +162,7 @@ const ContractsDetails = ({ contractId }: { contractId: string }) => {
           outgoingBalance: data?.outGoingBalance,
         },
         contractStatus: data?.statusTo?.label,
-        trackBy:trackTime
+        trackBy: trackTime
       };
       try {
         const response = await updateConDetails({
@@ -184,6 +184,7 @@ const ContractsDetails = ({ contractId }: { contractId: string }) => {
 
   useEffect(() => {
     let trackBal = contractData?.data?.enableTrackBalance === 1 ? true : false;
+    let trackBy:string = contractData?.data?.trackBy?.label ? contractData?.data?.trackBy?.label : trackTime
     const contractTypeSelectedValue = {
       value: contractData?.data?.contractType.id,
       label: `${contractData?.data.contractType.name}`,
@@ -210,6 +211,7 @@ const ContractsDetails = ({ contractId }: { contractId: string }) => {
     setValue("assignedTo", assignedToSelectedValue);
     setValue("statusTo", statusSelectedValue);
     setOnTrackCheck(trackBal);
+    setTrackTime(trackBy)
     setAssociateValue(contractData?.data.partnerOrg.guid);
     setContact(contactToSelectedValue?.value);
     if (!contractData?.data?.startDate) {
@@ -582,15 +584,15 @@ const ContractsDetails = ({ contractId }: { contractId: string }) => {
                         id="alltime"
                         type="radio"
                         label="All Time"
-                        value="alltime"
-                        checked={trackTime === "alltime"}
+                        value="All Time"
+                        checked={trackTime === "All Time"}
                       />
                       <Form.Check
                         id="yearly"
                         type="radio"
                         label="Yearly"
-                        value="yearly"
-                        checked={trackTime === "yearly"}
+                        value="Yearly"
+                        checked={trackTime === "Yearly"}
                       />
                     </Form.Group>
                   </Row>
