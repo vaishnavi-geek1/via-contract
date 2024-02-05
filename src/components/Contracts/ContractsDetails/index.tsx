@@ -25,7 +25,7 @@ import moment from "moment";
 const ContractsDetails = ({ contractId }: { contractId: string }) => {
   const [trackBalance, setTrackBalance] = useState("yes");
   const [onTrackCheck, setOnTrackCheck] = useState(true);
-  const [trackTime, setTrackTime] = useState("yes");
+  const [trackTime, setTrackTime] = useState("alltime");
   const [contactId, setContactId] = useState(null);
   let [contact, setContact] = useState<string | any>("");
   const [expiryDateError, setExpiryDateError] = useState("");
@@ -162,6 +162,7 @@ const ContractsDetails = ({ contractId }: { contractId: string }) => {
           outgoingBalance: data?.outGoingBalance,
         },
         contractStatus: data?.statusTo?.label,
+        trackBy:trackTime
       };
       try {
         const response = await updateConDetails({
@@ -581,15 +582,15 @@ const ContractsDetails = ({ contractId }: { contractId: string }) => {
                         id="alltime"
                         type="radio"
                         label="All Time"
-                        value="yes"
-                        checked={trackTime === "yes"}
+                        value="alltime"
+                        checked={trackTime === "alltime"}
                       />
                       <Form.Check
                         id="yearly"
                         type="radio"
                         label="Yearly"
-                        value="no"
-                        checked={trackTime === "no"}
+                        value="yearly"
+                        checked={trackTime === "yearly"}
                       />
                     </Form.Group>
                   </Row>

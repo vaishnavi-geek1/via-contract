@@ -49,7 +49,7 @@ const Page = () => {
   const [associateValue, setAssociateValue] = useState<string | any>("");
   let [contact, setContact] = useState<string | any>("");
   const [trackBalance, setTrackBalance] = useState("yes");
-  const [trackTime, setTrackTime] = useState("yes");
+  const [trackTime, setTrackTime] = useState("alltime");
   const [contactId, setContactId] = useState(null);
   const [activeStep, setActiveStep] = useState(1);
   const [effectiveDateError, setEffectiveDateError] = useState("");
@@ -262,6 +262,7 @@ const Page = () => {
           partnerOrgId: partnerOrgGuid?.[0]?.guid,
           primaryContactPersonId: contactGuid,
         },
+        trackBy:trackTime
       };
 
       if (activeStep === 1) {
@@ -603,15 +604,15 @@ const Page = () => {
                           id="alltime"
                           type="radio"
                           label="All Time"
-                          value="yes"
-                          checked={trackTime === "yes"}
+                          value="alltime"
+                          checked={trackTime === "alltime"}
                         />
                         <Form.Check
                           id="yearly"
                           type="radio"
                           label="Yearly"
-                          value="no"
-                          checked={trackTime === "no"}
+                          value="yearly"
+                          checked={trackTime === "yearly"}
                         />
                       </Form.Group>
                     </>
