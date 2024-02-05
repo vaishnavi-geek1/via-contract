@@ -101,12 +101,16 @@ const ContractSidebar = ({ contractId }: { contractId: string }) => {
               </div>
             </Card.Body>
           </Card>
-          <div className="pt-3 mt-2 px-2">
-            <span className={`${nunito.className} ${styles.label}`}>Assigned To</span>
-            {contractData?.data?.assignedTo ?
-             <p>
-              <span>{contractData?.data?.assignedTo?.firstName + ' ' +contractData?.data?.assignedTo?.lastName}</span>
-            </p>: ''}
+         
+          <div className="px-2 pt-4 mt-2">
+            <div className="d-flex">
+              <span>Assigned To:</span>
+            </div>
+            <span>
+              {contractData?.data?.assignedTo?.firstName || contractData?.data?.assignedTo?.lastName
+                ? `${contractData?.data?.assignedTo?.firstName} ${contractData?.data?.assignedTo?.lastName}`
+                : `NA`}
+            </span>
           </div>
         </div>
         <div className="p-4">
