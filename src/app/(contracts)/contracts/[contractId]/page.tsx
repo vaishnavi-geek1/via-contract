@@ -116,7 +116,7 @@ const Page = ({
       balanceList?.data && contractData?.data?.enableTrackBalance ?
         <div className="d-xl-flex d-lg-flex d-sm-flex">
           <div className={`mx-2 ${styles.incomingBalance} ${incomingColor}`}>
-            <h6 htmlFor="incomingbalance" className="mb-0">
+            <h6 className="mb-0">
               Incoming Balance
               <p className="mb-3 mt-2">{`${tabBalance?.incomingBal} of ${totalBalance?.totalIncoming}`}</p>
             </h6>
