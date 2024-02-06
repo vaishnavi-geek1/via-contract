@@ -363,6 +363,7 @@ const Page = () => {
               />
             </Form.Label>
             <Form.Control
+              id="contractName"
               className="mb-1"
               placeholder="Enter Contract Name"
               {...register("contractName")}

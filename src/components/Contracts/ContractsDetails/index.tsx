@@ -279,6 +279,7 @@ const ContractsDetails = ({ contractId }: { contractId: string }) => {
                   <TooltipOverlay content="Give a descriptive name of the contract for easy identification." />
                 </div>
                 <Form.Control
+                  id="contractName"
                   className="mb-1"
                   placeholder="Enter Contract Name"
                   {...register("contractName")}
@@ -352,6 +353,7 @@ const ContractsDetails = ({ contractId }: { contractId: string }) => {
                   <TooltipOverlay content="Enter Contract Value" />
                 </div>
                 <Form.Control
+                  id="contractValue"
                   className="mb-1"
                   placeholder="Enter Contract Value"
                   {...register("totalValue")}
