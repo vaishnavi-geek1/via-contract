@@ -549,7 +549,7 @@ const Page = () => {
                     <>
                       <Row className="mt-4 mb-4">
                         <Col md={4}>
-                          <Form.Label className="d-flex">
+                          <Form.Label htmlFor="incomingbalance"  className="d-flex">
                             Incoming Balance
                             <TooltipOverlay
                               placement={position}

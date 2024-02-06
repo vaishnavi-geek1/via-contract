@@ -546,7 +546,7 @@ const ContractsDetails = ({ contractId }: { contractId: string }) => {
                 <>
                   <Row className="mt-4 mb-4 mx-3">
                     <Col md={3}>
-                      <Form.Label className="d-flex">
+                      <Form.Label htmlFor="incomingbalance" className="d-flex">
                         Incoming Balance
                         <TooltipOverlay content="Enter the incoming balance" />
                       </Form.Label>
