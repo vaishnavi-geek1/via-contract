@@ -1,7 +1,6 @@
 "use client";
 
 import Image from "next/image";
-import OrgLogo from "/public/via-logo.png";
 import styles from "./styles.module.css";
 import { Button } from "react-bootstrap";
 import { nunito } from "@/app/fonts";
@@ -10,7 +9,6 @@ import { useSidebarContext } from "@/context/SidebarContext";
 import { SideNavData } from "./SideNavData";
 import { usePathname } from "next/navigation";
 import { useSelector } from "react-redux";
-import UserDefault from "@/svg/UserDefault";
 
 const SidebarNav = () => {
   const { isOpen, toggleIsOpen } = useSidebarContext();
@@ -18,6 +16,7 @@ const SidebarNav = () => {
   const { userDetailAuth } = useSelector((store: any) => store.userAuth);
 
   const timestamp = new Date().getTime();
+  const orglogo = `${process.env.NEXT_PUBLIC_API_BASEURL}${userDetailAuth?.organizationDetails?.branding?.logoURI}`
 
   return (
     <aside className={`sidebar d-none d-md-block`} data-collapse={isOpen}>
@@ -56,7 +55,15 @@ const SidebarNav = () => {
                   alt="organization logo"
                 />
               ) : (
-                <UserDefault />
+                userDetailAuth?.organizationDetails?.branding?.logoURI ? (
+                  <Image
+                    fill
+                    src={`${orglogo}?${timestamp}`}
+                    alt="organization logo"
+                    priority={true}
+                    unoptimized={true}
+                  />
+                ) : null
               )}
             </div>
             <h6
