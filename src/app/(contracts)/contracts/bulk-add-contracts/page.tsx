@@ -21,6 +21,7 @@ import FileUpload from "@/components/FileUpload";
 import { ViewData } from "./data";
 import Info from "@/svg/info";
 import LeftInfoSidebar from "@/svg/leftInfoSidebar";
+import Link from "next/link";
 
 type PropType = {
   show: boolean;
@@ -250,9 +251,15 @@ const Page = () => {
   const renderStepOne = () => {
     return (
       <Col lg={10} className="mx-auto">
-        <h5 className="mt-5 mb-2">Upload Contract CSV</h5>
+        <h6 className={`mt-5 ${nunito.className} ${styles.title}`}>Upload Contract CSV</h6>
         <p className={`${nunito.className} mb-0`}>
-          Select your contract CSV document and upload. Download CSV template
+          Select your contract CSV document and upload. 
+          <Link
+            href="#"
+            className={`${nunito.className} ${styles.subtitle} fw-bold`}
+          >
+            Download CSV template
+          </Link>
         </p>
         <div className="my-4">
           <FileUpload
@@ -270,7 +277,7 @@ const Page = () => {
   const renderStepTwo = () => {
     return (
       <Col lg={10} className="mx-auto">
-        <h5 className="mt-5 mb-2">Review Contract CSV Import</h5>
+        <h6 className={`mt-5 ${nunito.className} ${styles.title}`}>Review Contract CSV Import</h6>
         <p className={`${nunito.className} mb-0`}>
           Review your CSV Field Mappings and select ‘Import’ to create contracts.
         </p>
