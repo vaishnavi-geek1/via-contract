@@ -273,7 +273,7 @@ const ContractsDetails = ({ contractId }: { contractId: string }) => {
             <Col md>
               <Form.Group className="mb-4 mx-4">
                 <div className="d-flex">
-                  <Form.Label className="required-field">
+                  <Form.Label htmlFor="contractName" className="required-field">
                     Contract Name
                   </Form.Label>
                   <TooltipOverlay content="Give a descriptive name of the contract for easy identification." />
@@ -292,7 +292,7 @@ const ContractsDetails = ({ contractId }: { contractId: string }) => {
             <Col md>
               <Form.Group className="mb-4 mx-4">
                 <div className="d-flex">
-                  <Form.Label className="required-field">Status</Form.Label>
+                  <Form.Label htmlFor="status" className="required-field">Status</Form.Label>
                   <TooltipOverlay content="Select the status." />
                 </div>
                 <Controller
@@ -319,7 +319,7 @@ const ContractsDetails = ({ contractId }: { contractId: string }) => {
             <Col md>
               <Form.Group className="mb-4 mx-4">
                 <div className="d-flex">
-                  <Form.Label className="required-field">
+                  <Form.Label htmlFor="assignedTo" className="required-field">
                     Assigned To
                   </Form.Label>
                   <TooltipOverlay content="Select the internal team member responsible for overseeing this contract." />
@@ -347,7 +347,7 @@ const ContractsDetails = ({ contractId }: { contractId: string }) => {
             <Col md>
               <Form.Group className="mb-4 mx-4">
                 <div className="d-flex">
-                  <Form.Label className="required-field">
+                  <Form.Label htmlFor="contractValue" className="required-field">
                     Contract Value
                   </Form.Label>
                   <TooltipOverlay content="Enter Contract Value" />
@@ -364,7 +364,7 @@ const ContractsDetails = ({ contractId }: { contractId: string }) => {
           <Row>
             <Col md>
               <Form.Group className="mb-4 mx-4">
-                <Form.Label className="d-flex">
+                <Form.Label htmlFor="contractEffectiveDate" className="d-flex">
                   Contract Effective Date
                   <span className={`${styles.star_Icon}`}>*</span>
                   <TooltipOverlay content="Enter the contract effective date" />
@@ -384,7 +384,7 @@ const ContractsDetails = ({ contractId }: { contractId: string }) => {
             </Col>
             <Col md>
               <Form.Group className="mb-4 mx-4">
-                <Form.Label className="d-flex">
+                <Form.Label htmlFor="contractExpiryDate" className="d-flex">
                   Contract Expiry Date
                   <span className={`${styles.star_Icon}`}>*</span>
                   <TooltipOverlay content="Enter the contract expiry date" />
@@ -419,7 +419,7 @@ const ContractsDetails = ({ contractId }: { contractId: string }) => {
           <Row>
             <Col md={6}>
               <Form.Group className="mb-4 mx-4">
-                <Form.Label className="d-flex">
+                <Form.Label htmlFor="partnerOrg" className="d-flex">
                   Associated Partner Organization
                   <span className={`${styles.star_Icon}`}>*</span>
                   <TooltipOverlay content="Enter the contract partner organization" />
@@ -444,7 +444,7 @@ const ContractsDetails = ({ contractId }: { contractId: string }) => {
             <Col md={6}>
               <Form.Group className="mb-4 mx-4">
                 <div className="d-flex">
-                  <Form.Label className="required-field">
+                  <Form.Label htmlFor="primaryContact" className="required-field">
                     Primary Contact
                   </Form.Label>
                   <TooltipOverlay content="Primary contact for this organization." />
@@ -480,7 +480,7 @@ const ContractsDetails = ({ contractId }: { contractId: string }) => {
             <Col md={6}>
               <Form.Group className="mt-1 mx-4">
                 <div className="d-flex">
-                  <Form.Label className="required-field">
+                  <Form.Label htmlFor="contractType" className="required-field">
                     Contract Type
                   </Form.Label>
                   <TooltipOverlay content="Enter the contract type" />
@@ -561,7 +561,7 @@ const ContractsDetails = ({ contractId }: { contractId: string }) => {
                       </div>
                     </Col>
                     <Col md={3}>
-                      <Form.Label className="d-flex">
+                      <Form.Label htmlFor="outgoingbalance" className="d-flex">
                         Outgoing Balance
                         <TooltipOverlay content="Enter the outcoming balance" />
                       </Form.Label>
