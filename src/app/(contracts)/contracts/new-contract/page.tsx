@@ -428,7 +428,7 @@ const Page = () => {
 
           <Form.Group className="mt-4">
             <div className="d-flex">
-              <Form.Label className="required-field">Assigned To</Form.Label>
+              <Form.Label className="required-field" htmlFor="assignedTo">Assigned To</Form.Label>
               <TooltipOverlay
                 placement={position}
                 content="Select the internal team member responsible for overseeing this contract."
@@ -459,7 +459,7 @@ const Page = () => {
             <Col md={6}>
               <Form.Group className="mt-1">
                 <div className="d-flex">
-                  <Form.Label className="required-field">
+                  <Form.Label className="required-field" htmlFor="contractType">
                     Contract Type
                   </Form.Label>
                   <TooltipOverlay

@@ -33,3 +33,25 @@
     font-size: 18px;
     font-weight: 500;
 }
+
+.contractRadio input[type='radio'] {
+    border: 1px solid #446372;
+    background-color: #fff !important;
+    border-radius: 50%;
+    outline: none;
+    box-shadow: none !important;
+    transition: box-shadow 0.3s ease;
+}
+  
+.contractRadio input[type='radio']:before {
+    content: '';
+    display: block;
+    width: 70%;
+    height: 70%;
+    margin: 13% auto;
+    border-radius: 50%;
+}
+  
+.contractRadio input[type='radio']:checked:before {
+    background: #446372 !important;
+}
