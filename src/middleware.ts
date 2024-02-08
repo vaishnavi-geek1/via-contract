@@ -15,13 +15,16 @@ export async function middleware(request: NextRequest) {
           "X-User-Email": parsedToken["X-User-Email"],
           "X-User-Token": parsedToken["X-User-Token"],
           "Content-Type": "application/json",
-          "Accept": "application/json",
+          Accept: "application/json",
         },
       }
     );
 
     const data = await apiResponse.json();
     try {
+      response.cookies.set("Authorization", `Bearer ${data?.data?.jwtToken}`, {
+        path: "/",
+      });
       response.cookies.set(
         "orgId",
         data?.data?.userDetails?.organizationDetails?.guid,
@@ -40,7 +43,6 @@ export async function middleware(request: NextRequest) {
     ) {
       return NextResponse.redirect(new URL("/restrict-access", request.url));
     }
-    
   } else {
     return NextResponse.redirect(
       new URL(process.env.NEXT_PUBLIC_LOGIN_URL!, request.url)
