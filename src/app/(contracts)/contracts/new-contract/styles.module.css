@@ -8,6 +8,12 @@
     margin: 0 4px;
 }
 
+.subHead{
+    font-size: 21px;
+    font-weight: 600;
+    color: var(--black, #373737);
+}
+
 .create_contract_con{
     border-radius: 15px;
     background: var(--white, #FFF);
