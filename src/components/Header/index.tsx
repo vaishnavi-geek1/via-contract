@@ -18,7 +18,7 @@ const Header = () => {
   useEffect(() => {
     if (data) {
       document.documentElement.style.setProperty(
-        "--secondary-darkest",
+        "--quaternary-dark",
         data?.data?.userDetails?.organizationDetails?.branding?.primaryColor
       );
       dispatch(userDetailAuth(data?.data?.userDetails));
