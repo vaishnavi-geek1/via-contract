@@ -428,7 +428,7 @@ const Page = () => {
 
           <Form.Group className="mt-4">
             <div className="d-flex">
-              <Form.Label className="required-field">Assigned To</Form.Label>
+              <Form.Label className="required-field" htmlFor="assignedTo">Assigned To</Form.Label>
               <TooltipOverlay
                 placement={position}
                 content="Select the internal team member responsible for overseeing this contract."
@@ -439,6 +439,7 @@ const Page = () => {
               name="assignedTo"
               render={({ field }) => (
                 <Select
+                  aria-label="Select Assigned To"
                   ref={field.ref}
                   placeholder={
                     <div className="select-placeholder-text">
@@ -459,7 +460,7 @@ const Page = () => {
             <Col md={6}>
               <Form.Group className="mt-1">
                 <div className="d-flex">
-                  <Form.Label className="required-field">
+                  <Form.Label className="required-field" htmlFor="contractType">
                     Contract Type
                   </Form.Label>
                   <TooltipOverlay
@@ -472,6 +473,7 @@ const Page = () => {
                   name="contractType"
                   render={({ field }) => (
                     <Select
+                      aria-label="Select Contract type"
                       ref={field.ref}
                       placeholder={
                         <div className="select-placeholder-text">
@@ -553,7 +555,7 @@ const Page = () => {
                     <>
                       <Row className="mt-4 mb-4">
                         <Col md={4}>
-                          <Form.Label htmlFor="incomingbalance"  className="d-flex">
+                          <Form.Label htmlFor="incoming-balance"  className="d-flex">
                             Incoming Balance
                             <TooltipOverlay
                               placement={position}
@@ -562,6 +564,7 @@ const Page = () => {
                           </Form.Label>
                           <div className={`${styles.input__view}`}>
                             <Form.Control
+                              id="incoming-balance"
                               className="mb-1"
                               placeholder="2"
                               {...register("inComingBalance")}
@@ -572,7 +575,7 @@ const Page = () => {
                           </Form.Text>
                         </Col>
                         <Col md={4}>
-                          <Form.Label className="d-flex">
+                          <Form.Label className="d-flex" htmlFor="outgoing-balance">
                             Outgoing Balance
                             <TooltipOverlay
                               placement={position}
@@ -580,7 +583,8 @@ const Page = () => {
                             />
                           </Form.Label>
                           <div className={`${styles.input__view}`}>
-                            <input
+                            <Form.Control
+                              id="outgoing-balance"
                               placeholder="3"
                               className="form-control"
                               {...register("outGoingBalance")}
@@ -641,7 +645,7 @@ const Page = () => {
               </Form.Label>
               <div className={`${styles.input__view}`}>
                 <Form.Select
-                  id="partner-org"
+                  aria-label="partner-org"
                   onChange={(e) => onChangeAssociate(e)}
                   value={associateValue}
                 >
@@ -678,7 +682,7 @@ const Page = () => {
               </Form.Label>
               <div className={`${styles.input__view}`}>
                 <Form.Select
-                  id="primary-contact"
+                  aria-label="primary-contact"
                   value={contact}
                   onChange={(e) => onChangeContact(e)}
                 >
