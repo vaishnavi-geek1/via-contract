@@ -351,7 +351,7 @@ const Page = () => {
   const renderStepOne = () => {
     return (
       <>
-        <h5 className={`mt-5 mb-0 ${styles.title}`}>Contract Details</h5>
+        <h2 className={`mt-5 mb-0 ${nunito.className} ${styles.subHead} ${styles.title}`}>Contract Details</h2>
         <div className={`mt-3 ${styles.contract_form}`}>
           <div>
             <Form.Label className="d-flex" htmlFor="contractName">
@@ -439,6 +439,7 @@ const Page = () => {
               name="assignedTo"
               render={({ field }) => (
                 <Select
+                  id="assignedTo"
                   aria-label="Select Assigned To"
                   ref={field.ref}
                   placeholder={
@@ -460,7 +461,7 @@ const Page = () => {
             <Col md={6}>
               <Form.Group className="mt-1">
                 <div className="d-flex">
-                  <Form.Label className="required-field" htmlFor="contractType">
+                  <Form.Label className="required-field" htmlFor="contract-type">
                     Contract Type
                   </Form.Label>
                   <TooltipOverlay
@@ -473,6 +474,7 @@ const Page = () => {
                   name="contractType"
                   render={({ field }) => (
                     <Select
+                      id="contract-type"
                       aria-label="Select Contract type"
                       ref={field.ref}
                       placeholder={
@@ -632,7 +634,7 @@ const Page = () => {
 
           <hr></hr>
 
-          <h5 className="mt-3">Partner Organization Details</h5>
+          <h2 className={`mt-3 ${nunito.className} ${styles.subHead}`}>Partner Organization Details</h2>
           <div className="mt-3">
             <div>
               <Form.Label className="d-flex" htmlFor="partner-org">
@@ -645,6 +647,7 @@ const Page = () => {
               </Form.Label>
               <div className={`${styles.input__view}`}>
                 <Form.Select
+                  id="partner-org"
                   aria-label="partner-org"
                   onChange={(e) => onChangeAssociate(e)}
                   value={associateValue}
@@ -682,6 +685,7 @@ const Page = () => {
               </Form.Label>
               <div className={`${styles.input__view}`}>
                 <Form.Select
+                  id="primary-contact"
                   aria-label="primary-contact"
                   value={contact}
                   onChange={(e) => onChangeContact(e)}
