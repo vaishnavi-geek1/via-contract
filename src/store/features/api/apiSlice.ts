@@ -1,16 +1,13 @@
 import cookie from "@/lib/cookie";
 import { createApi, fetchBaseQuery } from "@reduxjs/toolkit/query/react";
 
-const { token, userId, orgId } = cookie;
+const { token, jwtToken, userId, orgId } = cookie;
 
 export const apiSlice = createApi({
   reducerPath: "api",
   baseQuery: fetchBaseQuery({
     baseUrl: process.env.NEXT_PUBLIC_API_BASEURL,
-    headers: {
-      orgId: orgId,
-      userId: userId,
-    },
+    headers: jwtToken,
   }),
   tagTypes: [
     "partnerOrgs",

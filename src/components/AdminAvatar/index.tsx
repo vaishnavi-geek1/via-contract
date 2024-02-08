@@ -7,7 +7,6 @@ import { useSelector } from "react-redux";
 import UserDefault from "@/svg/UserDefault";
 
 const AdminAvatar = () => {
-  const { viaAuthResponse } = useSelector((store: any) => store.viaAuthDetail);
   const { userDetailAuth } = useSelector((store: any) => store.userAuth);
 
   const timestamp = new Date().getTime();
@@ -20,9 +19,9 @@ const AdminAvatar = () => {
         className="header-toggle pe-0"
       >
         <div className="avatar">
-          {viaAuthResponse?.avatar ? (
+          {userDetailAuth?.profilePictureURI ? (
             <Image
-              src={`${viaAuthResponse?.avatar}?${timestamp}`}
+              src={`${userDetailAuth?.profilePictureURI}?${timestamp}`}
               alt="avatar"
               fill
               className="rounded-5"
@@ -40,7 +39,7 @@ const AdminAvatar = () => {
         <div className="d-flex flex-column align-items-center my-3">
           <div className={`mb-2 ${styles.admin__avatar__img}`}>
             <Image
-              src={`${viaAuthResponse?.avatar}?${timestamp}`}
+              src={`${userDetailAuth?.profilePictureURI}?${timestamp}`}
               fill
               alt="avatar"
             />
