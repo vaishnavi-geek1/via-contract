@@ -354,7 +354,7 @@ const Page = () => {
         <h5 className={`mt-5 mb-0 ${styles.title}`}>Contract Details</h5>
         <div className={`mt-3 ${styles.contract_form}`}>
           <div>
-            <Form.Label className="d-flex">
+            <Form.Label className="d-flex" htmlFor="contractName">
               Contract Name
               <span className={`${styles.star_Icon}`}>*</span>
               <TooltipOverlay
@@ -374,7 +374,7 @@ const Page = () => {
           </div>
           <Row className={`mt-4 ${styles.type}`}>
             <Col lg={6}>
-              <Form.Label className="d-flex">
+              <Form.Label className="d-flex" htmlFor="effectiveDate">
                 Contract Effective Date
                 <span className={`${styles.star_Icon}`}>*</span>
                 <TooltipOverlay
@@ -384,6 +384,7 @@ const Page = () => {
               </Form.Label>
               <div className={`${styles.contractDropdown}`}>
                 <DatePicker
+                  id="effectiveDate"
                   selected={effectiveDate}
                   onChange={(date: any) => onChangeEffective(date)}
                   showYearDropdown
@@ -398,7 +399,7 @@ const Page = () => {
               </div>
             </Col>
             <Col lg={6}>
-              <Form.Label className="d-flex">
+              <Form.Label className="d-flex" htmlFor="expiryDate">
                 Contract Expiry Date
                 <span className={`${styles.star_Icon}`}>*</span>
                 <TooltipOverlay
@@ -408,6 +409,7 @@ const Page = () => {
               </Form.Label>
               <div className={`${styles.contractDropdown}`}>
                 <DatePicker
+                  id="expiryDate"
                   selected={expiryDate}
                   onChange={(date: any) => onChangeExpiry(date)}
                   minDate={
@@ -487,7 +489,7 @@ const Page = () => {
               </Form.Group>
             </Col>
             <Col md={6}>
-              <Form.Label className="d-flex">
+              <Form.Label className="d-flex" htmlFor="totalValue">
                 Total Value
                 <TooltipOverlay
                   placement={position}
@@ -496,6 +498,7 @@ const Page = () => {
               </Form.Label>
               <div className={`${styles.input__view}`}>
                 <Form.Control
+                  id="totalValue"
                   className="mb-1"
                   placeholder="Enter Total Value"
                   {...register("totalValue")}
@@ -628,7 +631,7 @@ const Page = () => {
           <h5 className="mt-3">Partner Organization Details</h5>
           <div className="mt-3">
             <div>
-              <Form.Label className="d-flex">
+              <Form.Label className="d-flex" htmlFor="partner-org">
                 Associated Partner Organization
                 <span className={`${styles.star_Icon}`}>*</span>
                 <TooltipOverlay
@@ -638,6 +641,7 @@ const Page = () => {
               </Form.Label>
               <div className={`${styles.input__view}`}>
                 <Form.Select
+                  id="partner-org"
                   onChange={(e) => onChangeAssociate(e)}
                   value={associateValue}
                 >
@@ -664,7 +668,7 @@ const Page = () => {
             </div>
 
             <div className="mt-4">
-              <Form.Label className="d-flex">
+              <Form.Label className="d-flex" htmlFor="primary-contact">
                 Contract Primary Contact
                 <span className={`${styles.star_Icon}`}>*</span>
                 <TooltipOverlay
@@ -674,6 +678,7 @@ const Page = () => {
               </Form.Label>
               <div className={`${styles.input__view}`}>
                 <Form.Select
+                  id="primary-contact"
                   value={contact}
                   onChange={(e) => onChangeContact(e)}
                 >
