@@ -15,14 +15,14 @@ export async function middleware(request: NextRequest) {
           "X-User-Email": parsedToken["X-User-Email"],
           "X-User-Token": parsedToken["X-User-Token"],
           "Content-Type": "application/json",
-          Accept: "application/json",
+          "Accept": "application/json",
         },
       }
     );
 
     const data = await apiResponse.json();
     try {
-      response.cookies.set("Authorization", `Bearer ${data?.data?.jwtToken}`, {
+      response.cookies.set("jwt-token", data?.data?.jwtToken, {
         path: "/",
       });
       response.cookies.set(
