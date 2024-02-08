@@ -419,7 +419,7 @@ const ContractsDetails = ({ contractId }: { contractId: string }) => {
           <Row>
             <Col md={6}>
               <Form.Group className="mb-4 mx-4">
-                <Form.Label htmlFor="partnerOrg" className="d-flex">
+                <Form.Label aria-label="associated-partner-organization" className="d-flex">
                   Associated Partner Organization
                   <span className={`${styles.star_Icon}`}>*</span>
                   <TooltipOverlay content="Enter the contract partner organization" />
@@ -444,7 +444,7 @@ const ContractsDetails = ({ contractId }: { contractId: string }) => {
             <Col md={6}>
               <Form.Group className="mb-4 mx-4">
                 <div className="d-flex">
-                  <Form.Label htmlFor="primaryContact" className="required-field">
+                  <Form.Label aria-label="primaryContact" htmlFor="primaryContact" className="required-field">
                     Primary Contact
                   </Form.Label>
                   <TooltipOverlay content="Primary contact for this organization." />
