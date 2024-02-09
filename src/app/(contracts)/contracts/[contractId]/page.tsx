@@ -28,6 +28,7 @@ const Page = ({
   const { data: contractData } = useGetConDetailsQuery(contractId);
   const selectedTab = searchParams.tab ? searchParams.tab : (contractData?.data?.contractType?.id === 1 ? "documents" : "exchange-balance");
   const { data: balanceList } = useGetExchangeBalanceQuery(contractId);
+  console.log(balanceList,'balanceList')
   let tabBalance = {
     incomingBal: balanceList?.data?.incomingStudent,
     outgoingBal: balanceList?.data?.outgoingStudent,
