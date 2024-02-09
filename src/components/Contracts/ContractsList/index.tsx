@@ -129,7 +129,7 @@ const ContractsList = ({ partnerOrgId }: { partnerOrgId: string }) => {
   };
 
   return (
-    <section>
+    <section className="bg-white content-container p-3 shadow">
       <div className="d-flex align-items-end justify-content-between">
         <div className="d-flex">
           <Search

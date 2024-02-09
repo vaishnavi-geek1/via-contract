@@ -83,7 +83,7 @@ const Page = ({
             </h1>
           </div>
           <div className={`${styles.tabs__container} d-none d-lg-block`}>
-            <Tabs activeKey={selectedTab} className="my-3">
+            <Tabs activeKey={selectedTab}>
               {tabs.map((tab) => {
                 return (
                   <Tab

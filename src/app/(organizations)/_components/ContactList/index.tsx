@@ -138,7 +138,7 @@ const ContactList = ({ partnerOrgId }: { partnerOrgId: string }) => {
   }, []);
 
   return (
-    <div className="my-3">
+    <div className="bg-white content-container p-3 shadow">
       <div className="d-block d-sm-flex align-items-end justify-content-between">
         <div className="d-block d-sm-flex align-items-center justify-content-between mb-sm-0 mb-3">
           <Search

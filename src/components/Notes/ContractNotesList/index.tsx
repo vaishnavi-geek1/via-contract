@@ -57,7 +57,7 @@ const ContractNotesList = ({ contractId }: { contractId: string }) => {
   };
 
   return (
-    <section>
+    <section className="bg-white content-container p-3 shadow">
       <div className="d-flex align-items-end justify-content-between">
         <Search 
           placeholder="Search Notes"

@@ -186,7 +186,7 @@ const ContractDocumentList = ({
   }
 
   return (
-    <section>
+    <section className="bg-white content-container p-3 shadow">
       <div className="d-xl-flex d-lg-flex d-sm-flex align-items-end justify-content-between">
         <Search
           placeholder="Search Documents"

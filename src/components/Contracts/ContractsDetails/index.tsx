@@ -266,7 +266,7 @@ const ContractsDetails = ({ contractId }: { contractId: string }) => {
   };
 
   return (
-    <div className="bg-body py-4 my-4 rounded-3 border">
+    <div className="bg-body py-4 rounded-3 bg-white content-container p-3 shadow">
       <Form>
         <Container>
           <Row>
