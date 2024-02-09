@@ -8,14 +8,67 @@ import Link from "next/link";
 import Image from "next/image";
 import React, { useState } from "react";
 import { Breadcrumb, Button, Col } from "react-bootstrap";
-import UploadCSV from "./_components/UploadCSV";
 import ReviewCSV from "./_components/ReviewCSV";
+import { useAddOrgBulkFilesMutation } from "@/store/features/api/apiSlice";
+import FileUpload from "@/components/FileUpload";
+import ToastNotification from "@/components/common/ToastNotification";
 
 const Page = () => {
   const [activeStep, setActiveStep] = useState(1);
+  const [uploadErr, setUploadErr] = useState<string | any>("");
+  const [uploadFileArr, setUploadFileArr] = useState<string | any>([]);
+  const [showToast, setShowToast] = useState(false);
+  const [
+    uploadbulkDocuments,{ isLoading, isSuccess }
+  ] = useAddOrgBulkFilesMutation();
+
+  const toggleShowToast = () => {
+    setShowToast(!showToast);
+  };
+
+  const handleFilesChange = (files: File[]) => {
+    if (files?.length === 0) {
+      setUploadErr(
+        "The file you choose is not valid, kindly choose File Types: .csv"
+      );
+    }
+    for (let i = 0; i < files.length; i++) {
+      let checkFileSize = files[i].size / 1024 / 1024;
+      if (checkFileSize <= 10) {
+        uploadFileArr.push(files[i]);
+      }
+      if (checkFileSize > 10) {
+        setUploadErr("File size is greater than maximum limit");
+      }
+    }
+    setUploadFileArr(uploadFileArr);
+  };
+
+  const onDelete = (item: any) => {
+    setUploadFileArr([
+      ...uploadFileArr.filter((data: any) => data?.name !== item?.name),
+    ]);
+    setUploadErr("");
+  };
+
+  const uploadDocuments = async () => {
+    let uploadData: any = uploadFileArr;
+    let formData = new FormData();
+    uploadData.forEach((file: any, i: any) => {
+      formData.append(`template`, file, file.name);
+    });
+
+    const response = await uploadbulkDocuments({
+      formData,
+    }).unwrap();
+    toggleShowToast();
+  };
 
   const onClickNext = () => {
     if (activeStep < 3) setActiveStep(activeStep + 1);
+    if(activeStep === 1){
+      uploadDocuments()
+    }
   };
 
   return (
@@ -103,7 +156,21 @@ const Page = () => {
                   </Button>
                 </div>
                 {activeStep === 1 ? (
-                  <UploadCSV />
+                  <Col lg={10} className="mx-auto">
+                    <h5 className="mt-5 mb-2">Upload Organization CSV</h5>
+                    <p className={`${nunito.className} mb-0`}>
+                      Select your organization CSV document and upload to bulk import organizations.
+                    </p>
+                    <div className="my-4">
+                      <FileUpload
+                        onFilesChange={handleFilesChange}
+                        onFileDelete={(item: any) => onDelete(item)}
+                        error={uploadErr}
+                        filesList={uploadFileArr}
+                        pageType="bulkAdd"
+                      />
+                    </div>
+                  </Col>
                 ) : activeStep === 2 ? (
                   <ReviewCSV />
                 ) : activeStep === 3 ? (
@@ -132,7 +199,7 @@ const Page = () => {
                 )}
                 <div className="d-flex justify-content-end gap-3 mb-5 pe-5 me-2">
                   <Button variant="outline-primary" href="/organizations">
-                    <span>Cancle</span>
+                    <span>Cancel</span>
                   </Button>
                   <Button variant="primary" onClick={onClickNext}>
                     <span>Next</span>
@@ -143,6 +210,14 @@ const Page = () => {
             </div>
           </div>
         </div>
+
+        <ToastNotification
+          show={showToast}
+          toggleShow={toggleShowToast}
+          title="Upload Bulk Organization"
+          message={isSuccess ? "Template uploaded." : "Error Creating"}
+          type={isSuccess ? "success" : "danger"}
+        />
       </main>
     </>
   );
