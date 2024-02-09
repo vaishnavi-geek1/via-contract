@@ -86,6 +86,7 @@ const ExchangeBalance = ({ contractId }: { contractId: string }) => {
       },
       { field: "email", headerName: "Email",cellStyle: { textAlign: "start" },headerClass: "contractHead"},
       { field: "balanceType", headerName: "Balance Type" ,cellStyle: { textAlign: "start"},headerClass: "contractHead"},
+      { field: "balanceValue", headerName: "Balance Value" ,cellStyle: { textAlign: "start"},headerClass: "contractHead"},
       { field: "date", headerName: "Date Added",cellStyle: { textAlign: "start" },headerClass: "contractHead",cellRenderer: 'test'},
       { field: "addedBy", headerName: "Added By",cellStyle: { textAlign: "start" },headerClass: "contractHead",cellRenderer: 'test1'},
       {
@@ -146,7 +147,7 @@ const ExchangeBalance = ({ contractId }: { contractId: string }) => {
   const onCSVExport = useCallback(() => {
     const params = {
       fileName: "students.csv",
-      columnKeys: ["studentName", "studentId", "email", "balanceType", "date","addedBy"],
+      columnKeys: ["studentName", "studentId", "email", "balanceType", "balanceValue", "date","addedBy"],
     };
     gridRef.current!.api.exportDataAsCsv(params);
   }, []);
@@ -154,7 +155,7 @@ const ExchangeBalance = ({ contractId }: { contractId: string }) => {
   const onExcelExport = useCallback(() => {
     const params = {
       fileName: "students.xlsx",
-      columnKeys: ["studentName", "studentId", "email", "balanceType", "date","addedBy"],
+      columnKeys: ["studentName", "studentId", "email", "balanceType","balanceValue", "date","addedBy"],
     };
     gridRef.current!.api.exportDataAsExcel(params);
   }, []);

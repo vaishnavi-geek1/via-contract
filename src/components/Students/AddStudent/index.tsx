@@ -199,6 +199,30 @@ const AddStudent = ({ show, handleClose,contractId,studentId }: PropType) => {
                 {errors?.balanceType?.message}
               </Form.Text>
             </Form.Group>
+
+            {/* <Form.Group className="mb-3">
+              <div className="d-flex">
+                <Form.Label className="required-field d-flex">Balance Value
+                <TooltipOverlay content="Enter the balance value" /></Form.Label>
+              </div>
+              
+              <Controller
+                control={control}
+                name="balanceValue"
+                render={({ field: { onChange, value, ref }}) => (
+                  <Select
+                    ref={ref}
+                    placeholder={<div className="select-placeholder-text">Select Balance Value</div>}
+                    value={balanceList?.find((item:any) => Number(item?.value) === Number(value))}
+                    options={balanceList}
+                    onChange={(e:any) => onChange(e.value.toString())}
+                  />
+                )}
+              />
+              <Form.Text className="text-danger">
+                {errors?.balanceType?.message}
+              </Form.Text>
+            </Form.Group> */}
         
             <FormDivider label="Additional Information" />
        
