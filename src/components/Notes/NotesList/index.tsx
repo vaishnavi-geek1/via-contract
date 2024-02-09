@@ -61,7 +61,7 @@ const NotesList = ({ partnerOrgId }: { partnerOrgId: string }) => {
   };
 
   return (
-    <section className="bg-white content-container p-3 shadow">
+    <section className="py-4 rounded-3 bg-white content-container p-3 shadow">
       <div className="d-flex align-items-end justify-content-between">
         <Search
           placeholder="Search Notes"
