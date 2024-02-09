@@ -65,7 +65,7 @@ const ConActivityLog = ({ contractId }: { contractId: string }) => {
   }, []);
 
   return (
-    <div className="bg-white content-container p-3 shadow">
+    <div className="bg-body py-4 rounded-3 bg-white content-container p-3 shadow">
       <div className="d-xl-flex d-lg-flex align-items-end justify-content-between">
         <div className="d-xl-flex d-lg-flex d-sm-flex align-items-center justify-content-between mb-md-0 mb-3">
           <Search
