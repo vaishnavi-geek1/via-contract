@@ -9,7 +9,7 @@ import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import Image from "next/image";
 import {
-  useUploadConDocumentsMutation,
+  useAddConBulkFilesMutation
 } from "@/store/features/api/apiSlice";
 import { SubmitHandler, useForm, Controller } from "react-hook-form";
 import { z } from "zod";
@@ -22,6 +22,7 @@ import { ViewData } from "./data";
 import Info from "@/svg/info";
 import LeftInfoSidebar from "@/svg/leftInfoSidebar";
 import Link from "next/link";
+import ReviewCSV from "./_components/ReviewCSV";
 
 type PropType = {
   show: boolean;
@@ -39,10 +40,11 @@ const Page = () => {
   const [showToast, setShowToast] = useState(false);
   const [uploadErr, setUploadErr] = useState<string | any>("");
   const [uploadFileArr, setUploadFileArr] = useState<string | any>([]);
+  const [conDocumentList, setConDocumentsList] = useState<string | any>([]);
+
   const [
-    uploadConDocuments,
-    { isLoading: isUploading, isSuccess: isUploaded },
-  ] = useUploadConDocumentsMutation();
+    uploadbulkDocuments,{ isLoading, isSuccess }
+  ] = useAddConBulkFilesMutation();
 
 
   useEffect(() => {
@@ -66,34 +68,27 @@ const Page = () => {
   };
 
   const {
-    control,
     formState: { errors, isSubmitSuccessful },
-    handleSubmit,
     reset,
-    watch,
   } = useForm<ContractSchema>({
     resolver: zodResolver(ContractSchema),
   });
-
-  const onSubmit = () => {
-    setActiveStep(activeStep + 1);
-  };
-
-  const handleUploadSubmit = async () => {
-    uploadDocuments();
-    setActiveStep(activeStep + 1);
-  };
 
   const uploadDocuments = async () => {
     let uploadData: any = uploadFileArr;
     let formData = new FormData();
     uploadData.forEach((file: any, i: any) => {
-      formData.append(`document`, file, file.name);
+      formData.append(`template`, file, file.name);
     });
 
-    const response = await uploadConDocuments({
+    const response = await uploadbulkDocuments({
       formData,
     }).unwrap();
+    setConDocumentsList(response?.data?.uploadBulkContractResponse)
+    toggleShowToast();
+    if(response?.data){
+      setActiveStep(activeStep + 1);
+    }
   };
 
   const resetForm = () => {
@@ -304,8 +299,8 @@ const Page = () => {
                 </Col>
               </Row>
             </ListGroup.Item>
-            {ViewData?.map((document: any) => {
-              return <>{renderContractsView(document)}</>;
+            {conDocumentList?.map((document: any) => {
+              return <>{renderContractsView(document?.contractRequest)}</>;
             })}
           </ListGroup>
 
@@ -319,7 +314,7 @@ const Page = () => {
           </div>
         </div>
         {ViewData?.map((document: any) => {
-          return <>{renderContractsMobView(document)}</>;
+          return <>{renderContractsMobView(document?.contractRequest)}</>;
         })}            
       </Col>
     )
@@ -447,7 +442,7 @@ const Page = () => {
                   {activeStep === 1
                     ? renderStepOne()
                     : activeStep === 2
-                    ? renderStepTwo()
+                    ? <ReviewCSV conList={conDocumentList} />
                     : renderFinalStep()}
 
                   {activeStep !== 3 && (
@@ -460,56 +455,13 @@ const Page = () => {
                       >
                         <span className="fw-bold">Cancel</span>
                       </Button>
-                      {activeStep === 1 ? (
+                      {activeStep === 1 && (
                         <Button
-                          onClick={onSubmit}
-                          //disabled={isLoading}
+                          onClick={() => uploadDocuments()}
                         >
-                          {/* {isLoading ? (
-                            <>
-                              <Spinner
-                                as="span"
-                                animation="border"
-                                size="sm"
-                                role="status"
-                                aria-hidden="true"
-                              />
-                              <span className="ps-2">
-                                Next <i className="bi bi-arrow-right-short"></i>
-                              </span>
-                            </>
-                          ) : (
-                            <span>
-                              Next <i className="bi bi-arrow-right-short"></i>
-                            </span>
-                          )} */}
-                            <span>
-                              Next <i className="bi bi-arrow-right-short"></i>
-                            </span>
-                        </Button>
-                      ) : (
-                        <Button
-                          onClick={() => handleUploadSubmit()}
-                          disabled={isUploading}
-                        >
-                          {isUploading ? (
-                            <>
-                              <Spinner
-                                as="span"
-                                animation="border"
-                                size="sm"
-                                role="status"
-                                aria-hidden="true"
-                              />
-                              <span className="ps-2">
-                                Next <i className="bi bi-arrow-right-short"></i>
-                              </span>
-                            </>
-                          ) : (
-                            <span>
-                              Next <i className="bi bi-arrow-right-short"></i>
-                            </span>
-                          )}
+                          <span>
+                            Next <i className="bi bi-arrow-right-short"></i>
+                          </span>
                         </Button>
                       )}
                     </div>
@@ -520,13 +472,13 @@ const Page = () => {
           </div>
         </div>
 
-        {/* <ToastNotification
+        <ToastNotification
           show={showToast}
           toggleShow={toggleShowToast}
-          title="Create Contract"
-          message={isSuccess ? "Contract Created" : "Error Creating"}
+          title="Upload Bulk Contract"
+          message={isSuccess ? "Template uploaded." : "Error Creating"}
           type={isSuccess ? "success" : "danger"}
-        /> */}
+        />
       </main>
     </>
   );
