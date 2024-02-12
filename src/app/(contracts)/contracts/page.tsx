@@ -342,6 +342,7 @@ const Page = () => {
               ) : contracts?.data.length === 0 ? (
                 <div className={styles.fetch__message}>No Contracts found.</div>
               ) : (
+                
                 <AgGrid
                   gridRef={gridRef}
                   columnDefs={columnDefs}

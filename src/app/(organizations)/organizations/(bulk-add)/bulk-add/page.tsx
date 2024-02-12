@@ -17,6 +17,7 @@ const Page = () => {
   const [activeStep, setActiveStep] = useState(1);
   const [uploadErr, setUploadErr] = useState<string | any>("");
   const [uploadFileArr, setUploadFileArr] = useState<string | any>([]);
+  const [orgReviewList, setOrgReviewList] = useState<string | any>([]);
   const [showToast, setShowToast] = useState(false);
   const [
     uploadbulkDocuments,{ isLoading, isSuccess }
@@ -61,6 +62,7 @@ const Page = () => {
     const response = await uploadbulkDocuments({
       formData,
     }).unwrap();
+    setOrgReviewList(response?.data?.uploBulkPartnerOrganizationResponse)
     toggleShowToast();
   };
 
@@ -172,7 +174,7 @@ const Page = () => {
                     </div>
                   </Col>
                 ) : activeStep === 2 ? (
-                  <ReviewCSV />
+                  <ReviewCSV orgList={orgReviewList} />
                 ) : activeStep === 3 ? (
                   <Col lg={8} className="mx-auto">
                     <Image
@@ -183,7 +185,7 @@ const Page = () => {
                     />
                     <div className="mx-auto w-100">
                       <h5 className="mt-4 mb-2 d-flex justify-content-center">
-                        52 Organizations Created!
+                        {orgReviewList?.length} Organizations Created!
                       </h5>
                     </div>
                     <div

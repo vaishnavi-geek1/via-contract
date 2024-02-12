@@ -4,9 +4,9 @@ import React, { useMemo, useRef, useState } from "react";
 import { AgGridReact } from "ag-grid-react";
 import "ag-grid-enterprise";
 
-const ReviewCSV = () => {
+const ReviewCSV = (orgList:any) => {
   const gridRef = useRef<AgGridReact>(null);
-
+  const [rowData, setRowData] = useState([{}]);
   const defaultColDef = useMemo(
     () => ({
       flex: 1,
@@ -17,6 +17,24 @@ const ReviewCSV = () => {
     }),
     []
   );
+
+  const _mapOrgs = (data: any) => {
+    let orgName = data?.orgName;
+    let assignedTo =
+      data?.assignedTo;
+    let website = data?.website;
+    let address1 = data?.addressDTO?.address1;
+    let address2 = data?.addressDTO?.address2;
+    let contract = {
+      orgName,
+      assignedTo,
+      website,
+      address1,
+      address2
+    };
+
+    return contract;
+  };
 
   const [columnDefs, setColumnDefs] = useState([
     {
@@ -30,60 +48,14 @@ const ReviewCSV = () => {
     { field: "address2", headerName: "Address 2" },
   ]);
 
-  const [rowData, setRowData] = useState([
-    {
-      orgName: "Org Name",
-      assignedTo: "Assigned To",
-      website: "Website",
-      address1: "Address 1",
-      address2: "Address 2",
-    },
-    {
-      orgName: "Org Name",
-      assignedTo: "Assigned To",
-      website: "Website",
-      address1: "Address 1",
-      address2: "Address 2",
-    },
-    {
-      assignedTo: "Assigned To",
-    },
-    {
-      orgName: "Org Name",
-      assignedTo: "Assigned To",
-      website: "Website",
-      address1: "Address 1",
-      address2: "Address 2",
-    },
-    {
-      orgName: "Org Name",
-      assignedTo: "Assigned To",
-      website: "Website",
-      address1: "Address 1",
-      address2: "Address 2",
-    },
-    {
-      orgName: "Org Name",
-      assignedTo: "Assigned To",
-      website: "Website",
-      address1: "Address 1",
-      address2: "Address 2",
-    },
-    {
-      orgName: "Org Name",
-      assignedTo: "Assigned To",
-      website: "Website",
-      address1: "Address 1",
-      address2: "Address 2",
-    },
-    {
-      orgName: "Org Name",
-      assignedTo: "Assigned To",
-      website: "Website",
-      address1: "Address 1",
-      address2: "Address 2",
-    },
-  ]);
+  useMemo(() => {
+    if (orgList?.orgList) {
+      setRowData(
+        orgList?.orgList.map((data: any) => _mapOrgs(data?.createPartnerOrganizationRequest))
+      );
+    }
+  }, [orgList?.orgList]);
+
   return (
     <div className="px-5 py-4 mx-3 my-4 d-flex flex-column">
       <h6 className={`${nunito.className} ${styles.title}`}>
