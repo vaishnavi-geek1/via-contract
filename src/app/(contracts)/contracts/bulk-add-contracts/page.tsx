@@ -124,125 +124,6 @@ const Page = () => {
     setUploadErr("");
   };
 
-  const renderContractsView = (item: any) => {
-    return (
-      <ListGroup.Item
-        className="border-start-0 border-end-0 "
-      >
-        <Row className="bg-body px-2">
-          <Col
-            className={`${styles.contract__name} d-flex align-items-start justify-content-start`}
-          >
-            <span>{item.label}</span>
-          </Col>
-          <Col
-            className={`${styles.contract__name} d-flex align-items-start justify-content-start`}
-          >
-            <span>{item.org}</span>
-          </Col>
-          <Col
-            className={`${styles.contract__name} d-flex align-items-start justify-content-start`}
-          >
-            <span>{item.type}</span>
-          </Col>
-          <Col
-            className={`${styles.contract__name} d-flex align-items-start justify-content-start`}
-          >
-            <span>{item.assignedTo}</span>
-          </Col>
-          <Col
-            className={`${styles.contract__name} d-flex align-items-start justify-content-start`}
-          >
-            <span>{item.effectiveDate}</span>
-          </Col>
-        </Row>
-      </ListGroup.Item>
-    )
-  };
-
-  const renderContractsMobView = (item: any) => {
-    return (
-      <div className="my-4 d-block d-md-none">
-        <ListGroup>
-          <ListGroup.Item
-            className="rounded mb-3"
-          >
-          <Row className="bg-body px-2 py-1 mb-1">
-            <div
-              className={`${nunito.className} ${styles.label__name} ${styles.documentHead} bg-body`}
-            >
-              <div className="d-flex align-items-center justify-content-start">
-                <span>Contract Name</span>
-              </div>
-            </div>
-            <Col
-              className={`${styles.contract__name} d-flex align-items-center justify-content-start`}
-            >
-              <span>{item?.label}</span>
-            </Col>
-          </Row>
-          <Row className="bg-body px-2 py-1 mb-1">
-            <div
-              className={`${nunito.className} ${styles.label__name} ${styles.documentHead} bg-body`}
-            >
-              <div className="d-flex align-items-center justify-content-start">
-                <span>Partner Organization</span>
-              </div>
-            </div>
-            <Col
-              className={`${styles.contract__name} d-flex align-items-center justify-content-start`}
-            >
-              <span>{item?.org}</span>
-            </Col>
-          </Row>
-          <Row className="bg-body px-2 py-1 mb-1">
-            <div
-              className={`${nunito.className} ${styles.label__name} ${styles.documentHead} bg-body`}
-            >
-              <div className="d-flex align-items-center justify-content-start">
-                <span>Contract Type</span>
-              </div>
-            </div>
-            <Col
-              className={`${styles.contract__name} d-flex align-items-center justify-content-start`}
-            >
-              <span>{item?.type}</span>
-            </Col>
-          </Row>
-          <Row className="bg-body px-2 py-1 mb-1">
-            <div
-              className={`${nunito.className} ${styles.label__name} ${styles.documentHead} bg-body`}
-            >
-              <div className="d-flex align-items-center justify-content-start">
-                <span>Assigned To</span>
-              </div>
-            </div>
-            <Col
-              className={`${styles.contract__name} d-flex align-items-center justify-content-start`}
-            >
-              <span>{item?.assignedTo}</span>
-            </Col>
-          </Row>
-          <Row className="bg-body px-2 py-1 mb-1">
-            <div
-              className={`${nunito.className} ${styles.label__name} ${styles.documentHead} bg-body`}
-            >
-              <div className="d-flex align-items-center justify-content-start">
-                <span>Effective Date</span>
-              </div>
-            </div>
-            <Col
-              className={`${styles.contract__name} d-flex align-items-center justify-content-start`}
-            >
-              <span>{item?.effectiveDate}</span>
-            </Col>
-          </Row>
-        </ListGroup.Item>
-        </ListGroup>
-      </div>
-    )
-  }
-
   const renderStepOne = () => {
     return (
       <Col lg={10} className="mx-auto">
@@ -269,57 +150,6 @@ const Page = () => {
     );
   };
 
-  const renderStepTwo = () => {
-    return (
-      <Col lg={10} className="mx-auto">
-        <h6 className={`mt-5 ${nunito.className} ${styles.title}`}>Review Contract CSV Import</h6>
-        <p className={`${nunito.className} mb-0`}>
-          Review your CSV Field Mappings and select ‘Import’ to create contracts.
-        </p>
-        <div className={`my-4 d-none d-md-block ${styles.table}`}>
-          <ListGroup>
-            <ListGroup.Item className="border-top-0 border-start-0 border-end-0">
-              <Row
-                className={`${nunito.className} ${styles.label__name} ${styles.documentHead} bg-body px-2`}
-              >
-                <Col className={`d-flex align-items-center justify-content-start ${styles.column}`}>
-                  <span>Contract Name</span>
-                </Col>
-                <Col className={`d-flex align-items-center justify-content-start ${styles.column}`}>
-                  <span>Partner Organization</span>
-                </Col>
-                <Col className={`d-flex align-items-center justify-content-start ${styles.column}`}>
-                  <span>Contract Type</span>
-                </Col>
-                <Col className={`d-flex align-items-center justify-content-start ${styles.column}`}>
-                  <span>Assigned To</span>
-                </Col>
-                <Col className={`d-flex align-items-center justify-content-start`}>
-                  <span>Effective Date</span>
-                </Col>
-              </Row>
-            </ListGroup.Item>
-            {conDocumentList?.map((document: any) => {
-              return <>{renderContractsView(document?.contractRequest)}</>;
-            })}
-          </ListGroup>
-
-          <div className={`my-3 d-flex align-items-center ${styles.BottomSection} ${styles.BottomSections}`}>
-            <LeftInfoSidebar width="24" height="64" />
-            <Info width="45" height="45" />
-            <div className={`py-2 px-2`}>
-              <span className={`${open_sans.className}`}>2 unmatched fields detected</span>
-              <p className="mb-0">Please review to ensure all neccessary columns or rows are matched correctly.</p>
-            </div>
-          </div>
-        </div>
-        {ViewData?.map((document: any) => {
-          return <>{renderContractsMobView(document?.contractRequest)}</>;
-        })}            
-      </Col>
-    )
-  }
-
   const renderFinalStep = () => {
     return (
       <Col lg={8} className="mx-auto">
@@ -331,11 +161,11 @@ const Page = () => {
         />
         <div className="mx-auto w-100">
           <h5 className="mt-4 mb-2 d-flex justify-content-center">
-            52 Contracts Created!
+            {conDocumentList?.length} Contracts Created!
           </h5>
-          <p className={`${styles.finalText} ${open_sans.className}`}>
+          {/* <p className={`${styles.finalText} ${open_sans.className}`}>
             The following lines of data failed to import: 3,5.
-          </p>
+          </p> */}
         </div>
         <div
           className={`mt-5 mb-5 d-flex justify-content-center gap-4 ${styles.finalBtns}`}
@@ -455,9 +285,18 @@ const Page = () => {
                       >
                         <span className="fw-bold">Cancel</span>
                       </Button>
-                      {activeStep === 1 && (
+                      {activeStep === 1 ? (
                         <Button
                           onClick={() => uploadDocuments()}
+                        >
+                          <span>
+                            Next <i className="bi bi-arrow-right-short"></i>
+                          </span>
+                        </Button>
+                      ):
+                      (
+                        <Button
+                          onClick={() => setActiveStep(activeStep + 1)}
                         >
                           <span>
                             Next <i className="bi bi-arrow-right-short"></i>
