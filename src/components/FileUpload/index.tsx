@@ -13,12 +13,18 @@ interface FileUploadProps {
 
 const FileUpload: React.FC<FileUploadProps> = ({ onFilesChange, onFileDelete, error, filesList,pageType }) => {
   const [files, setFiles] = useState<FileWithPath[]>([]);
+  
   const allowedFileTypes:any = {
     'image/jpeg': [], 
     'image/png':[], 
     'application/pdf':[], 
     'application/msword':[], 
-    'application/vnd.ms-excel':[]};
+    'application/vnd.ms-excel':[]
+  };
+
+  const allowCsvFile:any = {
+    'text/csv': [], 
+  }
 
   const onDrop = useCallback((acceptedFiles: FileWithPath[]) => {
     setFiles(acceptedFiles);
@@ -27,7 +33,7 @@ const FileUpload: React.FC<FileUploadProps> = ({ onFilesChange, onFileDelete, er
 
   const { getRootProps, getInputProps } = useDropzone({
     onDrop,
-    accept: allowedFileTypes,
+    accept: pageType === 'bulkAdd' ? allowCsvFile : allowedFileTypes,
   });
 
   return (

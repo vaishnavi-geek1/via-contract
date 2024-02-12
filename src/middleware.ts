@@ -44,9 +44,9 @@ export async function middleware(request: NextRequest) {
       return NextResponse.redirect(new URL("/restrict-access", request.url));
     }
   } else {
-    return NextResponse.redirect(
-      new URL(process.env.NEXT_PUBLIC_LOGIN_URL!, request.url)
-    );
+    // return NextResponse.redirect(
+    //   new URL(process.env.NEXT_PUBLIC_LOGIN_URL!, request.url)
+    // );
   }
   return response;
 }

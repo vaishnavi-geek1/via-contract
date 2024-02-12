@@ -407,6 +407,14 @@ export const apiSlice = createApi({
         "Tags",
       ],
     }),
+    addOrgBulkFiles: builder.mutation({
+      query: (data) => ({
+        url: `/cms/contracts/v1/admin-orgs/${orgId}/upload-partner-orgs`,
+        method: "POST",
+        body: data?.formData,
+      }),
+      invalidatesTags: ["partnerOrgs"],
+    }),
   }),
 });
 
@@ -469,4 +477,5 @@ export const {
   useGetRecentOrgsQuery,
   useGetContractsOrgsCountQuery,
   useGetOrgActivitiesQuery,
+  useAddOrgBulkFilesMutation
 } = apiSlice;

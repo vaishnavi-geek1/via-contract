@@ -107,7 +107,7 @@ const Page = () => {
   const handleFilesChange = (files: File[]) => {
     if (files?.length === 0) {
       setUploadErr(
-        "The file you choose is not valid, kindly choose File Types: .doc, .docx, .pdf, .xls, .xlsx, .csv, .png, .jpeg"
+        "The file you choose is not valid, kindly choose File Types: .csv "
       );
     }
     for (let i = 0; i < files.length; i++) {
