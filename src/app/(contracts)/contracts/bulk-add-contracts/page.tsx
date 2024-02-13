@@ -64,6 +64,7 @@ const Page = () => {
       router.push("/contracts");
     }
     setActiveStep(activeStep - 1);
+    setUploadFileArr([]);
     resetForm();
   };
 
@@ -75,19 +76,28 @@ const Page = () => {
   });
 
   const uploadDocuments = async () => {
-    let uploadData: any = uploadFileArr;
-    let formData = new FormData();
-    uploadData.forEach((file: any, i: any) => {
-      formData.append(`template`, file, file.name);
-    });
-
-    const response = await uploadbulkDocuments({
-      formData,
-    }).unwrap();
-    setConDocumentsList(response?.data?.uploadBulkContractResponse)
-    toggleShowToast();
-    if(response?.data){
+    if(!uploadFileArr?.length){
+      setUploadErr(
+        "Please select .csv file for upload "
+      );
+      return 
+    }
+  
+    try {
+      let uploadData: any = uploadFileArr;
+      let formData = new FormData();
+      uploadData.forEach((file: any, i: any) => {
+        formData.append(`template`, file, file.name);
+      });
+      const response = await uploadbulkDocuments({
+        formData,
+      }).unwrap();
+      setConDocumentsList(response?.data?.uploadBulkContractResponse)
+      toggleShowToast();
       setActiveStep(activeStep + 1);
+    } catch (error) {
+      toggleShowToast();
+      console.log("error", error);
     }
   };
 
@@ -100,21 +110,8 @@ const Page = () => {
   };
 
   const handleFilesChange = (files: File[]) => {
-    if (files?.length === 0) {
-      setUploadErr(
-        "The file you choose is not valid, kindly choose File Types: .csv "
-      );
-    }
-    for (let i = 0; i < files.length; i++) {
-      let checkFileSize = files[i].size / 1024 / 1024;
-      if (checkFileSize <= 10) {
-        uploadFileArr.push(files[i]);
-      }
-      if (checkFileSize > 10) {
-        setUploadErr("File size is greater than maximum limit");
-      }
-    }
-    setUploadFileArr(uploadFileArr);
+    setUploadErr("");
+    setUploadFileArr(files);
   };
 
   const onDelete = (item: any) => {
