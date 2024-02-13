@@ -28,21 +28,8 @@ const Page = () => {
   };
 
   const handleFilesChange = (files: File[]) => {
-    if (files?.length === 0) {
-      setUploadErr(
-        "The file you choose is not valid, kindly choose File Types: .csv"
-      );
-    }
-    for (let i = 0; i < files.length; i++) {
-      let checkFileSize = files[i].size / 1024 / 1024;
-      if (checkFileSize <= 10) {
-        uploadFileArr.push(files[i]);
-      }
-      if (checkFileSize > 10) {
-        setUploadErr("File size is greater than maximum limit");
-      }
-    }
-    setUploadFileArr(uploadFileArr);
+    setUploadErr("");
+    setUploadFileArr(files);
   };
 
   const onDelete = (item: any) => {
@@ -53,24 +40,34 @@ const Page = () => {
   };
 
   const uploadDocuments = async () => {
-    let uploadData: any = uploadFileArr;
-    let formData = new FormData();
-    uploadData.forEach((file: any, i: any) => {
-      formData.append(`template`, file, file.name);
-    });
-
-    const response = await uploadbulkDocuments({
-      formData,
-    }).unwrap();
-    setOrgReviewList(response?.data?.uploBulkPartnerOrganizationResponse)
-    toggleShowToast();
+    if(!uploadFileArr?.length){
+      setUploadErr(
+        "Please select .csv file for upload "
+      );
+      return 
+    }
+  
+    try {
+      let uploadData: any = uploadFileArr;
+      let formData = new FormData();
+      uploadData.forEach((file: any, i: any) => {
+        formData.append(`template`, file, file.name);
+      });
+      const response = await uploadbulkDocuments({
+        formData,
+      }).unwrap();
+      setOrgReviewList(response?.data?.uploBulkPartnerOrganizationResponse)
+      toggleShowToast();
+      setActiveStep(activeStep + 1);
+    } catch (error) {
+      toggleShowToast();
+      console.log("error", error);
+    }
   };
 
-  const onClickNext = () => {
-    if (activeStep < 3) setActiveStep(activeStep + 1);
-    if(activeStep === 1){
-      uploadDocuments()
-    }
+  const onBackClick = () => {
+    setActiveStep(activeStep - 1);
+    setUploadFileArr([]);
   };
 
   return (
@@ -147,11 +144,7 @@ const Page = () => {
                   <Button
                     variant="outline-primary"
                     href={activeStep === 1 ? "/organizations" : ""}
-                    onClick={
-                      activeStep > 1
-                        ? () => setActiveStep(activeStep - 1)
-                        : () => {}
-                    }
+                    onClick={onBackClick}
                   >
                     <i className="bi bi-chevron-left pe-1"></i>
                     <span className="fw-bold">Back</span>
@@ -162,6 +155,12 @@ const Page = () => {
                     <h5 className="mt-5 mb-2">Upload Organization CSV</h5>
                     <p className={`${nunito.className} mb-0`}>
                       Select your organization CSV document and upload to bulk import organizations.
+                      <Link
+                        href="https://ms-api.via-trm-staging.com/via-files/public/templates/import-partner-orgs.csv"
+                        className={`${nunito.className} ${styles.subtitle} fw-bold`}
+                      >
+                        Download CSV template
+                      </Link>
                     </p>
                     <div className="my-4">
                       <FileUpload
@@ -200,13 +199,27 @@ const Page = () => {
                   <></>
                 )}
                 <div className="d-flex justify-content-end gap-3 mb-5 pe-5 me-2">
-                  <Button variant="outline-primary" href="/organizations">
-                    <span>Cancel</span>
-                  </Button>
-                  <Button variant="primary" onClick={onClickNext}>
-                    <span>Next</span>
-                    <i className="bi bi-chevron-right ps-1"></i>
-                  </Button>
+                  {activeStep !== 3 &&
+                    <>
+                      <Button variant="outline-primary" href="/organizations">
+                        <span>Cancel</span>
+                      </Button>
+                      {activeStep === 1 ? (
+                        <Button
+                          onClick={() => uploadDocuments()}
+                        >
+                          <span>
+                            Next <i className="bi bi-arrow-right-short"></i>
+                          </span>
+                        </Button>
+                        ):(
+                        <Button variant="primary" onClick={() => setActiveStep(activeStep + 1)}>
+                          <span>Next</span>
+                          <i className="bi bi-chevron-right ps-1"></i>
+                        </Button>
+                      )}
+                    </>
+                  }
                 </div>
               </div>
             </div>
