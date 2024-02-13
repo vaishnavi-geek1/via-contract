@@ -5,11 +5,20 @@ import Link from "next/link";
 import { nunito } from "@/app/fonts";
 import { useSelector } from "react-redux";
 import UserDefault from "@/svg/UserDefault";
+import { useCookies } from 'react-cookie';
+import { useRouter } from "next/navigation";
 
 const AdminAvatar = () => {
   const { userDetailAuth } = useSelector((store: any) => store.userAuth);
+  const [cookie, setCookie, removeCookie] = useCookies();
+  const router = useRouter()
 
   const timestamp = new Date().getTime();
+
+  const handleSignOut = () => {
+    removeCookie('jwt-token', { path: '/' });
+    router.push(`${process.env.NEXT_PUBLIC_LOGOUT_URL}`)
+  };
 
   return (
     <Dropdown>
@@ -74,12 +83,13 @@ const AdminAvatar = () => {
             <span className="px-3">Knowledge Base</span>
             <i className="bi bi-box-arrow-up-right"></i>
           </Link>
-          <Link
-            href={`${process.env.NEXT_PUBLIC_LOGOUT_URL!}`}
+          <Button
+            variant="link"
+            onClick={handleSignOut}
             className="pt-1 text-dark"
           >
             <span>Sign Out</span>
-          </Link>
+          </Button>
         </div>
       </Dropdown.Menu>
     </Dropdown>
