@@ -34,6 +34,7 @@ const FileUpload: React.FC<FileUploadProps> = ({ onFilesChange, onFileDelete, er
   const { getRootProps, getInputProps } = useDropzone({
     onDrop,
     accept: pageType === 'bulkAdd' ? allowCsvFile : allowedFileTypes,
+    multiple: pageType === 'bulkAdd' ? false : true
   });
 
   return (
