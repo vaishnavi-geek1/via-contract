@@ -1,9 +1,9 @@
 "use client";
 
-import { nunito, open_sans } from "@/app/fonts";
+import { nunito } from "@/app/fonts";
 import styles from "./styles.module.css";
 import Sidebar from "@/components/Sidebar";
-import { Col, Row, Form, Button, Breadcrumb, Spinner, ListGroup } from "react-bootstrap";
+import { Col, Row, Form, Button, Breadcrumb } from "react-bootstrap";
 import "react-datepicker/dist/react-datepicker.css";
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
@@ -18,9 +18,6 @@ import { ContractSchema } from "@/schema/ContractSchema";
 import ToastNotification from "@/components/common/ToastNotification";
 import Header from "@/components/Header";
 import FileUpload from "@/components/FileUpload";
-import { ViewData } from "./data";
-import Info from "@/svg/info";
-import LeftInfoSidebar from "@/svg/leftInfoSidebar";
 import Link from "next/link";
 import ReviewCSV from "./_components/ReviewCSV";
 
@@ -128,7 +125,7 @@ const Page = () => {
         <p className={`${nunito.className} mb-0`}>
           Select your contract CSV document and upload. 
           <Link
-            href="#"
+            href="https://ms-api.via-trm-staging.com/via-files/public/templates/import-contracts.csv"
             className={`${nunito.className} ${styles.subtitle} fw-bold`}
           >
             Download CSV template
