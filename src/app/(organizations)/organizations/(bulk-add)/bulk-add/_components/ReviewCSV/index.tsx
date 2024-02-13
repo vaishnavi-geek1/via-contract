@@ -57,7 +57,7 @@ const ReviewCSV = (orgList:any) => {
   }, [orgList?.orgList]);
 
   return (
-    <div className="px-5 py-4 mx-3 my-4 d-flex flex-column">
+    <div className={`${styles.orgTable} d-flex flex-column`}>
       <h6 className={`${nunito.className} ${styles.title}`}>
         Review Organization CSV Import
       </h6>

@@ -266,7 +266,10 @@ const Page = () => {
                   {activeStep === 1
                     ? renderStepOne()
                     : activeStep === 2
-                    ? <ReviewCSV conList={conDocumentList} />
+                    ? 
+                      <Col lg={10} className="mx-auto">
+                        <ReviewCSV conList={conDocumentList} />
+                      </Col>
                     : renderFinalStep()}
 
                   {activeStep !== 3 && (
