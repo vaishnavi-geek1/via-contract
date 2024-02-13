@@ -57,7 +57,7 @@ const ReviewCSV = (conList:any) => {
   }, [conList?.conList]);
 
   return (
-    <div className="px-5 py-4 mx-3 my-4 d-flex flex-column">
+    <div className={`${styles.contractTable} d-flex flex-column`}>
       <h6 className={`${nunito.className} ${styles.title}`}>
         Review Contract CSV Import
       </h6>
