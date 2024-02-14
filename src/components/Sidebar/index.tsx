@@ -17,7 +17,8 @@ const SidebarNav = () => {
 
   const timestamp = new Date().getTime();
   const orglogo = `${process.env.NEXT_PUBLIC_API_BASEURL}${userDetailAuth?.organizationDetails?.branding?.logoURI}`
-
+  const d = new Date();
+  let currentYear = d.getFullYear();
   return (
     <aside className={`sidebar d-none d-md-block`} data-collapse={isOpen}>
       <nav className="h-100 d-flex flex-column justify-content-between">
@@ -142,7 +143,7 @@ const SidebarNav = () => {
                   isOpen ? "d-block" : "d-none"
                 }`}
               >
-                Copyright © 2023 Project Travel. All rights reserverd.
+                Copyright © {currentYear} Project Travel. All rights reserverd.
               </p>
             </div>
           </div>
