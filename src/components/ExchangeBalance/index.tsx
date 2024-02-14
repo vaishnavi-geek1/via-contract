@@ -5,14 +5,13 @@ import {
   Form,
 } from "react-bootstrap";
 import styles from "./styles.module.css";
-import { useState ,useMemo, useRef, useCallback, useEffect} from "react";
+import { useState ,useMemo, useRef, useCallback} from "react";
 import AgGrid from "../common/AgGrid";
 import { useDeleteStudentMutation, useGetStudentsQuery } from "@/store/features/api/apiSlice";
 import AddStudent from "../Students/AddStudent";
 import { AgGridReact } from "ag-grid-react";
 import ConfirmDeletion from "../common/ConfirmDeletion";
 import ExportGridButton from "../common/ExportGridButton";
-import { ProcessCellForExportParams } from "ag-grid-community";
 
 const Actions = (params: any) => {
   const { studentId, handleShowStudentSec, handleShowDelete } = params.value;
@@ -54,12 +53,14 @@ const ExchangeBalance = ({ contractId }: { contractId: string }) => {
     let date = data?.metaData?.createDate;
     let addedBy = data?.studentEntrySource?.sourceName
     let balanceType = data?.balanceType?.name
+    let balanceValue = data?.balanceValue?.value
     let guid = data?.guid
     let exchange = {
       studentName,
       studentId,
       email,
       balanceType,
+      balanceValue,
       date,
       addedBy,
       guid

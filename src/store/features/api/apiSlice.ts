@@ -301,6 +301,12 @@ export const apiSlice = createApi({
       }),
       providesTags: ["Students"],
     }),
+    getBalanceValue: builder.query({
+      query: (contractId) => ({
+        url: `/cms/contracts/v1/admin-orgs/${orgId}/contracts/${contractId}/exchange-balance/balance-value`,
+      }),
+      providesTags: ["Students"],
+    }),
     getExchangeBalance: builder.query({
       query: (contractId) => ({
         url: `/cms/contracts/v1/admin-orgs/${orgId}/contracts/${contractId}/exchange-balance`,
@@ -472,6 +478,7 @@ export const {
   useGetStudentQuery,
   useUpdateStudentMutation,
   useGetBalanceTypeQuery,
+  useGetBalanceValueQuery,
   useGetExchangeBalanceQuery,
   useGetAllTagsQuery,
   useGetTagQuery,

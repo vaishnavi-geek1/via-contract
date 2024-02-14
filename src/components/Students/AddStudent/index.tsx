@@ -5,6 +5,7 @@ import FormDivider from "@/components/common/Forms/FormDivider";
 import {
   useAddStudentsMutation,
   useGetBalanceTypeQuery,
+  useGetBalanceValueQuery,
   useGetStudentQuery,
   useUpdateStudentMutation
 } from "@/store/features/api/apiSlice";
@@ -35,11 +36,19 @@ const AddStudent = ({ show, handleClose,contractId,studentId }: PropType) => {
     useUpdateStudentMutation();
   const { data: student } = useGetStudentQuery({ contractId, studentId });
   const { data: list } = useGetBalanceTypeQuery(contractId);
+  const { data: balanceValues } = useGetBalanceValueQuery(contractId);
 
   const balanceList = list?.data.balanceTypeList.map(
     (balance: any) => ({
       value: balance.id,
       label: balance.name,
+    })
+  );
+
+  const balanceValueList = balanceValues?.data.balaceValueList.map(
+    (balance: any) => ({
+      value: balance.id,
+      label: balance.value,
     })
   );
   
@@ -69,7 +78,7 @@ const AddStudent = ({ show, handleClose,contractId,studentId }: PropType) => {
   const onSubmit: SubmitHandler<StudentSchema> = async (data) => {
     try {
       data.balanceType = balanceList?.find((item:any) => Number(item?.value) === Number(data?.balanceType)).label as unknown as string 
-   
+      data.balanceValue = balanceValueList?.find((item:any) => Number(item?.value) === Number(data?.balanceValue)).label as unknown as string 
       if(isAddMode){
         let dataObj = {
           data: {
@@ -106,7 +115,6 @@ const AddStudent = ({ show, handleClose,contractId,studentId }: PropType) => {
   };
 
   useEffect(() => {
-   
     if (!isAddMode) {
       setValue("studentInfo.firstName", student?.data?.studentInfo.firstName);
       setValue("studentInfo.lastName", student?.data?.studentInfo?.lastName);
@@ -117,6 +125,7 @@ const AddStudent = ({ show, handleClose,contractId,studentId }: PropType) => {
       setValue("studentInfo.gpa", student?.data?.studentInfo.gpa);
       setValue("studentInfo.homeCampus", student?.data?.studentInfo.homeCampus);
       setValue("balanceType", student?.data?.balanceType?.id.toString());
+      setValue("balanceValue", student?.data?.balanceValue?.id.toString());
     }else {
       reset();
     }
@@ -127,7 +136,6 @@ const AddStudent = ({ show, handleClose,contractId,studentId }: PropType) => {
     handleClose();
   };
 
-  console.log(errors,'errors')
   return (
     <>
       <Offcanvas placement="end" show={show} onHide={onCancel}>
@@ -200,7 +208,7 @@ const AddStudent = ({ show, handleClose,contractId,studentId }: PropType) => {
               </Form.Text>
             </Form.Group>
 
-            {/* <Form.Group className="mb-3">
+            <Form.Group className="mb-3">
               <div className="d-flex">
                 <Form.Label className="required-field d-flex">Balance Value
                 <TooltipOverlay content="Enter the balance value" /></Form.Label>
@@ -213,16 +221,16 @@ const AddStudent = ({ show, handleClose,contractId,studentId }: PropType) => {
                   <Select
                     ref={ref}
                     placeholder={<div className="select-placeholder-text">Select Balance Value</div>}
-                    value={balanceList?.find((item:any) => Number(item?.value) === Number(value))}
-                    options={balanceList}
+                    value={balanceValueList?.find((item:any) => Number(item?.value) === Number(value))}
+                    options={balanceValueList}
                     onChange={(e:any) => onChange(e.value.toString())}
                   />
                 )}
               />
               <Form.Text className="text-danger">
-                {errors?.balanceType?.message}
+                {errors?.balanceValue?.message}
               </Form.Text>
-            </Form.Group> */}
+            </Form.Group>
         
             <FormDivider label="Additional Information" />
        
