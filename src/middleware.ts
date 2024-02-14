@@ -51,13 +51,13 @@ export async function middleware(request: NextRequest) {
   return response;
 }
 
-export const config = {
-  matcher: [
-    "/dashboard/",
-    "/dashboard/(.*)",
-    "/contracts",
-    "/contracts/(.*)",
-    "/organizations",
-    "/organizations/(.*)",
-  ],
-};
+// export const config = {
+//   matcher: [
+//     "/dashboard/",
+//     "/dashboard/(.*)",
+//     "/contracts",
+//     "/contracts/(.*)",
+//     "/organizations",
+//     "/organizations/(.*)",
+//   ],
+// };
