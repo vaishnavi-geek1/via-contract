@@ -10,7 +10,8 @@
 .incomingBalance,.outgoingBalance{
     min-width: 252px;
     border-radius: 10px;
-    padding: 5px 10px
+    padding: 5px 10px;
+    height: 128px
 }
 
 .incomingBalance h6, .outgoingBalance h6{
@@ -28,4 +29,10 @@
 .incomingBalance span, .outgoingBalance span{
     font-weight: 500;
     line-height: 1.28;
+}
+
+.incomingBalance .totalCount,.outgoingBalance .totalCount{
+    font-size: 36px;
+    font-weight: 600;
+    color: #343A40;
 }

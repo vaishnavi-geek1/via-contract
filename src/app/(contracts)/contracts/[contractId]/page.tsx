@@ -28,19 +28,19 @@ const Page = ({
   const { data: contractData } = useGetConDetailsQuery(contractId);
   const selectedTab = searchParams.tab ? searchParams.tab : (contractData?.data?.contractType?.id === 1 ? "documents" : "exchange-balance");
   const { data: balanceList } = useGetExchangeBalanceQuery(contractId);
-
-  let tabBalance = {
+  let studentBalance = {
     incomingBal: balanceList?.data?.incomingStudent,
     outgoingBal: balanceList?.data?.outgoingStudent,
   };
   let totalBalance:any = {
-    totalIncoming : balanceList?.data?.incomingBalance,
-    totalOutgoing : balanceList?.data?.outgoingBalance
+    incomingBal : balanceList?.data?.incomingBalance,
+    outgoingBal : balanceList?.data?.outgoingBalance
   }
-  const inComingPer = totalBalance?.totalIncoming > 0 ? 
-                      Math.round(tabBalance?.incomingBal * 100 / (totalBalance?.totalIncoming)) : Math.round(tabBalance?.incomingBal * 100)
-  const outGoingPer = totalBalance?.totalOutgoing > 0 ?
-                      Math.round(tabBalance?.outgoingBal * 100 / (totalBalance?.totalOutgoing)) : Math.round(tabBalance?.outgoingBal * 100)
+  const inComingPer = totalBalance?.incomingBal > 0 ? 
+                      Math.round(studentBalance?.incomingBal * 100 / (totalBalance?.incomingBal)) : 
+                      Math.round(studentBalance?.incomingBal * 100)
+  const outGoingPer = totalBalance?.outgoingBal > 0 ?
+                      Math.round(studentBalance?.outgoingBal * 100 / (totalBalance?.outgoingBal)) : Math.round(studentBalance?.outgoingBal * 100)
 
   const tabs = [
     {
@@ -72,9 +72,9 @@ const Page = ({
 
   const renderIncomingColors = () => {
     let activeColor;
-    if(totalBalance?.totalIncoming === 0 && tabBalance?.incomingBal > 0){
+    if(totalBalance?.incomingBal === 0 && studentBalance?.incomingBal > 0){
       return 'activePurple'
-    }else if( totalBalance?.totalIncoming === 0 && tabBalance?.incomingBal === 0){
+    }else if( totalBalance?.incomingBal === 0 && studentBalance?.incomingBal === 0){
       return 'activeGrey'
     }
     else{
@@ -93,9 +93,9 @@ const Page = ({
 
   const renderOutgoingColors = () => {
     let activeColor;
-    if(totalBalance?.totalOutgoing === 0 && tabBalance?.outgoingBal > 0){
+    if(totalBalance?.outgoingBal === 0 && studentBalance?.outgoingBal > 0){
       return 'activePurple'
-    }else if( totalBalance?.totalOutgoing === 0 && tabBalance?.outgoingBal === 0){
+    }else if( totalBalance?.outgoingBal === 0 && studentBalance?.outgoingBal === 0){
       return 'activeGrey'
     }else{
       if (outGoingPer <= 40) {
@@ -120,32 +120,25 @@ const Page = ({
           <div className={`mx-2 ${styles.incomingBalance} ${incomingColor}`}>
             <h6 className="mb-0">
               Incoming Balance
-              <p className="mb-3 mt-2">{`${tabBalance?.incomingBal} of ${totalBalance?.totalIncoming}`}</p>
+              <div
+                className={`d-xl-flex d-lg-flex d-sm-flex justify-content-between align-items-center`}
+              >
+                <p className="mb-3 mt-5">{` ${totalBalance?.incomingBal} / ${studentBalance?.incomingBal}`}</p>
+                <p className={`${styles.totalCount} mb-3 mt-5`}>{` ${contractData?.data?.incomingBalance}`}</p>
+              </div>
             </h6>
-            <div
-              className={`d-xl-flex d-lg-flex d-sm-flex justify-content-between align-items-center`}
-            >
-              <ProgressBar
-                now={inComingPer}
-                label={`${inComingPer}%`}
-                style={{width:'100%'}}
-              />
-            </div>
           </div>
           <div className={`mx-2 ${styles.outgoingBalance} ${outgoingColor}`}>
             <h6 className="mb-0">
               Outgoing Balance
-              <p className="mb-3 mt-2">{`${tabBalance?.outgoingBal} of ${totalBalance?.totalOutgoing}`}</p>
+              <div
+                className={`d-xl-flex d-lg-flex d-sm-flex justify-content-between align-items-center`}
+              >
+                <p className="mb-3 mt-5">{` ${totalBalance?.outgoingBal} / ${studentBalance?.outgoingBal}`}</p>
+                <p className={`${styles.totalCount} mb-3 mt-5`}>{` ${contractData?.data?.outgoingBalance}`}</p>
+              </div>
             </h6>
-            <div
-              className={`d-xl-flex d-lg-flex d-sm-flex justify-content-between align-items-center`}
-            >
-              <ProgressBar
-                now={outGoingPer}
-                label={`${outGoingPer}%`}
-                style={{width:'100%'}}
-              />
-            </div>
+            
           </div>
         </div>
         :''
