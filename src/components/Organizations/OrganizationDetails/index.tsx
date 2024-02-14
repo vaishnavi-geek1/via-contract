@@ -153,7 +153,7 @@ const OrganizationDetails = ({ partnerOrgId }: { partnerOrgId: string }) => {
   };
 
   return (
-    <div className="py-4 rounded-3 bg-white content-container p-3 shadow">
+    <div className="bg-body p-4 border-start border-end border-bottom rounded shadow">
       <Form>
         <Container>
           <Row>

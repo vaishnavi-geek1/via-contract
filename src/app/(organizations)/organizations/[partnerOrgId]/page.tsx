@@ -82,7 +82,7 @@ const Page = ({
               Organization Overview
             </h1>
           </div>
-          <div className={`${styles.tabs__container} d-none d-lg-block`}>
+          <div className={`${styles.tabs__container} d-none d-lg-block py-3`}>
             <Tabs activeKey={selectedTab}>
               {tabs.map((tab) => {
                 return (
