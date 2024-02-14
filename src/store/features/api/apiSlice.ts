@@ -260,7 +260,7 @@ export const apiSlice = createApi({
         method: "POST",
         body: data?.formData,
       }),
-      invalidatesTags: ["Contacts","partnerOrgs"],
+      invalidatesTags: ["contractsList"],
     }),
     getOrgDocuments: builder.query({
       query: (partnerOrgId) => ({
