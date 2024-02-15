@@ -52,6 +52,7 @@ const AppLauncher = () => {
         {userDetailAuth?.organizationDetails?.productFeatures?.organizationProduct ? (
           <div className="border-top d-flex justify-content-end p-xxl-4 p-xl-3">
             <Link
+              target="_blank"
               href={`${process.env.NEXT_PUBLIC_SETTINGS_URL}`}
               className={` ${styles.org__settings__btn} d-flex align-items-center text-decoration-none text-dark`}
             >
