@@ -1,9 +1,9 @@
 import { Button, Form, Offcanvas, Spinner } from "react-bootstrap";
 import styles from "./styles.module.css";
 import {
-    useAddConNotesMutation,
-    useGetConNoteDetailsQuery,
-    useUpdateConNoteMutation,
+  useAddConNotesMutation,
+  useGetConNoteDetailsQuery,
+  useUpdateConNoteMutation,
 } from "@/store/features/api/apiSlice";
 import { z } from "zod";
 import { SubmitHandler, useForm } from "react-hook-form";
@@ -36,14 +36,23 @@ const AddContractNoteModal = ({
   const contractCount = contractsIds?.length;
 
   const isAddMode = !conNoteId
+
+  const [skip, setSkip] = useState(true)
+
+  useEffect(() => {
+    if (contractsIds && conNoteId) {
+      setSkip(false)
+    }
+  }, [contractsIds, conNoteId])
+
   const { data: note } = useGetConNoteDetailsQuery({
     contractId: contractsIds?.at(0),
     conNoteId,
-  });
+  }, { skip: skip });
 
   const [addNote, { isLoading: isAdding, isSuccess: isAdded }] = useAddConNotesMutation();
   const [updateConNote, { isLoading: isUpdating, isSuccess: isUpdated }] =
-  useUpdateConNoteMutation();
+    useUpdateConNoteMutation();
 
   const [showToast, setShowToast] = useState(false);
   const toggleShowToast = () => {
@@ -154,7 +163,7 @@ const AddContractNoteModal = ({
                   <span className="ps-2">Adding...</span>
                 </>
               ) : (
-                <span>{ isAddMode ? "Add Note" : "Save"}</span>
+                  <span>{isAddMode ? "Add Note" : "Save"}</span>
               )}
             </Button>
           </div>

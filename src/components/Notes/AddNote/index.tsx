@@ -30,10 +30,20 @@ const AddNote = ({ show, handleClose, partnerOrgIds, orgNoteId }: PropType) => {
   const [addNote, { isLoading: isAdding, isSuccess: isAdded }] =
     useAddOrgNotesMutation();
 
-  const { data: note } = useGetOrgNoteQuery({
+  // API won't be called untill the params are available.
+
+  const [skip, setSkip] = useState(true)
+
+  useEffect(() => {
+    if (partnerOrgIds && orgNoteId) {
+      setSkip(false)
+    }
+  }, [orgNoteId, partnerOrgIds])
+
+  const { data: note, isLoading: isNoteLoading, isFetching: isNoteFetching } = useGetOrgNoteQuery({
     partnerOrgId: partnerOrgIds?.at(0),
     orgNoteId,
-  });
+  }, { skip: skip });
 
   const [updateNote, { isLoading: isUpdating, isSuccess: isUpdated }] =
     useUpdateOrgNoteMutation();
@@ -51,7 +61,7 @@ const AddNote = ({ show, handleClose, partnerOrgIds, orgNoteId }: PropType) => {
     reset,
   } = useForm<NoteSchema>({
     values: {
-      content: note?.data.content,
+      content: !isAddMode ? note?.data.content : "",
     },
     resolver: zodResolver(NoteSchema),
   });
@@ -107,24 +117,31 @@ const AddNote = ({ show, handleClose, partnerOrgIds, orgNoteId }: PropType) => {
           ) : (
             ""
           )}
-          <Form>
-            <Form.Group className="mb-4">
-              <div className="d-flex">
-                <Form.Label>Internal Note</Form.Label>
-                <TooltipOverlay content="Add any relevant notes for internal use about the organization." />
-              </div>
-              <Form.Control
-                className="mb-1"
-                as="textarea"
-                rows={8}
-                placeholder="Enter Internal Note"
-                {...register("content")}
-              />
-              <Form.Text className="text-danger">
-                {errors.content?.message}
-              </Form.Text>
-            </Form.Group>
-          </Form>
+          {isNoteLoading || isNoteFetching ? (
+            <div className="h-25 d-flex justify-content-center align-items-center">
+              Loading...
+            </div>
+          ) : (
+              <Form>
+                <Form.Group className="mb-4">
+                  <div className="d-flex">
+                    <Form.Label>Internal Note</Form.Label>
+                    <TooltipOverlay content="Add any relevant notes for internal use about the organization." />
+                  </div>
+                  <Form.Control
+                    className="mb-1"
+                    as="textarea"
+                    rows={8}
+                    placeholder="Enter Internal Note"
+                    {...register("content")}
+                  />
+                  <Form.Text className="text-danger">
+                    {errors.content?.message}
+                  </Form.Text>
+                </Form.Group>
+              </Form>
+          )}
+
           <div className="d-flex align-items-center gap-3 justify-content-end">
             <Button variant="outline-primary" onClick={onCancel}>
               Cancel
