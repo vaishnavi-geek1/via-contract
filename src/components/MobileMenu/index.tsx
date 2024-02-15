@@ -11,6 +11,8 @@ const MobileMenu = () => {
   const currentPath = usePathname();
   const { data } = useGetCurrentUserQuery(null);
   const featureList = ClientFeatureList();
+  const d = new Date();
+  let currentYear = d.getFullYear();
   return (
     <Dropdown>
       <Dropdown.Toggle variant="link" id="dropdown-toggle">
@@ -86,6 +88,13 @@ const MobileMenu = () => {
               Organization Settings
             </span>
           </Link>
+        </div>
+        <div className="pt-2 d-flex bg-body justify-content-center">
+          <p
+            className={`${styles.copyright__text}`}
+          >
+            Copyright © {currentYear} Project Travel. All rights reserverd.
+          </p>
         </div>
       </Dropdown.Menu>
     </Dropdown>
