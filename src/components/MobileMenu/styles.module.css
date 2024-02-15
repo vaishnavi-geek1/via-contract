@@ -11,3 +11,9 @@
 .description{
   white-space: initial;
 }
+
+@media (max-width:640px) {
+  .copyright__text {
+    font-size: 12px;
+  }
+}
