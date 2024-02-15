@@ -23,6 +23,7 @@ import { open_sans } from "@/app/fonts";
 import moment from "moment";
 
 const ContractsDetails = ({ contractId }: { contractId: string }) => {
+  const [position, setPosition] = useState<string | any>("");
   const [trackBalance, setTrackBalance] = useState("yes");
   const [onTrackCheck, setOnTrackCheck] = useState(true);
   const [trackTime, setTrackTime] = useState("All Time");
@@ -66,6 +67,14 @@ const ContractsDetails = ({ contractId }: { contractId: string }) => {
       label: `${status.name}`,
     })
   );
+
+  useEffect(() => {
+    if (window?.innerWidth < 640) {
+      setPosition("bottom");
+    } else {
+      setPosition("right");
+    }
+  }, [position]);
 
   useEffect(() => {
     const fetchData = async () => {
@@ -577,7 +586,13 @@ const ContractsDetails = ({ contractId }: { contractId: string }) => {
                   </Row>
 
                   <Row>
-                    <h6 className="mx-4 mb-2">Track By</h6>
+                    <div className="d-flex">
+                      <p className={`mb-2 ${styles.trackBy} ${open_sans.className}`}>Track By</p>
+                      <TooltipOverlay
+                        placement={position}
+                        content="Please choose track by"
+                      />
+                    </div>
                     <Form.Group
                       className={`mx-4 d-flex ${styles.contractRadio} gap-4`}
                       onChange={(e: any) => handleOptionChange(e, "time")}

@@ -12,6 +12,7 @@ import ReviewCSV from "./_components/ReviewCSV";
 import { useAddOrgBulkFilesMutation } from "@/store/features/api/apiSlice";
 import FileUpload from "@/components/FileUpload";
 import ToastNotification from "@/components/common/ToastNotification";
+import { useRouter } from "next/navigation";
 
 const Page = () => {
   const [activeStep, setActiveStep] = useState(1);
@@ -19,6 +20,7 @@ const Page = () => {
   const [uploadFileArr, setUploadFileArr] = useState<string | any>([]);
   const [orgReviewList, setOrgReviewList] = useState<string | any>([]);
   const [showToast, setShowToast] = useState(false);
+  const router = useRouter();
   const [
     uploadbulkDocuments,{ isLoading, isSuccess }
   ] = useAddOrgBulkFilesMutation();
@@ -66,6 +68,9 @@ const Page = () => {
   };
 
   const onBackClick = () => {
+    if (activeStep <= 1) {
+      router.push("/organizations");
+    }
     setActiveStep(activeStep - 1);
     setUploadFileArr([]);
   };
@@ -141,16 +146,15 @@ const Page = () => {
             <div className="d-flex justify-content-center">
               <Col lg={10}>
                 <div className="p-4">
-                  <div className="d-flex justify-content-start">
+                  {activeStep !== 3 &&<div className="d-flex justify-content-start">
                     <Button
                       variant="outline-primary"
-                      href={activeStep === 1 ? "/organizations" : ""}
                       onClick={onBackClick}
                     >
                       <i className="bi bi-chevron-left pe-1"></i>
                       <span className="fw-bold">Back</span>
                     </Button>
-                  </div>
+                  </div>}
                   {activeStep === 1 ? (
                     <Col lg={10} className="mx-auto">
                       <h5 className="mt-5 mb-2">Upload Organization CSV</h5>
@@ -212,7 +216,7 @@ const Page = () => {
                             onClick={() => uploadDocuments()}
                           >
                             <span>
-                              Next <i className="bi bi-arrow-right-short"></i>
+                              Next <i className="bi bi-chevron-right pe-1"></i>
                             </span>
                           </Button>
                           ):(

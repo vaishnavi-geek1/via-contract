@@ -598,7 +598,13 @@ const Page = () => {
                         </Col>
                       </Row>
 
-                      <h6 className={`${open_sans.className}`}>Track By</h6>
+                      <div className="d-flex">
+                        <p className={`${open_sans.className}`}>Track By</p>
+                        <TooltipOverlay
+                          placement={position}
+                          content="Please choose track by"
+                        />
+                      </div>
                       <p className={`${open_sans.className}`}>
                         Choose how you would like to keep track of your exchange
                         balances. If selecting by year, balances will reset 1
