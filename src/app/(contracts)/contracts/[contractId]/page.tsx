@@ -121,9 +121,9 @@ const Page = ({
             <h6 className="mb-0">
               Incoming Balance
               <div
-                className={`d-xl-flex d-lg-flex d-sm-flex justify-content-between align-items-center`}
+                className={`d-flex justify-content-between align-items-center`}
               >
-                <p className="mb-3 mt-5">{` ${totalBalance?.incomingBal} / ${studentBalance?.incomingBal}`}</p>
+                <p className={`${styles.balanceCount} mb-3 mt-5`}>{` ${totalBalance?.incomingBal} / ${studentBalance?.incomingBal}`}</p>
                 <p className={`${styles.totalCount} mb-3 mt-5`}>{` ${contractData?.data?.incomingBalance}`}</p>
               </div>
             </h6>
@@ -132,9 +132,9 @@ const Page = ({
             <h6 className="mb-0">
               Outgoing Balance
               <div
-                className={`d-xl-flex d-lg-flex d-sm-flex justify-content-between align-items-center`}
+                className={`d-flex justify-content-between align-items-center`}
               >
-                <p className="mb-3 mt-5">{` ${totalBalance?.outgoingBal} / ${studentBalance?.outgoingBal}`}</p>
+                <p className={`${styles.balanceCount} mb-3 mt-5`}>{` ${totalBalance?.outgoingBal} / ${studentBalance?.outgoingBal}`}</p>
                 <p className={`${styles.totalCount} mb-3 mt-5`}>{` ${contractData?.data?.outgoingBalance}`}</p>
               </div>
             </h6>
@@ -152,7 +152,7 @@ const Page = ({
         <ContractSidebar contractId={contractId} />
         <div className="container-fluid px-4 w-100 bg-light">
           <ContractInfoMobile contractId={contractId} />
-          <div className="mt-2 d-xl-flex d-lg-flex d-sm-flex justify-content-between">
+          <div className="mt-2 d-xl-flex d-lg-flex d-md-block d-sm-flex justify-content-between">
             <div>
               <Breadcrumb className="pt-3 d-none d-sm-block">
                 <Breadcrumb.Item href="/">Home</Breadcrumb.Item>
