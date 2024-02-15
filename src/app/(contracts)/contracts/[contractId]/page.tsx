@@ -207,6 +207,8 @@ const Page = ({
               <Dropdown.Menu className="w-100 text-center">
                 {tabs.map((tab) => {
                   return (
+                    (contractData?.data?.contractType?.id !== 1 ||
+                    tab?.eventKey !== "exchange-balance")&& 
                     <Dropdown.Item
                       key={tab.eventKey}
                       className={
