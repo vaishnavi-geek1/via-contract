@@ -61,14 +61,23 @@ const Page = () => {
       }
     );
     let activeContractTypes = Array.from(contractTypeSet).join(", ");
-    let primaryContact = data?.primaryContactResponse?.firstName && 
+    let primaryContact = data?.primaryContactResponse?.firstName &&
       data?.primaryContactResponse?.firstName +
       " " +
       data?.primaryContactResponse?.lastName;
-    let assignedTo = data?.assigneeResponseDTO &&
+
+    // {
+    //   user.name.length > 1
+    //   ? `${user.email} (${user.name}),`
+    //   : `${user.email},`
+    // }
+    let assignedToName = data?.assigneeResponseDTO &&
       data?.assigneeResponseDTO?.firstName +
       " " +
       data?.assigneeResponseDTO?.lastName;
+
+    let assignedTo = assignedToName?.length > 1 ? `${data?.assigneeResponseDTO?.email} (${assignedToName})` : data?.assigneeResponseDTO?.email ? `${data?.assigneeResponseDTO?.email}` : ""
+
     let org = {
       orgId: data?.guid,
       orgName: data?.orgName,
