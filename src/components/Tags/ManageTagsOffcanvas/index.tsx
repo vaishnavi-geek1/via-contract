@@ -61,7 +61,15 @@ const ManageTagsOffcanvas = ({ show, handleClose, handleShow }: PropType) => {
     setShowDelete(true);
   };
 
-  const { data: tag } = useGetTagQuery(tagID);
+  const [skip, setSkip] = useState(true)
+
+  useEffect(() => {
+    if (tagID) {
+      setSkip(false)
+    }
+  }, [tagID])
+
+  const { data: tag } = useGetTagQuery(tagID, { skip: skip });
   const [updateTag, { isLoading: isUpdating, isSuccess: isUpdated }] =
     useUpdateTagMutation();
 
@@ -315,7 +323,7 @@ const ManageTagsOffcanvas = ({ show, handleClose, handleShow }: PropType) => {
               <span>Close</span>
             </Button>
           )}
-      </div>
+        </div>
 
         {showCreateForm && (
           <div className="p-2 my-3 border">

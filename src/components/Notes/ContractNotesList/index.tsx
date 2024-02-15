@@ -15,10 +15,18 @@ type Note = {
 };
 
 const ContractNotesList = ({ contractId }: { contractId: string }) => {
-  const { data: notes, isLoading, isError } = useGetConNotesQuery(contractId);
+  const [skip, setSkip] = useState(true)
+
+  useEffect(() => {
+    if (contractId) {
+      setSkip(false)
+    }
+  }, [contractId])
+
+  const { data: notes, isLoading, isError } = useGetConNotesQuery(contractId, { skip: skip });
   const contractsIds = [contractId];
   const [deleteConNote, { isLoading: isNoteDeleting, isSuccess: isNoteDeleted }] =
-  useDeleteConNoteMutation();
+    useDeleteConNoteMutation();
   const [searchResults, setSearchResults] = useState([]);
   const [showAddNoteModal, setShowAddNoteModal] = useState(false);
 
@@ -28,7 +36,7 @@ const ContractNotesList = ({ contractId }: { contractId: string }) => {
   const [showDelete, setShowDelete] = useState(false);
   const handleCloseDelete = () => setShowDelete(false);
   const handleShowDelete = (conNoteId: string) => {
-    setDeleteArgs({contractId, conNoteId});
+    setDeleteArgs({ contractId, conNoteId });
     setShowDelete(true);
   };
 
@@ -59,12 +67,12 @@ const ContractNotesList = ({ contractId }: { contractId: string }) => {
   return (
     <section className="bg-body p-4 border-start border-end border-bottom rounded shadow">
       <div className="d-flex align-items-end justify-content-between">
-        <Search 
+        <Search
           placeholder="Search Notes"
           handleSearchChange={handleSearchChange}
         />
         <div>
-          <Button  className={styles.add__note__btn} onClick={() => handleShowAddNoteModal(null)}>
+          <Button className={styles.add__note__btn} onClick={() => handleShowAddNoteModal(null)}>
             <span>
               <i className="bi bi-plus pe-1"></i>
               Add Note
@@ -83,42 +91,42 @@ const ContractNotesList = ({ contractId }: { contractId: string }) => {
       ) : (
         <div className="bg-body px-4 my-4 rounded-3 border">
           {searchResults.map((note: any) => {
-              return (
-                <Card key={note.guid} body className="rounded-4 shadow my-4">
-                  <div className="d-flex justify-content-between align-items-start">
-                    <div className="d-md-flex">
-                      <div>
-                        <span className={`${styles.note__header} pe-2`}>
-                          {note?.metaData?.createdBy?.firstName} {note?.metaData?.createdBy?.lastName}
-                        </span>
-                      </div>
-                      <div>
-                        <span className={styles.note__date}>
-                          {note?.metaData?.createDate}
-                        </span>
-                      </div>
+            return (
+              <Card key={note.guid} body className="rounded-4 shadow my-4">
+                <div className="d-flex justify-content-between align-items-start">
+                  <div className="d-md-flex">
+                    <div>
+                      <span className={`${styles.note__header} pe-2`}>
+                        {note?.metaData?.createdBy?.firstName} {note?.metaData?.createdBy?.lastName}
+                      </span>
                     </div>
-                    <div className="d-flex align-items-center">
-                      <Button
-                        variant="link-danger"
-                        onClick={() => handleShowDelete(note.guid)}
-                      >
-                        <i className="bi bi-trash-fill pe-2"></i>
-                        <span className="d-none d-sm-inline">Delete</span>
-                      </Button>
-                      <Button variant="link-primary" onClick={() => handleShowAddNoteModal(note.guid)}>
-                        <i className="bi bi-pencil-fill pe-2"></i>
-                        <span className="d-none d-sm-inline">Edit</span>
-                      </Button>
+                    <div>
+                      <span className={styles.note__date}>
+                        {note?.metaData?.createDate}
+                      </span>
                     </div>
                   </div>
-                  <div className="mt-2 mb-4">{note.content}</div>
-                  <div className={styles.note__footer}>
-                    <i className="bi bi-file-earmark-text-fill pe-2"></i>{note?.noteType} | {note?.contractName}
+                  <div className="d-flex align-items-center">
+                    <Button
+                      variant="link-danger"
+                      onClick={() => handleShowDelete(note.guid)}
+                    >
+                      <i className="bi bi-trash-fill pe-2"></i>
+                      <span className="d-none d-sm-inline">Delete</span>
+                    </Button>
+                    <Button variant="link-primary" onClick={() => handleShowAddNoteModal(note.guid)}>
+                      <i className="bi bi-pencil-fill pe-2"></i>
+                      <span className="d-none d-sm-inline">Edit</span>
+                    </Button>
                   </div>
-                </Card>
-              );
-            })}
+                </div>
+                <div className="mt-2 mb-4">{note.content}</div>
+                <div className={styles.note__footer}>
+                  <i className="bi bi-file-earmark-text-fill pe-2"></i>{note?.noteType} | {note?.contractName}
+                </div>
+              </Card>
+            );
+          })}
         </div>
       )}
 
