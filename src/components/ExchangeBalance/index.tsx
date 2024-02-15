@@ -74,8 +74,6 @@ const ExchangeBalance = ({ contractId }: { contractId: string }) => {
         field: "studentName",
         headerName: "Student Name",
         cellRenderer: 'First Last',
-        headerCheckboxSelection: true,
-        checkboxSelection: true,
         cellStyle: { textAlign: "start" },
         headerClass: "contractHead"
       },
