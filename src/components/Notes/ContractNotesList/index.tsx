@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 import {
   useDeleteConNoteMutation,
   useGetConNotesQuery,
+  useGetCurrentUserQuery,
 } from "@/store/features/api/apiSlice";
 import ConfirmDeletion from "@/components/common/ConfirmDeletion";
 import AddContractNoteModal from "../AddContractNoteModal";
@@ -15,6 +16,8 @@ type Note = {
 };
 
 const ContractNotesList = ({ contractId }: { contractId: string }) => {
+  const { data: currentUser } = useGetCurrentUserQuery(null)
+
   const [skip, setSkip] = useState(true)
 
   useEffect(() => {
@@ -106,19 +109,21 @@ const ContractNotesList = ({ contractId }: { contractId: string }) => {
                       </span>
                     </div>
                   </div>
-                  <div className="d-flex align-items-center">
-                    <Button
-                      variant="link-danger"
-                      onClick={() => handleShowDelete(note.guid)}
-                    >
-                      <i className="bi bi-trash-fill pe-2"></i>
-                      <span className="d-none d-sm-inline">Delete</span>
-                    </Button>
-                    <Button variant="link-primary" onClick={() => handleShowAddNoteModal(note.guid)}>
-                      <i className="bi bi-pencil-fill pe-2"></i>
-                      <span className="d-none d-sm-inline">Edit</span>
-                    </Button>
-                  </div>
+                  {note.metaData.createdBy.guid === currentUser?.data?.userDetails?.guid &&
+                    (<div className="d-flex align-items-center">
+                      <Button
+                        variant="link-danger"
+                        onClick={() => handleShowDelete(note.guid)}
+                      >
+                        <i className="bi bi-trash-fill pe-2"></i>
+                        <span className="d-none d-sm-inline">Delete</span>
+                      </Button>
+                      <Button variant="link-primary" onClick={() => handleShowAddNoteModal(note.guid)}>
+                        <i className="bi bi-pencil-fill pe-2"></i>
+                        <span className="d-none d-sm-inline">Edit</span>
+                      </Button>
+                    </div>)
+                  }
                 </div>
                 <div className="mt-2 mb-4">{note.content}</div>
                 <div className={styles.note__footer}>

@@ -5,6 +5,7 @@ import AddNoteModal from "@/components/Notes/AddNote";
 import { useEffect, useState } from "react";
 import {
   useDeleteOrgNoteMutation,
+  useGetCurrentUserQuery,
   useGetOrgNotesQuery,
 } from "@/store/features/api/apiSlice";
 import ConfirmDeletion from "@/components/common/ConfirmDeletion";
@@ -13,6 +14,7 @@ import { Note } from "@/types/note";
 const NotesList = ({ partnerOrgId }: { partnerOrgId: string }) => {
   const partnerOrgIds = [partnerOrgId];
 
+  const { data: currentUser } = useGetCurrentUserQuery(null)
   const { data: notes, isLoading, isError } = useGetOrgNotesQuery(partnerOrgId);
   const [deleteNote, { isLoading: isDeleting, isSuccess: isDeleted }] =
     useDeleteOrgNoteMutation();
@@ -105,7 +107,7 @@ const NotesList = ({ partnerOrgId }: { partnerOrgId: string }) => {
                       </span>
                     </div>
                   </div>
-                  {note.notesType === "1" && (
+                  {(note.notesType === "1" && note.createdBy.guid === currentUser?.data?.userDetails?.guid) && (
                     <div className="d-flex align-items-center">
                       <Button
                         role="button"
