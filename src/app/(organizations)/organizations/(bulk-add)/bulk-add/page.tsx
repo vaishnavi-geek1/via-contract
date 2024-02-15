@@ -17,6 +17,7 @@ import { useRouter } from "next/navigation";
 const Page = () => {
   const [activeStep, setActiveStep] = useState(1);
   const [uploadErr, setUploadErr] = useState<string | any>("");
+  const [error, setError] = useState<string | any>('')
   const [uploadFileArr, setUploadFileArr] = useState<string | any>([]);
   const [orgReviewList, setOrgReviewList] = useState<string | any>([]);
   const [showToast, setShowToast] = useState(false);
@@ -50,6 +51,7 @@ const Page = () => {
     }
   
     try {
+      setError('')
       let uploadData: any = uploadFileArr;
       let formData = new FormData();
       uploadData.forEach((file: any, i: any) => {
@@ -63,6 +65,7 @@ const Page = () => {
       setActiveStep(activeStep + 1);
     } catch (error) {
       toggleShowToast();
+      setError('Missing Fields in csv')
       console.log("error", error);
     }
   };
@@ -238,7 +241,7 @@ const Page = () => {
           show={showToast}
           toggleShow={toggleShowToast}
           title="Upload Bulk Organization"
-          message={isSuccess ? "Template uploaded." : "Error Creating"}
+          message={isSuccess ? "Template uploaded." : error ? error : "Error Creating"}
           type={isSuccess ? "success" : "danger"}
         />
       </main>
