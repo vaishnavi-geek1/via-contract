@@ -590,7 +590,7 @@ const ContractsDetails = ({ contractId }: { contractId: string }) => {
                       <p className={`mb-2 ${styles.trackBy} ${open_sans.className}`}>Track By</p>
                       <TooltipOverlay
                         placement={position}
-                        content="Please choose track by"
+                        content="Choose track by"
                       />
                     </div>
                     <Form.Group

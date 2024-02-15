@@ -602,7 +602,7 @@ const Page = () => {
                         <p className={`${open_sans.className}`}>Track By</p>
                         <TooltipOverlay
                           placement={position}
-                          content="Please choose track by"
+                          content="Choose track by"
                         />
                       </div>
                       <p className={`${open_sans.className}`}>
@@ -847,7 +847,7 @@ const Page = () => {
                         className={`mt-3 ${styles.button}`}
                       >
                         <span className="fw-bold">
-                          <i className="bi bi-arrow-left-short"></i>Back
+                          <i className="bi bi-chevron-left pe-1"></i>Back
                         </span>
                       </Button>
                     </div>
@@ -884,12 +884,12 @@ const Page = () => {
                                 aria-hidden="true"
                               />
                               <span className="ps-2">
-                                Next <i className="bi bi-arrow-right-short"></i>
+                                Next <i className="bi bi-chevron-right"></i>
                               </span>
                             </>
                           ) : (
                             <span>
-                              Next <i className="bi bi-arrow-right-short"></i>
+                              Next <i className="bi bi-chevron-right"></i>
                             </span>
                           )}
                         </Button>
