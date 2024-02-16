@@ -4,10 +4,11 @@ export const OrganizationSchema = z.object({
   orgName: z
     .string()
     .min(1, "Partner Organization Name must be entered")
-    .max(50, "Partner Organization Name must be less than 50 characters"),
+    .max(50),
   assignedTo: z.string().optional().or(z.literal("")),
   website: z
     .string()
+    .max(255)
     // .url("Invalid URL")
     .regex(
       new RegExp(
@@ -27,11 +28,11 @@ export const OrganizationSchema = z.object({
     jobTitle: z.string(),
   }),
   addressDTO: z.object({
-    address1: z.string(),
-    address2: z.string(),
-    city: z.string(),
-    state: z.string(),
-    country: z.string(),
+    address1: z.string().max(100),
+    address2: z.string().max(100),
+    city: z.string().max(50),
+    state: z.string().max(50),
+    country: z.string().max(50),
   }),
   tags: z
     .object({
