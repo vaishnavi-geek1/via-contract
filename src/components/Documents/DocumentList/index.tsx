@@ -12,6 +12,7 @@ import ConfirmDeletion from "@/components/common/ConfirmDeletion";
 import Link from "next/link";
 import AddDocument from "../AddDocument";
 import { Document } from "@/types/document";
+import cookie from "@/lib/cookie";
 
 const DocumentList = ({ partnerOrgId }: { partnerOrgId: string }) => {
   const {
@@ -19,7 +20,7 @@ const DocumentList = ({ partnerOrgId }: { partnerOrgId: string }) => {
     isLoading,
     isError,
   } = useGetOrgDocumentsQuery(partnerOrgId);
-
+  const { orgId } = cookie;
   const [deleteDocument, { isLoading: isDeleting, isSuccess: isDeleted }] =
     useDeleteOrgDocumentMutation();
 
@@ -68,7 +69,7 @@ const DocumentList = ({ partnerOrgId }: { partnerOrgId: string }) => {
             </div>
             <div>
               <Link
-                href={`https://ms-api.via-trm-staging.com/cms/contracts/v1/admin-orgs/1/partner-orgs/${document?.partnerOrg?.guid}/contract/${document?.contract?.guid}/documents/${document?.guid}/download`}
+                href={`https://ms-api.via-trm-staging.com/cms/contracts/v1/admin-orgs/${orgId}/partner-orgs/${document?.partnerOrg?.guid}/contract/${document?.contract?.guid}/documents/${document?.guid}/download`}
                 className={`${styles.file__name} me-2 my-1`}
               >
                 <span className="">{document.name}</span>
@@ -129,7 +130,7 @@ const DocumentList = ({ partnerOrgId }: { partnerOrgId: string }) => {
             </div>
             <div>
               <a
-                href={`https://ms-api.via-trm-staging.com/cms/contracts/v1/admin-orgs/1/partner-orgs/${document?.partnerOrg?.guid}/contract/${document?.contract?.guid}/documents/${document?.guid}/download`}
+                href={`https://ms-api.via-trm-staging.com/cms/contracts/v1/admin-orgs/${orgId}/partner-orgs/${document?.partnerOrg?.guid}/contract/${document?.contract?.guid}/documents/${document?.guid}/download`}
                 target="_blank"
                 rel="noreferrer"
                 className={`${styles.file__name} me-2 my-1`}

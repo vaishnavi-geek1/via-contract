@@ -8,15 +8,15 @@ import {
 import React, { useEffect, useState } from "react";
 import { Button, Col, ListGroup, Row } from "react-bootstrap";
 import ConfirmDeletion from "@/components/common/ConfirmDeletion";
-import Link from "next/link";
 import AddDocument from "../AddDocument";
+import cookie from "@/lib/cookie";
 
 const ContractDocumentList = ({
   contractId
 }: {
   contractId: string;
 }) => {
-
+  const { orgId } = cookie;
   const { data: documents ,isLoading, isError, } = useGetConDocumentsQuery(contractId);
 
   const [deleteDocument, { isLoading: isDeleting, isSuccess: isDeleted }] =
@@ -71,7 +71,7 @@ const ContractDocumentList = ({
             </div>
             <div>
               <a
-                href={`https://ms-api.via-trm-staging.com/cms/contracts/v1/admin-orgs/1/partner-orgs/${document?.partnerOrg?.guid}/contract/${document?.contract?.guid}/documents/${document?.guid}/download`}
+                href={`https://ms-api.via-trm-staging.com/cms/contracts/v1/admin-orgs/${orgId}/partner-orgs/${document?.partnerOrg?.guid}/contract/${document?.contract?.guid}/documents/${document?.guid}/download`}
                 target="_blank"
                 rel="noreferrer"
                 className={`${styles.file__name} me-2 my-1`}
@@ -130,7 +130,7 @@ const ContractDocumentList = ({
             </div>
             <div>
               <a
-                href={`https://ms-api.via-trm-staging.com/cms/contracts/v1/admin-orgs/1/partner-orgs/${document?.partnerOrg?.guid}/contract/${document?.contract?.guid}/documents/${document?.guid}/download`}
+                href={`https://ms-api.via-trm-staging.com/cms/contracts/v1/admin-orgs/${orgId}/partner-orgs/${document?.partnerOrg?.guid}/contract/${document?.contract?.guid}/documents/${document?.guid}/download`}
                 target="_blank"
                 rel="noreferrer"
                 className={`${styles.file__name} me-2 my-1`}
