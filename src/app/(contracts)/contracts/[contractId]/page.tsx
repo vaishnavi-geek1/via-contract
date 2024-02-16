@@ -1,6 +1,6 @@
 "use client";
 
-import { Breadcrumb, Dropdown, ProgressBar, Tab, Tabs } from "react-bootstrap";
+import { Breadcrumb, Button, Dropdown, ProgressBar, Tab, Tabs } from "react-bootstrap";
 import styles from "./styles.module.css";
 import { nunito } from "@/app/fonts";
 import Link from "next/link";
@@ -65,7 +65,7 @@ const Page = ({
     },
     {
       label: "Contract Details",
-      eventKey: "con-details",
+      eventKey: "contract-details",
       content: <ContractsDetails contractId={contractId} />,
     },
   ];
@@ -207,6 +207,8 @@ const Page = ({
               <Dropdown.Menu className="w-100 text-center">
                 {tabs.map((tab) => {
                   return (
+                    (contractData?.data?.contractType?.id !== 1 ||
+                    tab?.eventKey !== "exchange-balance")&& 
                     <Dropdown.Item
                       key={tab.eventKey}
                       className={
@@ -246,6 +248,12 @@ const Page = ({
           </div>
         </div>
       </main>
+      <div className="d-block d-lg-none p-4 bg-body shadow border-top d-flex align-items-center justify-content-center sticky-bottom">
+        <Button variant="outline-primary" href="/contracts">
+          <i className="bi bi-chevron-left pe-2"></i>
+          <span>All Contracts</span>
+        </Button>
+      </div>
     </>
   );
 };

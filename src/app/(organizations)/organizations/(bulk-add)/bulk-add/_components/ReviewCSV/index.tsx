@@ -23,14 +23,32 @@ const ReviewCSV = (orgList:any) => {
     let assignedTo =
       data?.assignedTo;
     let website = data?.website;
+    let phoneNumber = data?.primaryContactDTO?.contactNumber;
     let address1 = data?.addressDTO?.address1;
     let address2 = data?.addressDTO?.address2;
+    let city = data?.addressDTO?.city;
+    let state = data?.addressDTO?.state;
+    let primaryContactFirstName = data?.primaryContactDTO?.firstName;
+    let primaryContactLastName = data?.primaryContactDTO?.lastName;
+    let primaryContactPhone = data?.primaryContactDTO?.contactNumber;
+    let primaryContactEmail = data?.primaryContactDTO?.email;
+    let primaryContactJobTitle = data?.primaryContactDTO?.jobTitle;
+    let primaryContactDepartment = data?.primaryContactDTO?.department;
     let contract = {
       orgName,
       assignedTo,
       website,
+      phoneNumber,
       address1,
-      address2
+      address2,
+      city,
+      state,
+      primaryContactFirstName,
+      primaryContactLastName,
+      primaryContactPhone,
+      primaryContactEmail,
+      primaryContactJobTitle,
+      primaryContactDepartment
     };
 
     return contract;
@@ -44,8 +62,20 @@ const ReviewCSV = (orgList:any) => {
     },
     { field: "assignedTo", headerName: "Assigned To" },
     { field: "website", headerName: "Website URL" },
+
+    { field: "phoneNumber", headerName: "Phone Number" },
     { field: "address1", headerName: "Address 1" },
     { field: "address2", headerName: "Address 2" },
+
+    { field: "city", headerName: "City" },
+    { field: "state", headerName: "State/Region" },
+    { field: "primaryContactFirstName", headerName: "Primary Contact FirstName" },
+    { field: "primaryContactLastName", headerName: "Primary Contact LastName" },
+    { field: "primaryContactEmail", headerName: "Primary Contact Email" },
+    { field: "primaryContactPhone", headerName: "Primary Contact Phone" },
+    { field: "primaryContactJobTitle", headerName: "Primary Contact Job Title" },
+    { field: "primaryContactDepartment", headerName: "Primary Contact Department" },
+  
   ]);
 
   useMemo(() => {

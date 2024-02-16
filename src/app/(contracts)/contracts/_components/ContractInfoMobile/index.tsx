@@ -35,7 +35,7 @@ const ContractInfoMobile = ({ contractId }: { contractId: string }) => {
                   className={styles.edit__details__btn}
                   href={{
                     pathname: `/contracts/${contractId}`,
-                    query: { tab: "con-details" },
+                    query: { tab: "contract-details" },
                   }}
                 >
                   <i className="bi bi-pencil"></i>
