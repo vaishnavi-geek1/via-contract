@@ -10,3 +10,7 @@
   background-color: #fff;
   padding-left: 5px;
 }
+
+.hide{
+  display: none !important;
+}

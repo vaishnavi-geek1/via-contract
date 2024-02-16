@@ -66,7 +66,7 @@ const ContractDocumentList = ({
           <Col className="d-flex align-items-center justify-content-start">
             <div className={`${styles.icon__container} me-2`}>
               <span>
-                <i className="bi bi-file-earmark-text-fill"></i>
+                <span aria-hidden="true" className="bi bi-file-earmark-text-fill"></span>
               </span>
             </div>
             <div>
@@ -78,7 +78,7 @@ const ContractDocumentList = ({
                 download
               >
                 <span className="">{document.name}</span>
-                <i className="bi bi-file-earmark-arrow-down-fill ps-2"></i>
+                <span aria-hidden="true" className="bi bi-file-earmark-arrow-down-fill ps-2"></span>
               </a>
               <div className={`${styles.file__size} mx-2 my-1`}>
                 <span>{document?.documentSize} {document?.documentSizetype}</span>
@@ -103,7 +103,7 @@ const ContractDocumentList = ({
                 handleShowDelete(document.partnerOrg.guid,document?.contract?.guid, document.guid)
               }
             >
-              <i className="bi bi-trash-fill"></i>
+              <span aria-hidden="true" className="bi bi-trash-fill"></span>
             </Button>
           </Col>
         </Row>
@@ -125,7 +125,7 @@ const ContractDocumentList = ({
           <Col className="d-flex align-items-center justify-content-start">
             <div className={`${styles.icon__container} me-2`}>
               <span>
-                <i className="bi bi-file-earmark-text-fill"></i>
+                <span aria-hidden="true" className="bi bi-file-earmark-text-fill"></span>
               </span>
             </div>
             <div>
@@ -137,7 +137,7 @@ const ContractDocumentList = ({
                 download
               >
                 <span className="">{document.name}</span>
-                <i className="bi bi-file-earmark-arrow-down-fill ps-2"></i>
+                <span aria-hidden="true" className="bi bi-file-earmark-arrow-down-fill ps-2"></span>
               </a>
               <div className={`${styles.file__size} mx-2 my-1`}>
                 <span>{document?.documentSize} {document?.documentSizetype}</span>
@@ -178,7 +178,7 @@ const ContractDocumentList = ({
                 handleShowDelete(document.partnerOrg.guid,document?.contract?.guid, document.guid)
               }
             >
-              <i className="bi bi-trash-fill"></i>
+              <span aria-hidden="true" className="bi bi-trash-fill"></span>
             </Button>
           </Col>
         </Row>
@@ -194,7 +194,7 @@ const ContractDocumentList = ({
         />
           <Button onClick={() => handleShowAddDocument()}>
             <span className="fw-bold">
-              <i className="bi bi-plus pe-2"></i>
+              <span aria-hidden="true" className="bi bi-plus pe-2"></span>
               Add Documents
             </span>
         </Button>
