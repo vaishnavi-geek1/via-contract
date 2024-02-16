@@ -131,16 +131,16 @@ const ContractsList = ({ partnerOrgId }: { partnerOrgId: string }) => {
   return (
     <section className="bg-body p-4 border-start border-end border-bottom rounded-bottom rounded-end shadow">
       <div className="d-flex align-items-end justify-content-between">
-        <div className="d-flex">
+        <div className="d-flex align-items-end mb-2">
           <Search
-            placeholder="Search Balances"
+            placeholder="Search Contracts"
             handleSearchChange={handleSearchChange}
           />
 
           <Form.Group
-            className={`${styles.contract__type__container} mb-2 d-none d-sm-block`}
+            className={`${styles.contract__type__container} d-none d-sm-block`}
           >
-            <Form.Label aria-label="contract-type" htmlFor="contract-type">Contract Type</Form.Label>
+            {/* <Form.Label aria-label="contract-type" htmlFor="contract-type">Contract Type</Form.Label> */}
             <Form.Select id="contract-type" aria-label="contract-type" defaultValue={"all"} onChange={handleFilterChange}>
               <option value="all">All</option>
               <option value="general">General</option>
