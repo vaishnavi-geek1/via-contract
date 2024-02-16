@@ -10,9 +10,9 @@ type PropType = {
 const Search = ({ placeholder, handleSearchChange }: PropType) => {
   return (
     <Form.Group className="pe-lg-3 pe-md-4 pe-xl-3">
-      <Form.Label htmlFor="search123" className="d-sm-block d-none">
+      {/* <Form.Label htmlFor="search123" className="d-sm-block d-none">
         Search
-      </Form.Label>
+      </Form.Label> */}
       <div className={styles.search__container}>
         <Form.Control
           id="search123"
