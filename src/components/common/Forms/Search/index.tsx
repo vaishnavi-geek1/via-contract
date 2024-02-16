@@ -20,7 +20,7 @@ const Search = ({ placeholder, handleSearchChange }: PropType) => {
           onChange={handleSearchChange}
         />
         <div className={styles.search__icon}>
-          <i className="bi bi-search"></i>
+          <span aria-hidden="true" className="bi bi-search"></span>
         </div>
       </div>
     </Form.Group>
