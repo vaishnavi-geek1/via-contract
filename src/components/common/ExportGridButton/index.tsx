@@ -23,7 +23,7 @@ const ExportGridButton = ({
 
   return (
     <OverlayTrigger
-      placement="left"
+      placement="auto"
       delay={{ show: 250, hide: 400 }}
       overlay={renderTooltip}
     >
