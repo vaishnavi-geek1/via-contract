@@ -5,6 +5,12 @@
     height: 64vh;
 }
 
+@media (max-width: 1440px) {
+    .icons{
+        padding:10px 5px;
+    }
+}
+
 @media (max-width: 640px) {
     .icons{
         padding:5px 0;
