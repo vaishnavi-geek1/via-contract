@@ -137,7 +137,7 @@ const Page = () => {
 
   const onChangeEffective = (date: any) => {
     setEffectiveDate(date);
-    setExpiryDateError("");
+    setEffectiveDateError("");
   };
 
   const onChangeExpiry = (date: any) => {
