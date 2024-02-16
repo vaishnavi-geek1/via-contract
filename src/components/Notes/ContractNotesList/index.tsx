@@ -77,7 +77,7 @@ const ContractNotesList = ({ contractId }: { contractId: string }) => {
         <div>
           <Button className={styles.add__note__btn} onClick={() => handleShowAddNoteModal(null)}>
             <span>
-              <i className="bi bi-plus pe-1"></i>
+              <span aria-hidden="true"  className="bi bi-plus pe-1"></span>
               Add Note
             </span>
           </Button>
@@ -115,11 +115,11 @@ const ContractNotesList = ({ contractId }: { contractId: string }) => {
                         variant="link-danger"
                         onClick={() => handleShowDelete(note.guid)}
                       >
-                        <i className="bi bi-trash-fill pe-2"></i>
+                        <span aria-hidden="true" className="bi bi-trash-fill pe-2"></span>
                         <span className="d-none d-sm-inline">Delete</span>
                       </Button>
                       <Button variant="link-primary" onClick={() => handleShowAddNoteModal(note.guid)}>
-                        <i className="bi bi-pencil-fill pe-2"></i>
+                        <span aria-hidden="true" className="bi bi-pencil-fill pe-2"></span>
                         <span className="d-none d-sm-inline">Edit</span>
                       </Button>
                     </div>)
@@ -127,7 +127,7 @@ const ContractNotesList = ({ contractId }: { contractId: string }) => {
                 </div>
                 <div className="mt-2 mb-4">{note.content}</div>
                 <div className={styles.note__footer}>
-                  <i className="bi bi-file-earmark-text-fill pe-2"></i>{note?.noteType} | {note?.contractName}
+                  <span aria-hidden="true" className="bi bi-file-earmark-text-fill pe-2"></span>{note?.noteType} | {note?.contractName}
                 </div>
               </Card>
             );
