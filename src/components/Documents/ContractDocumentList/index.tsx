@@ -71,7 +71,7 @@ const ContractDocumentList = ({
   const fileDownload = (params: any) => {
     const { fileDownload, fileSize} = params.data;
     return (
-      <Col className="d-flex align-items-center justify-content-start">
+      <div className="d-flex align-items-center justify-content-start">
         <div className={`${styles.icon__container} me-2`}>
           <span>
             <span aria-hidden="true" className="bi bi-file-earmark-text-fill"></span>
@@ -82,19 +82,35 @@ const ContractDocumentList = ({
             href={`https://ms-api.via-trm-staging.com/cms/contracts/v1/admin-orgs/${orgId}/partner-orgs/${document?.partnerOrg?.guid}/contract/${document?.contract?.guid}/documents/${document?.guid}/download`}
             target="_blank"
             rel="noreferrer"
-            className={`${styles.file__name} me-2 my-1`}
+            className={`${styles.file__name} me-2`}
             download
           >
             <span className="">{fileDownload}</span>
             <span aria-hidden="true" className="bi bi-file-earmark-arrow-down-fill ps-2"></span>
           </a>
-          <div className={`${styles.file__size} mx-2 my-1`}>
+          <div className={`${styles.file__size} mx-2`}>
             <span>{fileSize}</span>
           </div>
         </div>
-      </Col>
+      </div>
     );
   }
+
+  const Actions = (params: any) => {
+    console.log(params?.data,'params')
+   // const { studentId, handleShowStudentSec, handleShowDelete } = params.value;
+    return (
+      <Button
+        variant="outline-danger"
+        // onClick={() =>
+        //   handleShowDelete(document?.contract?.guid, document.guid)
+        // }
+        aria-label="delete document"
+      >
+        <i className="bi bi-trash-fill"></i>
+      </Button>
+    )
+  };
 
   const [columnDefs, setColumnDefs] = useState([
     {
@@ -109,23 +125,41 @@ const ContractDocumentList = ({
     {
       field: "associatedContract",
       headerName: "Associated Contract",
-      cellStyle: { textAlign: "start" },
+      cellStyle: { textAlign: "center" },
     },
     {
       field: "dateUploaded",
       headerName: "Date Uploaded",
+      cellStyle: { textAlign: "center" },
     },
     {
       field: "actions",
       headerName: "Delete",
-    }
+      cellRenderer: Actions,
+      cellStyle: { textAlign: "center" },
+      valueGetter: (params: any) => ({
+        documentId: params.data?.guid,
+        documentContractId: params.data?.guid,
+        handleShowDelete: handleShowDelete,
+      }),
+    },
+    // {
+    //   field: "actions",
+    //   headerName: "Actions",
+    //   cellRenderer: Actions,
+    //   valueGetter: (params: any) => ({
+    //     studentId: params.data?.guid,
+    //     handleShowStudentSec: handleShowStudentSec,
+    //     handleShowDelete: handleShowDelete,
+    //   }),
+    // },
   ]);
 
   const defaultColDef = useMemo(
     () => ({
       flex: 1,
       sortable: true,
-      filter: "agTextColumnFilter",
+      //filter: "agTextColumnFilter",
       // floatingFilter: true,
       // suppressMenu: true,
       minWidth: 100,
@@ -158,135 +192,6 @@ const ContractDocumentList = ({
     setShowAddDocument(!showAddDocument);
   };
 
-  const renderDocumentsView = (document: any) => {
-    return (
-      <ListGroup.Item
-        className="border-start-0 border-end-0 "
-        key={document.guid}
-      >
-        <Row className="bg-body px-2 py-1 mb-1">
-          <Col className="d-flex align-items-center justify-content-start">
-            <div className={`${styles.icon__container} me-2`}>
-              <span>
-                <span aria-hidden="true" className="bi bi-file-earmark-text-fill"></span>
-              </span>
-            </div>
-            <div>
-              <a
-                href={`https://ms-api.via-trm-staging.com/cms/contracts/v1/admin-orgs/${orgId}/partner-orgs/${document?.partnerOrg?.guid}/contract/${document?.contract?.guid}/documents/${document?.guid}/download`}
-                target="_blank"
-                rel="noreferrer"
-                className={`${styles.file__name} me-2 my-1`}
-                download
-              >
-                <span className="">{document.name}</span>
-                <span aria-hidden="true" className="bi bi-file-earmark-arrow-down-fill ps-2"></span>
-              </a>
-              <div className={`${styles.file__size} mx-2 my-1`}>
-                <span>{document?.documentSize} {document?.documentSizetype}</span>
-              </div>
-            </div>
-          </Col>
-          <Col
-            className={`${styles.contract__name} d-flex align-items-center justify-content-center`}
-          >
-            <span>{document.contract.name}</span>
-          </Col>
-          <Col
-            className={`${styles.contract__name} d-flex align-items-center justify-content-center`}
-          >
-            <span>{document.metaData.createDate}</span>
-          </Col>
-          <Col className="d-flex align-items-center justify-content-end">
-            <Button
-              variant="outline-danger"
-              aria-label="delete"
-              onClick={() =>
-                handleShowDelete(document.partnerOrg.guid,document?.contract?.guid, document.guid)
-              }
-            >
-              <span aria-hidden="true" className="bi bi-trash-fill"></span>
-            </Button>
-          </Col>
-        </Row>
-      </ListGroup.Item>
-    );
-  };
-
-  const renderMobDocumentsView = (document: any) => {
-    return  <ListGroup.Item
-        className="border-start-0 border-end-0 "
-        key={document.guid}
-      >
-        <Row className="bg-body px-2 py-1 mb-1">
-          <div className={`${nunito.className} ${styles.label__name} ${styles.documentHead} bg-body px-2 py-2`}>
-            <div className="d-flex align-items-center justify-content-start">
-              <span>File Download</span>
-            </div>
-          </div>
-          <Col className="d-flex align-items-center justify-content-start">
-            <div className={`${styles.icon__container} me-2`}>
-              <span>
-                <span aria-hidden="true" className="bi bi-file-earmark-text-fill"></span>
-              </span>
-            </div>
-            <div>
-              <a
-                href={`https://ms-api.via-trm-staging.com/cms/contracts/v1/admin-orgs/${orgId}/partner-orgs/${document?.partnerOrg?.guid}/contract/${document?.contract?.guid}/documents/${document?.guid}/download`}
-                target="_blank"
-                rel="noreferrer"
-                className={`${styles.file__name} me-2 my-1`}
-                download
-              >
-                <span className="">{document.name}</span>
-                <span aria-hidden="true" className="bi bi-file-earmark-arrow-down-fill ps-2"></span>
-              </a>
-              <div className={`${styles.file__size} mx-2 my-1`}>
-                <span>{document?.documentSize} {document?.documentSizetype}</span>
-              </div>
-            </div>
-          </Col>
-        </Row>
-        <Row className="bg-body px-2 py-1 mb-1">
-          <div className={`${nunito.className} ${styles.label__name} ${styles.documentHead} bg-body px-2 py-2`}>
-            <div className="d-flex align-items-center justify-content-start">
-              <span>Associated Contract</span>
-            </div>
-          </div>
-          <Col
-            className={`${styles.contract__name} d-flex align-items-center justify-content-start`}
-          >
-            <span>{document.contract.name}</span>
-          </Col>
-        </Row>
-        <Row className="bg-body px-2 py-1 mb-1">
-          <div className={`${nunito.className} ${styles.label__name} ${styles.documentHead} bg-body px-2 py-2`}>
-            <div className="d-flex align-items-center justify-content-start">
-              <span>Date Uploaded</span>
-            </div>
-          </div>
-          <Col
-            className={`${styles.contract__name} d-flex align-items-center justify-content-start`}
-          >
-            <span>{document.metaData.createDate}</span>
-          </Col>
-        </Row>
-        <Row className="bg-body px-2 py-1 mb-1">
-          <Col className="d-flex align-items-center justify-content-start">
-            <Button
-              variant="outline-danger"
-              aria-label="delete document"
-              onClick={() =>
-                handleShowDelete(document.partnerOrg.guid,document?.contract?.guid, document.guid)
-              }
-            >
-              <span aria-hidden="true" className="bi bi-trash-fill"></span>
-            </Button>
-          </Col>
-        </Row>
-      </ListGroup.Item>
-  }
-
   return (
     <section className="bg-body p-4 border-start border-end border-bottom rounded shadow">
       <div className="mb-4 d-xl-flex d-lg-flex d-sm-flex align-items-end justify-content-between">
@@ -311,50 +216,18 @@ const ContractDocumentList = ({
         <div className={styles.fetch__message}>No documents found.</div>
       ) : (
         <>
-          {/* <div className="my-4 d-none d-md-block">
-            <ListGroup>
-              <ListGroup.Item className="border-top-0 border-start-0 border-end-0">
-                <Row
-                  className={`${nunito.className} ${styles.label__name} ${styles.documentHead} bg-body px-2 py-2`}
-                >
-                  <Col className="d-flex align-items-center justify-content-start">
-                    <span>File Download</span>
-                  </Col>
-                  <Col className="d-flex align-items-center justify-content-center">
-                    <span>Associated Contract</span>
-                  </Col>
-                  <Col className="d-flex align-items-center justify-content-center">
-                    <span>Date Uploaded</span>
-                  </Col>
-                  <Col className="d-flex align-items-center justify-content-end">
-                    <span>Delete</span>
-                  </Col>
-                </Row>
-              </ListGroup.Item>
-              {searchResults?.map((document: any) => {
-                  return <>{renderDocumentsView(document)}</>;
-              })}
-            </ListGroup>
-          </div>
-          <div className="my-4 d-block d-md-none">
-            <ListGroup>
-              {searchResults?.map((document: any) => {
-                return <>{renderMobDocumentsView(document)}</>;
-              })}
-            </ListGroup>
-          </div> */}
-
-                <AgGrid
-                  gridRef={gridRef}
-                  columnDefs={columnDefs}
-                  defaultColDef={defaultColDef}
-                  rowData={rowData}
-                  gridHeight={754}
-                  //enableRangeSelection={true}
-                  //paginationPageSize={15}
-                  onSelectionChanged={onSelectionChanged}
-                  quickFilterText={searchText}
-                />
+          <AgGrid
+            gridRef={gridRef}
+            columnDefs={columnDefs}
+            defaultColDef={defaultColDef}
+            rowData={rowData}
+            gridHeight={754}
+            //enableRangeSelection={true}
+            //paginationPageSize={15}
+            gridType="document"
+            onSelectionChanged={onSelectionChanged}
+            quickFilterText={searchText}
+          />
         </>
       )}
       <ConfirmDeletion
