@@ -20,6 +20,7 @@ type NoteSchema = z.infer<typeof NoteSchema>;
 
 const AddDocument = ({ show, handleClose , contractId }: PropType) => {
   const [uploadErr, setUploadErr] = useState<string | any>('');
+  const [apiError, setApiError] = useState<string | any>('');
   const [uploadFileArr, setUploadFileArr] = useState<string | any>([])
   const [documentList, setDocumentList] = useState<string | any>(null);
   const inputRef = useRef<HTMLInputElement>(null);
@@ -43,6 +44,8 @@ const AddDocument = ({ show, handleClose , contractId }: PropType) => {
   }, [documentList]);
 
   const handleFilesChange = (files: File[]) => {
+    setUploadErr("");
+    setApiError('')
     if(files?.length === 0){
       setUploadErr('The file you choose is not valid, kindly choose File Types: .doc, .docx, .pdf, .xls, .xlsx, .csv, .png, .jpeg')
     }
@@ -83,8 +86,11 @@ const AddDocument = ({ show, handleClose , contractId }: PropType) => {
         }
       }
       
-    }catch(error){
+    }catch(error:any){
+      let message = error?.data?.error?.[0]?.message
+      setApiError(message)
       toggleShowToast();
+      onCancel()
     }
     
   };
@@ -159,7 +165,7 @@ const AddDocument = ({ show, handleClose , contractId }: PropType) => {
         show={showToast}
         toggleShow={toggleShowToast}
         title="Documents"
-        message={isSuccess ? "Contract document uploaded" : "Error Creating"}
+        message={isSuccess ? "Contract document uploaded" : apiError ? apiError : "Error Creating"}
         type={isSuccess ? "success" : "danger"}
       />
     </>
