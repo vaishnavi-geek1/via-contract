@@ -227,7 +227,7 @@ const Page = () => {
                   </h6>
                   <div className="d-xl-flex d-lg-flex d-sm-flex justify-content-between align-items-center">
                     <div className="px-0">
-                      <i className="bi bi-graph-up-arrow"></i>
+                      <span aria-hidden="true" className="bi bi-graph-up-arrow"></span>
                     </div>
                     <span className={`${styles.con_txt}`}>
                       {conInsights?.data?.expiringContracts}
@@ -242,7 +242,7 @@ const Page = () => {
 
                   <div className="d-xl-flex d-lg-flex d-sm-flex justify-content-between align-items-center">
                     <div className="px-0">
-                      <i className="bi bi-graph-up-arrow"></i>
+                      <span aria-hidden="true" className="bi bi-graph-up-arrow"></span>
                     </div>
                     <span className={`${styles.con_txt}`}>
                       {conInsights?.data?.newContracts}
