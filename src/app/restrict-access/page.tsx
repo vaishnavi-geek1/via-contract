@@ -23,7 +23,7 @@ const Page = () => {
               Please select a module from below screen.
             </h5>
 
-            <div className="px-4 py-2 d-flex justify-content-end">
+            <div className="px-4 py-2 d-lg-flex justify-content-end">
               <Link
                 target="_blank"
                 href={process.env.NEXT_PUBLIC_SETTINGS_URL!}
@@ -41,7 +41,7 @@ const Page = () => {
               {products?.map((product: any) => {
                 if (product?.allocated) {
                   return (
-                    <Col key={product.label} md={4}>
+                    <Col key={product.label} md={6} lg={4}>
                       <Link
                         target="_blank"
                         href={product.productLink!}
@@ -65,7 +65,7 @@ const Page = () => {
                   );
                 } else {
                   return (
-                    <Col key={product.label} md={4}>
+                    <Col key={product.label} md={6} lg={4}>
                       <Link
                         target="_blank"
                         href={process.env.NEXT_PUBLIC_UNBLOCK_ACCESS_URL!}
@@ -95,7 +95,7 @@ const Page = () => {
             </Row>
           </Container>
         </div>
-        <div className={`${styles.footer} pt-5 mt-5`}>
+        <div className={`${styles.footer} d-none d-lg-flex pt-5 mt-5`}>
           <FooterArtwork />
           <div className={styles.footer__bar}></div>
         </div>
