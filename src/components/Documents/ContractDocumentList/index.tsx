@@ -5,11 +5,14 @@ import {
   useDeleteOrgDocumentMutation,
   useGetConDocumentsQuery
 } from "@/store/features/api/apiSlice";
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import { Button, Col, ListGroup, Row } from "react-bootstrap";
 import ConfirmDeletion from "@/components/common/ConfirmDeletion";
 import AddDocument from "../AddDocument";
 import cookie from "@/lib/cookie";
+import AgGrid from "@/components/common/AgGrid";
+import { AgGridReact } from "ag-grid-react";
+import Link from "next/link";
 
 const ContractDocumentList = ({
   contractId
@@ -18,16 +21,16 @@ const ContractDocumentList = ({
 }) => {
   const { orgId } = cookie;
   const { data: documents ,isLoading, isError, } = useGetConDocumentsQuery(contractId);
-
+  const [rowData, setRowData] = useState([{}]);
+  const [searchText, setSearchText] = useState("");
+  const [documentsIds, setDocumentsIds] = useState<string[]>();
   const [deleteDocument, { isLoading: isDeleting, isSuccess: isDeleted }] =
     useDeleteOrgDocumentMutation();
-
   const [searchResults, setSearchResults] = useState([]);
-
   const [deleteArgs, setDeleteArgs] = useState({});
-
   const [showDelete, setShowDelete] = useState(false);
   const [showAddDocument, setShowAddDocument] = useState(false);
+  const gridRef = useRef<AgGridReact>(null);
   const handleCloseDelete = () => setShowDelete(false);
   const handleShowDelete = (partnerOrgId:string, contractId: string, documentId: string) => {
     setDeleteArgs({ partnerOrgId, contractId, documentId });
@@ -39,6 +42,105 @@ const ContractDocumentList = ({
       setSearchResults(documents?.data.documents);
     }
   }, [documents]);
+
+  const _mapOrgs = (data: any) => {
+    let fileDownload = data?.name;
+    let fileSize = data?.documentSize +' '+data?.documentSizetype;
+    let associatedContract = data?.contract?.name;
+    let dateUploaded = data?.metaData?.createDate;
+    let guid = data?.guid;
+    let document = {
+      fileDownload,
+      fileSize,
+      associatedContract,
+      dateUploaded,
+      guid,
+    };
+
+    return document;
+  };
+
+  useMemo(() => {
+    if (documents?.data.documents) {
+      setRowData(
+        documents?.data.documents.map((data: any) => _mapOrgs(data))
+      );
+    }
+  }, [documents?.data.documents]);
+
+  const fileDownload = (params: any) => {
+    const { fileDownload, fileSize} = params.data;
+    return (
+      <Col className="d-flex align-items-center justify-content-start">
+        <div className={`${styles.icon__container} me-2`}>
+          <span>
+            <span aria-hidden="true" className="bi bi-file-earmark-text-fill"></span>
+          </span>
+        </div>
+        <div>
+          <a
+            href={`https://ms-api.via-trm-staging.com/cms/contracts/v1/admin-orgs/${orgId}/partner-orgs/${document?.partnerOrg?.guid}/contract/${document?.contract?.guid}/documents/${document?.guid}/download`}
+            target="_blank"
+            rel="noreferrer"
+            className={`${styles.file__name} me-2 my-1`}
+            download
+          >
+            <span className="">{fileDownload}</span>
+            <span aria-hidden="true" className="bi bi-file-earmark-arrow-down-fill ps-2"></span>
+          </a>
+          <div className={`${styles.file__size} mx-2 my-1`}>
+            <span>{fileSize}</span>
+          </div>
+        </div>
+      </Col>
+    );
+  }
+
+  const [columnDefs, setColumnDefs] = useState([
+    {
+      field: "fileDownload",
+      headerName: "File Download",
+      cellRenderer: fileDownload,
+      headerCheckboxSelection: true,
+      checkboxSelection: true,
+      cellStyle: { textAlign: "start", fontWeight: "700" },
+      getQuickFilterText: (params: any) => params.data,
+    },
+    {
+      field: "associatedContract",
+      headerName: "Associated Contract",
+      cellStyle: { textAlign: "start" },
+    },
+    {
+      field: "dateUploaded",
+      headerName: "Date Uploaded",
+    },
+    {
+      field: "actions",
+      headerName: "Delete",
+    }
+  ]);
+
+  const defaultColDef = useMemo(
+    () => ({
+      flex: 1,
+      sortable: true,
+      filter: "agTextColumnFilter",
+      // floatingFilter: true,
+      // suppressMenu: true,
+      minWidth: 100,
+      cellStyle: { textAlign: "left" },
+      resizable: true
+    }),
+    []
+  );
+
+  const onSelectionChanged = (event: any) => {
+    const selectedDocs = event.api
+      .getSelectedRows()
+      .map((row: any) => row.guid);
+      setDocumentsIds(selectedDocs);
+  };
 
   const handleSearchChange = (e: any) => {
     if (!e.target.value) return setSearchResults(documents?.data.documents);
@@ -209,7 +311,7 @@ const ContractDocumentList = ({
         <div className={styles.fetch__message}>No documents found.</div>
       ) : (
         <>
-          <div className="my-4 d-none d-md-block">
+          {/* <div className="my-4 d-none d-md-block">
             <ListGroup>
               <ListGroup.Item className="border-top-0 border-start-0 border-end-0">
                 <Row
@@ -240,7 +342,19 @@ const ContractDocumentList = ({
                 return <>{renderMobDocumentsView(document)}</>;
               })}
             </ListGroup>
-          </div>
+          </div> */}
+
+                <AgGrid
+                  gridRef={gridRef}
+                  columnDefs={columnDefs}
+                  defaultColDef={defaultColDef}
+                  rowData={rowData}
+                  gridHeight={754}
+                  //enableRangeSelection={true}
+                  //paginationPageSize={15}
+                  onSelectionChanged={onSelectionChanged}
+                  quickFilterText={searchText}
+                />
         </>
       )}
       <ConfirmDeletion
