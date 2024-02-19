@@ -181,10 +181,10 @@ const OrganizationDetails = ({ partnerOrgId }: { partnerOrgId: string }) => {
             <Col md>
               <Form.Group className="mb-4 mx-4">
                 <div className="d-flex">
-                  <Form.Label className="required-field">
+                  <Form.Label>
                     Assigned To
                   </Form.Label>
-                  <TooltipOverlay content="Select the internal team member responsible for overseeing this contract." />
+                  <TooltipOverlay placement="top" content="Select the internal team member responsible for overseeing this organization." />
                 </div>
                 <Controller
                   name="assignedTo"
@@ -215,7 +215,7 @@ const OrganizationDetails = ({ partnerOrgId }: { partnerOrgId: string }) => {
               <Form.Group className="mb-4 mx-4">
                 <div className="d-flex">
                   <Form.Label>Website URL</Form.Label>
-                  <TooltipOverlay content="Provide the official website link of the organization." />
+                  <TooltipOverlay placement="top" content="Provide the official website link of the organization." />
                 </div>
                 <Form.Control
                   className="mb-1"
@@ -231,7 +231,7 @@ const OrganizationDetails = ({ partnerOrgId }: { partnerOrgId: string }) => {
               <Form.Group className="mb-4 mx-4">
                 <div className="d-flex">
                   <Form.Label>Address 1</Form.Label>
-                  <TooltipOverlay content="Input the primary street address of the organization" />
+                  <TooltipOverlay placement="top" content="Input the primary street address of the organization" />
                 </div>
                 <Form.Control
                   className="mb-1"
@@ -261,7 +261,7 @@ const OrganizationDetails = ({ partnerOrgId }: { partnerOrgId: string }) => {
               <Form.Group className="mb-4 mx-4">
                 <div className="d-flex">
                   <Form.Label>City</Form.Label>
-                  <TooltipOverlay content="Specify the city where the organization is located." />
+                  <TooltipOverlay placement="top" content="Specify the city where the organization is located." />
                 </div>
                 <Form.Control
                   className="mb-1"
@@ -279,7 +279,7 @@ const OrganizationDetails = ({ partnerOrgId }: { partnerOrgId: string }) => {
               <Form.Group className="mb-4 mx-4">
                 <div className="d-flex">
                   <Form.Label>State/Region</Form.Label>
-                  <TooltipOverlay content="Indicate the state or region for the organization's address." />
+                  <TooltipOverlay placement="top" content="Indicate the state or region for the organization's address." />
                 </div>
                 <Form.Control
                   className="mb-1"
@@ -295,7 +295,7 @@ const OrganizationDetails = ({ partnerOrgId }: { partnerOrgId: string }) => {
               <Form.Group className="mb-4 mx-4">
                 <div className="d-flex">
                   <Form.Label>Country</Form.Label>
-                  <TooltipOverlay content="Select the country where the organization is based." />
+                  <TooltipOverlay placement="top" content="Select the country where the organization is based." />
                 </div>
                 <Form.Control
                   className="mb-1"
@@ -313,7 +313,7 @@ const OrganizationDetails = ({ partnerOrgId }: { partnerOrgId: string }) => {
               <Form.Group className="mb-4 mx-4">
                 <div className="d-flex">
                   <Form.Label>Organization Tags</Form.Label>
-                  <TooltipOverlay content="Categorize the organization for internal sorting and reference." />
+                  <TooltipOverlay placement="top" content="Categorize the organization for internal sorting and reference." />
                 </div>
                 <TagsMultiSelect
                   name="tagRequestDTOS"
@@ -334,7 +334,7 @@ const OrganizationDetails = ({ partnerOrgId }: { partnerOrgId: string }) => {
                   <Form.Label className="required-field">
                     Primary Contact
                   </Form.Label>
-                  <TooltipOverlay content="Primary contact for this organization." />
+                  <TooltipOverlay placement="top" content="Primary contact for this organization." />
                 </div>
                 <Controller
                   name="primaryContact"
