@@ -3,7 +3,9 @@ import styles from "./styles.module.css";
 import Search from "@/components/common/Forms/Search";
 import {
   useDeleteOrgDocumentMutation,
-  useGetConDocumentsQuery
+  useGetConDocumentsQuery,
+  useGetDownloadDocumentsQuery,
+  useLazyGetDownloadDocumentsQuery
 } from "@/store/features/api/apiSlice";
 import React, { useEffect, useState } from "react";
 import { Button, Col, ListGroup, Row } from "react-bootstrap";
@@ -18,6 +20,11 @@ const ContractDocumentList = ({
 }) => {
   const { orgId } = cookie;
   const { data: documents ,isLoading, isError, } = useGetConDocumentsQuery(contractId);
+  const [ selectedDocument, setSelectedDocument ] = useState<string | any>('')
+  const [ downloadDocument ] =   useLazyGetDownloadDocumentsQuery();
+
+  
+
 
   const [deleteDocument, { isLoading: isDeleting, isSuccess: isDeleted }] =
     useDeleteOrgDocumentMutation();
@@ -39,6 +46,50 @@ const ContractDocumentList = ({
       setSearchResults(documents?.data.documents);
     }
   }, [documents]);
+
+
+  useEffect(() => {
+    // const fetchData = async () => {
+    //   if (selectedDocument) {
+    //     const response = await downloadDocument({
+    //       partnerOrgId: selectedDocument?.partnerOrg?.guid,
+    //       contractId: selectedDocument?.contract?.guid,
+    //       guid: selectedDocument?.guid
+    //     });
+    //     setSelectedDocument('')
+    //     console.log(response.data,'response')
+    //   }
+    // };
+
+    // fetchData();
+
+    const fetchData = async () => {
+      if (selectedDocument) {
+        fetch('image_url')
+        .then(response => {
+          if (!response.ok) {
+            throw new Error('Network response was not ok');
+          }
+          return response.blob();
+        })
+        .then(blob => {
+          const url = window.URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = 'image_filename.jpg'; // specify the filename you want
+          document.body.appendChild(a);
+          a.click();
+          window.URL.revokeObjectURL(url);
+        })
+        .catch(error => {
+          console.error('There has been a problem with your fetch operation:', error);
+        });
+      }
+    };
+
+    fetchData();
+
+  }, [selectedDocument]);
 
   const handleSearchChange = (e: any) => {
     if (!e.target.value) return setSearchResults(documents?.data.documents);
@@ -71,8 +122,9 @@ const ContractDocumentList = ({
             </div>
             <div>
               <a
-                href={`https://ms-api.via-trm-staging.com/cms/contracts/v1/admin-orgs/${orgId}/partner-orgs/${document?.partnerOrg?.guid}/contract/${document?.contract?.guid}/documents/${document?.guid}/download`}
+                // href={`https://ms-api.via-trm-staging.com/cms/contracts/v1/admin-orgs/${orgId}/partner-orgs/${document?.partnerOrg?.guid}/contract/${document?.contract?.guid}/documents/${document?.guid}/download`}
                 target="_blank"
+                onClick={() => setSelectedDocument(document)}
                 rel="noreferrer"
                 className={`${styles.file__name} me-2 my-1`}
                 download
