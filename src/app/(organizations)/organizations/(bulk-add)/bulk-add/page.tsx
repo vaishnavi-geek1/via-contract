@@ -17,10 +17,10 @@ import { useRouter } from "next/navigation";
 const Page = () => {
   const [activeStep, setActiveStep] = useState(1);
   const [uploadErr, setUploadErr] = useState<string | any>("");
-  const [error, setError] = useState<string | any>('')
   const [uploadFileArr, setUploadFileArr] = useState<string | any>([]);
   const [orgReviewList, setOrgReviewList] = useState<string | any>([]);
   const [showToast, setShowToast] = useState(false);
+  const [apiError, setApiError] = useState<string | any>('')
   const router = useRouter();
   const [
     uploadbulkDocuments,{ isLoading, isSuccess }
@@ -51,7 +51,7 @@ const Page = () => {
     }
   
     try {
-      setError('')
+      setApiError('')
       let uploadData: any = uploadFileArr;
       let formData = new FormData();
       uploadData.forEach((file: any, i: any) => {
@@ -63,10 +63,12 @@ const Page = () => {
       setOrgReviewList(response?.data?.uploBulkPartnerOrganizationResponse)
       toggleShowToast();
       setActiveStep(activeStep + 1);
+      if(!response?.data?.areAllOrganizationCreated){
+        setApiError(response?.data?.uploBulkPartnerOrganizationResponse?.[0]?.validationErrors?.[0])
+      }
     } catch (error) {
       toggleShowToast();
-      setError('Missing Fields in csv')
-      console.log("error", error);
+      setApiError('Missing Fields in csv')
     }
   };
 
@@ -241,8 +243,8 @@ const Page = () => {
           show={showToast}
           toggleShow={toggleShowToast}
           title="Upload Bulk Organization"
-          message={isSuccess ? "Template uploaded." : error ? error : "Error Creating"}
-          type={isSuccess ? "success" : "danger"}
+          message={isSuccess && !apiError ? "Template uploaded." : apiError ? apiError : "Error Creating"}
+          type={isSuccess && !apiError ? "success" : "danger"}
         />
       </main>
     </>
