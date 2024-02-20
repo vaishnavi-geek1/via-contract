@@ -91,7 +91,7 @@ const AgGrid = (props: GridType) => {
 
   return (
     <div className="pt-4 mb-4 ag-theme-alpine" style={{ height: gridHeight ? gridHeight : 802 }}>
-      {/* <AgGridReact
+      <AgGridReact
         ref={gridRef}
         rowData={rowData}
         columnDefs={columnDefs}
@@ -107,23 +107,6 @@ const AgGrid = (props: GridType) => {
         quickFilterText={quickFilterText}
         suppressRowClickSelection={true}
         rowHeight={gridType === "document" ? 80 : 42}
-      /> */}
-
-<AgGridReact
-        ref={gridRef}
-        rowData={rowData}
-        columnDefs={columnDefs}
-        animateRows={true}
-        rowSelection="multiple"
-        suppressRowClickSelection
-        defaultColDef={defaultColDef}
-        enableRangeSelection={enableRangeSelection}
-        onSelectionChanged={onSelectionChanged}
-        pagination={true}
-        paginationPageSize={paginationPageSize}
-        sideBar={sideBar}
-        statusBar={statusBar}
-        quickFilterText={quickFilterText}
       />
     </div>
   );

@@ -19,11 +19,12 @@ const ContractDocumentList = ({
 }: {
   contractId: string;
 }) => {
-  const { orgId } = cookie;
+  const { orgId, userId, jwtToken } = cookie;
   const { data: documents ,isLoading, isError, } = useGetConDocumentsQuery(contractId);
-  const [rowData, setRowData] = useState([{}]);
+  const [rowData, setRowData] = useState<string | any>([{}]);
   const [searchText, setSearchText] = useState("");
   const [documentsIds, setDocumentsIds] = useState<string[]>();
+  const [ selectedDocument, setSelectedDocument ] = useState<string | any>('')
   const [deleteDocument, { isLoading: isDeleting, isSuccess: isDeleted }] =
     useDeleteOrgDocumentMutation();
   const [searchResults, setSearchResults] = useState([]);
@@ -42,6 +43,42 @@ const ContractDocumentList = ({
       setSearchResults(documents?.data.documents);
     }
   }, [documents]);
+
+  useEffect(() => {
+    const fetchData = async () => {
+      if (selectedDocument) {
+        fetch(`${process.env.NEXT_PUBLIC_API_BASEURL}/cms/contracts/v1/admin-orgs/${orgId}/partner-orgs/${selectedDocument?.partnerOrg?.guid}/contract/${selectedDocument?.contract?.guid}/documents/${selectedDocument?.guid}/download`, {
+          method: 'GET',
+          headers: {
+            "Authorization": `Bearer ${jwtToken}`,
+            "orgId": orgId,
+            "userId": userId
+          }
+        })
+        .then(response => {
+          if (!response.ok) {
+            throw new Error('Network response was not ok');
+          }
+          return response.blob();
+        })
+        .then(blob => {
+          let fileType = blob?.type?.split('/')
+          let downloadFileExt = fileType?.[0]+'.'+fileType?.[1]
+          const url = window.URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = downloadFileExt; // specify the filename you want
+          document.body.appendChild(a);
+          window.open(url)
+          a.click();
+          window.URL.revokeObjectURL(url);
+          setSelectedDocument('')
+        })
+      }
+    };
+    fetchData();
+
+  }, [selectedDocument]);
 
   const _mapOrgs = (data: any) => {
     let fileDownload = data?.name;
@@ -79,8 +116,7 @@ const ContractDocumentList = ({
         </div>
         <div>
           <a
-            href={`https://ms-api.via-trm-staging.com/cms/contracts/v1/admin-orgs/${orgId}/partner-orgs/${document?.partnerOrg?.guid}/contract/${document?.contract?.guid}/documents/${document?.guid}/download`}
-            target="_blank"
+            onClick={() => setSelectedDocument(document)}
             rel="noreferrer"
             className={`${styles.file__name} me-2`}
             download
@@ -142,26 +178,13 @@ const ContractDocumentList = ({
         documentContractId: params.data?.guid,
         handleShowDelete: handleShowDelete,
       }),
-    },
-    // {
-    //   field: "actions",
-    //   headerName: "Actions",
-    //   cellRenderer: Actions,
-    //   valueGetter: (params: any) => ({
-    //     studentId: params.data?.guid,
-    //     handleShowStudentSec: handleShowStudentSec,
-    //     handleShowDelete: handleShowDelete,
-    //   }),
-    // },
+    }
   ]);
 
   const defaultColDef = useMemo(
     () => ({
       flex: 1,
       sortable: true,
-      //filter: "agTextColumnFilter",
-      // floatingFilter: true,
-      // suppressMenu: true,
       minWidth: 100,
       cellStyle: { textAlign: "left" },
       resizable: true
@@ -191,6 +214,133 @@ const ContractDocumentList = ({
   const handleCloseDocumentModal = () => {
     setShowAddDocument(!showAddDocument);
   };
+
+  // const renderDocumentsView = (document: any) => {
+  //   return (
+  //     <ListGroup.Item
+  //       className="border-start-0 border-end-0 "
+  //       key={document.guid}
+  //     >
+  //       <Row className="bg-body px-2 py-1 mb-1">
+  //         <Col className="d-flex align-items-center justify-content-start">
+  //           <div className={`${styles.icon__container} me-2`}>
+  //             <span>
+  //               <span aria-hidden="true" className="bi bi-file-earmark-text-fill"></span>
+  //             </span>
+  //           </div>
+  //           <div>
+  //             <a
+  //               onClick={() => setSelectedDocument(document)}
+  //               rel="noreferrer"
+  //               className={`${styles.file__name} me-2 my-1`}
+  //               download
+  //             >
+  //               <span className="">{document.name}</span>
+  //               <span aria-hidden="true" className="bi bi-file-earmark-arrow-down-fill ps-2"></span>
+  //             </a>
+  //             <div className={`${styles.file__size} mx-2 my-1`}>
+  //               <span>{document?.documentSize} {document?.documentSizetype}</span>
+  //             </div>
+  //           </div>
+  //         </Col>
+  //         <Col
+  //           className={`${styles.contract__name} d-flex align-items-center justify-content-center`}
+  //         >
+  //           <span>{document.contract.name}</span>
+  //         </Col>
+  //         <Col
+  //           className={`${styles.contract__name} d-flex align-items-center justify-content-center`}
+  //         >
+  //           <span>{document.metaData.createDate}</span>
+  //         </Col>
+  //         <Col className="d-flex align-items-center justify-content-end">
+  //           <Button
+  //             variant="outline-danger"
+  //             aria-label="delete"
+  //             onClick={() =>
+  //               handleShowDelete(document.partnerOrg.guid,document?.contract?.guid, document.guid)
+  //             }
+  //           >
+  //             <span aria-hidden="true" className="bi bi-trash-fill"></span>
+  //           </Button>
+  //         </Col>
+  //       </Row>
+  //     </ListGroup.Item>
+  //   );
+  // };
+
+  // const renderMobDocumentsView = (document: any) => {
+  //   return  <ListGroup.Item
+  //       className="border-start-0 border-end-0 "
+  //       key={document.guid}
+  //     >
+  //       <Row className="bg-body px-2 py-1 mb-1">
+  //         <div className={`${nunito.className} ${styles.label__name} ${styles.documentHead} bg-body px-2 py-2`}>
+  //           <div className="d-flex align-items-center justify-content-start">
+  //             <span>File Download</span>
+  //           </div>
+  //         </div>
+  //         <Col className="d-flex align-items-center justify-content-start">
+  //           <div className={`${styles.icon__container} me-2`}>
+  //             <span>
+  //               <span aria-hidden="true" className="bi bi-file-earmark-text-fill"></span>
+  //             </span>
+  //           </div>
+  //           <div>
+  //             <a
+  //               onClick={() => setSelectedDocument(document)}
+  //               rel="noreferrer"
+  //               className={`${styles.file__name} me-2 my-1`}
+  //               download
+  //             >
+  //               <span className="">{document.name}</span>
+  //               <span aria-hidden="true" className="bi bi-file-earmark-arrow-down-fill ps-2"></span>
+  //             </a>
+  //             <div className={`${styles.file__size} mx-2 my-1`}>
+  //               <span>{document?.documentSize} {document?.documentSizetype}</span>
+  //             </div>
+  //           </div>
+  //         </Col>
+  //       </Row>
+  //       <Row className="bg-body px-2 py-1 mb-1">
+  //         <div className={`${nunito.className} ${styles.label__name} ${styles.documentHead} bg-body px-2 py-2`}>
+  //           <div className="d-flex align-items-center justify-content-start">
+  //             <span>Associated Contract</span>
+  //           </div>
+  //         </div>
+  //         <Col
+  //           className={`${styles.contract__name} d-flex align-items-center justify-content-start`}
+  //         >
+  //           <span>{document.contract.name}</span>
+  //         </Col>
+  //       </Row>
+  //       <Row className="bg-body px-2 py-1 mb-1">
+  //         <div className={`${nunito.className} ${styles.label__name} ${styles.documentHead} bg-body px-2 py-2`}>
+  //           <div className="d-flex align-items-center justify-content-start">
+  //             <span>Date Uploaded</span>
+  //           </div>
+  //         </div>
+  //         <Col
+  //           className={`${styles.contract__name} d-flex align-items-center justify-content-start`}
+  //         >
+  //           <span>{document.metaData.createDate}</span>
+  //         </Col>
+  //       </Row>
+  //       <Row className="bg-body px-2 py-1 mb-1">
+  //         <Col className="d-flex align-items-center justify-content-start">
+  //           <Button
+  //             variant="outline-danger"
+  //             aria-label="delete document"
+  //             onClick={() =>
+  //               handleShowDelete(document.partnerOrg.guid,document?.contract?.guid, document.guid)
+  //             }
+  //           >
+  //             <span aria-hidden="true" className="bi bi-trash-fill"></span>
+  //           </Button>
+  //         </Col>
+  //       </Row>
+  //     </ListGroup.Item>
+  // }
 
   return (
     <section className="bg-body p-4 border-start border-end border-bottom rounded shadow">
@@ -222,8 +372,8 @@ const ContractDocumentList = ({
             defaultColDef={defaultColDef}
             rowData={rowData}
             gridHeight={754}
-            //enableRangeSelection={true}
-            //paginationPageSize={15}
+            // enableRangeSelection={true}
+            // paginationPageSize={15}
             gridType="document"
             onSelectionChanged={onSelectionChanged}
             quickFilterText={searchText}
