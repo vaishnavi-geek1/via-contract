@@ -1,47 +1,51 @@
 .fetch__message {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    height: 64vh;
-  }
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 64vh;
+}
   
-  .label__name {
-    font-size: 14px;
-    font-weight: 600;
-    color: #373737;
-  }
+.label__name {
+  font-size: 14px;
+  font-weight: 600;
+  color: #373737;
+}
   
-  .icon__container {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    flex-shrink: 0;
-    background-color: #D2E4ED;
-    border-radius: 6px;
-    width: 47px;
-    height: 48px;
-  }
+.icon__container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-shrink: 0;
+  background-color: #D2E4ED;
+  border-radius: 6px;
+  width: 47px;
+  height: 48px;
+}
   
-  .icon__container span {
-    color: #446372;
-    font-size: 24px;
-  }
+.icon__container span {
+  color: #446372;
+  font-size: 24px;
+}
   
-  .file__name {
-    font-size: 12px;
-    font-weight: 700;
-    color: #446372;
-    text-decoration: underline !important;
-  }
+.file__name {
+  font-size: 12px;
+  font-weight: 700;
+  color: #446372;
+  text-decoration: underline !important;
+}
   
-  .file__size {
-    font-size: 10px;
-  }
-  
-  .contract__name {
-    font-size: 14px;
-  }
+.file__size {
+  font-size: 10px;
+}
 
-  .documentHead{
-    font-weight: 700;
-  }
+.contract__name {
+  font-size: 14px;
+}
+
+.documentHead{
+  font-weight: 700;
+}
+
+.file__name span{
+  cursor: pointer;
+}

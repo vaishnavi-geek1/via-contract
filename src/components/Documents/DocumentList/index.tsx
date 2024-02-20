@@ -3,13 +3,11 @@ import styles from "./styles.module.css";
 import Search from "@/components/common/Forms/Search";
 import {
   useDeleteOrgDocumentMutation,
-  useGetConDocumentsQuery,
   useGetOrgDocumentsQuery,
 } from "@/store/features/api/apiSlice";
 import React, { useEffect, useState } from "react";
 import { Button, Col, ListGroup, Row } from "react-bootstrap";
 import ConfirmDeletion from "@/components/common/ConfirmDeletion";
-import Link from "next/link";
 import AddDocument from "../AddDocument";
 import { Document } from "@/types/document";
 import cookie from "@/lib/cookie";
@@ -20,7 +18,8 @@ const DocumentList = ({ partnerOrgId }: { partnerOrgId: string }) => {
     isLoading,
     isError,
   } = useGetOrgDocumentsQuery(partnerOrgId);
-  const { orgId } = cookie;
+  const { orgId, userId, jwtToken } = cookie;
+  const [ selectedDocument, setSelectedDocument ] = useState<string | any>('')
   const [deleteDocument, { isLoading: isDeleting, isSuccess: isDeleted }] =
     useDeleteOrgDocumentMutation();
 
@@ -41,6 +40,42 @@ const DocumentList = ({ partnerOrgId }: { partnerOrgId: string }) => {
       setSearchResults(documents?.data.documents);
     }
   }, [documents]);
+
+  useEffect(() => {
+    const fetchData = async () => {
+      if (selectedDocument) {
+        fetch(`${process.env.NEXT_PUBLIC_API_BASEURL}/cms/contracts/v1/admin-orgs/${orgId}/partner-orgs/${selectedDocument?.partnerOrg?.guid}/contract/${selectedDocument?.contract?.guid}/documents/${selectedDocument?.guid}/download`, {
+          method: 'GET',
+          headers: {
+            "Authorization": `Bearer ${jwtToken}`,
+            "orgId": orgId,
+            "userId": userId
+          }
+        })
+        .then(response => {
+          if (!response.ok) {
+            throw new Error('Network response was not ok');
+          }
+          return response.blob();
+        })
+        .then(blob => {
+          let fileType = blob?.type?.split('/')
+          let downloadFileExt = fileType?.[0]+'.'+fileType?.[1]
+          const url = window.URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = downloadFileExt; // specify the filename you want
+          document.body.appendChild(a);
+          window.open(url)
+          a.click();
+          window.URL.revokeObjectURL(url);
+          setSelectedDocument('')
+        })
+      }
+    };
+    fetchData();
+
+  }, [selectedDocument]);
 
   const handleSearchChange = (e: any) => {
     if (!e.target.value) return setSearchResults(documents?.data.documents);
@@ -68,13 +103,15 @@ const DocumentList = ({ partnerOrgId }: { partnerOrgId: string }) => {
               </span>
             </div>
             <div>
-              <Link
-                href={`https://ms-api.via-trm-staging.com/cms/contracts/v1/admin-orgs/${orgId}/partner-orgs/${document?.partnerOrg?.guid}/contract/${document?.contract?.guid}/documents/${document?.guid}/download`}
+              <a
+                onClick={() => setSelectedDocument(document)}
+                rel="noreferrer"
                 className={`${styles.file__name} me-2 my-1`}
+                download
               >
                 <span className="">{document.name}</span>
-                <i className="bi bi-file-earmark-arrow-down-fill ps-2"></i>
-              </Link>
+                <span aria-hidden="true" className="bi bi-file-earmark-arrow-down-fill ps-2"></span>
+              </a>
               <div className={`${styles.file__size} mx-2 my-1`}>
                 <span>
                   {document.documentSize} {document.documentSizetype}
@@ -130,14 +167,13 @@ const DocumentList = ({ partnerOrgId }: { partnerOrgId: string }) => {
             </div>
             <div>
               <a
-                href={`https://ms-api.via-trm-staging.com/cms/contracts/v1/admin-orgs/${orgId}/partner-orgs/${document?.partnerOrg?.guid}/contract/${document?.contract?.guid}/documents/${document?.guid}/download`}
-                target="_blank"
+                onClick={() => setSelectedDocument(document)}
                 rel="noreferrer"
                 className={`${styles.file__name} me-2 my-1`}
                 download
               >
                 <span className="">{document.name}</span>
-                <i className="bi bi-file-earmark-arrow-down-fill ps-2"></i>
+                <span aria-hidden="true" className="bi bi-file-earmark-arrow-down-fill ps-2"></span>
               </a>
               <div className={`${styles.file__size} mx-2 my-1`}>
                 <span>
