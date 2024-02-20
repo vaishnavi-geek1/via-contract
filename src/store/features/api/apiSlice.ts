@@ -119,12 +119,6 @@ export const apiSlice = createApi({
       }),
       invalidatesTags: ["Documents"],
     }),
-    getDownloadDocuments: builder.query({
-      query: (document) => ({
-        url: `/cms/contracts/v1/admin-orgs/${orgId}/partner-orgs/${document?.partnerOrgId}/contract/${document?.contractId}/documents/${document?.guid}/download`,
-      }),
-      providesTags: ["Documents"],
-    }),
     addConNotes: builder.mutation({
       query: (note) => ({
         url: `/cms/contracts/v1/admin-orgs/${orgId}/contract-notes`,
@@ -477,8 +471,6 @@ export const {
   useUpdateContactMutation,
   useDeleteContactMutation,
   useGetOrgDocumentsQuery,
-  useGetDownloadDocumentsQuery,
-  useLazyGetDownloadDocumentsQuery,
   useDeleteOrgDocumentMutation,
   useAddStudentsMutation,
   useGetStudentsQuery,

@@ -41,3 +41,6 @@
 .contract__name {
   font-size: 14px;
 }
+.file__name span{
+  cursor: pointer;
+}

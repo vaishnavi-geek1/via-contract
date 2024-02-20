@@ -3,9 +3,7 @@ import styles from "./styles.module.css";
 import Search from "@/components/common/Forms/Search";
 import {
   useDeleteOrgDocumentMutation,
-  useGetConDocumentsQuery,
-  useGetDownloadDocumentsQuery,
-  useLazyGetDownloadDocumentsQuery
+  useGetConDocumentsQuery
 } from "@/store/features/api/apiSlice";
 import React, { useEffect, useState } from "react";
 import { Button, Col, ListGroup, Row } from "react-bootstrap";
@@ -18,10 +16,9 @@ const ContractDocumentList = ({
 }: {
   contractId: string;
 }) => {
-  const { orgId,userId,jwtToken } = cookie;
+  const { orgId, userId, jwtToken } = cookie;
   const { data: documents ,isLoading, isError, } = useGetConDocumentsQuery(contractId);
   const [ selectedDocument, setSelectedDocument ] = useState<string | any>('')
-  const [ downloadDocument ] =   useLazyGetDownloadDocumentsQuery();
   const [deleteDocument, { isLoading: isDeleting, isSuccess: isDeleted }] =
     useDeleteOrgDocumentMutation();
 
@@ -46,7 +43,7 @@ const ContractDocumentList = ({
   useEffect(() => {
     const fetchData = async () => {
       if (selectedDocument) {
-        fetch(`https://ms-api.via-trm-staging.com/cms/contracts/v1/admin-orgs/${orgId}/partner-orgs/${selectedDocument?.partnerOrg?.guid}/contract/${selectedDocument?.contract?.guid}/documents/${selectedDocument?.guid}/download`, {
+        fetch(`${process.env.NEXT_PUBLIC_API_BASEURL}/cms/contracts/v1/admin-orgs/${orgId}/partner-orgs/${selectedDocument?.partnerOrg?.guid}/contract/${selectedDocument?.contract?.guid}/documents/${selectedDocument?.guid}/download`, {
           method: 'GET',
           headers: {
             "Authorization": `Bearer ${jwtToken}`,
@@ -68,13 +65,11 @@ const ContractDocumentList = ({
           a.href = url;
           a.download = downloadFileExt; // specify the filename you want
           document.body.appendChild(a);
+          window.open(url)
           a.click();
           window.URL.revokeObjectURL(url);
           setSelectedDocument('')
         })
-        .catch(error => {
-          console.error('There has been a problem with your fetch operation:', error);
-        });
       }
     };
     fetchData();
@@ -112,8 +107,6 @@ const ContractDocumentList = ({
             </div>
             <div>
               <a
-                // href={`https://ms-api.via-trm-staging.com/cms/contracts/v1/admin-orgs/${orgId}/partner-orgs/${document?.partnerOrg?.guid}/contract/${document?.contract?.guid}/documents/${document?.guid}/download`}
-                target="_blank"
                 onClick={() => setSelectedDocument(document)}
                 rel="noreferrer"
                 className={`${styles.file__name} me-2 my-1`}
@@ -172,8 +165,6 @@ const ContractDocumentList = ({
             </div>
             <div>
               <a
-                // href={`https://ms-api.via-trm-staging.com/cms/contracts/v1/admin-orgs/${orgId}/partner-orgs/${document?.partnerOrg?.guid}/contract/${document?.contract?.guid}/documents/${document?.guid}/download`}
-                target="_blank"
                 onClick={() => setSelectedDocument(document)}
                 rel="noreferrer"
                 className={`${styles.file__name} me-2 my-1`}
