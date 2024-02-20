@@ -86,14 +86,15 @@ const ContractDocumentList = ({
     let associatedContract = data?.contract?.name;
     let dateUploaded = data?.metaData?.createDate;
     let guid = data?.guid;
+    let selectedDocument = data
     let document = {
       fileDownload,
       fileSize,
       associatedContract,
       dateUploaded,
       guid,
+      selectedDocument
     };
-
     return document;
   };
 
@@ -107,6 +108,8 @@ const ContractDocumentList = ({
 
   const fileDownload = (params: any) => {
     const { fileDownload, fileSize} = params.data;
+    let document:any = params?.data?.selectedDocument
+   
     return (
       <div className="d-flex align-items-center justify-content-start">
         <div className={`${styles.icon__container} me-2`}>
@@ -133,14 +136,13 @@ const ContractDocumentList = ({
   }
 
   const Actions = (params: any) => {
-    console.log(params?.data,'params')
-   // const { studentId, handleShowStudentSec, handleShowDelete } = params.value;
+    let document = params?.data?.selectedDocument
     return (
       <Button
         variant="outline-danger"
-        // onClick={() =>
-        //   handleShowDelete(document?.contract?.guid, document.guid)
-        // }
+        onClick={() =>
+          handleShowDelete(document.partnerOrg.guid,document?.contract?.guid, document.guid)
+        }
         aria-label="delete document"
       >
         <i className="bi bi-trash-fill"></i>
