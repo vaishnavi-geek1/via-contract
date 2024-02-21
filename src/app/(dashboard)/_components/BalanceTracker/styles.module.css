@@ -1,6 +1,6 @@
-.balance__tracker__container {
-  height: 275px;
-}
+  /* .balance__tracker__container {
+    height: 275px;
+  } */
 
 .icon__container {
   width: 40px;
@@ -21,4 +21,43 @@
 
 .card__subhead {
   font-size: 14px;
+}
+
+.pie__chart {
+  width: 250px;
+  height: 250px;
+}
+
+.legend_container {
+  width: 150px;
+  height: 150px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.legend__wrapper {
+  display: flex;
+  flex-direction: column;
+}
+
+.legend__wrapper span {
+  font-size: 14px;
+}
+
+.legend__incoming {
+  margin-top: 5px;
+  width: 16px;
+  height: 16px;
+  border-radius: 100px;
+  background-color: #DDAF64;
+}
+
+.legend__outgoing {
+  margin-top: 5px;
+  width: 16px;
+  height: 16px;
+  border-radius: 100px;
+  background-color: #6DA6C2;
+
 }
