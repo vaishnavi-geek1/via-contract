@@ -26,3 +26,13 @@
 .p{
   font-weight: 400;
 }
+
+@media (max-width: 640px){
+  .BottomSection svg{
+    display: none;
+  }
+  .span1,.p{
+    font-weight: 600;
+    font-size: 12px;
+  }
+}

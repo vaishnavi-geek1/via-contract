@@ -82,6 +82,7 @@ const Page = () => {
   
     try {
       setApiError('')
+      setConDocumentsList('')
       let uploadData: any = uploadFileArr;
       let formData = new FormData();
       uploadData.forEach((file: any, i: any) => {
@@ -92,12 +93,12 @@ const Page = () => {
       }).unwrap();
 
       if(!response?.data?.areAllContractsCreated){
-        setConDocumentsList(response?.data?.uploadBulkContractResponse)
         setApiError(response?.data?.uploadBulkContractResponse?.[0]?.validationErrors)
         setActiveStep(activeStep + 1);
       }else{
         setActiveStep(3);
       }
+      setConDocumentsList(response?.data?.uploadBulkContractResponse)
       toggleShowToast();
     } catch (error:any) {
       setApiError(error?.data?.error?.[0]?.message)
@@ -164,9 +165,6 @@ const Page = () => {
           <h5 className="mt-4 mb-2 d-flex justify-content-center">
             {conDocumentList?.length} Contracts Created!
           </h5>
-          {/* <p className={`${styles.finalText} ${open_sans.className}`}>
-            The following lines of data failed to import: 3,5.
-          </p> */}
         </div>
         <div
           className={`mt-5 mb-5 d-flex justify-content-center gap-4 ${styles.finalBtns}`}
@@ -299,7 +297,7 @@ const Page = () => {
                         </Button>
                       ):
                       (
-                        <Button
+                        activeStep !== 2 && <Button
                           onClick={() => setActiveStep(activeStep + 1)}
                         >
                           <span>
