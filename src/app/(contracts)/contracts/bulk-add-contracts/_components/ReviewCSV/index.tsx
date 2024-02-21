@@ -5,6 +5,8 @@ import { AgGridReact } from "ag-grid-react";
 import "ag-grid-enterprise";
 import LeftInfoSidebar from "@/svg/leftInfoSidebar";
 import Info from "@/svg/info";
+import 'ag-grid-community/styles/ag-grid.css';
+import 'ag-grid-community/styles/ag-theme-alpine.css';
 
 const ReviewCSV = (conList:any) => {
   const gridRef = useRef<AgGridReact>(null);
@@ -87,7 +89,7 @@ const ReviewCSV = (conList:any) => {
   // set background colour on even rows again, this looks bad, should be using CSS classes
   const getRowStyle = (params:any) => {
     if (!params?.data?.checkValid) {
-      return { background: '#FFEFD4' };
+      return {  background: '#FFEFD4','data-tooltip': 'Your tooltip message here' };
     }
   };
 
@@ -106,6 +108,8 @@ const ReviewCSV = (conList:any) => {
           columnDefs={columnDefs}
           animateRows={true}
           getRowStyle={getRowStyle}
+          tooltipShowDelay={0}
+          tooltipHideDelay={4000}
         />
         {/* <div className={`my-1 d-flex align-items-center ${styles.BottomSection} ${styles.BottomSections}`}>
           <LeftInfoSidebar width="24" height="64" />
