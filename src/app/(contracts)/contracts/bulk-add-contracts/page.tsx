@@ -1,6 +1,6 @@
 "use client";
 
-import { nunito } from "@/app/fonts";
+import { nunito, open_sans } from "@/app/fonts";
 import styles from "./styles.module.css";
 import Sidebar from "@/components/Sidebar";
 import { Col, Row, Form, Button, Breadcrumb } from "react-bootstrap";
@@ -91,7 +91,6 @@ const Page = () => {
         formData,
       }).unwrap();
 
-      console.log(response,'response')
       if(!response?.data?.areAllContractsCreated){
         setConDocumentsList(response?.data?.uploadBulkContractResponse)
         setApiError(response?.data?.uploadBulkContractResponse?.[0]?.validationErrors)
@@ -282,7 +281,7 @@ const Page = () => {
 
                   {activeStep !== 3 && (
                     <div
-                      className={`mt-5 d-flex justify-content-end gap-4 ${styles.conBtn}`}
+                      className={`d-flex justify-content-end gap-4 ${styles.conBtn}`}
                     >
                       <Button
                         variant="outline-secondary"

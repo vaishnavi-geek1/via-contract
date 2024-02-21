@@ -1,8 +1,10 @@
-import { nunito } from "@/app/fonts";
+import { nunito, open_sans } from "@/app/fonts";
 import styles from "./styles.module.css";
 import React, { useMemo, useRef, useState } from "react";
 import { AgGridReact } from "ag-grid-react";
 import "ag-grid-enterprise";
+import LeftInfoSidebar from "@/svg/leftInfoSidebar";
+import Info from "@/svg/info";
 
 const ReviewCSV = (conList:any) => {
   const gridRef = useRef<AgGridReact>(null);
@@ -19,20 +21,21 @@ const ReviewCSV = (conList:any) => {
   );
 
   const _mapOrgs = (data: any) => {
-    let conName = data?.contractName;
+    let conName = data?.contractRequest?.contractName;
     let partnerOrg =
-      data?.partnerOrganizationDetails?.partnerOrgName;
-    let contractType = data?.contractType;
-    let assignedTo = data?.assignedTo;
-    let effectiveDate = data?.effectiveDate;
-    let expiryDate = data?.contractExpiryDate;
-    let enableBalanceTrack = data?.enableBalanceTracking;
-    let incomingBalance = data?.incomingBalance;
-    let outgoingBalance = data?.outgoingBalance;
-    let trackBy = data?.trackBy;
-    let totalValue = data?.totalValue;
-    let associatedPartnerOrg = data?.associatedPartnerOrganization;
-    let contractPrimaryContact = data?.contractPrimaryContact;
+      data?.contractRequest?.partnerOrganizationDetails?.partnerOrgName;
+    let contractType = data?.contractRequest?.contractType;
+    let assignedTo = data?.contractRequest?.assignedTo;
+    let effectiveDate = data?.contractRequest?.effectiveDate;
+    let expiryDate = data?.contractRequest?.contractExpiryDate;
+    let enableBalanceTrack = data?.contractRequest?.enableBalanceTracking;
+    let incomingBalance = data?.contractRequest?.incomingBalance;
+    let outgoingBalance = data?.contractRequest?.outgoingBalance;
+    let trackBy = data?.contractRequest?.trackBy;
+    let totalValue = data?.contractRequest?.totalValue;
+    let associatedPartnerOrg = data?.contractRequest?.associatedPartnerOrganization;
+    let contractPrimaryContact = data?.contractRequest?.contractPrimaryContact;
+    let checkValid = data?.valid
     let contract = {
       conName,
       partnerOrg,
@@ -46,7 +49,8 @@ const ReviewCSV = (conList:any) => {
       trackBy,
       totalValue,
       associatedPartnerOrg,
-      contractPrimaryContact
+      contractPrimaryContact,
+      checkValid
     };
 
     return contract;
@@ -75,10 +79,17 @@ const ReviewCSV = (conList:any) => {
   useMemo(() => {
     if (conList?.conList) {
       setRowData(
-        conList?.conList.map((data: any) => _mapOrgs(data?.contractRequest))
+        conList?.conList.map((data: any) => _mapOrgs(data))
       );
     }
   }, [conList?.conList]);
+
+  // set background colour on even rows again, this looks bad, should be using CSS classes
+  const getRowStyle = (params:any) => {
+    if (!params?.data?.checkValid) {
+      return { background: '#FFEFD4' };
+    }
+  };
 
   return (
     <div className={`${styles.contractTable} d-flex flex-column`}>
@@ -94,8 +105,16 @@ const ReviewCSV = (conList:any) => {
           rowData={rowData}
           columnDefs={columnDefs}
           animateRows={true}
-          defaultColDef={defaultColDef}
+          getRowStyle={getRowStyle}
         />
+        {/* <div className={`my-1 d-flex align-items-center ${styles.BottomSection} ${styles.BottomSections}`}>
+          <LeftInfoSidebar width="24" height="64" />
+          <Info width="45" height="45" />
+          <div className={`py-2 px-2`}>
+            <span className={`${open_sans.className} ${styles.span1}`}>Unmatched fields detected</span>
+            <p className={`mb-0 ${styles.p}`}>Please review to ensure all neccessary columns or rows are matched correctly.</p>
+          </div>
+        </div> */}
       </div>
     </div>
   );
