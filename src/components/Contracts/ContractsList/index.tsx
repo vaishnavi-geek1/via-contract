@@ -130,7 +130,7 @@ const ContractsList = ({ partnerOrgId }: { partnerOrgId: string }) => {
 
   return (
     <section className="bg-body p-4 border-start border-end border-bottom rounded-bottom rounded-end shadow">
-      <div className="d-flex align-items-end justify-content-between">
+      <div className="d-block d-xl-flex align-items-end justify-content-between">
         <div className="d-flex align-items-end mb-2">
           <Search
             placeholder="Search Contracts"
@@ -153,7 +153,7 @@ const ContractsList = ({ partnerOrgId }: { partnerOrgId: string }) => {
             <i className="bi bi-filter"></i>
           </Button>
         </div>
-        <div className="d-none d-sm-block ms-3">
+        <div className="d-none d-sm-block ms-3 mt-3 mt-xl-0">
           <div className="d-flex">
             <ButtonGroup className="mb-2">
               <Link
