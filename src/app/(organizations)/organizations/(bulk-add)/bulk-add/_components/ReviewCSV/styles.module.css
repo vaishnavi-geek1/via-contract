@@ -10,4 +10,19 @@
 .orgTable{
   padding: 20px 0px;
   margin: 20px 0px;
+  margin-bottom: 90px
+}
+
+.BottomSection{
+  background-color: #FFEFD4;
+  border-radius: 10px;
+}
+
+.span1{
+  font-weight: 600;
+  font-size: 16px;
+}
+
+.p{
+  font-weight: 400;
 }

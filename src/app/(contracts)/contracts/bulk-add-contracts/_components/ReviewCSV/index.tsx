@@ -111,14 +111,14 @@ const ReviewCSV = (conList:any) => {
           tooltipShowDelay={0}
           tooltipHideDelay={4000}
         />
-        {/* <div className={`my-1 d-flex align-items-center ${styles.BottomSection} ${styles.BottomSections}`}>
+        <div className={`my-3 d-flex align-items-center ${styles.BottomSection}`}>
           <LeftInfoSidebar width="24" height="64" />
           <Info width="45" height="45" />
           <div className={`py-2 px-2`}>
             <span className={`${open_sans.className} ${styles.span1}`}>Unmatched fields detected</span>
-            <p className={`mb-0 ${styles.p}`}>Please review to ensure all neccessary columns or rows are matched correctly.</p>
+            <p className={`mb-0 ${styles.p}`}>We are failed to upload the current template as it has errors. Please re-upload the template</p>
           </div>
-        </div> */}
+        </div>
       </div>
     </div>
   );

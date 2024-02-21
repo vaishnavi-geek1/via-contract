@@ -1,12 +1,16 @@
-import { nunito } from "@/app/fonts";
+import { nunito, open_sans } from "@/app/fonts";
 import styles from "./styles.module.css";
 import React, { useMemo, useRef, useState } from "react";
 import { AgGridReact } from "ag-grid-react";
 import "ag-grid-enterprise";
+import CustomTooltip from "./customTooltip.jsx";
+import LeftInfoSidebar from "@/svg/leftInfoSidebar";
+import Info from "@/svg/info";
 
 const ReviewCSV = (orgList:any) => {
   const gridRef = useRef<AgGridReact>(null);
   const [rowData, setRowData] = useState([{}]);
+  
   const defaultColDef = useMemo(
     () => ({
       flex: 1,
@@ -14,6 +18,7 @@ const ReviewCSV = (orgList:any) => {
       minWidth: 100,
       resizable: true,
       cellStyle: { textAlign: "center" },
+      tooltipComponent: CustomTooltip,
     }),
     []
   );
@@ -59,6 +64,8 @@ const ReviewCSV = (orgList:any) => {
       field: "orgName",
       headerName: "Partner Organization",
       cellStyle: { textAlign: "left" },
+      tooltipField: 'orgName',
+      tooltipComponentParams: { color: '#FFF'},
     },
     { field: "assignedTo", headerName: "Assigned To" },
     { field: "website", headerName: "Website URL" },
@@ -111,6 +118,14 @@ const ReviewCSV = (orgList:any) => {
           tooltipShowDelay={0}
           tooltipHideDelay={4000}
         />
+        <div className={`my-3 d-flex align-items-center ${styles.BottomSection}`}>
+          <LeftInfoSidebar width="24" height="64" />
+          <Info width="45" height="45" />
+          <div className={`py-2 px-2`}>
+            <span className={`${open_sans.className} ${styles.span1}`}>Unmatched fields detected</span>
+            <p className={`mb-0 ${styles.p}`}>We are failed to upload the current template as it has errors. Please re-upload the template</p>
+          </div>
+        </div>
       </div>
     </div>
   );

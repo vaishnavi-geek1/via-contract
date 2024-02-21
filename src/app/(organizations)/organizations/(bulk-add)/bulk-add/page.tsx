@@ -51,6 +51,8 @@ const Page = () => {
     }
     try {
       setApiError('')
+      setOrgReviewList('')
+      localStorage.setItem("bulkError", '');
       let uploadData: any = uploadFileArr;
       let formData = new FormData();
       uploadData.forEach((file: any, i: any) => {
@@ -60,12 +62,13 @@ const Page = () => {
         formData,
       }).unwrap();
       if(!response?.data?.areAllOrganizationCreated){
-        setOrgReviewList(response?.data?.uplodBulkPartnerOrganizationResponse)
         setApiError(response?.data?.uplodBulkPartnerOrganizationResponse?.[0]?.validationErrors)
         setActiveStep(activeStep + 1);
+        localStorage.setItem("bulkError", response?.data?.uplodBulkPartnerOrganizationResponse?.[0]?.validationErrors);
       }else{
         setActiveStep(3);
       }
+      setOrgReviewList(response?.data?.uplodBulkPartnerOrganizationResponse)
       toggleShowToast();
     } catch (error:any) {
       setApiError(error?.data?.error?.[0]?.message)
@@ -226,7 +229,7 @@ const Page = () => {
                             </span>
                           </Button>
                           ):(
-                          <Button variant="primary" onClick={() => setActiveStep(activeStep + 1)}>
+                            activeStep !== 2 && <Button variant="primary" onClick={() => setActiveStep(activeStep + 1)}>
                             <span>Next</span>
                             <i className="bi bi-chevron-right ps-1"></i>
                           </Button>
