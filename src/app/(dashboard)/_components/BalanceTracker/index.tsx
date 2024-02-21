@@ -4,6 +4,7 @@ import { AgChartsReact } from "ag-charts-react";
 import { useEffect, useMemo, useState } from "react";
 import { Team } from "@/components/svgs";
 import { useGetBalanceTrackerQuery } from "@/store/features/api/apiSlice";
+import { Col, Row } from "react-bootstrap";
 
 const BalanceTracker = () => {
   const {
@@ -66,17 +67,18 @@ const BalanceTracker = () => {
           },
         ],
         legend: {
-          position: "right",
-          item: {
-            label: {
-              fontSize: 16,
-              maxLength: 25,
-            },
-            marker: {
-              size: 16,
-              shape: "circle",
-            },
-          },
+          enabled: false
+          // position: "right",
+          // item: {
+          //   label: {
+          //     fontSize: 16,
+          //     maxLength: 25,
+          //   },
+          //   marker: {
+          //     size: 16,
+          //     shape: "circle",
+          //   },
+          // },
         },
       };
       setOptions(initialOptions);
@@ -101,7 +103,27 @@ const BalanceTracker = () => {
         </div> */}
       </div>
       <div className={`${styles.balance__tracker__container} px-3 py-2`}>
-        <AgChartsReact options={options} />
+        <Row className="d-flex align-items-center justify-content-center">
+          <Col className={`${styles.pie__chart}`}><AgChartsReact options={options} /></Col>
+          <Col className={styles.legend_container}>
+            <div>
+              <div className="d-flex gap-3 mb-2">
+                <div className={styles.legend__incoming}></div>
+                <div className={styles.legend__wrapper}>
+                  <span>Incoming</span>
+                  <span>000% • 00</span>
+                </div>
+              </div>
+              <div className="d-flex gap-3">
+                <div className={styles.legend__outgoing}></div>
+                <div className={styles.legend__wrapper}>
+                  <span>Outgoing</span>
+                  <span>000% • 00</span>
+                </div>
+              </div>
+            </div>
+          </Col>
+        </Row>
       </div>
     </div>
   );
