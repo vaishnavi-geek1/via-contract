@@ -25,12 +25,28 @@ const ReviewCSV = (conList:any) => {
     let contractType = data?.contractType;
     let assignedTo = data?.assignedTo;
     let effectiveDate = data?.effectiveDate;
+    let expiryDate = data?.contractExpiryDate;
+    let enableBalanceTrack = data?.enableBalanceTracking;
+    let incomingBalance = data?.incomingBalance;
+    let outgoingBalance = data?.outgoingBalance;
+    let trackBy = data?.trackBy;
+    let totalValue = data?.totalValue;
+    let associatedPartnerOrg = data?.associatedPartnerOrganization;
+    let contractPrimaryContact = data?.contractPrimaryContact;
     let contract = {
       conName,
       partnerOrg,
       contractType,
       assignedTo,
-      effectiveDate
+      effectiveDate,
+      expiryDate,
+      enableBalanceTrack,
+      incomingBalance,
+      outgoingBalance,
+      trackBy,
+      totalValue,
+      associatedPartnerOrg,
+      contractPrimaryContact
     };
 
     return contract;
@@ -46,6 +62,14 @@ const ReviewCSV = (conList:any) => {
     { field: "contractType", headerName: "Contract Type" },
     { field: "assignedTo", headerName: "Assigned To" },
     { field: "effectiveDate", headerName: "Effective Date" },
+    { field: "expiryDate", headerName: "Expiry Date" },
+    { field: "enableBalanceTrack", headerName: "Enable Balance Tracking" },
+    { field: "incomingBalance", headerName: "Incoming Balance" },
+    { field: "outgoingBalance", headerName: "Outgoing Balance" },
+    { field: "trackBy", headerName: "Track By" },
+    { field: "totalValue", headerName: "Total Value" },
+    { field: "associatedPartnerOrg", headerName: "Associated Partner Organization" },
+    { field: "contractPrimaryContact", headerName: "Contract Primary Contact" },
   ]);
 
   useMemo(() => {
