@@ -167,9 +167,9 @@
         margin: 0;
     }
 
-    .finalBtns{
+    /* .finalBtns{
         display: inline-block !important
-    }
+    } */
 
     .finalBtns button{
         width: 100%;
