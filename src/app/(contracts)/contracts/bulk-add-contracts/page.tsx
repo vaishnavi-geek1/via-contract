@@ -1,6 +1,6 @@
 "use client";
 
-import { nunito } from "@/app/fonts";
+import { nunito, open_sans } from "@/app/fonts";
 import styles from "./styles.module.css";
 import Sidebar from "@/components/Sidebar";
 import { Col, Row, Form, Button, Breadcrumb } from "react-bootstrap";
@@ -38,7 +38,7 @@ const Page = () => {
   const [uploadErr, setUploadErr] = useState<string | any>("");
   const [uploadFileArr, setUploadFileArr] = useState<string | any>([]);
   const [conDocumentList, setConDocumentsList] = useState<string | any>([]);
-
+  const [apiError, setApiError] = useState<string | any>('')
   const [
     uploadbulkDocuments,{ isLoading, isSuccess }
   ] = useAddConBulkFilesMutation();
@@ -81,6 +81,7 @@ const Page = () => {
     }
   
     try {
+      setApiError('')
       let uploadData: any = uploadFileArr;
       let formData = new FormData();
       uploadData.forEach((file: any, i: any) => {
@@ -89,12 +90,18 @@ const Page = () => {
       const response = await uploadbulkDocuments({
         formData,
       }).unwrap();
-      setConDocumentsList(response?.data?.uploadBulkContractResponse)
+
+      if(!response?.data?.areAllContractsCreated){
+        setConDocumentsList(response?.data?.uploadBulkContractResponse)
+        setApiError(response?.data?.uploadBulkContractResponse?.[0]?.validationErrors)
+        setActiveStep(activeStep + 1);
+      }else{
+        setActiveStep(3);
+      }
       toggleShowToast();
-      setActiveStep(activeStep + 1);
-    } catch (error) {
+    } catch (error:any) {
+      setApiError(error?.data?.error?.[0]?.message)
       toggleShowToast();
-      console.log("error", error);
     }
   };
 
@@ -257,7 +264,7 @@ const Page = () => {
                         className={`mt-3 ${styles.button}`}
                       >
                         <span className="fw-bold">
-                          <i className="bi bi-arrow-left-short"></i>Back
+                          <i className="bi bi-chevron-left pe-1"></i>Back
                         </span>
                       </Button>
                     </div>
@@ -274,7 +281,7 @@ const Page = () => {
 
                   {activeStep !== 3 && (
                     <div
-                      className={`mt-5 d-flex justify-content-end gap-4 ${styles.conBtn}`}
+                      className={`d-flex justify-content-end gap-4 ${styles.conBtn}`}
                     >
                       <Button
                         variant="outline-secondary"
@@ -287,7 +294,7 @@ const Page = () => {
                           onClick={() => uploadDocuments()}
                         >
                           <span>
-                            Next <i className="bi bi-arrow-right-short"></i>
+                            Next <i className="bi bi-chevron-right"></i>
                           </span>
                         </Button>
                       ):
@@ -296,7 +303,7 @@ const Page = () => {
                           onClick={() => setActiveStep(activeStep + 1)}
                         >
                           <span>
-                            Next <i className="bi bi-arrow-right-short"></i>
+                            Next <i className="bi bi-chevron-right"></i>
                           </span>
                         </Button>
                       )}
@@ -312,8 +319,8 @@ const Page = () => {
           show={showToast}
           toggleShow={toggleShowToast}
           title="Upload Bulk Contract"
-          message={isSuccess ? "Template uploaded." : "Error Creating"}
-          type={isSuccess ? "success" : "danger"}
+          message={isSuccess && !apiError ? "Template uploaded." : apiError ? apiError : "Error Creating"}
+          type={isSuccess && !apiError ? "success" : "danger"}
         />
       </main>
     </>
