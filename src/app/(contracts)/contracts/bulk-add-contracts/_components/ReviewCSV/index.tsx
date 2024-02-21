@@ -89,7 +89,7 @@ const ReviewCSV = (conList:any) => {
   // set background colour on even rows again, this looks bad, should be using CSS classes
   const getRowStyle = (params:any) => {
     if (!params?.data?.checkValid) {
-      return {  background: '#FFEFD4','data-tooltip': 'Your tooltip message here' };
+      return {  background: '#FFEFD4' };
     }
   };
 

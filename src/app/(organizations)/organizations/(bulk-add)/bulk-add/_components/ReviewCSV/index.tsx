@@ -19,30 +19,30 @@ const ReviewCSV = (orgList:any) => {
   );
 
   const _mapOrgs = (data: any) => {
-    let orgName = data?.orgName;
+    let orgName = data?.createPartnerOrganizationRequest?.partnerOrganizationName;
     let assignedTo =
-      data?.assignedTo;
-    let website = data?.website;
-    let phoneNumber = data?.primaryContactDTO?.contactNumber;
-    let address1 = data?.addressDTO?.address1;
-    let address2 = data?.addressDTO?.address2;
-    let city = data?.addressDTO?.city;
-    let state = data?.addressDTO?.state;
-    let primaryContactFirstName = data?.primaryContactDTO?.firstName;
-    let primaryContactLastName = data?.primaryContactDTO?.lastName;
-    let primaryContactPhone = data?.primaryContactDTO?.contactNumber;
-    let primaryContactEmail = data?.primaryContactDTO?.email;
-    let primaryContactJobTitle = data?.primaryContactDTO?.jobTitle;
-    let primaryContactDepartment = data?.primaryContactDTO?.department;
+      data?.createPartnerOrganizationRequest?.assignedTo;
+    let website = data?.createPartnerOrganizationRequest?.websiteUrl;
+    let address1 = data?.createPartnerOrganizationRequest?.address1;
+    let address2 = data?.createPartnerOrganizationRequest?.address2;
+    let city = data?.createPartnerOrganizationRequest?.city;
+    let state = data?.createPartnerOrganizationRequest?.state;
+    let country = data?.createPartnerOrganizationRequest?.country;
+    let primaryContactFirstName = data?.createPartnerOrganizationRequest?.primaryContactFirstName;
+    let primaryContactLastName = data?.createPartnerOrganizationRequest?.primaryContactLastName;
+    let primaryContactPhone = data?.createPartnerOrganizationRequest?.primaryContactPhone;
+    let primaryContactEmail = data?.createPartnerOrganizationRequest?.primaryContactEmail;
+    let primaryContactJobTitle = data?.createPartnerOrganizationRequest?.primaryContactJobTitle;
+    let primaryContactDepartment = data?.createPartnerOrganizationRequest?.primaryContactDepartment;
     let contract = {
       orgName,
       assignedTo,
       website,
-      phoneNumber,
       address1,
       address2,
       city,
       state,
+      country,
       primaryContactFirstName,
       primaryContactLastName,
       primaryContactPhone,
@@ -62,13 +62,11 @@ const ReviewCSV = (orgList:any) => {
     },
     { field: "assignedTo", headerName: "Assigned To" },
     { field: "website", headerName: "Website URL" },
-
-    { field: "phoneNumber", headerName: "Phone Number" },
     { field: "address1", headerName: "Address 1" },
     { field: "address2", headerName: "Address 2" },
-
     { field: "city", headerName: "City" },
     { field: "state", headerName: "State/Region" },
+    { field: "country", headerName: "Country" },
     { field: "primaryContactFirstName", headerName: "Primary Contact FirstName" },
     { field: "primaryContactLastName", headerName: "Primary Contact LastName" },
     { field: "primaryContactEmail", headerName: "Primary Contact Email" },
@@ -81,10 +79,17 @@ const ReviewCSV = (orgList:any) => {
   useMemo(() => {
     if (orgList?.orgList) {
       setRowData(
-        orgList?.orgList.map((data: any) => _mapOrgs(data?.createPartnerOrganizationRequest))
+        orgList?.orgList.map((data: any) => _mapOrgs(data))
       );
     }
   }, [orgList?.orgList]);
+
+  // set background colour on even rows again, this looks bad, should be using CSS classes
+  const getRowStyle = (params:any) => {
+    if (!params?.data?.checkValid) {
+      return {  background: '#FFEFD4' };
+    }
+  };
 
   return (
     <div className={`${styles.orgTable} d-flex flex-column`}>
@@ -102,6 +107,9 @@ const ReviewCSV = (orgList:any) => {
           columnDefs={columnDefs}
           animateRows={true}
           defaultColDef={defaultColDef}
+          getRowStyle={getRowStyle}
+          tooltipShowDelay={0}
+          tooltipHideDelay={4000}
         />
       </div>
     </div>

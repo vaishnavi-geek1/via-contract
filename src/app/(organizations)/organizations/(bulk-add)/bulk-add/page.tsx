@@ -49,7 +49,6 @@ const Page = () => {
       );
       return 
     }
-  
     try {
       setApiError('')
       let uploadData: any = uploadFileArr;
@@ -60,15 +59,17 @@ const Page = () => {
       const response = await uploadbulkDocuments({
         formData,
       }).unwrap();
-      setOrgReviewList(response?.data?.uploBulkPartnerOrganizationResponse)
-      toggleShowToast();
-      setActiveStep(activeStep + 1);
       if(!response?.data?.areAllOrganizationCreated){
-        setApiError(response?.data?.uploBulkPartnerOrganizationResponse?.[0]?.validationErrors?.[0])
+        setOrgReviewList(response?.data?.uplodBulkPartnerOrganizationResponse)
+        setApiError(response?.data?.uplodBulkPartnerOrganizationResponse?.[0]?.validationErrors)
+        setActiveStep(activeStep + 1);
+      }else{
+        setActiveStep(3);
       }
-    } catch (error) {
       toggleShowToast();
-      setApiError('Missing Fields in csv')
+    } catch (error:any) {
+      setApiError(error?.data?.error?.[0]?.message)
+      toggleShowToast();
     }
   };
 
