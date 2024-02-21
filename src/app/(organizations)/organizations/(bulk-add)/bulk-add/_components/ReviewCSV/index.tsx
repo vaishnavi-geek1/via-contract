@@ -3,7 +3,7 @@ import styles from "./styles.module.css";
 import React, { useMemo, useRef, useState } from "react";
 import { AgGridReact } from "ag-grid-react";
 import "ag-grid-enterprise";
-import CustomTooltip from "./customTooltip.jsx";
+// import CustomTooltip from "./customTooltip.jsx";
 import LeftInfoSidebar from "@/svg/leftInfoSidebar";
 import Info from "@/svg/info";
 
@@ -18,7 +18,7 @@ const ReviewCSV = (orgList:any) => {
       minWidth: 100,
       resizable: true,
       cellStyle: { textAlign: "center" },
-      tooltipComponent: CustomTooltip,
+      //tooltipComponent: <CustomTooltip />,
     }),
     []
   );

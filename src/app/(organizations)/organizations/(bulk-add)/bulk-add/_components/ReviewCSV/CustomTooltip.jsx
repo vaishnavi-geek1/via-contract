@@ -1,22 +1,21 @@
-import React, { useMemo } from 'react';
+// import React, { useMemo } from 'react';
 
-export default (props) => {
-  const data = useMemo(
-    () => props.api.getDisplayedRowAtIndex(props.rowIndex).data,
-    []
-  );
+// export default CustomTooltip = (props) => {
+//   // const data = useMemo(
+//   //   () => props.api.getDisplayedRowAtIndex(props.rowIndex).data,
+//   //   [props]
+//   // );
 
-  let getError = localStorage.getItem("bulkError");
-  console.log(getError,'getError')
+//   let getError = localStorage.getItem("bulkError");
 
-  return (
-    <div
-      className="custom-tooltip"
-    >
-      <p>
-        {/* <span>{data.orgName}</span> */}
-        <span>{getError}</span>
-      </p>
-    </div>
-  );
-};
+//   return (
+//     <div
+//       className="custom-tooltip"
+//     >
+//       <p>
+//         {/* <span>{data.orgName}</span> */}
+//         <span>{getError}</span>
+//       </p>
+//     </div>
+//   );
+// };
