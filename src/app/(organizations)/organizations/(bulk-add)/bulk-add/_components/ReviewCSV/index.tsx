@@ -3,7 +3,7 @@ import styles from "./styles.module.css";
 import React, { useMemo, useRef, useState } from "react";
 import { AgGridReact } from "ag-grid-react";
 import "ag-grid-enterprise";
-import CustomTooltip from './customTooltip.jsx';
+import CustomTooltip from './CustomTooltip.jsx';
 import LeftInfoSidebar from "@/svg/leftInfoSidebar";
 import Info from "@/svg/info";
 
