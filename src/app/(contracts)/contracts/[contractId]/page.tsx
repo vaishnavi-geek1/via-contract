@@ -155,6 +155,7 @@ const Page = ({
 
   return (
     <>
+      <title>Contract Overview</title>
       <Header />
       <main className="d-flex">
         <ContractSidebar contractId={contractId} />

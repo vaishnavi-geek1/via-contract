@@ -95,6 +95,7 @@ const Page = () => {
 
   return (
     <>
+    <title>Bulk Add Organizations</title>
       <Header />
       <main className="d-flex">
         <Sidebar />
