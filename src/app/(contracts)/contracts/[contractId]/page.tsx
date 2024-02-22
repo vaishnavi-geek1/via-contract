@@ -43,9 +43,6 @@ const Page = ({
   const outGoingPer = totalBalance?.outgoingBal > 0 ?
                       Math.round(totalBalance?.outgoingBal * 100 / (contractData?.data?.outgoingBalance)) : 
                       Math.round(totalBalance?.outgoingBal * 100)        
-                
-  console.log(inComingPer,'inComingPer')
-  console.log(outGoingPer,'outGoingPer')
 
   const tabs = [
     {
@@ -125,22 +122,28 @@ const Page = ({
           <div className={`mx-2 ${styles.incomingBalance} ${incomingColor}`}>
             <h6 className="mb-0">
               Incoming Balance
-              <div
-                className={`d-flex justify-content-end align-items-center`}
-              >
-                <p className={`${styles.totalCount} mb-4 mt-5`}>{` ${totalBalance?.incomingBal} `}</p>
-                <p className={`${styles.balanceCount} mb-1 mt-5`}>{`  / ${contractData?.data?.incomingBalance}`}</p>
+              <div>
+                <div
+                  className={`d-flex justify-content-end align-items-center ${styles.mainCard}`}
+                >
+                  <p className={`${styles.totalCount} mb-4 mt-5`}>{` ${totalBalance?.incomingBal} `}</p>
+                  <p className={`${styles.balanceCount} mb-1 mt-5`}>{`  / ${contractData?.data?.incomingBalance}`}</p>
+                </div>
+                <p className={`${styles.footerText}`}>Total Spots</p>
               </div>
             </h6>
           </div>
           <div className={`mx-2 ${styles.outgoingBalance} ${outgoingColor}`}>
             <h6 className="mb-0">
               Outgoing Balance
-              <div
-                className={`d-flex justify-content-end align-items-center`}
-              >
-                <p className={`${styles.totalCount} mb-4 mt-5`}>{` ${totalBalance?.outgoingBal}`}</p>
-                <p className={`${styles.balanceCount} mb-1 mt-5`}>{`  / ${contractData?.data?.outgoingBalance}`}</p>
+              <div>
+                <div
+                  className={`d-flex justify-content-end align-items-center ${styles.mainCard}`}
+                >
+                  <p className={`${styles.totalCount} mb-4 mt-5`}>{` ${totalBalance?.outgoingBal}`}</p>
+                  <p className={`${styles.balanceCount} mb-1 mt-5`}>{`  / ${contractData?.data?.outgoingBalance}`}</p>
+                </div>
+                <p className={`${styles.footerText}`}>Total Spots</p>
               </div>
             </h6>
             
