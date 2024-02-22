@@ -97,6 +97,17 @@ const ReviewCSV = (conList:any) => {
     }
   };
 
+  const renderTooltip  = () => {
+    let getError = localStorage.getItem("bulkError");
+    return (
+        <div className="custom-tooltip">
+            <p>
+                <span>{getError}</span>
+            </p>
+        </div>
+    );
+  }
+
   return (
     <div className={`${styles.contractTable} d-flex flex-column`}>
       <h6 className={`${nunito.className} ${styles.title}`}>

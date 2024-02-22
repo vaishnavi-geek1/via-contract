@@ -510,7 +510,9 @@ p {
 
 .custom-tooltip {
   padding: 5px;
-  color: red;
+  color: #fff;
+  border-radius: 5px;
+  background-color: #312f2f;
 }
 
 .custom-tooltip p {
@@ -519,5 +521,5 @@ p {
 }
 
 .custom-tooltip p:first-of-type {
-  font-weight: bold;
+  font-weight: 200;
 }

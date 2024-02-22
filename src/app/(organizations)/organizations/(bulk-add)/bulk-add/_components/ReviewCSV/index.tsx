@@ -65,7 +65,7 @@ const ReviewCSV = (orgList:any) => {
       headerName: "Partner Organization",
       cellStyle: { textAlign: "left" },
       tooltipField: 'orgName',
-      tooltipComponentParams: { color: '#FFF'},
+      tooltipComponentParams: { color: '#000'},
     },
     { field: "assignedTo", headerName: "Assigned To",tooltipField: 'assignedTo', },
     { field: "website", headerName: "Website URL",tooltipField: 'website', },

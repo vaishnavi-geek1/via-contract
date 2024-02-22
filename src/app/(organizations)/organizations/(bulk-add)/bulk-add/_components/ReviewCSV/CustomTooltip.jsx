@@ -1,10 +1,6 @@
-import React, { useMemo } from 'react';
+import React from 'react';
 
-export default (props) => {
-    const data = useMemo(
-        () => props.api.getDisplayedRowAtIndex(props.rowIndex).data,
-        []
-    );
+export default () => {
     let getError = localStorage.getItem("bulkError");
 
     return (
