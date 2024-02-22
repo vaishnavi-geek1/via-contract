@@ -121,13 +121,13 @@ const ContractDocumentList = ({
           <a
             onClick={() => setSelectedDocument(document)}
             rel="noreferrer"
-            className={`${styles.file__name} me-2`}
+            //className={`${styles.file__name} me-2`}
             download
           >
             <span className="">{fileDownload}</span>
             <span aria-hidden="true" className="bi bi-file-earmark-arrow-down-fill ps-2"></span>
           </a>
-          <div className={`${styles.file__size} mx-2`}>
+          <div >
             <span>{fileSize}</span>
           </div>
         </div>
@@ -217,133 +217,6 @@ const ContractDocumentList = ({
     setShowAddDocument(!showAddDocument);
   };
 
-  // const renderDocumentsView = (document: any) => {
-  //   return (
-  //     <ListGroup.Item
-  //       className="border-start-0 border-end-0 "
-  //       key={document.guid}
-  //     >
-  //       <Row className="bg-body px-2 py-1 mb-1">
-  //         <Col className="d-flex align-items-center justify-content-start">
-  //           <div className={`${styles.icon__container} me-2`}>
-  //             <span>
-  //               <span aria-hidden="true" className="bi bi-file-earmark-text-fill"></span>
-  //             </span>
-  //           </div>
-  //           <div>
-  //             <a
-  //               onClick={() => setSelectedDocument(document)}
-  //               rel="noreferrer"
-  //               className={`${styles.file__name} me-2 my-1`}
-  //               download
-  //             >
-  //               <span className="">{document.name}</span>
-  //               <span aria-hidden="true" className="bi bi-file-earmark-arrow-down-fill ps-2"></span>
-  //             </a>
-  //             <div className={`${styles.file__size} mx-2 my-1`}>
-  //               <span>{document?.documentSize} {document?.documentSizetype}</span>
-  //             </div>
-  //           </div>
-  //         </Col>
-  //         <Col
-  //           className={`${styles.contract__name} d-flex align-items-center justify-content-center`}
-  //         >
-  //           <span>{document.contract.name}</span>
-  //         </Col>
-  //         <Col
-  //           className={`${styles.contract__name} d-flex align-items-center justify-content-center`}
-  //         >
-  //           <span>{document.metaData.createDate}</span>
-  //         </Col>
-  //         <Col className="d-flex align-items-center justify-content-end">
-  //           <Button
-  //             variant="outline-danger"
-  //             aria-label="delete"
-  //             onClick={() =>
-  //               handleShowDelete(document.partnerOrg.guid,document?.contract?.guid, document.guid)
-  //             }
-  //           >
-  //             <span aria-hidden="true" className="bi bi-trash-fill"></span>
-  //           </Button>
-  //         </Col>
-  //       </Row>
-  //     </ListGroup.Item>
-  //   );
-  // };
-
-  // const renderMobDocumentsView = (document: any) => {
-  //   return  <ListGroup.Item
-  //       className="border-start-0 border-end-0 "
-  //       key={document.guid}
-  //     >
-  //       <Row className="bg-body px-2 py-1 mb-1">
-  //         <div className={`${nunito.className} ${styles.label__name} ${styles.documentHead} bg-body px-2 py-2`}>
-  //           <div className="d-flex align-items-center justify-content-start">
-  //             <span>File Download</span>
-  //           </div>
-  //         </div>
-  //         <Col className="d-flex align-items-center justify-content-start">
-  //           <div className={`${styles.icon__container} me-2`}>
-  //             <span>
-  //               <span aria-hidden="true" className="bi bi-file-earmark-text-fill"></span>
-  //             </span>
-  //           </div>
-  //           <div>
-  //             <a
-  //               onClick={() => setSelectedDocument(document)}
-  //               rel="noreferrer"
-  //               className={`${styles.file__name} me-2 my-1`}
-  //               download
-  //             >
-  //               <span className="">{document.name}</span>
-  //               <span aria-hidden="true" className="bi bi-file-earmark-arrow-down-fill ps-2"></span>
-  //             </a>
-  //             <div className={`${styles.file__size} mx-2 my-1`}>
-  //               <span>{document?.documentSize} {document?.documentSizetype}</span>
-  //             </div>
-  //           </div>
-  //         </Col>
-  //       </Row>
-  //       <Row className="bg-body px-2 py-1 mb-1">
-  //         <div className={`${nunito.className} ${styles.label__name} ${styles.documentHead} bg-body px-2 py-2`}>
-  //           <div className="d-flex align-items-center justify-content-start">
-  //             <span>Associated Contract</span>
-  //           </div>
-  //         </div>
-  //         <Col
-  //           className={`${styles.contract__name} d-flex align-items-center justify-content-start`}
-  //         >
-  //           <span>{document.contract.name}</span>
-  //         </Col>
-  //       </Row>
-  //       <Row className="bg-body px-2 py-1 mb-1">
-  //         <div className={`${nunito.className} ${styles.label__name} ${styles.documentHead} bg-body px-2 py-2`}>
-  //           <div className="d-flex align-items-center justify-content-start">
-  //             <span>Date Uploaded</span>
-  //           </div>
-  //         </div>
-  //         <Col
-  //           className={`${styles.contract__name} d-flex align-items-center justify-content-start`}
-  //         >
-  //           <span>{document.metaData.createDate}</span>
-  //         </Col>
-  //       </Row>
-  //       <Row className="bg-body px-2 py-1 mb-1">
-  //         <Col className="d-flex align-items-center justify-content-start">
-  //           <Button
-  //             variant="outline-danger"
-  //             aria-label="delete document"
-  //             onClick={() =>
-  //               handleShowDelete(document.partnerOrg.guid,document?.contract?.guid, document.guid)
-  //             }
-  //           >
-  //             <span aria-hidden="true" className="bi bi-trash-fill"></span>
-  //           </Button>
-  //         </Col>
-  //       </Row>
-  //     </ListGroup.Item>
-  // }
-
   return (
     <section className="bg-body p-4 border-start border-end border-bottom rounded shadow">
       <div className="mb-4 d-xl-flex d-lg-flex d-sm-flex align-items-end justify-content-between">
@@ -374,8 +247,6 @@ const ContractDocumentList = ({
             defaultColDef={defaultColDef}
             rowData={rowData}
             gridHeight={754}
-            // enableRangeSelection={true}
-            // paginationPageSize={15}
             gridType="document"
             onSelectionChanged={onSelectionChanged}
             quickFilterText={searchText}
