@@ -5,9 +5,9 @@ import { AgGridReact } from "ag-grid-react";
 import "ag-grid-enterprise";
 import LeftInfoSidebar from "@/svg/leftInfoSidebar";
 import Info from "@/svg/info";
-// import CustomTooltip from './CustomTooltip.jsx';
 import 'ag-grid-community/styles/ag-grid.css';
 import 'ag-grid-community/styles/ag-theme-alpine.css';
+import customTooltip from "./customTooltip";
 
 const ReviewCSV = (conList:any) => {
   const gridRef = useRef<AgGridReact>(null);
@@ -19,7 +19,7 @@ const ReviewCSV = (conList:any) => {
       minWidth: 100,
       resizable: true,
       cellStyle: { textAlign: "center" },
-      // tooltipComponent: CustomTooltip,
+      tooltipComponent: customTooltip,
     }),
     []
   );
