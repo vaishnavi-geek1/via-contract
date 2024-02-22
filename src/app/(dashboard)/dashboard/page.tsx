@@ -17,6 +17,7 @@ const Page = () => {
   const { data: totalCount } = useGetContractsOrgsCountQuery({});
   return (
     <>
+    <title>Dashboard</title>
       <Header />
       <main className="d-flex">
         <Sidebar />

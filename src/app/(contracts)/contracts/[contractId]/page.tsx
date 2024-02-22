@@ -36,11 +36,13 @@ const Page = ({
     incomingBal : balanceList?.data?.incomingBalance,
     outgoingBal : balanceList?.data?.outgoingBalance
   }
+
   const inComingPer = totalBalance?.incomingBal > 0 ? 
-                      Math.round(studentBalance?.incomingBal * 100 / (totalBalance?.incomingBal)) : 
-                      Math.round(studentBalance?.incomingBal * 100)
+                      Math.round(totalBalance?.incomingBal * 100 / (contractData?.data?.incomingBalance)) : 
+                      Math.round(totalBalance?.incomingBal * 100)
   const outGoingPer = totalBalance?.outgoingBal > 0 ?
-                      Math.round(studentBalance?.outgoingBal * 100 / (totalBalance?.outgoingBal)) : Math.round(studentBalance?.outgoingBal * 100)
+                      Math.round(totalBalance?.outgoingBal * 100 / (contractData?.data?.outgoingBalance)) : 
+                      Math.round(totalBalance?.outgoingBal * 100)        
 
   const tabs = [
     {
@@ -120,22 +122,28 @@ const Page = ({
           <div className={`mx-2 ${styles.incomingBalance} ${incomingColor}`}>
             <h6 className="mb-0">
               Incoming Balance
-              <div
-                className={`d-flex justify-content-between align-items-center`}
-              >
-                <p className={`${styles.balanceCount} mb-3 mt-5`}>{` ${totalBalance?.incomingBal} / ${studentBalance?.incomingBal}`}</p>
-                <p className={`${styles.totalCount} mb-3 mt-5`}>{` ${contractData?.data?.incomingBalance}`}</p>
+              <div>
+                <div
+                  className={`d-flex justify-content-end align-items-center ${styles.mainCard}`}
+                >
+                  <p className={`${styles.totalCount} mb-4 mt-5`}>{` ${totalBalance?.incomingBal} `}</p>
+                  <p className={`${styles.balanceCount} mb-1 mt-5`}>{`  / ${contractData?.data?.incomingBalance}`}</p>
+                </div>
+                <p className={`${styles.footerText}`}>Total Spots</p>
               </div>
             </h6>
           </div>
           <div className={`mx-2 ${styles.outgoingBalance} ${outgoingColor}`}>
             <h6 className="mb-0">
               Outgoing Balance
-              <div
-                className={`d-flex justify-content-between align-items-center`}
-              >
-                <p className={`${styles.balanceCount} mb-3 mt-5`}>{` ${totalBalance?.outgoingBal} / ${studentBalance?.outgoingBal}`}</p>
-                <p className={`${styles.totalCount} mb-3 mt-5`}>{` ${contractData?.data?.outgoingBalance}`}</p>
+              <div>
+                <div
+                  className={`d-flex justify-content-end align-items-center ${styles.mainCard}`}
+                >
+                  <p className={`${styles.totalCount} mb-4 mt-5`}>{` ${totalBalance?.outgoingBal}`}</p>
+                  <p className={`${styles.balanceCount} mb-1 mt-5`}>{`  / ${contractData?.data?.outgoingBalance}`}</p>
+                </div>
+                <p className={`${styles.footerText}`}>Total Spots</p>
               </div>
             </h6>
             
@@ -147,6 +155,7 @@ const Page = ({
 
   return (
     <>
+      <title>Contract Overview</title>
       <Header />
       <main className="d-flex">
         <ContractSidebar contractId={contractId} />

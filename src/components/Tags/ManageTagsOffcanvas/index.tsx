@@ -218,13 +218,19 @@ const ManageTagsOffcanvas = ({ show, handleClose, handleShow }: PropType) => {
         borderColor: bgColor,
         border: "2px solid transparent",
       };
+
       if (isChecked) {
         labelStyle.borderColor = "black";
         labelStyle.border = "2px solid";
       }
+
       return (
         <div className="color-input-check" key={color.orderId}>
-          <label tabIndex={0} style={labelStyle} aria-label="Select tag color">
+          <label onKeyUp={(e) => {
+            if (e && e.key == 'Enter') {
+              setSubmissionTagColor(color.guid)
+            }
+          }} tabIndex={0} style={labelStyle} aria-label="Select tag color">
             <Controller
               control={control}
               name="colorId"
@@ -238,7 +244,7 @@ const ManageTagsOffcanvas = ({ show, handleClose, handleShow }: PropType) => {
               )}
             />
           </label>
-        </div>
+        </div >
       );
     }
   );

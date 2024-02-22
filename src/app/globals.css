@@ -507,3 +507,16 @@ p {
 .not-found-sub {
   font-size: 18px;
 }
+.custom-tooltip {
+  padding: 5px;
+  color: #fff;
+  border-radius: 5px;
+  background-color: #312f2f;
+}
+.custom-tooltip p {
+  margin: 5px;
+  white-space: nowrap;
+}
+.custom-tooltip p:first-of-type {
+  font-weight: 200;
+}

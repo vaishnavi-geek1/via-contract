@@ -352,6 +352,7 @@ const Page = () => {
   const renderStepOne = () => {
     return (
       <>
+        <title>New Contract</title>
         <h2 className={`mt-5 mb-0 ${nunito.className} ${styles.subHead} ${styles.title}`}>Contract Details</h2>
         <div className={`mt-3 ${styles.contract_form}`}>
           <div>

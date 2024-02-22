@@ -42,6 +42,15 @@ const Page = () => {
     setUploadErr("");
   };
 
+  const onRedirect = () => {
+    if (activeStep == 2) {
+      setActiveStep(activeStep - 1);
+      setUploadFileArr([]);
+    }else{
+      router.push("/organizations");
+    }
+  }
+
   const uploadDocuments = async () => {
     if(!uploadFileArr?.length){
       setUploadErr(
@@ -49,9 +58,10 @@ const Page = () => {
       );
       return 
     }
-  
     try {
       setApiError('')
+      setOrgReviewList('')
+      localStorage.setItem("bulkError", '');
       let uploadData: any = uploadFileArr;
       let formData = new FormData();
       uploadData.forEach((file: any, i: any) => {
@@ -60,15 +70,18 @@ const Page = () => {
       const response = await uploadbulkDocuments({
         formData,
       }).unwrap();
-      setOrgReviewList(response?.data?.uploBulkPartnerOrganizationResponse)
-      toggleShowToast();
-      setActiveStep(activeStep + 1);
       if(!response?.data?.areAllOrganizationCreated){
-        setApiError(response?.data?.uploBulkPartnerOrganizationResponse?.[0]?.validationErrors?.[0])
+        setApiError(response?.data?.uplodBulkPartnerOrganizationResponse?.[0]?.validationErrors)
+        setActiveStep(activeStep + 1);
+        localStorage.setItem("bulkError", response?.data?.uplodBulkPartnerOrganizationResponse?.[0]?.validationErrors);
+      }else{
+        setActiveStep(3);
       }
-    } catch (error) {
+      setOrgReviewList(response?.data?.uplodBulkPartnerOrganizationResponse)
       toggleShowToast();
-      setApiError('Missing Fields in csv')
+    } catch (error:any) {
+      setApiError(error?.data?.error?.[0]?.message)
+      toggleShowToast();
     }
   };
 
@@ -82,6 +95,7 @@ const Page = () => {
 
   return (
     <>
+    <title>Bulk Add Organizations</title>
       <Header />
       <main className="d-flex">
         <Sidebar />
@@ -213,7 +227,7 @@ const Page = () => {
                   <div className="d-flex justify-content-end gap-3 mb-5 pe-5 me-2">
                     {activeStep !== 3 &&
                       <>
-                        <Button variant="outline-primary" href="/organizations">
+                        <Button variant="outline-primary" onClick={() => onRedirect()}>
                           <span>Cancel</span>
                         </Button>
                         {activeStep === 1 ? (
@@ -225,7 +239,7 @@ const Page = () => {
                             </span>
                           </Button>
                           ):(
-                          <Button variant="primary" onClick={() => setActiveStep(activeStep + 1)}>
+                            activeStep !== 2 && <Button variant="primary" onClick={() => setActiveStep(activeStep + 1)}>
                             <span>Next</span>
                             <i className="bi bi-chevron-right ps-1"></i>
                           </Button>
