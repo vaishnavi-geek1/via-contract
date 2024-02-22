@@ -8,9 +8,7 @@ import "react-datepicker/dist/react-datepicker.css";
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import Image from "next/image";
-import {
-  useAddConBulkFilesMutation
-} from "@/store/features/api/apiSlice";
+import { useAddConBulkFilesMutation } from "@/store/features/api/apiSlice";
 import { SubmitHandler, useForm, Controller } from "react-hook-form";
 import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -38,11 +36,9 @@ const Page = () => {
   const [uploadErr, setUploadErr] = useState<string | any>("");
   const [uploadFileArr, setUploadFileArr] = useState<string | any>([]);
   const [conDocumentList, setConDocumentsList] = useState<string | any>([]);
-  const [apiError, setApiError] = useState<string | any>('')
-  const [
-    uploadbulkDocuments,{ isLoading, isSuccess }
-  ] = useAddConBulkFilesMutation();
-
+  const [apiError, setApiError] = useState<string | any>("");
+  const [uploadbulkDocuments, { isLoading, isSuccess }] =
+    useAddConBulkFilesMutation();
 
   useEffect(() => {
     if (window?.innerWidth < 640) {
@@ -73,17 +69,15 @@ const Page = () => {
   });
 
   const uploadDocuments = async () => {
-    if(!uploadFileArr?.length){
-      setUploadErr(
-        "Please select .csv file for upload "
-      );
-      return 
+    if (!uploadFileArr?.length) {
+      setUploadErr("Please select .csv file for upload ");
+      return;
     }
-  
+
     try {
-      setApiError('')
-      setConDocumentsList('')
-      localStorage.setItem("bulkConError", '');
+      setApiError("");
+      setConDocumentsList("");
+      localStorage.setItem("bulkConError", "");
       let uploadData: any = uploadFileArr;
       let formData = new FormData();
       uploadData.forEach((file: any, i: any) => {
@@ -93,17 +87,22 @@ const Page = () => {
         formData,
       }).unwrap();
 
-      if(!response?.data?.areAllContractsCreated){
-        setApiError(response?.data?.uploadBulkContractResponse?.[0]?.validationErrors)
+      if (!response?.data?.areAllContractsCreated) {
+        setApiError(
+          response?.data?.uploadBulkContractResponse?.[0]?.validationErrors
+        );
         setActiveStep(activeStep + 1);
-        localStorage.setItem("bulkConError", response?.data?.uploadBulkContractResponse?.[0]?.validationErrors);
-      }else{
+        localStorage.setItem(
+          "bulkConError",
+          response?.data?.uploadBulkContractResponse?.[0]?.validationErrors
+        );
+      } else {
         setActiveStep(3);
       }
-      setConDocumentsList(response?.data?.uploadBulkContractResponse)
+      setConDocumentsList(response?.data?.uploadBulkContractResponse);
       toggleShowToast();
-    } catch (error:any) {
-      setApiError(error?.data?.error?.[0]?.message)
+    } catch (error: any) {
+      setApiError(error?.data?.error?.[0]?.message);
       toggleShowToast();
     }
   };
@@ -116,10 +115,10 @@ const Page = () => {
     if (activeStep == 2) {
       setActiveStep(activeStep - 1);
       setUploadFileArr([]);
-    }else{
+    } else {
       router.push("/contracts");
     }
-  }
+  };
 
   const handleFilesChange = (files: File[]) => {
     setUploadErr("");
@@ -136,9 +135,11 @@ const Page = () => {
   const renderStepOne = () => {
     return (
       <Col lg={10} className="mx-auto">
-        <h6 className={`mt-5 ${nunito.className} ${styles.title}`}>Upload Contract CSV</h6>
+        <h6 className={`mt-5 ${nunito.className} ${styles.title}`}>
+          Upload Contract CSV
+        </h6>
         <p className={`${nunito.className} mb-0`}>
-          Select your contract CSV document and upload. 
+          Select your contract CSV document and upload.
           <Link
             href="https://ms-api.via-trm-staging.com/via-files/public/templates/import-contracts.csv"
             className={`${nunito.className} ${styles.subtitle} fw-bold`}
@@ -176,7 +177,10 @@ const Page = () => {
         <div
           className={`mt-5 mb-5 d-flex justify-content-center gap-4 ${styles.finalBtns}`}
         >
-          <Button onClick={() => router.push("/contracts")} variant="outline-secondary">
+          <Button
+            onClick={() => router.push("/contracts")}
+            variant="outline-secondary"
+          >
             <span className="fw-bold">Go Back to Contracts</span>
           </Button>
         </div>
@@ -185,34 +189,37 @@ const Page = () => {
   };
 
   const renderStepper = () => {
-    if(activeStep === 1){
-      return <>
-        <div className={`${styles.count}`}>
-          2
-        </div>
-        <span>Contract Documents </span>
-      </>
+    if (activeStep === 1) {
+      return (
+        <>
+          <div className={`${styles.count}`}>2</div>
+          <span>Contract Documents </span>
+        </>
+      );
     }
-    if(activeStep === 2){
-      return <>
-        <div className={`${styles.count} ${styles.activeCount}`}>
-          2
-        </div>
-        <span>CSV Review </span>
-      </>
+    if (activeStep === 2) {
+      return (
+        <>
+          <div className={`${styles.count} ${styles.activeCount}`}>2</div>
+          <span>CSV Review </span>
+        </>
+      );
     }
-    if(activeStep === 3){
-      return <>
-        <div className={`${styles.count} ${styles.succesCount}`}>
-          <i className="bi bi-check"></i>
-        </div>
-        <span>Contract Documents</span>
-      </>
+    if (activeStep === 3) {
+      return (
+        <>
+          <div className={`${styles.count} ${styles.succesCount}`}>
+            <i className="bi bi-check"></i>
+          </div>
+          <span>Contract Documents</span>
+        </>
+      );
     }
-  }
+  };
 
   return (
     <>
+      <title>Bulk Add Contracts</title>
       <Header />
       <main className="d-flex">
         <Sidebar />
@@ -230,7 +237,8 @@ const Page = () => {
                 Bulk Add Contracts
               </h1>
               <span className="">
-                Bulk upload contracts using a CSV. Learn more about bulk adding contracts. 
+                Bulk upload contracts using a CSV. Learn more about bulk adding
+                contracts.
               </span>
             </div>
           </div>
@@ -250,12 +258,14 @@ const Page = () => {
                       </div>
                     )
                   )}
-                  {activeStep === 1 || activeStep === 2 ? <span>Upload CSV</span> : <span>Contract Information</span>}
+                  {activeStep === 1 || activeStep === 2 ? (
+                    <span>Upload CSV</span>
+                  ) : (
+                    <span>Contract Information</span>
+                  )}
                 </div>
                 <div className={`${styles.stepperBar}`}></div>
-                <div className="d-flex">
-                  {renderStepper()}
-                </div>
+                <div className="d-flex">{renderStepper()}</div>
               </div>
               <hr></hr>
 
@@ -275,14 +285,15 @@ const Page = () => {
                     </div>
                   )}
 
-                  {activeStep === 1
-                    ? renderStepOne()
-                    : activeStep === 2
-                    ? 
-                      <Col lg={10} className="mx-auto">
-                        <ReviewCSV conList={conDocumentList} />
-                      </Col>
-                    : renderFinalStep()}
+                  {activeStep === 1 ? (
+                    renderStepOne()
+                  ) : activeStep === 2 ? (
+                    <Col lg={10} className="mx-auto">
+                      <ReviewCSV conList={conDocumentList} />
+                    </Col>
+                  ) : (
+                    renderFinalStep()
+                  )}
 
                   {activeStep !== 3 && (
                     <div
@@ -295,22 +306,19 @@ const Page = () => {
                         <span className="fw-bold">Cancel</span>
                       </Button>
                       {activeStep === 1 ? (
-                        <Button
-                          onClick={() => uploadDocuments()}
-                        >
+                        <Button onClick={() => uploadDocuments()}>
                           <span>
                             Next <i className="bi bi-chevron-right"></i>
                           </span>
                         </Button>
-                      ):
-                      (
-                        activeStep !== 2 && <Button
-                          onClick={() => setActiveStep(activeStep + 1)}
-                        >
-                          <span>
-                            Next <i className="bi bi-chevron-right"></i>
-                          </span>
-                        </Button>
+                      ) : (
+                        activeStep !== 2 && (
+                          <Button onClick={() => setActiveStep(activeStep + 1)}>
+                            <span>
+                              Next <i className="bi bi-chevron-right"></i>
+                            </span>
+                          </Button>
+                        )
                       )}
                     </div>
                   )}
@@ -324,7 +332,13 @@ const Page = () => {
           show={showToast}
           toggleShow={toggleShowToast}
           title="Upload Bulk Contract"
-          message={isSuccess && !apiError ? "Template uploaded." : apiError ? apiError : "Error Creating"}
+          message={
+            isSuccess && !apiError
+              ? "Template uploaded."
+              : apiError
+              ? apiError
+              : "Error Creating"
+          }
           type={isSuccess && !apiError ? "success" : "danger"}
         />
       </main>

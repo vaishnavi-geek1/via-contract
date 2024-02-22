@@ -147,6 +147,7 @@ const Page = () => {
 
   return (
     <>
+      <title>Partner Organizations</title>
       <Header />
       <main className="d-flex">
         <Sidebar />

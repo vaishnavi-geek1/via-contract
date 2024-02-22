@@ -14,6 +14,7 @@ const Page = () => {
 
   return (
     <>
+      <title>Restrict Access</title>
       <Header />
       <div className={styles.bg__page}>
         <div className="p-5 d-flex align-items-center justify-content-center mb-5">
