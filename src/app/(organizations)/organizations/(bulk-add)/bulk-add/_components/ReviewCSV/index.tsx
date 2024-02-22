@@ -3,7 +3,7 @@ import styles from "./styles.module.css";
 import React, { useMemo, useRef, useState } from "react";
 import { AgGridReact } from "ag-grid-react";
 import "ag-grid-enterprise";
-// import CustomTooltip from "./customTooltip.jsx";
+import CustomTooltip from './customTooltip.jsx';
 import LeftInfoSidebar from "@/svg/leftInfoSidebar";
 import Info from "@/svg/info";
 
@@ -18,7 +18,7 @@ const ReviewCSV = (orgList:any) => {
       minWidth: 100,
       resizable: true,
       cellStyle: { textAlign: "center" },
-      //tooltipComponent: <CustomTooltip />,
+      tooltipComponent: CustomTooltip,
     }),
     []
   );
@@ -67,19 +67,19 @@ const ReviewCSV = (orgList:any) => {
       tooltipField: 'orgName',
       tooltipComponentParams: { color: '#FFF'},
     },
-    { field: "assignedTo", headerName: "Assigned To" },
-    { field: "website", headerName: "Website URL" },
-    { field: "address1", headerName: "Address 1" },
-    { field: "address2", headerName: "Address 2" },
-    { field: "city", headerName: "City" },
-    { field: "state", headerName: "State/Region" },
-    { field: "country", headerName: "Country" },
-    { field: "primaryContactFirstName", headerName: "Primary Contact FirstName" },
-    { field: "primaryContactLastName", headerName: "Primary Contact LastName" },
-    { field: "primaryContactEmail", headerName: "Primary Contact Email" },
-    { field: "primaryContactPhone", headerName: "Primary Contact Phone" },
-    { field: "primaryContactJobTitle", headerName: "Primary Contact Job Title" },
-    { field: "primaryContactDepartment", headerName: "Primary Contact Department" },
+    { field: "assignedTo", headerName: "Assigned To",tooltipField: 'assignedTo', },
+    { field: "website", headerName: "Website URL",tooltipField: 'website', },
+    { field: "address1", headerName: "Address 1",tooltipField: 'address1', },
+    { field: "address2", headerName: "Address 2",tooltipField: 'address2', },
+    { field: "city", headerName: "City",tooltipField: 'city', },
+    { field: "state", headerName: "State/Region",tooltipField: 'state', },
+    { field: "country", headerName: "Country",tooltipField: 'country', },
+    { field: "primaryContactFirstName", headerName: "Primary Contact FirstName",tooltipField: 'primaryContactFirstName', },
+    { field: "primaryContactLastName", headerName: "Primary Contact LastName",tooltipField: 'primaryContactLastName', },
+    { field: "primaryContactEmail", headerName: "Primary Contact Email",tooltipField: 'primaryContactEmail', },
+    { field: "primaryContactPhone", headerName: "Primary Contact Phone",tooltipField: 'primaryContactPhone', },
+    { field: "primaryContactJobTitle", headerName: "Primary Contact Job Title",tooltipField: 'primaryContactJobTitle', },
+    { field: "primaryContactDepartment", headerName: "Primary Contact Department",tooltipField: 'primaryContactDepartment', },
   
   ]);
 
@@ -104,7 +104,7 @@ const ReviewCSV = (orgList:any) => {
         Review Organization CSV Import
       </h6>
       <span className={styles.subtitle}>
-        Review your CSV Field Mappings and select ‘Import’ to create
+        Review your CSV Field Mappings and select Import to create
         organizations.
       </span>
       <div className="mt-3 ag-theme-alpine" style={{ height: 388 }}>

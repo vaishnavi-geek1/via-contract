@@ -42,6 +42,15 @@ const Page = () => {
     setUploadErr("");
   };
 
+  const onRedirect = () => {
+    if (activeStep == 2) {
+      setActiveStep(activeStep - 1);
+      setUploadFileArr([]);
+    }else{
+      router.push("/organizations");
+    }
+  }
+
   const uploadDocuments = async () => {
     if(!uploadFileArr?.length){
       setUploadErr(
@@ -217,7 +226,7 @@ const Page = () => {
                   <div className="d-flex justify-content-end gap-3 mb-5 pe-5 me-2">
                     {activeStep !== 3 &&
                       <>
-                        <Button variant="outline-primary" href="/organizations">
+                        <Button variant="outline-primary" onClick={() => onRedirect()}>
                           <span>Cancel</span>
                         </Button>
                         {activeStep === 1 ? (

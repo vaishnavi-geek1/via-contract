@@ -83,6 +83,7 @@ const Page = () => {
     try {
       setApiError('')
       setConDocumentsList('')
+      localStorage.setItem("bulkConError", '');
       let uploadData: any = uploadFileArr;
       let formData = new FormData();
       uploadData.forEach((file: any, i: any) => {
@@ -95,6 +96,7 @@ const Page = () => {
       if(!response?.data?.areAllContractsCreated){
         setApiError(response?.data?.uploadBulkContractResponse?.[0]?.validationErrors)
         setActiveStep(activeStep + 1);
+        localStorage.setItem("bulkConError", response?.data?.uploadBulkContractResponse?.[0]?.validationErrors);
       }else{
         setActiveStep(3);
       }
@@ -110,9 +112,14 @@ const Page = () => {
     reset();
   };
 
-  const onRedirection = () => {
-    router.push("/contracts");
-  };
+  const onRedirect = () => {
+    if (activeStep == 2) {
+      setActiveStep(activeStep - 1);
+      setUploadFileArr([]);
+    }else{
+      router.push("/contracts");
+    }
+  }
 
   const handleFilesChange = (files: File[]) => {
     setUploadErr("");
@@ -169,7 +176,7 @@ const Page = () => {
         <div
           className={`mt-5 mb-5 d-flex justify-content-center gap-4 ${styles.finalBtns}`}
         >
-          <Button onClick={() => onRedirection()} variant="outline-secondary">
+          <Button onClick={() => router.push("/contracts")} variant="outline-secondary">
             <span className="fw-bold">Go Back to Contracts</span>
           </Button>
         </div>
@@ -283,7 +290,7 @@ const Page = () => {
                     >
                       <Button
                         variant="outline-secondary"
-                        onClick={() => router.push("/contracts")}
+                        onClick={() => onRedirect()}
                       >
                         <span className="fw-bold">Cancel</span>
                       </Button>
