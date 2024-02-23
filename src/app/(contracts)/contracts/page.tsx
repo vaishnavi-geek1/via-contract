@@ -200,12 +200,13 @@ const Page = () => {
 
   return (
     <>
+    <title>Contract</title>
       <Header />
       <main className="d-flex">
         <Sidebar />
         <div className="container-fluid px-4 bg-light">
           <Breadcrumb className="pt-3">
-            <Breadcrumb.Item href="/">Home</Breadcrumb.Item>
+            <Breadcrumb.Item aria-label="Contract Home" href="/">Home</Breadcrumb.Item>
             <Breadcrumb.Item active>Contracts</Breadcrumb.Item>
           </Breadcrumb>
           <div className="d-xl-flex d-lg-flex d-sm-flex justify-content-between">
@@ -221,10 +222,11 @@ const Page = () => {
             {conInsights && (
               <div className="d-xl-flex d-lg-flex d-sm-flex">
                 <div className={`mx-2 ${styles.expire_contract}`}>
-                  <h6 className="mb-0">
+                  {/* remove h6 replaced with div */}
+                  <div className="mb-0">
                     Expiring Contracts
                     <p className="mb-0">Next 90 Days</p>
-                  </h6>
+                  </div>
                   <div className="d-xl-flex d-lg-flex d-sm-flex justify-content-between align-items-center">
                     <div className="px-0">
                       <span aria-hidden="true" className="bi bi-graph-up-arrow"></span>
@@ -235,10 +237,11 @@ const Page = () => {
                   </div>
                 </div>
                 <div className={`mx-2 ${styles.new_contract}`}>
-                  <h6 className="mb-0">
+                  {/* h6 replaced with div */}
+                  <div className="mb-0">
                     New Contracts
                     <p className="mb-0">Last 30 Days</p>
-                  </h6>
+                  </div>
 
                   <div className="d-xl-flex d-lg-flex d-sm-flex justify-content-between align-items-center">
                     <div className="px-0">

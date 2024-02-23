@@ -63,7 +63,7 @@ const Page = ({
 
   return (
     <>
-    <title>Organization Overview</title>
+      <title>Organization Overview</title>
       <Header />
       <main className="d-flex">
         <OrgSidebar partnerOrgId={partnerOrgId} />
