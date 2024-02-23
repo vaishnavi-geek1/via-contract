@@ -6,10 +6,12 @@ import Link from "next/link";
 import ClientFeatureList from "./ClientFeatureList";
 import { nunito } from "@/app/fonts";
 import { useSelector } from "react-redux";
+import cookie from "@/lib/cookie";
 
 const AppLauncher = () => {
   const featureList = ClientFeatureList();
   const { userDetailAuth } = useSelector((store: any) => store.userAuth);
+  const { subdomain } = cookie
 
   return (
     <Dropdown>
@@ -53,7 +55,7 @@ const AppLauncher = () => {
           <div className="border-top d-flex justify-content-end p-xxl-4 p-xl-3">
             <Link
               target="_blank"
-              href={`${process.env.NEXT_PUBLIC_SETTINGS_URL}`}
+              href={`https://${subdomain}.${process.env.NEXT_PUBLIC_SETTINGS_URL!}`}
               className={` ${styles.org__settings__btn} d-flex align-items-center text-decoration-none text-dark`}
             >
               <i className="bi bi-gear-fill"></i>

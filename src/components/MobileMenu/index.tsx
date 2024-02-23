@@ -6,6 +6,7 @@ import { SideNavData } from "../Sidebar/SideNavData";
 import { usePathname } from "next/navigation";
 import { useGetCurrentUserQuery } from "@/store/features/api/apiSlice";
 import ClientFeatureList from "@/components/AppLauncher/ClientFeatureList";
+import cookie from "@/lib/cookie";
 
 const MobileMenu = () => {
   const currentPath = usePathname();
@@ -13,6 +14,7 @@ const MobileMenu = () => {
   const featureList = ClientFeatureList();
   const d = new Date();
   let currentYear = d.getFullYear();
+  const { subdomain } = cookie;
   return (
     <Dropdown>
       <Dropdown.Toggle variant="link" id="dropdown-toggle">
@@ -80,7 +82,7 @@ const MobileMenu = () => {
         </Stack>
         <div className="d-flex justify-content-center align-items-center bg-body py-4 border-top">
           <Link
-            href={process.env.NEXT_PUBLIC_SETTINGS_URL!}
+            href={`https://${subdomain}.${process.env.NEXT_PUBLIC_SETTINGS_URL!}`}
             className="d-flex justify-content-center align-items-center border border-dark rounded-3 p-2 flex-grow-1 mx-3 text-decoration-none text-dark"
           >
             <i className="bi bi-gear-fill"></i>
