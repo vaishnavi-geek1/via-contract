@@ -67,11 +67,11 @@ const SidebarNav = () => {
                 ) : null
               )}
             </div>
-            <h6
+            <span
               className={`${nunito.className} ${styles.uni__name} ps-3 pt-3 mb-2`}
             >
               {userDetailAuth?.organizationDetails?.name}
-            </h6>
+            </span>
             <div className="ms-3 d-flex">
               <div className={`${styles.feature__label} px-3 py-1`}>
                 <span>
