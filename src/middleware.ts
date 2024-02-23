@@ -45,7 +45,7 @@ export async function middleware(request: NextRequest) {
     }
   } else {
     return NextResponse.redirect(
-      new URL(process.env.NEXT_PUBLIC_LOGIN_URL!, request.url)
+      new URL(`https://www.${process.env.NEXT_PUBLIC_LOGIN_URL!}`, request.url)
     );
   }
   return response;
