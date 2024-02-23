@@ -9,6 +9,7 @@ import { useSidebarContext } from "@/context/SidebarContext";
 import { SideNavData } from "./SideNavData";
 import { usePathname } from "next/navigation";
 import { useSelector } from "react-redux";
+import cookie from "@/lib/cookie";
 
 const SidebarNav = () => {
   const { isOpen, toggleIsOpen } = useSidebarContext();
@@ -19,6 +20,7 @@ const SidebarNav = () => {
   const orglogo = `${process.env.NEXT_PUBLIC_API_BASEURL}${userDetailAuth?.organizationDetails?.branding?.logoURI}`
   const d = new Date();
   let currentYear = d.getFullYear();
+  const { subdomain } = cookie;
   return (
     <aside className={`sidebar d-none d-md-block`} data-collapse={isOpen}>
       <nav className="h-100 d-flex flex-column justify-content-between">
@@ -125,7 +127,7 @@ const SidebarNav = () => {
           <div>
             <Link
               target="_blank"
-              href={`${process.env.NEXT_PUBLIC_SETTINGS_URL}`}
+              href={`https://${subdomain}.${process.env.NEXT_PUBLIC_SETTINGS_URL!}`}
               className={`${isOpen ? "px-3 py-2" : ""} ${
                 styles.org__settings__btn
               } d-flex justify-content-center align-items-center p-2 border rounded-3 text-decoration-none`}

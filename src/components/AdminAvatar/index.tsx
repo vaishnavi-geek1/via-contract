@@ -7,17 +7,19 @@ import { useSelector } from "react-redux";
 import UserDefault from "@/svg/UserDefault";
 import { useCookies } from 'react-cookie';
 import { useRouter } from "next/navigation";
+import cookie from "@/lib/cookie";
 
 const AdminAvatar = () => {
   const { userDetailAuth } = useSelector((store: any) => store.userAuth);
-  const [cookie, setCookie, removeCookie] = useCookies();
+  const [setCookie, removeCookie] = useCookies();
   const router = useRouter()
+  const { subdomain } = cookie
 
   const timestamp = new Date().getTime();
 
   const handleSignOut = () => {
     removeCookie('jwt-token', { path: '/' });
-    router.push(`${process.env.NEXT_PUBLIC_LOGOUT_URL}`)
+    router.push(`https://${subdomain}.${process.env.NEXT_PUBLIC_LOGOUT_URL}`)
   };
 
   return (
@@ -61,7 +63,7 @@ const AdminAvatar = () => {
           <span className="pb-2">{userDetailAuth?.permissionGroup?.name}</span>
           <Button
             variant="link"
-            href={process.env.NEXT_PUBLIC_ACCOUNT_SETTINGS_URL!}
+            href={`https://${subdomain}.${process.env.NEXT_PUBLIC_ACCOUNT_SETTINGS_URL!}`}
             className="my-2 py-1 px-3 d-flex align-items-center bg-body text-decoration-none text-dark"
           >
             <i className="bi bi-gear-fill"></i>
