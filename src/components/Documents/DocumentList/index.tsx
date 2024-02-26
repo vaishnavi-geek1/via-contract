@@ -30,14 +30,14 @@ const DocumentList = ({ partnerOrgId }: { partnerOrgId: string }) => {
   const [showDelete, setShowDelete] = useState(false);
   const [showAddDocument, setShowAddDocument] = useState(false);
   const handleCloseDelete = () => setShowDelete(false);
-  const handleShowDelete = (contractId: string, documentId: string) => {
+  const handleShowDelete = (partnerOrgId: string, contractId: string, documentId: string) => {
     setDeleteArgs({ partnerOrgId, contractId, documentId });
     setShowDelete(true);
   };
   const [rowData, setRowData] = useState<string | any>([{}]);
   const gridRef = useRef<AgGridReact>(null);
   const [searchText, setSearchText] = useState("");
-  
+
 
   useEffect(() => {
     if (documents) {
@@ -161,7 +161,7 @@ const DocumentList = ({ partnerOrgId }: { partnerOrgId: string }) => {
           handleShowDelete(
             document.partnerOrg.guid,
             document?.contract?.guid,
-            // document.guid
+            document.guid
           )
         }
         aria-label="delete document"
@@ -244,13 +244,13 @@ const DocumentList = ({ partnerOrgId }: { partnerOrgId: string }) => {
             </Dropdown.Toggle>
 
             <Dropdown.Menu>
-              <Dropdown.Item 
-                className="text-dark" 
+              <Dropdown.Item
+                className="text-dark"
                 eventKey="action2">
-                  <span>
-                    <span aria-hidden="true" className="bi bi-box-arrow-down pe-2"></span>
-                    Download
-                  </span>
+                <span>
+                  <span aria-hidden="true" className="bi bi-box-arrow-down pe-2"></span>
+                  Download
+                </span>
               </Dropdown.Item>
             </Dropdown.Menu>
           </Dropdown>

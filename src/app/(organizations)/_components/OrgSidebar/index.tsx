@@ -140,38 +140,42 @@ const OrgSidebar = ({ partnerOrgId }: PropType) => {
               <span>Assigned To:</span>
             </div>
             <span>
-              {partnerOrg?.data?.assignedTo
-                ? `${partnerOrg?.data?.assignedTo?.firstName} ${partnerOrg?.data?.assignedTo?.lastName}`
-                : `NA`}
+              {partnerOrg?.data?.assignedTo ? (
+                partnerOrg?.data?.assignedTo?.firstName.length > 1
+                  ? `${partnerOrg?.data?.assignedTo?.email} (${partnerOrg?.data?.assignedTo?.firstName} ${partnerOrg?.data?.assignedTo?.lastName})`
+                  : `${partnerOrg?.data?.assignedTo?.email}`
+              ) : (
+                <span>NA</span>
+              )}
             </span>
           </div>
         </div>
         <div className="p-4">
           {partnerOrg?.data.selectedTagResponseList.tagResponseDTOList.length >
             0 && (
-            <div className="mb-3">
-              <div className="mb-2">
-                <span>Organization Tags</span>
+              <div className="mb-3">
+                <div className="mb-2">
+                  <span>Organization Tags</span>
+                </div>
+                <Row>
+                  {partnerOrg?.data?.selectedTagResponseList.tagResponseDTOList.map(
+                    (tag: Tag) => {
+                      return (
+                        <Col md="auto" key={tag.guid} className="m-1">
+                          <TagComponent
+                            name={tag.name}
+                            emoji={tag.tagEmoji}
+                            bgHexCode={tag.tagColor.bgHexCode}
+                            fontHexCode={tag.tagColor.fontHexCode}
+                          />
+                          {/* <div className={styles.tag__desc}>{tag.description}</div> */}
+                        </Col>
+                      );
+                    }
+                  )}
+                </Row>
               </div>
-              <Row>
-                {partnerOrg?.data?.selectedTagResponseList.tagResponseDTOList.map(
-                  (tag: Tag) => {
-                    return (
-                      <Col md="auto" key={tag.guid} className="m-1">
-                        <TagComponent
-                          name={tag.name}
-                          emoji={tag.tagEmoji}
-                          bgHexCode={tag.tagColor.bgHexCode}
-                          fontHexCode={tag.tagColor.fontHexCode}
-                        />
-                        {/* <div className={styles.tag__desc}>{tag.description}</div> */}
-                      </Col>
-                    );
-                  }
-                )}
-              </Row>
-            </div>
-          )}
+            )}
           <div className="border rounded d-flex justify-content-center mb-3">
             <Button variant="link" onClick={() => handleShowManageTags(true)}>
               <span>Manage Tags</span>
@@ -184,10 +188,10 @@ const OrgSidebar = ({ partnerOrgId }: PropType) => {
               </span>
               <div className="d-flex flex-column">
                 {partnerOrg?.data.addressResponseDTO.address1 ||
-                partnerOrg?.data.addressResponseDTO.address2 ||
-                partnerOrg?.data.addressResponseDTO.city ||
-                partnerOrg?.data.addressResponseDTO.state ||
-                partnerOrg?.data.addressResponseDTO.country ? (
+                  partnerOrg?.data.addressResponseDTO.address2 ||
+                  partnerOrg?.data.addressResponseDTO.city ||
+                  partnerOrg?.data.addressResponseDTO.state ||
+                  partnerOrg?.data.addressResponseDTO.country ? (
                   <>
                     <span>{partnerOrg?.data.addressResponseDTO.address1}</span>
                     <span>{partnerOrg?.data.addressResponseDTO.address2}</span>
