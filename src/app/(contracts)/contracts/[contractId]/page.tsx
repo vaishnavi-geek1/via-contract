@@ -22,7 +22,6 @@ import {
 import ContractDocumentList from "@/components/Documents/ContractDocumentList";
 import Header from "@/components/Header";
 import ContractInfoMobile from "../_components/ContractInfoMobile";
-import ConActivityLog from "@/components/Activity/ConActivityLog";
 
 const Page = ({
   params,
@@ -77,7 +76,7 @@ const Page = ({
     {
       label: "Activity Log",
       eventKey: "activity-log",
-      content: <ConActivityLog contractId={contractId} />,
+      content: "No Record Found",
     },
     {
       label: "Notes",
