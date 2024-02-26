@@ -91,6 +91,7 @@ const DocumentList = ({ partnerOrgId }: { partnerOrgId: string }) => {
       document.name.toLowerCase().includes(e.target.value.toLowerCase())
     );
     setSearchResults(result);
+    setSearchText(e?.target?.value)
   };
 
   const handleCloseDocumentModal = () => {
@@ -138,7 +139,7 @@ const DocumentList = ({ partnerOrgId }: { partnerOrgId: string }) => {
           <a
             onClick={() => setSelectedDocument(document)}
             rel="noreferrer"
-            //className={`${styles.file__name} me-2`}
+            className={`${styles.file__name} me-2 mb-2`}
             download
           >
             <span className="">{fileDownload}</span>
@@ -147,9 +148,7 @@ const DocumentList = ({ partnerOrgId }: { partnerOrgId: string }) => {
               className="bi bi-file-earmark-arrow-down-fill ps-2"
             ></span>
           </a>
-          {/* <div > */}
-          <span>{fileSize}</span>
-          {/* </div> */}
+          <span className={`${styles.file__size}`}>{fileSize}</span>
         </div>
       </div>
     );
@@ -182,7 +181,7 @@ const DocumentList = ({ partnerOrgId }: { partnerOrgId: string }) => {
       headerCheckboxSelection: true,
       checkboxSelection: true,
       cellStyle: { textAlign: "start", fontWeight: "700" },
-      getQuickFilterText: (params: any) => params.data,
+      getQuickFilterText: (params: any) => params.data.fileDownload,
     },
     {
       field: "associatedContract",
@@ -374,31 +373,29 @@ const DocumentList = ({ partnerOrgId }: { partnerOrgId: string }) => {
           placeholder="Search Documents"
           handleSearchChange={handleSearchChange}
         />
-        <Dropdown className="ml-2">
-          <Dropdown.Toggle variant="outline-secondary" id="dropdown-basic">
-            Actions
-          </Dropdown.Toggle>
+        <div className="d-xl-flex d-lg-flex d-sm-flex  align-items-center justify-content-evenly">
+          <Dropdown className="mx-3">
+            <Dropdown.Toggle
+              variant="outline-primary"
+              id="dropdown-toggle"
+            >
+              <span className="fw-bold mx-4">
+                Actions<i className="bi bi-chevron-down ps-2"></i>
+              </span>
+            </Dropdown.Toggle>
 
-          <Dropdown.Menu>
-            <>
-              <Dropdown.Item className="text-dark" eventKey="action1">
-                <span className="fw-bold">
-                  <span aria-hidden="true" className="bi bi-plus pe-2"></span>
-                  Add Documents
-                </span>
+            <Dropdown.Menu>
+              <Dropdown.Item 
+                className="text-dark" 
+                eventKey="action2">
+                  <span>
+                    <span aria-hidden="true" className="bi bi-box-arrow-down pe-2"></span>
+                    Download
+                  </span>
               </Dropdown.Item>
-              <Dropdown.Item className="text-dark" eventKey="action2">
-                <span className="fw-bold">
-                  <span
-                    aria-hidden="true"
-                    className="bi bi-box-arrow-down pe-2"
-                  ></span>
-                  Download
-                </span>
-              </Dropdown.Item>
-            </>
-          </Dropdown.Menu>
-        </Dropdown>
+            </Dropdown.Menu>
+          </Dropdown>
+        </div>
       </div>
       {isLoading ? (
         <div className={styles.fetch__message}>Loading. Please wait...</div>

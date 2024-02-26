@@ -1,19 +1,16 @@
-import { nunito } from "@/app/fonts";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import styles from "./styles.module.css";
 import Search from "@/components/common/Forms/Search";
 import {
   useDeleteOrgDocumentMutation,
   useGetConDocumentsQuery,
 } from "@/store/features/api/apiSlice";
-
-import React, { useEffect, useMemo, useRef, useState } from "react";
 import { Button, Col, Dropdown, ListGroup, Row } from "react-bootstrap";
 import ConfirmDeletion from "@/components/common/ConfirmDeletion";
 import AddDocument from "../AddDocument";
 import cookie from "@/lib/cookie";
 import AgGrid from "@/components/common/AgGrid";
 import { AgGridReact } from "ag-grid-react";
-import Link from "next/link";
 
 const ContractDocumentList = ({ contractId }: { contractId: string }) => {
   const { orgId, userId, jwtToken } = cookie;
@@ -114,7 +111,6 @@ const ContractDocumentList = ({ contractId }: { contractId: string }) => {
   const fileDownload = (params: any) => {
     const { fileDownload, fileSize } = params.data;
     let document: any = params?.data?.selectedDocument;
-
     return (
       <div className="d-flex align-items-center justify-content-start">
         <div className={`${styles.icon__container} me-2`}>
@@ -171,7 +167,7 @@ const ContractDocumentList = ({ contractId }: { contractId: string }) => {
       headerCheckboxSelection: true,
       checkboxSelection: true,
       cellStyle: { textAlign: "start", fontWeight: "700" },
-      getQuickFilterText: (params: any) => params.data,
+      getQuickFilterText: (params: any) => params.data.fileDownload,
     },
     {
       field: "associatedContract",
@@ -220,6 +216,7 @@ const ContractDocumentList = ({ contractId }: { contractId: string }) => {
       document.name.toLowerCase().includes(e.target.value.toLowerCase())
     );
     setSearchResults(result);
+    setSearchText(e?.target?.value)
   };
 
   const handleShowAddDocument = () => {
@@ -237,34 +234,35 @@ const ContractDocumentList = ({ contractId }: { contractId: string }) => {
           placeholder="Search Documents"
           handleSearchChange={handleSearchChange}
         />
-        <Dropdown className="ml-2">
-          <Dropdown.Toggle variant="outline-secondary" id="dropdown-basic">
-            Actions
-          </Dropdown.Toggle>
+        <div className="d-xl-flex d-lg-flex d-sm-flex  align-items-center justify-content-evenly">
+          <Dropdown className="mx-3">
+            <Dropdown.Toggle
+              variant="outline-primary"
+              id="dropdown-toggle"
+            >
+              <span className="fw-bold mx-4">
+                Actions<i className="bi bi-chevron-down ps-2"></i>
+              </span>
+            </Dropdown.Toggle>
 
-          <Dropdown.Menu>
-            <>
-              <Dropdown.Item className="text-dark" eventKey="action1" onClick={() => handleShowAddDocument()}>
-                <span className="fw-bold">
-                  <span aria-hidden="true" className="bi bi-plus pe-2"></span>
-                  Add Documents
-                </span>
+            <Dropdown.Menu>
+              <Dropdown.Item 
+                className="text-dark" 
+                eventKey="action2">
+                  <span>
+                    <span aria-hidden="true" className="bi bi-box-arrow-down pe-2"></span>
+                    Download
+                  </span>
               </Dropdown.Item>
-              <Dropdown.Item className="text-dark" eventKey="action2">
-                <span className="fw-bold">
-                  <span aria-hidden="true" className="bi bi-box-arrow-down pe-2"></span>
-                  Download
-                </span>
-              </Dropdown.Item>
-            </>
-          </Dropdown.Menu>
-        </Dropdown>
-        {/* <Button onClick={() => handleShowAddDocument()}>
+            </Dropdown.Menu>
+          </Dropdown>
+          <Button onClick={() => handleShowAddDocument()}>
             <span className="fw-bold">
               <span aria-hidden="true" className="bi bi-plus pe-2"></span>
               Add Documents
             </span>
-        </Button> */}
+          </Button>
+        </div>
       </div>
       {isLoading ? (
         <div className={styles.fetch__message}>Loading. Please wait...</div>
