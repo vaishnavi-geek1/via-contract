@@ -100,9 +100,9 @@ const AgGrid = (props: GridType) => {
         defaultColDef={defaultColDef}
         enableRangeSelection={enableRangeSelection}
         onSelectionChanged={onSelectionChanged}
-        pagination={true}
+        pagination={gridType === "document" ? false : true}
         paginationPageSize={paginationPageSize}
-        sideBar={sideBar}
+        sideBar={gridType === "document" ? false : sideBar}
         statusBar={statusBar}
         quickFilterText={quickFilterText}
         suppressRowClickSelection={true}

@@ -197,6 +197,9 @@ const ContractDocumentList = ({ contractId }: { contractId: string }) => {
     () => ({
       flex: 1,
       sortable: true,
+      filter: "agTextColumnFilter",
+      floatingFilter: true,
+      suppressMenu: true,
       minWidth: 100,
       cellStyle: { textAlign: "left" },
       resizable: true,
