@@ -8,9 +8,11 @@ import ClientFeatureList from "@/components/AppLauncher/ClientFeatureList";
 import { FooterArtwork } from "@/components/svgs";
 import Header from "@/components/Header";
 import Blocked from "@/svg/blocked";
+import cookie from "@/lib/cookie";
 
 const Page = () => {
   const products = ClientFeatureList();
+  const { subdomain } = cookie
 
   return (
     <>
@@ -27,7 +29,7 @@ const Page = () => {
             <div className="px-4 py-2 d-lg-flex justify-content-end">
               <Link
                 target="_blank"
-                href={process.env.NEXT_PUBLIC_SETTINGS_URL!}
+                href={`https://${subdomain}.${process.env.NEXT_PUBLIC_SETTINGS_URL!}`}
                 className="d-flex justify-content-center align-items-center bg-body rounded-3 px-3 py-1 mb-4 text-decoration-none text-dark"
               >
                 <i className="bi bi-gear-fill"></i>

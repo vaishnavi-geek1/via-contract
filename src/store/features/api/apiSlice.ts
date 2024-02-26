@@ -24,7 +24,7 @@ export const apiSlice = createApi({
     getCurrentUser: builder.query({
       query: () => ({
         headers: token,
-        url: `/aas/v2/user/${userId}/auth`,
+        url: `/aas/v2/user/${userId}/auth?module=contracts`,
       }),
     }),
     getPartnerOrgs: builder.query({

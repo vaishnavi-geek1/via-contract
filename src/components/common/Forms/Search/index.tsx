@@ -18,6 +18,7 @@ const Search = ({ placeholder, handleSearchChange }: PropType) => {
           id="search123"
           placeholder={placeholder}
           onChange={handleSearchChange}
+          aria-label={placeholder}
         />
         <div className={styles.search__icon}>
           <span aria-hidden="true" className="bi bi-search"></span>
