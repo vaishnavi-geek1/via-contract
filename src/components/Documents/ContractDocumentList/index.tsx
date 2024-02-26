@@ -3,10 +3,11 @@ import styles from "./styles.module.css";
 import Search from "@/components/common/Forms/Search";
 import {
   useDeleteOrgDocumentMutation,
-  useGetConDocumentsQuery
+  useGetConDocumentsQuery,
 } from "@/store/features/api/apiSlice";
+
 import React, { useEffect, useMemo, useRef, useState } from "react";
-import { Button, Col, ListGroup, Row } from "react-bootstrap";
+import { Button, Col, Dropdown, ListGroup, Row } from "react-bootstrap";
 import ConfirmDeletion from "@/components/common/ConfirmDeletion";
 import AddDocument from "../AddDocument";
 import cookie from "@/lib/cookie";
@@ -14,17 +15,17 @@ import AgGrid from "@/components/common/AgGrid";
 import { AgGridReact } from "ag-grid-react";
 import Link from "next/link";
 
-const ContractDocumentList = ({
-  contractId
-}: {
-  contractId: string;
-}) => {
+const ContractDocumentList = ({ contractId }: { contractId: string }) => {
   const { orgId, userId, jwtToken } = cookie;
-  const { data: documents ,isLoading, isError, } = useGetConDocumentsQuery(contractId);
+  const {
+    data: documents,
+    isLoading,
+    isError,
+  } = useGetConDocumentsQuery(contractId);
   const [rowData, setRowData] = useState<string | any>([{}]);
   const [searchText, setSearchText] = useState("");
   const [documentsIds, setDocumentsIds] = useState<string[]>();
-  const [ selectedDocument, setSelectedDocument ] = useState<string | any>('')
+  const [selectedDocument, setSelectedDocument] = useState<string | any>("");
   const [deleteDocument, { isLoading: isDeleting, isSuccess: isDeleted }] =
     useDeleteOrgDocumentMutation();
   const [searchResults, setSearchResults] = useState([]);
@@ -33,7 +34,11 @@ const ContractDocumentList = ({
   const [showAddDocument, setShowAddDocument] = useState(false);
   const gridRef = useRef<AgGridReact>(null);
   const handleCloseDelete = () => setShowDelete(false);
-  const handleShowDelete = (partnerOrgId:string, contractId: string, documentId: string) => {
+  const handleShowDelete = (
+    partnerOrgId: string,
+    contractId: string,
+    documentId: string
+  ) => {
     setDeleteArgs({ partnerOrgId, contractId, documentId });
     setShowDelete(true);
   };
@@ -47,107 +52,115 @@ const ContractDocumentList = ({
   useEffect(() => {
     const fetchData = async () => {
       if (selectedDocument) {
-        fetch(`${process.env.NEXT_PUBLIC_API_BASEURL}/cms/contracts/v1/admin-orgs/${orgId}/partner-orgs/${selectedDocument?.partnerOrg?.guid}/contract/${selectedDocument?.contract?.guid}/documents/${selectedDocument?.guid}/download`, {
-          method: 'GET',
-          headers: {
-            "Authorization": `Bearer ${jwtToken}`,
-            "orgId": orgId,
-            "userId": userId
+        fetch(
+          `${process.env.NEXT_PUBLIC_API_BASEURL}/cms/contracts/v1/admin-orgs/${orgId}/partner-orgs/${selectedDocument?.partnerOrg?.guid}/contract/${selectedDocument?.contract?.guid}/documents/${selectedDocument?.guid}/download`,
+          {
+            method: "GET",
+            headers: {
+              Authorization: `Bearer ${jwtToken}`,
+              orgId: orgId,
+              userId: userId,
+            },
           }
-        })
-        .then(response => {
-          if (!response.ok) {
-            throw new Error('Network response was not ok');
-          }
-          return response.blob();
-        })
-        .then(blob => {
-          let fileType = blob?.type?.split('/')
-          let downloadFileExt = fileType?.[0]+'.'+fileType?.[1]
-          const url = window.URL.createObjectURL(blob);
-          const a = document.createElement('a');
-          a.href = url;
-          a.download = downloadFileExt; // specify the filename you want
-          document.body.appendChild(a);
-          window.open(url)
-          a.click();
-          window.URL.revokeObjectURL(url);
-          setSelectedDocument('')
-        })
+        )
+          .then((response) => {
+            if (!response.ok) {
+              throw new Error("Network response was not ok");
+            }
+            return response.blob();
+          })
+          .then((blob) => {
+            let fileType = blob?.type?.split("/");
+            let downloadFileExt = fileType?.[0] + "." + fileType?.[1];
+            const url = window.URL.createObjectURL(blob);
+            const a = document.createElement("a");
+            a.href = url;
+            a.download = downloadFileExt; // specify the filename you want
+            document.body.appendChild(a);
+            window.open(url);
+            a.click();
+            window.URL.revokeObjectURL(url);
+            setSelectedDocument("");
+          });
       }
     };
     fetchData();
-
   }, [selectedDocument]);
 
   const _mapOrgs = (data: any) => {
     let fileDownload = data?.name;
-    let fileSize = data?.documentSize +' '+data?.documentSizetype;
+    let fileSize = data?.documentSize + " " + data?.documentSizetype;
     let associatedContract = data?.contract?.name;
     let dateUploaded = data?.metaData?.createDate;
     let guid = data?.guid;
-    let selectedDocument = data
+    let selectedDocument = data;
     let document = {
       fileDownload,
       fileSize,
       associatedContract,
       dateUploaded,
       guid,
-      selectedDocument
+      selectedDocument,
     };
     return document;
   };
 
   useMemo(() => {
     if (documents?.data.documents) {
-      setRowData(
-        documents?.data.documents.map((data: any) => _mapOrgs(data))
-      );
+      setRowData(documents?.data.documents.map((data: any) => _mapOrgs(data)));
     }
   }, [documents?.data.documents]);
 
   const fileDownload = (params: any) => {
-    const { fileDownload, fileSize} = params.data;
-    let document:any = params?.data?.selectedDocument
-   
+    const { fileDownload, fileSize } = params.data;
+    let document: any = params?.data?.selectedDocument;
+
     return (
       <div className="d-flex align-items-center justify-content-start">
         <div className={`${styles.icon__container} me-2`}>
           <span>
-            <span aria-hidden="true" className="bi bi-file-earmark-text-fill"></span>
+            <span
+              aria-hidden="true"
+              className="bi bi-file-earmark-text-fill"
+            ></span>
           </span>
         </div>
-        <div>
+        <div className="d-flex flex-column justify-content-center lh-sm">
           <a
             onClick={() => setSelectedDocument(document)}
             rel="noreferrer"
-            //className={`${styles.file__name} me-2`}
+            className={`${styles.file__name} me-2 mb-2`}
             download
           >
             <span className="">{fileDownload}</span>
-            <span aria-hidden="true" className="bi bi-file-earmark-arrow-down-fill ps-2"></span>
+            <span
+              aria-hidden="true"
+              className="bi bi-file-earmark-arrow-down-fill ps-2"
+            ></span>
           </a>
-          <div >
-            <span>{fileSize}</span>
-          </div>
+          <span className={`${styles.file__size}`}>{fileSize}</span>
         </div>
       </div>
     );
-  }
+  };
 
   const Actions = (params: any) => {
-    let document = params?.data?.selectedDocument
+    let document = params?.data?.selectedDocument;
     return (
       <Button
         variant="outline-danger"
         onClick={() =>
-          handleShowDelete(document.partnerOrg.guid,document?.contract?.guid, document.guid)
+          handleShowDelete(
+            document.partnerOrg.guid,
+            document?.contract?.guid,
+            document.guid
+          )
         }
         aria-label="delete document"
       >
         <i className="bi bi-trash-fill"></i>
       </Button>
-    )
+    );
   };
 
   const [columnDefs, setColumnDefs] = useState([
@@ -181,7 +194,8 @@ const ContractDocumentList = ({
         handleShowDelete: handleShowDelete,
       }),
     }
-  ]);
+  ])
+
 
   const defaultColDef = useMemo(
     () => ({
@@ -189,16 +203,15 @@ const ContractDocumentList = ({
       sortable: true,
       minWidth: 100,
       cellStyle: { textAlign: "left" },
-      resizable: true
-    }),
-    []
+      resizable: true,
+    }),[]
   );
 
   const onSelectionChanged = (event: any) => {
     const selectedDocs = event.api
       .getSelectedRows()
       .map((row: any) => row.guid);
-      setDocumentsIds(selectedDocs);
+    setDocumentsIds(selectedDocs);
   };
 
   const handleSearchChange = (e: any) => {
@@ -224,12 +237,34 @@ const ContractDocumentList = ({
           placeholder="Search Documents"
           handleSearchChange={handleSearchChange}
         />
-          <Button onClick={() => handleShowAddDocument()}>
+        <Dropdown className="ml-2">
+          <Dropdown.Toggle variant="outline-secondary" id="dropdown-basic">
+            Actions
+          </Dropdown.Toggle>
+
+          <Dropdown.Menu>
+            <>
+              <Dropdown.Item className="text-dark" eventKey="action1" onClick={() => handleShowAddDocument()}>
+                <span className="fw-bold">
+                  <span aria-hidden="true" className="bi bi-plus pe-2"></span>
+                  Add Documents
+                </span>
+              </Dropdown.Item>
+              <Dropdown.Item className="text-dark" eventKey="action2">
+                <span className="fw-bold">
+                  <span aria-hidden="true" className="bi bi-box-arrow-down pe-2"></span>
+                  Download
+                </span>
+              </Dropdown.Item>
+            </>
+          </Dropdown.Menu>
+        </Dropdown>
+        {/* <Button onClick={() => handleShowAddDocument()}>
             <span className="fw-bold">
               <span aria-hidden="true" className="bi bi-plus pe-2"></span>
               Add Documents
             </span>
-        </Button>
+        </Button> */}
       </div>
       {isLoading ? (
         <div className={styles.fetch__message}>Loading. Please wait...</div>

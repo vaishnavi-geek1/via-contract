@@ -1,6 +1,13 @@
 "use client";
 
-import { Breadcrumb, Button, Dropdown, ProgressBar, Tab, Tabs } from "react-bootstrap";
+import {
+  Breadcrumb,
+  Button,
+  Dropdown,
+  ProgressBar,
+  Tab,
+  Tabs,
+} from "react-bootstrap";
 import styles from "./styles.module.css";
 import { nunito } from "@/app/fonts";
 import Link from "next/link";
@@ -26,23 +33,35 @@ const Page = ({
 }) => {
   const { contractId } = params;
   const { data: contractData } = useGetConDetailsQuery(contractId);
-  const selectedTab = searchParams.tab ? searchParams.tab : (contractData?.data?.contractType?.id === 1 ? "documents" : "exchange-balance");
+  const selectedTab = searchParams.tab
+    ? searchParams.tab
+    : contractData?.data?.contractType?.id === 1
+    ? "documents"
+    : "exchange-balance";
   const { data: balanceList } = useGetExchangeBalanceQuery(contractId);
   let studentBalance = {
     incomingBal: balanceList?.data?.incomingStudent,
     outgoingBal: balanceList?.data?.outgoingStudent,
   };
-  let totalBalance:any = {
-    incomingBal : balanceList?.data?.incomingBalance,
-    outgoingBal : balanceList?.data?.outgoingBalance
-  }
+  let totalBalance: any = {
+    incomingBal: balanceList?.data?.incomingBalance,
+    outgoingBal: balanceList?.data?.outgoingBalance,
+  };
 
-  const inComingPer = totalBalance?.incomingBal > 0 ? 
-                      Math.round(totalBalance?.incomingBal * 100 / (contractData?.data?.incomingBalance)) : 
-                      Math.round(totalBalance?.incomingBal * 100)
-  const outGoingPer = totalBalance?.outgoingBal > 0 ?
-                      Math.round(totalBalance?.outgoingBal * 100 / (contractData?.data?.outgoingBalance)) : 
-                      Math.round(totalBalance?.outgoingBal * 100)        
+  const inComingPer =
+    totalBalance?.incomingBal > 0
+      ? Math.round(
+          (totalBalance?.incomingBal * 100) /
+            contractData?.data?.incomingBalance
+        )
+      : Math.round(totalBalance?.incomingBal * 100);
+  const outGoingPer =
+    totalBalance?.outgoingBal > 0
+      ? Math.round(
+          (totalBalance?.outgoingBal * 100) /
+            contractData?.data?.outgoingBalance
+        )
+      : Math.round(totalBalance?.outgoingBal * 100);
 
   const tabs = [
     {
@@ -74,20 +93,22 @@ const Page = ({
 
   const renderIncomingColors = () => {
     let activeColor;
-    if(totalBalance?.incomingBal === 0 && studentBalance?.incomingBal > 0){
-      return 'activePurple'
-    }else if( totalBalance?.incomingBal === 0 && studentBalance?.incomingBal === 0){
-      return 'activeGrey'
-    }
-    else{
+    if (totalBalance?.incomingBal === 0 && studentBalance?.incomingBal > 0) {
+      return "activePurple";
+    } else if (
+      totalBalance?.incomingBal === 0 &&
+      studentBalance?.incomingBal === 0
+    ) {
+      return "activeGrey";
+    } else {
       if (inComingPer <= 40) {
-        return 'activeGrey'
+        return "activeGrey";
       } else if (inComingPer >= 41 && inComingPer <= 99) {
-        return 'warningLight'
+        return "warningLight";
       } else if (inComingPer == 100) {
-        return 'activeGreen'
+        return "activeGreen";
       } else if (inComingPer > 100) {
-        return 'activePurple'
+        return "activePurple";
       }
     }
     return activeColor;
@@ -95,19 +116,22 @@ const Page = ({
 
   const renderOutgoingColors = () => {
     let activeColor;
-    if(totalBalance?.outgoingBal === 0 && studentBalance?.outgoingBal > 0){
-      return 'activePurple'
-    }else if( totalBalance?.outgoingBal === 0 && studentBalance?.outgoingBal === 0){
-      return 'activeGrey'
-    }else{
+    if (totalBalance?.outgoingBal === 0 && studentBalance?.outgoingBal > 0) {
+      return "activePurple";
+    } else if (
+      totalBalance?.outgoingBal === 0 &&
+      studentBalance?.outgoingBal === 0
+    ) {
+      return "activeGrey";
+    } else {
       if (outGoingPer <= 40) {
-        return 'activeGrey'
+        return "activeGrey";
       } else if (outGoingPer >= 41 && outGoingPer <= 99) {
-        return 'warningLight'
+        return "warningLight";
       } else if (outGoingPer == 100) {
-        return 'activeGreen'
+        return "activeGreen";
       } else if (outGoingPer > 100) {
-        return 'activePurple'
+        return "activePurple";
       }
     }
     return activeColor;
@@ -115,41 +139,48 @@ const Page = ({
 
   const renderBalanceCount = () => {
     let incomingColor = renderIncomingColors();
-    let outgoingColor = renderOutgoingColors()
-    return (
-      balanceList?.data && contractData?.data?.enableTrackBalance ?
-        <div className="d-xl-flex d-lg-flex d-sm-flex">
-          <div className={`mx-2 ${styles.incomingBalance} ${incomingColor}`}>
-            <h6 className="mb-0">
-              Incoming Balance
-              <div>
-                <div
-                  className={`d-flex justify-content-end align-items-center ${styles.mainCard}`}
-                >
-                  <p className={`${styles.totalCount} mb-4 mt-5`}>{` ${totalBalance?.incomingBal} `}</p>
-                  <p className={`${styles.balanceCount} mb-1 mt-5`}>{`  / ${contractData?.data?.incomingBalance}`}</p>
-                </div>
-                <p className={`${styles.footerText}`}>Total Spots</p>
+    let outgoingColor = renderOutgoingColors();
+    return balanceList?.data && contractData?.data?.enableTrackBalance ? (
+      <div className="d-xl-flex d-lg-flex d-sm-flex">
+        <div className={`mx-2 ${styles.incomingBalance} ${incomingColor}`}>
+          <h6 className="mb-0">
+            Incoming Balance
+            <div>
+              <div
+                className={`d-flex justify-content-end align-items-center ${styles.mainCard}`}
+              >
+                <p
+                  className={`${styles.totalCount} mb-4 mt-5`}
+                >{` ${totalBalance?.incomingBal} `}</p>
+                <p
+                  className={`${styles.balanceCount} mb-1 mt-5`}
+                >{`  / ${contractData?.data?.incomingBalance}`}</p>
               </div>
-            </h6>
-          </div>
-          <div className={`mx-2 ${styles.outgoingBalance} ${outgoingColor}`}>
-            <h6 className="mb-0">
-              Outgoing Balance
-              <div>
-                <div
-                  className={`d-flex justify-content-end align-items-center ${styles.mainCard}`}
-                >
-                  <p className={`${styles.totalCount} mb-4 mt-5`}>{` ${totalBalance?.outgoingBal}`}</p>
-                  <p className={`${styles.balanceCount} mb-1 mt-5`}>{`  / ${contractData?.data?.outgoingBalance}`}</p>
-                </div>
-                <p className={`${styles.footerText}`}>Total Spots</p>
-              </div>
-            </h6>
-            
-          </div>
+              <p className={`${styles.footerText}`}>Total Spots</p>
+            </div>
+          </h6>
         </div>
-        :''
+        <div className={`mx-2 ${styles.outgoingBalance} ${outgoingColor}`}>
+          <h6 className="mb-0">
+            Outgoing Balance
+            <div>
+              <div
+                className={`d-flex justify-content-end align-items-center ${styles.mainCard}`}
+              >
+                <p
+                  className={`${styles.totalCount} mb-4 mt-5`}
+                >{` ${totalBalance?.outgoingBal}`}</p>
+                <p
+                  className={`${styles.balanceCount} mb-1 mt-5`}
+                >{`  / ${contractData?.data?.outgoingBalance}`}</p>
+              </div>
+              <p className={`${styles.footerText}`}>Total Spots</p>
+            </div>
+          </h6>
+        </div>
+      </div>
+    ) : (
+      ""
     );
   };
 
@@ -180,7 +211,7 @@ const Page = ({
           </div>
 
           <div className={`${styles.tabs__container} d-none d-lg-block`}>
-            <Tabs activeKey={selectedTab} >
+            <Tabs activeKey={selectedTab}>
               {tabs.map((tab) => {
                 return (
                   (contractData?.data?.contractType?.id !== 1 ||
@@ -217,27 +248,28 @@ const Page = ({
                 {tabs.map((tab) => {
                   return (
                     (contractData?.data?.contractType?.id !== 1 ||
-                    tab?.eventKey !== "exchange-balance")&& 
-                    <Dropdown.Item
-                      key={tab.eventKey}
-                      className={
-                        selectedTab === tab.eventKey
-                          ? `${styles.active__link}`
-                          : "bg-body"
-                      }
-                    >
-                      <Link
-                        replace={true}
-                        href={`?tab=${tab.eventKey}`}
+                      tab?.eventKey !== "exchange-balance") && (
+                      <Dropdown.Item
+                        key={tab.eventKey}
                         className={
                           selectedTab === tab.eventKey
-                            ? "text-light"
-                            : "text-dark"
+                            ? `${styles.active__link}`
+                            : "bg-body"
                         }
                       >
-                        {tab.label}
-                      </Link>
-                    </Dropdown.Item>
+                        <Link
+                          replace={true}
+                          href={`?tab=${tab.eventKey}`}
+                          className={
+                            selectedTab === tab.eventKey
+                              ? "text-light"
+                              : "text-dark"
+                          }
+                        >
+                          {tab.label}
+                        </Link>
+                      </Dropdown.Item>
+                    )
                   );
                 })}
               </Dropdown.Menu>
