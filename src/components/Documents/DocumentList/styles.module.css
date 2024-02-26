@@ -44,3 +44,9 @@
 .file__name span{
   cursor: pointer;
 }
+
+@media (max-width:480px) {
+  .file__name span{
+    white-space: normal;
+  }
+}
