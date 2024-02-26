@@ -107,9 +107,13 @@ const ContractSidebar = ({ contractId }: { contractId: string }) => {
               <span>Assigned To:</span>
             </div>
             <span>
-              {contractData?.data?.assignedTo?.firstName || contractData?.data?.assignedTo?.lastName
-                ? `${contractData?.data?.assignedTo?.firstName} ${contractData?.data?.assignedTo?.lastName}`
-                : `NA`}
+              {contractData?.data?.assignedTo ? (
+                contractData?.data?.assignedTo?.firstName.length > 1
+                  ? `${contractData?.data?.assignedTo?.email} (${contractData?.data?.assignedTo?.firstName} ${contractData?.data?.assignedTo?.lastName})`
+                  : `${contractData?.data?.assignedTo?.email}`
+              ) : (
+                <span>NA</span>
+              )}
             </span>
           </div>
         </div>

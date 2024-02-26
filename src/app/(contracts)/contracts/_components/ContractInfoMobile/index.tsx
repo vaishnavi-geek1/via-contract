@@ -11,7 +11,7 @@ const ContractInfoMobile = ({ contractId }: { contractId: string }) => {
   let createdDateModify = contractData?.data?.contractDetailsMetaDataResponseDTO?.createDate
   let modifyDateModification = contractData?.data?.contractDetailsMetaDataResponseDTO?.modifiedDate
   let startDate = contractData?.data?.startDate
-  let expiryDate =  contractData?.data?.expiryDate
+  let expiryDate = contractData?.data?.expiryDate
 
   return (
     <div className="d-block d-lg-none my-4">
@@ -42,82 +42,87 @@ const ContractInfoMobile = ({ contractId }: { contractId: string }) => {
                 </Link>
               </div>
             </div>
-            
+
             {extended ?
-            <>
-              <div className="d-flex flex-column mb-3">
-                <span className={`${nunito.className} ${styles.label}`}>
-                  Partner Organization
-                </span>
-                <span className={`${styles.link}`}>
-                  <i className={`bi bi-link pe-2`}></i>
-                  <Link target="_blank" href={`/organizations/${contractData?.data?.partnerOrg?.guid}`}>  
-                    {contractData?.data?.partnerOrg?.name}
-                  </Link>
-                  <i className="bi bi-box-arrow-up-right ps-2"></i>
-                </span>
-              </div>
-              <div className="d-flex flex-column mb-3">
-                <span className={`${nunito.className} ${styles.label}`}>
-                  Effective On - Expires On
-                </span>
-                <span className={`${styles.link}`}>
-                  <i className="bi bi-calendar3 pe-2"></i>
-                  {`${startDate} - ${expiryDate}`}
-                </span>
-              </div>
-              {contractData?.data?.primaryContactResponse?.firstName || contractData?.data?.primaryContactResponse?.lastName?
-                <div>
-                  <span className={`${nunito.className} ${styles.label}`}>Contract Primary Contact</span>
-                  <div className="d-flex align-items-start">
-                    {contractData?.data?.primaryContactResponse?.firstName && <i className="bi bi-person-circle pe-2"></i>}
-                    <div className={`d-flex flex-column ${styles.link}`}>
-                      <span className={`${styles.text__wrap}`}>{contractData?.data?.primaryContactResponse?.firstName + ' ' + contractData?.data?.primaryContactResponse?.lastName}</span>
-                      <Link href="#" className={`${styles.text__wrap}`}>{contractData?.data?.primaryContactResponse?.email}</Link>
-                      <span className="mb-3">{contractData?.data?.primaryContactResponse?.contactNumber}</span>
-                    </div>
-                  </div>
-                </div>:
-                <div className="mb-2">
-                  No primary contact associated
-                </div>
-              }
               <>
-                <div className="d-flex">
-                  <span>Assigned To:</span>
+                <div className="d-flex flex-column mb-3">
+                  <span className={`${nunito.className} ${styles.label}`}>
+                    Partner Organization
+                  </span>
+                  <span className={`${styles.link}`}>
+                    <i className={`bi bi-link pe-2`}></i>
+                    <Link target="_blank" href={`/organizations/${contractData?.data?.partnerOrg?.guid}`}>
+                      {contractData?.data?.partnerOrg?.name}
+                    </Link>
+                    <i className="bi bi-box-arrow-up-right ps-2"></i>
+                  </span>
                 </div>
-                <span>
-                  {contractData?.data?.assignedTo &&
-                    `${contractData?.data?.assignedTo?.firstName} ${contractData?.data?.assignedTo?.lastName}`}
-                </span>
+                <div className="d-flex flex-column mb-3">
+                  <span className={`${nunito.className} ${styles.label}`}>
+                    Effective On - Expires On
+                  </span>
+                  <span className={`${styles.link}`}>
+                    <i className="bi bi-calendar3 pe-2"></i>
+                    {`${startDate} - ${expiryDate}`}
+                  </span>
+                </div>
+                {contractData?.data?.primaryContactResponse?.firstName || contractData?.data?.primaryContactResponse?.lastName ?
+                  <div>
+                    <span className={`${nunito.className} ${styles.label}`}>Contract Primary Contact</span>
+                    <div className="d-flex align-items-start">
+                      {contractData?.data?.primaryContactResponse?.firstName && <i className="bi bi-person-circle pe-2"></i>}
+                      <div className={`d-flex flex-column ${styles.link}`}>
+                        <span className={`${styles.text__wrap}`}>{contractData?.data?.primaryContactResponse?.firstName + ' ' + contractData?.data?.primaryContactResponse?.lastName}</span>
+                        <Link href="#" className={`${styles.text__wrap}`}>{contractData?.data?.primaryContactResponse?.email}</Link>
+                        <span className="mb-3">{contractData?.data?.primaryContactResponse?.contactNumber}</span>
+                      </div>
+                    </div>
+                  </div> :
+                  <div className="mb-2">
+                    No primary contact associated
+                  </div>
+                }
+                <>
+                  <div className="d-flex">
+                    <span>Assigned To:</span>
+                  </div>
+                  <span>
+                    {contractData?.data?.assignedTo ? (
+                      contractData?.data?.assignedTo?.firstName.length > 1
+                        ? `${contractData?.data?.assignedTo?.email} (${contractData?.data?.assignedTo?.firstName} ${contractData?.data?.assignedTo?.lastName})`
+                        : `${contractData?.data?.assignedTo?.email}`
+                    ) : (
+                      <span>NA</span>
+                    )}
+                  </span>
+                </>
+                <div className="pt-2">
+                  <div>
+                    <span className={`${nunito.className} ${styles.label}`}>Total Value</span>
+                    {contractData?.data && <p>
+                      {`${contractData?.data?.totalValue}`}
+                    </p>}
+                  </div>
+                  <div>
+                    <span className={`${nunito.className} ${styles.label}`}>Created On</span>
+                    <p>
+                      <i className="bi bi-calendar3 pe-2"></i>
+                      <span>{createdDateModify}</span>
+                    </p>
+                  </div>
+                  <div>
+                    <span className={`${nunito.className} ${styles.label}`}>Last Modified</span>
+                    <p>
+                      <i className="bi bi-calendar3 pe-2"></i>
+                      <span>{modifyDateModification}</span>
+                    </p>
+                  </div>
+                </div>
               </>
-              <div className="pt-2">
-                <div>
-                  <span className={`${nunito.className} ${styles.label}`}>Total Value</span>
-                  {contractData?.data && <p>
-                    {`${contractData?.data?.totalValue}`}
-                  </p>}
-                </div>
-                <div>
-                  <span className={`${nunito.className} ${styles.label}`}>Created On</span>
-                  <p>
-                    <i className="bi bi-calendar3 pe-2"></i>
-                    <span>{createdDateModify}</span>
-                  </p>
-                </div>
-                <div>
-                  <span className={`${nunito.className} ${styles.label}`}>Last Modified</span>
-                  <p>
-                    <i className="bi bi-calendar3 pe-2"></i>
-                    <span>{modifyDateModification}</span>
-                  </p>
-                </div>
-              </div>
-            </>
-            :''
+              : ''
             }
           </div>
-         
+
           <div className="text-center">
             <Button
               variant="link"

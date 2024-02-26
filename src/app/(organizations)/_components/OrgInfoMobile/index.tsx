@@ -58,7 +58,7 @@ const OrgInfoMobile = ({ partnerOrgId }: { partnerOrgId: string }) => {
               ""
             )}
             {partnerOrg?.data.selectedPrimaryContactResponse.guid &&
-            extended ? (
+              extended ? (
               <div>
                 <span className={`${nunito.className} ${styles.label}`}>
                   Organization Primary Contact
@@ -124,8 +124,13 @@ const OrgInfoMobile = ({ partnerOrgId }: { partnerOrgId: string }) => {
                 <span>Assigned To:</span>
               </div>
               <span>
-                {partnerOrg &&
-                  `${partnerOrg?.data.assignedTo.firstName} ${partnerOrg?.data.assignedTo.lastName}`}
+                {partnerOrg?.data?.assignedTo ? (
+                  partnerOrg?.data?.assignedTo?.firstName.length > 1
+                    ? `${partnerOrg?.data?.assignedTo?.email} (${partnerOrg?.data?.assignedTo?.firstName} ${partnerOrg?.data?.assignedTo?.lastName})`
+                    : `${partnerOrg?.data?.assignedTo?.email}`
+                ) : (
+                  <span>NA</span>
+                )}
               </span>
             </div>
           )}
@@ -133,30 +138,30 @@ const OrgInfoMobile = ({ partnerOrgId }: { partnerOrgId: string }) => {
             <div className="my-3">
               {partnerOrg?.data.selectedTagResponseList.tagResponseDTOList
                 .length > 0 && (
-                <Form.Group className="mb-3">
-                  <div className="d-flex">
-                    <Form.Label>Organization Tags</Form.Label>
-                    <TooltipOverlay placement="top" content="Categorize the organization for internal sorting and reference." />
-                  </div>
-                  <Row>
-                    {partnerOrg?.data.selectedTagResponseList.tagResponseDTOList.map(
-                      (tag: Tag) => {
-                        return (
-                          <Col xs="auto" key={tag.guid} className="m-1">
-                            <TagComponent
-                              name={tag.name}
-                              emoji={tag.tagEmoji}
-                              bgHexCode={tag.tagColor.bgHexCode}
-                              fontHexCode={tag.tagColor.fontHexCode}
-                            />
-                            {/* <div className={styles.tag__desc}>{tag.description}</div> */}
-                          </Col>
-                        );
-                      }
-                    )}
-                  </Row>
-                </Form.Group>
-              )}
+                  <Form.Group className="mb-3">
+                    <div className="d-flex">
+                      <Form.Label>Organization Tags</Form.Label>
+                      <TooltipOverlay placement="top" content="Categorize the organization for internal sorting and reference." />
+                    </div>
+                    <Row>
+                      {partnerOrg?.data.selectedTagResponseList.tagResponseDTOList.map(
+                        (tag: Tag) => {
+                          return (
+                            <Col xs="auto" key={tag.guid} className="m-1">
+                              <TagComponent
+                                name={tag.name}
+                                emoji={tag.tagEmoji}
+                                bgHexCode={tag.tagColor.bgHexCode}
+                                fontHexCode={tag.tagColor.fontHexCode}
+                              />
+                              {/* <div className={styles.tag__desc}>{tag.description}</div> */}
+                            </Col>
+                          );
+                        }
+                      )}
+                    </Row>
+                  </Form.Group>
+                )}
               <div className="border rounded d-flex justify-content-center mb-3">
                 <Button
                   variant="link"
