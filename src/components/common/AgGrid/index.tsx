@@ -23,6 +23,7 @@ type GridType = {
   enableRangeSelection?: boolean;
   onSelectionChanged?: any;
   quickFilterText?: string;
+  gridType?: string;
 };
 
 const AgGrid = (props: GridType) => {
@@ -36,6 +37,7 @@ const AgGrid = (props: GridType) => {
     enableRangeSelection,
     onSelectionChanged,
     quickFilterText,
+    gridType
   } = props;
 
   const sideBar = useMemo<
@@ -104,6 +106,8 @@ const AgGrid = (props: GridType) => {
         statusBar={statusBar}
         quickFilterText={quickFilterText}
         suppressRowClickSelection={true}
+        rowHeight={gridType === "document" ? 80 : 42}
+        className={gridType === "document" ? 'documentGrid' : ''}
       />
     </div>
   );

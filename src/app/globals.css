@@ -520,3 +520,13 @@ p {
 .custom-tooltip p:first-of-type {
   font-weight: 200;
 }
+
+.documentGrid .ag-cell{
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.documentGrid .ag-cell:first-child{
+  justify-content: flex-start;
+}
