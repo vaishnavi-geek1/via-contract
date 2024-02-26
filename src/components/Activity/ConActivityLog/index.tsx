@@ -92,7 +92,7 @@ const ConActivityLog = ({ contractId }: { contractId: string }) => {
         ) : activity?.length === 0 ? (
           <div className={styles.fetch__message}>No organizations found.</div>
         ) : ( */}
-        <AgGrid
+        {/* <AgGrid
           gridRef={gridRef}
           columnDefs={columnDefs}
           defaultColDef={defaultColDef}
@@ -100,7 +100,7 @@ const ConActivityLog = ({ contractId }: { contractId: string }) => {
           gridHeight={754}
           paginationPageSize={15}
           quickFilterText={searchText}
-        />
+        /> */}
         {/* )} */}
       </div>
     </div>
