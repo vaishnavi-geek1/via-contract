@@ -11,6 +11,8 @@ const OrgActivityLog = ({ partnerOrgId }: { partnerOrgId: string }) => {
   const { data: activity, isLoading, isError } = useGetOrgActivitiesQuery(null);
   const [searchText, setSearchText] = useState("");
 
+  const [rowData, setRowData] = useState([{}]);
+
   const gridRef = useRef<AgGridReact>(null);
 
   const defaultColDef = useMemo(
@@ -32,11 +34,36 @@ const OrgActivityLog = ({ partnerOrgId }: { partnerOrgId: string }) => {
       headerCheckboxSelection: true,
       checkboxSelection: true,
     },
-    { field: "module", headerName: "Area" },
+    { field: "area", headerName: "Area" },
     { field: "description", headerName: "Description" },
-    { field: "userId", headerName: "Administrator" },
+    { field: "admin", headerName: "Administrator" },
     { field: "createDate", headerName: "Date" },
   ]);
+
+  const _mapActivities = (data: any) => {
+    let action = data?.action?.name
+    let area = data?.action?.areaName
+    let description = data?.action?.description
+    let adminName = data?.userDetails?.firstName + " " + data?.userDetails?.lastName
+    let admin = adminName?.length > 1 ? `${data?.userDetails?.email} (${adminName})` : data?.userDetails?.email ? `${data?.userDetails?.email}` : ""
+
+    let activity = {
+      action,
+      area,
+      description,
+      admin,
+      createDate: data?.createDate
+    }
+
+    return activity
+
+  }
+
+  useMemo(() => {
+    if (activity) {
+      setRowData(activity?.data.map((data: any) => _mapActivities(data)));
+    }
+  }, [activity]);
 
   const handleSearchChange = (e: any) => {
     setSearchText(e.target.value);
@@ -83,25 +110,25 @@ const OrgActivityLog = ({ partnerOrgId }: { partnerOrgId: string }) => {
         </div>
       </div>
       <div>
-        {/* {isLoading ? (
+        {isLoading ? (
           <div className={styles.fetch__message}>Loading. Please wait...</div>
         ) : isError ? (
           <div className={styles.fetch__message}>
-            Error fetching organizations. Please try again later.
+            Error fetching activities. Please try again later.
           </div>
         ) : activity?.length === 0 ? (
-          <div className={styles.fetch__message}>No organizations found.</div>
-        ) : ( */}
-        <AgGrid
-          gridRef={gridRef}
-          columnDefs={columnDefs}
-          defaultColDef={defaultColDef}
-          rowData={activity}
-          gridHeight={754}
-          paginationPageSize={15}
-          quickFilterText={searchText}
-        />
-        {/* )} */}
+          <div className={styles.fetch__message}>No activities found.</div>
+        ) : (
+          <AgGrid
+            gridRef={gridRef}
+            columnDefs={columnDefs}
+            defaultColDef={defaultColDef}
+            rowData={rowData}
+            gridHeight={754}
+            paginationPageSize={15}
+            quickFilterText={searchText}
+          />
+        )}
       </div>
     </div>
   );

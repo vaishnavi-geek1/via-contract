@@ -408,7 +408,7 @@ export const apiSlice = createApi({
     }),
     getOrgActivities: builder.query({
       query: () => ({
-        url: `/uas/activity/v1/organizations/${orgId}/activities`,
+        url: `/cms/contracts/v1/admin-orgs/${orgId}/partner-org-activity`,
       }),
       providesTags: [
         "partnerOrgs",
@@ -493,5 +493,5 @@ export const {
   useGetRecentOrgsQuery,
   useGetContractsOrgsCountQuery,
   useGetOrgActivitiesQuery,
-  useAddOrgBulkFilesMutation
+  useAddOrgBulkFilesMutation,
 } = apiSlice;
