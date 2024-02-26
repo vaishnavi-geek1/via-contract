@@ -19,5 +19,5 @@ export const UpdateOrgSchema = z.object({
     state: z.string().max(50),
     country: z.string().max(50),
   }),
-  assignedTo: z.object({ value: z.string().optional() }),
+  assignedTo: z.object({ value: z.string().optional() }).optional(),
 });
