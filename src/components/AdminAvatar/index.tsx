@@ -30,7 +30,7 @@ const AdminAvatar = () => {
         className="header-toggle pe-0"
       >
         <div className="avatar">
-          {userDetailAuth?.profilePictureURI ? (
+          {userDetailAuth?.profilePictureURI && !userDetailAuth?.profilePictureURI?.endsWith("svg") ? (
             <Image
               src={`${userDetailAuth?.profilePictureURI}?${timestamp}`}
               alt="avatar"
@@ -49,11 +49,16 @@ const AdminAvatar = () => {
       >
         <div className="d-flex flex-column align-items-center my-3">
           <div className={`mb-2 ${styles.admin__avatar__img}`}>
-            <Image
-              src={`${userDetailAuth?.profilePictureURI}?${timestamp}`}
-              fill
-              alt="avatar"
-            />
+            {userDetailAuth?.profilePictureURI && !userDetailAuth?.profilePictureURI?.endsWith("svg") ? (
+              <Image
+                src={`${userDetailAuth?.profilePictureURI}?${timestamp}`}
+                alt="avatar"
+                width={80}
+                height={80}
+              />
+            ) : (
+              <UserDefault />
+            )}
           </div>
           <span className={` ${nunito.className} pt-2 fw-bold`}>
             {userDetailAuth
