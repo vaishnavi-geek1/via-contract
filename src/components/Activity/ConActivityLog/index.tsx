@@ -5,11 +5,12 @@ import Search from "@/components/common/Forms/Search";
 import { ProcessCellForExportParams } from "ag-grid-community";
 import { AgGridReact } from "ag-grid-react";
 import React, { useCallback, useMemo, useRef, useState } from "react";
-import { useGetOrgActivitiesQuery } from "@/store/features/api/apiSlice";
+import { useGetConActivitiesQuery } from "@/store/features/api/apiSlice";
 
 const ConActivityLog = ({ contractId }: { contractId: string }) => {
-  const { data: activity, isLoading, isError } = useGetOrgActivitiesQuery(null);
+  const { data: activity, isLoading, isError } = useGetConActivitiesQuery(null);
   const [searchText, setSearchText] = useState("");
+  const [rowData, setRowData] = useState([{}]);
 
   const gridRef = useRef<AgGridReact>(null);
 
@@ -41,6 +42,30 @@ const ConActivityLog = ({ contractId }: { contractId: string }) => {
   const handleSearchChange = (e: any) => {
     setSearchText(e.target.value);
   };
+
+  const _mapActivities = (data: any) => {
+    console.log(data,'data0000')
+    let action = data?.action?.name
+    let module = data?.action?.areaName
+    let description = data?.action?.description
+    let userId = data?.userDetails?.firstName + " " + data?.userDetails?.lastName
+    let createDate = data?.createDate
+
+    let activity = {
+      action,
+      module,
+      description,
+      userId,
+      createDate: data?.createDate
+    }
+    return activity;
+  }
+
+  useMemo(() => {
+    if (activity) {
+      setRowData(activity?.data.map((data: any) => _mapActivities(data)));
+    }
+  }, [activity]);
 
   const onCSVExport = useCallback(() => {
     const params = {
@@ -83,25 +108,25 @@ const ConActivityLog = ({ contractId }: { contractId: string }) => {
         </div>
       </div>
       <div>
-        {/* {isLoading ? (
+        {isLoading ? (
           <div className={styles.fetch__message}>Loading. Please wait...</div>
         ) : isError ? (
           <div className={styles.fetch__message}>
-            Error fetching organizations. Please try again later.
+            Error fetching activities. Please try again later.
           </div>
         ) : activity?.length === 0 ? (
-          <div className={styles.fetch__message}>No organizations found.</div>
-        ) : ( */}
-        {/* <AgGrid
+          <div className={styles.fetch__message}>No activities found.</div>
+        ) : (
+        <AgGrid
           gridRef={gridRef}
           columnDefs={columnDefs}
           defaultColDef={defaultColDef}
-          rowData={activity}
+          rowData={rowData}
           gridHeight={754}
           paginationPageSize={15}
           quickFilterText={searchText}
-        /> */}
-        {/* )} */}
+        />
+        )} 
       </div>
     </div>
   );

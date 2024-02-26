@@ -219,6 +219,21 @@ export const apiSlice = createApi({
         url: `/cms/contracts/v1/admin-orgs/${orgId}/assignee`,
       }),
     }),
+    getConActivities: builder.query({
+      query: () => ({
+        url: `/cms/contracts/v1/admin-orgs/${orgId}/contract-activity`,
+      }),
+      providesTags: [
+        "contractsList",
+        "Contacts",
+        "OrgNotes",
+        "Documents",
+        "contractsList",
+        "contractNotes",
+        "Students",
+        "Tags",
+      ],
+    }),
     getAllContacts: builder.query({
       query: (partnerOrgId) => ({
         url: `/cms/contracts/v1/admin-orgs/${orgId}/partner-orgs/${partnerOrgId}/contacts`,
@@ -494,4 +509,5 @@ export const {
   useGetContractsOrgsCountQuery,
   useGetOrgActivitiesQuery,
   useAddOrgBulkFilesMutation,
+  useGetConActivitiesQuery
 } = apiSlice;
