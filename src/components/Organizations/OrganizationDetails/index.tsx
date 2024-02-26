@@ -141,7 +141,7 @@ const OrganizationDetails = ({ partnerOrgId }: { partnerOrgId: string }) => {
         state: data.address.state,
         country: data.address.country,
       },
-      assignedTo: data.assignedTo.value,
+      assignedTo: data?.assignedTo?.value,
     };
     try {
       const response = await updateOrgDetails(partnerOrgData).unwrap();
