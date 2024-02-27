@@ -17,7 +17,7 @@ import { useSearchParams } from "next/navigation";
 import Link from "next/link";
 import ConfirmDeletion from "@/components/common/ConfirmDeletion";
 import { useRouter } from "next/navigation";
-import ContractsFilter from "@/app/(organizations)/_components/ContractsFilter";
+import ContractsFilter from "@/app/(contracts)/(organizations)/_components/ContractsFilter";
 
 const ContractsList = ({ partnerOrgId }: { partnerOrgId: string }) => {
   const {
