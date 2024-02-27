@@ -220,8 +220,8 @@ export const apiSlice = createApi({
       }),
     }),
     getConActivities: builder.query({
-      query: () => ({
-        url: `/cms/contracts/v1/admin-orgs/${orgId}/contract-activity`,
+      query: (conId) => ({
+        url: `/cms/contracts/v1/admin-orgs/${orgId}/contract/${conId}/activity`,
       }),
       providesTags: [
         "contractsList",

@@ -128,7 +128,7 @@ const ContractDocumentList = ({ contractId }: { contractId: string }) => {
             className={`${styles.file__name} me-2 mb-2`}
             download
           >
-            <span className="">{fileDownload}</span>
+            <span>{fileDownload}</span>
             <span
               aria-hidden="true"
               className="bi bi-file-earmark-arrow-down-fill ps-2"
@@ -238,7 +238,7 @@ const ContractDocumentList = ({ contractId }: { contractId: string }) => {
           handleSearchChange={handleSearchChange}
         />
         <div className="d-xl-flex d-lg-flex d-sm-flex  align-items-center justify-content-evenly">
-          <Dropdown className="mx-3">
+          <Dropdown className={`${styles.documentMenu}`}>
             <Dropdown.Toggle
               variant="outline-primary"
               id="dropdown-toggle"
