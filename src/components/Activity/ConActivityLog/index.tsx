@@ -8,7 +8,7 @@ import React, { useCallback, useMemo, useRef, useState } from "react";
 import { useGetConActivitiesQuery } from "@/store/features/api/apiSlice";
 
 const ConActivityLog = ({ contractId }: { contractId: string }) => {
-  const { data: activity, isLoading, isError } = useGetConActivitiesQuery(null);
+  const { data: activity, isLoading, isError } = useGetConActivitiesQuery(contractId);
   const [searchText, setSearchText] = useState("");
   const [rowData, setRowData] = useState([{}]);
 
