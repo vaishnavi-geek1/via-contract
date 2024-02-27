@@ -233,7 +233,7 @@ const DocumentList = ({ partnerOrgId }: { partnerOrgId: string }) => {
           handleSearchChange={handleSearchChange}
         />
         <div className="d-xl-flex d-lg-flex d-sm-flex  align-items-center justify-content-evenly">
-          <Dropdown className="mx-3">
+          <Dropdown className={`${styles.documentMenu}`}>
             <Dropdown.Toggle
               variant="outline-primary"
               id="dropdown-toggle"

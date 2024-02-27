@@ -43,10 +43,23 @@
 }
 .file__name span{
   cursor: pointer;
+  display:inline-block;
+  max-width: 120px;
+  white-space: nowrap;
+  overflow:hidden !important;
+  text-overflow: ellipsis;
+}
+
+.documentMenu{
+  margin-right: 10px;
 }
 
 @media (max-width:480px) {
   .file__name span{
-    white-space: normal;
+    max-width: 70px;
+  }
+
+  .documentMenu{
+    margin:10px 0;
   }
 }
