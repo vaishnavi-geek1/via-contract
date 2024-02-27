@@ -1,3 +1,5 @@
+@import "@font/nunito";
+
 :root {
   --quaternary-dark: #896f8e;
   --primary-color: #ffffff;
@@ -31,6 +33,7 @@
   --fs-300: 14px;
   --fs-200: 12px;
 }
+
 
 /* @media (min-width: 768px) and (max-width: 1440px) {
   :root {
@@ -529,4 +532,12 @@ p {
 
 .documentGrid .ag-cell:first-child{
   justify-content: flex-start;
+}
+
+.ag-header-cell-label{
+  font-family: var(--fontFamily-nunito)!important;
+}
+
+.ag-theme-alpine{
+  --ag-alpine-active-color: var(--secondary-darkest)!important;
 }
