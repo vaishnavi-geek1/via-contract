@@ -198,6 +198,37 @@ const Page = () => {
     gridRef.current!.api.exportDataAsExcel(params);
   }, []);
 
+  const onCellKeyDown = useCallback((params: any) => {
+    if (params.event.key === "Enter" && params.colDef.field === "contractName") {
+      const targetCell = params.eventPath[0];
+      const checkbox = targetCell.querySelector('.ag-checkbox-input');
+        const link = targetCell.querySelector('.ag-cell-value a');
+        if (link) {
+          link.classList.add('focus-ring');
+          link.tabIndex = 1;
+          link.focus();
+          link.addEventListener('keydown', (event: KeyboardEvent) => {
+            if (event.key === 'ArrowRight') {
+              if (link) {
+                checkbox.classList.add('focus-ring');
+                checkbox.tabIndex = 1;
+                checkbox.focus();
+              }
+            } else if (event.key === 'ArrowLeft') {
+              if (link) {
+                checkbox.classList.add('focus-ring');
+                checkbox.tabIndex = 1;
+                checkbox.focus();
+              }
+            }
+          })
+      } else if (link) {
+          link.focus();
+      }
+
+    }
+  }, []);
+
   return (
     <>
     <title>Contract</title>
@@ -356,6 +387,7 @@ const Page = () => {
                   paginationPageSize={15}
                   onSelectionChanged={onSelectionChanged}
                   quickFilterText={searchText}
+                  onCellKeyDown={onCellKeyDown}
                 />
               )}
               <AddContractNoteModal
