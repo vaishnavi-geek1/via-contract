@@ -34,7 +34,7 @@ const ConActivityLog = ({ contractId }: { contractId: string }) => {
       headerCheckboxSelection: true,
       checkboxSelection: true,
     },
-    { field: "module", headerName: "Area" },
+    { field: "area", headerName: "Area" },
     { field: "description", headerName: "Description" },
     { field: "userId", headerName: "Administrator" },
     { field: "createDate", headerName: "Date" },
@@ -46,19 +46,19 @@ const ConActivityLog = ({ contractId }: { contractId: string }) => {
 
   const _mapActivities = (data: any) => {
     let action = data?.action?.name
-    let module = data?.action?.areaName
+    let area = data?.action?.areaName
     let description = data?.action?.description
     let userId = data?.userDetails?.email
     let createDate = data?.createDate
 
-    let activity = {
+    let conActivity = {
       action,
-      module,
+      area,
       description,
       userId,
       createDate: createDate
     }
-    return activity;
+    return conActivity;
   }
 
   useMemo(() => {
