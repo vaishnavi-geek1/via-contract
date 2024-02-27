@@ -22,6 +22,7 @@ const ConActivityLog = ({ contractId }: { contractId: string }) => {
       minWidth: 100,
       cellStyle: { textAlign: "left" },
       resizable: true,
+      headerClass: "contractHead",
     }),
     []
   );
@@ -44,21 +45,20 @@ const ConActivityLog = ({ contractId }: { contractId: string }) => {
   };
 
   const _mapActivities = (data: any) => {
-    // console.log(data,'data0000')
-    // let action = data?.action?.name
-    // let module = data?.action?.areaName
-    // let description = data?.action?.description
-    // let userId = data?.userDetails?.firstName + " " + data?.userDetails?.lastName
-    // let createDate = data?.createDate
+    let action = data?.action?.name
+    let module = data?.action?.areaName
+    let description = data?.action?.description
+    let userId = data?.userDetails?.email
+    let createDate = data?.createDate
 
-    // let activity = {
-    //   action,
-    //   module,
-    //   description,
-    //   userId,
-    //   createDate: createDate
-    // }
-    // return activity;
+    let activity = {
+      action,
+      module,
+      description,
+      userId,
+      createDate: createDate
+    }
+    return activity;
   }
 
   useMemo(() => {
