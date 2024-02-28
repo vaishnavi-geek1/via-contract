@@ -8,7 +8,7 @@ import React, { useCallback, useMemo, useRef, useState } from "react";
 import { useGetOrgActivitiesQuery } from "@/store/features/api/apiSlice";
 
 const OrgActivityLog = ({ partnerOrgId }: { partnerOrgId: string }) => {
-  const { data: activity, isLoading, isError } = useGetOrgActivitiesQuery(null);
+  const { data: activity, isLoading, isError } = useGetOrgActivitiesQuery(partnerOrgId);
   const [searchText, setSearchText] = useState("");
 
   const [rowData, setRowData] = useState([{}]);
