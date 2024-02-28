@@ -33,6 +33,17 @@ const OrgActivityLog = ({ partnerOrgId }: { partnerOrgId: string }) => {
     {
       field: "action",
       headerName: "Action Taken",
+      cellStyle: (params:any) => {
+        if(params?.value === 'Item Added'){
+          return {color: '#0E5B2F' , fontWeight: '700'};
+        }
+        if(params?.value === 'Item Edited'){
+          return {color: '#BC8C3F' , fontWeight: '700'};
+        }
+        if(params?.value === 'Item Deleted'){
+          return {color: '#8B1313' , fontWeight: '700'};
+        }
+      }
     },
     { field: "area", headerName: "Area" },
     { field: "description", headerName: "Description" },
@@ -40,8 +51,21 @@ const OrgActivityLog = ({ partnerOrgId }: { partnerOrgId: string }) => {
     { field: "createDate", headerName: "Date" },
   ]);
 
+  const renderActionText = (data:any) => {
+    if(data?.action?.name === 'ADDED'){
+      return 'Item Added'
+    }
+    if(data?.action?.name === 'EDITED'){
+      return 'Item Edited'
+    }
+    if(data?.action?.name === 'DELETED'){
+      return 'Item Deleted'
+    }
+  }
+
   const _mapActivities = (data: any) => {
-    let action = data?.action?.name
+    const actionText = renderActionText(data)
+    let action = actionText
     let area = data?.action?.areaName
     let description = data?.action?.description
     let adminName = data?.userDetails?.firstName + " " + data?.userDetails?.lastName
