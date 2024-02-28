@@ -16,13 +16,15 @@ const ConActivityLog = ({ contractId }: { contractId: string }) => {
 
   const defaultColDef = useMemo(
     () => ({
+      headerClass: "contractHead",
       flex: 1,
       sortable: true,
-      filter: true,
+      filter: "agTextColumnFilter",
+      floatingFilter: true,
+      suppressMenu: true,
       minWidth: 100,
       cellStyle: { textAlign: "left" },
-      resizable: true,
-      headerClass: "contractHead",
+      resizable: true
     }),
     []
   );
