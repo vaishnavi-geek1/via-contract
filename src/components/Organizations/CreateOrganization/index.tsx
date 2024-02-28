@@ -113,7 +113,7 @@ const CreateOrganization = ({ show, handleClose }: PropType) => {
                 placeholder="Enter Organization Name"
                 {...register("orgName")}
               />
-              <Form.Text  aria-live="assertive" className="text-danger" aria-live="assertive">
+              <Form.Text  aria-live="assertive" className="text-danger">
                 {errors.orgName?.message}
               </Form.Text>
             </Form.Group>
@@ -140,7 +140,7 @@ const CreateOrganization = ({ show, handleClose }: PropType) => {
                   />
                 )}
               />
-              <Form.Text  aria-live="assertive" className="text-danger" aria-live="assertive">
+              <Form.Text  aria-live="assertive" className="text-danger">
                 {errors.assignedTo?.message}
               </Form.Text>
             </Form.Group>
@@ -155,7 +155,7 @@ const CreateOrganization = ({ show, handleClose }: PropType) => {
                 placeholder="Enter Website URL"
                 {...register("website")}
               />
-              <Form.Text  aria-live="assertive" className="text-danger" aria-live="assertive">
+              <Form.Text  aria-live="assertive" className="text-danger">
                 {errors.website?.message}
               </Form.Text>
             </Form.Group>
@@ -182,7 +182,7 @@ const CreateOrganization = ({ show, handleClose }: PropType) => {
                 placeholder="Enter Address 1"
                 {...register("addressDTO.address1")}
               />
-              <Form.Text  aria-live="assertive" className="text-danger" aria-live="assertive">
+              <Form.Text  aria-live="assertive" className="text-danger">
                 {errors.addressDTO?.address1?.message}
               </Form.Text>
             </Form.Group>
@@ -193,7 +193,7 @@ const CreateOrganization = ({ show, handleClose }: PropType) => {
                 placeholder="Enter Address 2"
                 {...register("addressDTO.address2")}
               />
-              <Form.Text  aria-live="assertive" className="text-danger" aria-live="assertive">
+              <Form.Text  aria-live="assertive" className="text-danger">
                 {errors.addressDTO?.address2?.message}
               </Form.Text>
             </Form.Group>
@@ -208,7 +208,7 @@ const CreateOrganization = ({ show, handleClose }: PropType) => {
                 placeholder="Enter City"
                 {...register("addressDTO.city")}
               />
-              <Form.Text  aria-live="assertive" className="text-danger" aria-live="assertive">
+              <Form.Text  aria-live="assertive" className="text-danger">
                 {errors.addressDTO?.city?.message}
               </Form.Text>
             </Form.Group>
@@ -223,7 +223,7 @@ const CreateOrganization = ({ show, handleClose }: PropType) => {
                 placeholder="Enter State/Region"
                 {...register("addressDTO.state")}
               />
-              <Form.Text  aria-live="assertive" className="text-danger" aria-live="assertive">
+              <Form.Text  aria-live="assertive" className="text-danger">
                 {errors.addressDTO?.state?.message}
               </Form.Text>
             </Form.Group>
@@ -238,7 +238,7 @@ const CreateOrganization = ({ show, handleClose }: PropType) => {
                 placeholder="Enter Country"
                 {...register("addressDTO.country")}
               />
-              <Form.Text  aria-live="assertive" className="text-danger" aria-live="assertive">
+              <Form.Text  aria-live="assertive" className="text-danger">
                 {errors.addressDTO?.country?.message}
               </Form.Text>
             </Form.Group>
@@ -255,7 +255,7 @@ const CreateOrganization = ({ show, handleClose }: PropType) => {
                 placeholder="Enter First Name"
                 {...register("primaryContactDTO.firstName")}
               />
-              <Form.Text  aria-live="assertive" className="text-danger" aria-live="assertive">
+              <Form.Text  aria-live="assertive" className="text-danger">
                 {errors.primaryContactDTO?.firstName?.message}
               </Form.Text>
             </Form.Group>
@@ -269,7 +269,7 @@ const CreateOrganization = ({ show, handleClose }: PropType) => {
                 placeholder="Enter Last Name"
                 {...register("primaryContactDTO.lastName")}
               />
-              <Form.Text  aria-live="assertive" className="text-danger" aria-live="assertive">
+              <Form.Text  aria-live="assertive" className="text-danger">
                 {errors.primaryContactDTO?.lastName?.message}
               </Form.Text>
             </Form.Group>
@@ -283,7 +283,7 @@ const CreateOrganization = ({ show, handleClose }: PropType) => {
                 placeholder="Enter Email Address"
                 {...register("primaryContactDTO.email")}
               />
-              <Form.Text  aria-live="assertive" className="text-danger" aria-live="assertive">
+              <Form.Text  aria-live="assertive" className="text-danger">
                 {errors.primaryContactDTO?.email?.message}
               </Form.Text>
             </Form.Group>
@@ -295,7 +295,7 @@ const CreateOrganization = ({ show, handleClose }: PropType) => {
                 placeholder="Enter Phone Number"
                 {...register("primaryContactDTO.contactNumber")}
               />
-              <Form.Text  aria-live="assertive" className="text-danger" aria-live="assertive">
+              <Form.Text  aria-live="assertive" className="text-danger">
                 {errors.primaryContactDTO?.contactNumber?.message}
               </Form.Text>
             </Form.Group>
@@ -318,7 +318,7 @@ const CreateOrganization = ({ show, handleClose }: PropType) => {
                 control={control}
                 isLoading={isLoading}
               />
-              <Form.Text  aria-live="assertive" className="text-danger" aria-live="assertive">
+              <Form.Text  aria-live="assertive" className="text-danger">
                 {errors.tags?.message}
               </Form.Text>
             </Form.Group>
@@ -335,7 +335,7 @@ const CreateOrganization = ({ show, handleClose }: PropType) => {
                 placeholder="Enter Internal Note"
                 {...register("internalNote.content")}
               />
-              <Form.Text  aria-live="assertive" className="text-danger" aria-live="assertive">
+              <Form.Text  aria-live="assertive" className="text-danger">
                 {errors.internalNote?.content?.message}
               </Form.Text>
             </Form.Group>

@@ -296,7 +296,7 @@ const ContractsDetails = ({ contractId }: { contractId: string }) => {
                 <Form.Text aria-live="assertive" className="text-danger">
                   {contractNameError}
                 </Form.Text>
- aria-live="assertive"              </Form.Group>
+              </Form.Group>
             </Col>
             <Col md>
               <Form.Group className="mb-4 mx-4">
