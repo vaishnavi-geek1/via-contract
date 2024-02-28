@@ -422,8 +422,8 @@ export const apiSlice = createApi({
       providesTags: ["contractsList", "partnerOrgs"],
     }),
     getOrgActivities: builder.query({
-      query: () => ({
-        url: `/cms/contracts/v1/admin-orgs/${orgId}/partner-org-activity`,
+      query: (partnerOrgId) => ({
+        url: `/cms/contracts/v1/admin-orgs/${orgId}/partner-org/${partnerOrgId}/activity`,
       }),
       providesTags: [
         "partnerOrgs",
