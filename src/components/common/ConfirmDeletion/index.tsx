@@ -137,6 +137,7 @@ const ConfirmDeletion = ({
                   placeholder={
                     type === "contractNote" ? `Type DELETE to confirm` : ""
                   }
+                  autoFocus
                 />
               </Form.Group>
               {deleteMessage !== "DELETE" && (
