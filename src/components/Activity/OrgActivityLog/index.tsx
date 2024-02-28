@@ -33,8 +33,6 @@ const OrgActivityLog = ({ partnerOrgId }: { partnerOrgId: string }) => {
     {
       field: "action",
       headerName: "Action Taken",
-      headerCheckboxSelection: true,
-      checkboxSelection: true,
     },
     { field: "area", headerName: "Area" },
     { field: "description", headerName: "Description" },
