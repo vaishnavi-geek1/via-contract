@@ -15,7 +15,7 @@ const TooltipOverlay = ({ content, placement }: PropType) => {
         overlay={renderTooltip}
       >
         <Button variant="link" className="p-0 text-dark" aria-label={content}>
-          <i className="bi bi-info-circle ps-2"></i>
+          <span aria-hidden="true" className="bi bi-info-circle ps-2"></span>
         </Button>
       </OverlayTrigger>
     </div>
