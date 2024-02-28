@@ -19,10 +19,12 @@ const OrgActivityLog = ({ partnerOrgId }: { partnerOrgId: string }) => {
     () => ({
       flex: 1,
       sortable: true,
-      filter: true,
+      filter: "agTextColumnFilter",
+      floatingFilter: true,
+      suppressMenu: true,
       minWidth: 100,
       cellStyle: { textAlign: "left" },
-      resizable: true,
+      resizable: true
     }),
     []
   );
