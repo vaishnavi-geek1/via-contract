@@ -33,6 +33,17 @@ const ConActivityLog = ({ contractId }: { contractId: string }) => {
     {
       field: "action",
       headerName: "Action Taken",
+      cellStyle: (params:any) => {
+        if(params?.value === 'Item Added'){
+          return {color: '#0E5B2F' , fontWeight: '700'};
+        }
+        if(params?.value === 'Item Edited'){
+          return {color: '#BC8C3F' , fontWeight: '700'};
+        }
+        if(params?.value === 'Item Deleted'){
+          return {color: '#8B1313' , fontWeight: '700'};
+        }
+      }
     },
     { field: "area", headerName: "Area" },
     { field: "description", headerName: "Description" },
@@ -44,8 +55,21 @@ const ConActivityLog = ({ contractId }: { contractId: string }) => {
     setSearchText(e.target.value);
   };
 
+  const renderActionText = (data:any) => {
+    if(data?.action?.name === 'ADDED'){
+      return 'Item Added'
+    }
+    if(data?.action?.name === 'EDITED'){
+      return 'Item Edited'
+    }
+    if(data?.action?.name === 'DELETED'){
+      return 'Item Deleted'
+    }
+  }
+
   const _mapActivities = (data: any) => {
-    let action = data?.action?.name
+    const actionText = renderActionText(data)
+    let action = actionText
     let area = data?.action?.areaName
     let description = data?.action?.description
     let userId = data?.userDetails?.email
@@ -91,6 +115,7 @@ const ConActivityLog = ({ contractId }: { contractId: string }) => {
 
   return (
     <div className="bg-body py-4 rounded-3 bg-white content-container p-3 shadow">
+      
       <div className="d-xl-flex d-lg-flex align-items-end justify-content-between">
         <div className="d-xl-flex d-lg-flex d-sm-flex align-items-center justify-content-between mb-md-0 mb-3">
           <Search
