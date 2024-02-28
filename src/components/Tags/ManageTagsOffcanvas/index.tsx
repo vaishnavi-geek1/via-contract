@@ -380,11 +380,11 @@ const ManageTagsOffcanvas = ({ show, handleClose, handleShow }: PropType) => {
                   )}
                 />
                 {!errors.name?.message && (
-                  <Form.Text className={styles.form__text}>
+                  <Form.Text aria-live="assertive" className={styles.form__text}>
                     {tagNameLength - tagName?.length} Characters Remaining
                   </Form.Text>
                 )}
-                <Form.Text className="text-danger">
+                <Form.Text aria-live="assertive" className="text-danger">
                   {errors.name?.message}
                 </Form.Text>
               </Form.Group>
@@ -451,7 +451,7 @@ const ManageTagsOffcanvas = ({ show, handleClose, handleShow }: PropType) => {
                     ></Form.Control>
                   )}
                 />
-                <Form.Text className={styles.form__text}>
+                <Form.Text aria-live="assertive" className={styles.form__text}>
                   {tagDescriptionLength -
                     (tagDescription ? tagDescription.length : 0)}{" "}
                   Characters Remaining
@@ -464,7 +464,7 @@ const ManageTagsOffcanvas = ({ show, handleClose, handleShow }: PropType) => {
                   Tag Color
                 </Form.Label>
                 <div className={styles.color__container}>{colorInput}</div>
-                <Form.Text className="text-danger">
+                <Form.Text aria-live="assertive" className="text-danger">
                   {errors.colorId?.message}
                 </Form.Text>
               </Form.Group>

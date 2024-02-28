@@ -164,7 +164,7 @@ const AddStudent = ({ show, handleClose, contractId, studentId }: PropType) => {
                 placeholder="Enter First Name"
                 {...register("studentInfo.firstName")}
               />
-              <Form.Text className="text-danger">
+              <Form.Text aria-live="assertive" className="text-danger">
                 {errors?.studentInfo?.firstName?.message}
               </Form.Text>
             </Form.Group>
@@ -176,7 +176,7 @@ const AddStudent = ({ show, handleClose, contractId, studentId }: PropType) => {
                 placeholder="Enter Last Name"
                 {...register("studentInfo.lastName")}
               />
-              <Form.Text className="text-danger">
+              <Form.Text aria-live="assertive" className="text-danger">
                 {errors?.studentInfo?.lastName?.message}
               </Form.Text>
             </Form.Group>
@@ -188,7 +188,7 @@ const AddStudent = ({ show, handleClose, contractId, studentId }: PropType) => {
                 placeholder="Enter Email Address"
                 {...register("studentInfo.email")}
               />
-              <Form.Text className="text-danger">
+              <Form.Text aria-live="assertive" className="text-danger">
                 {errors?.studentInfo?.email?.message}
               </Form.Text>
             </Form.Group>
@@ -212,7 +212,7 @@ const AddStudent = ({ show, handleClose, contractId, studentId }: PropType) => {
                   />
                 )}
               />
-              <Form.Text className="text-danger">
+              <Form.Text aria-live="assertive" className="text-danger">
                 {errors?.balanceType?.message}
               </Form.Text>
             </Form.Group>
@@ -236,7 +236,7 @@ const AddStudent = ({ show, handleClose, contractId, studentId }: PropType) => {
                   />
                 )}
               />
-              <Form.Text className="text-danger">
+              <Form.Text aria-live="assertive" className="text-danger">
                 {errors?.balanceValue?.message}
               </Form.Text>
             </Form.Group>

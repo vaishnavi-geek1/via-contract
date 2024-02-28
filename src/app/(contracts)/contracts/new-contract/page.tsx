@@ -370,7 +370,7 @@ const Page = () => {
               placeholder="Enter Contract Name"
               {...register("contractName")}
             />
-            <Form.Text className="text-danger">
+            <Form.Text aria-live="assertive" className="text-danger">
               {errors.contractName?.message}
             </Form.Text>
           </div>
@@ -395,7 +395,7 @@ const Page = () => {
                   className="border rounded"
                   showIcon
                 />
-                <Form.Text className="text-danger">
+                <Form.Text aria-live="assertive" className="text-danger">
                   {effectiveDateError}
                 </Form.Text>
               </div>
@@ -423,7 +423,7 @@ const Page = () => {
                   className="border rounded"
                   showIcon
                 />
-                <Form.Text className="text-danger">{expiryDateError}</Form.Text>
+                <Form.Text aria-live="assertive" className="text-danger">{expiryDateError}</Form.Text>
               </div>
             </Col>
           </Row>
@@ -454,7 +454,7 @@ const Page = () => {
                 />
               )}
             />
-            <Form.Text className="text-danger">
+            <Form.Text aria-live="assertive" className="text-danger">
               {errors.assignedTo?.message}
             </Form.Text>
           </Form.Group>
@@ -489,7 +489,7 @@ const Page = () => {
                     />
                   )}
                 />
-                <Form.Text className="text-danger">
+                <Form.Text aria-live="assertive" className="text-danger">
                   {errors.contractType?.message}
                 </Form.Text>
               </Form.Group>
@@ -510,7 +510,7 @@ const Page = () => {
                   {...register("totalValue")}
                 />
               </div>
-              <Form.Text className="text-danger">
+              <Form.Text aria-live="assertive" className="text-danger">
                 {errors.totalValue?.message}
               </Form.Text>
             </Col>
@@ -574,7 +574,7 @@ const Page = () => {
                               {...register("inComingBalance")}
                             />
                           </div>
-                          <Form.Text className="text-danger">
+                          <Form.Text aria-live="assertive" className="text-danger">
                             {errors.inComingBalance?.message}
                           </Form.Text>
                         </Col>
@@ -594,7 +594,7 @@ const Page = () => {
                               {...register("outGoingBalance")}
                             />
                           </div>
-                          <Form.Text className="text-danger">
+                          <Form.Text aria-live="assertive" className="text-danger">
                             {errors.outGoingBalance?.message}
                           </Form.Text>
                         </Col>

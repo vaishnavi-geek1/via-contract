@@ -174,7 +174,7 @@ const OrganizationDetails = ({ partnerOrgId }: { partnerOrgId: string }) => {
                   placeholder="Enter Organization Name"
                   {...register("orgName")}
                 />
-                <Form.Text className="text-danger">
+                <Form.Text aria-live="assertive" className="text-danger">
                   {errors.orgName?.message}
                 </Form.Text>
               </Form.Group>
@@ -205,7 +205,7 @@ const OrganizationDetails = ({ partnerOrgId }: { partnerOrgId: string }) => {
                     />
                   )}
                 />
-                <Form.Text className="text-danger">
+                <Form.Text aria-live="assertive" className="text-danger">
                   {errors.assignedTo?.message}
                 </Form.Text>
               </Form.Group>
@@ -224,7 +224,7 @@ const OrganizationDetails = ({ partnerOrgId }: { partnerOrgId: string }) => {
                   placeholder="Enter Website URL"
                   {...register("website")}
                 />
-                <Form.Text className="text-danger">
+                <Form.Text aria-live="assertive" className="text-danger">
                   {errors.website?.message}
                 </Form.Text>
               </Form.Group>
@@ -241,7 +241,7 @@ const OrganizationDetails = ({ partnerOrgId }: { partnerOrgId: string }) => {
                   placeholder="Enter Address 1"
                   {...register("address.address1")}
                 />
-                <Form.Text className="text-danger">
+                <Form.Text aria-live="assertive" className="text-danger">
                   {errors.address?.address1?.message}
                 </Form.Text>
               </Form.Group>
@@ -256,7 +256,7 @@ const OrganizationDetails = ({ partnerOrgId }: { partnerOrgId: string }) => {
                   placeholder="Enter Address 2"
                   {...register("address.address2")}
                 />
-                <Form.Text className="text-danger">
+                <Form.Text aria-live="assertive" className="text-danger">
                   {errors.address?.address2?.message}
                 </Form.Text>
               </Form.Group>
@@ -273,7 +273,7 @@ const OrganizationDetails = ({ partnerOrgId }: { partnerOrgId: string }) => {
                   placeholder="Enter City"
                   {...register("address.city")}
                 />
-                <Form.Text className="text-danger">
+                <Form.Text aria-live="assertive" className="text-danger">
                   {errors.address?.city?.message}
                 </Form.Text>
               </Form.Group>
@@ -292,7 +292,7 @@ const OrganizationDetails = ({ partnerOrgId }: { partnerOrgId: string }) => {
                   placeholder="Enter State/Region"
                   {...register("address.state")}
                 />
-                <Form.Text className="text-danger">
+                <Form.Text aria-live="assertive" className="text-danger">
                   {errors.address?.state?.message}
                 </Form.Text>
               </Form.Group>
@@ -309,7 +309,7 @@ const OrganizationDetails = ({ partnerOrgId }: { partnerOrgId: string }) => {
                   placeholder="Enter Country"
                   {...register("address.country")}
                 />
-                <Form.Text className="text-danger">
+                <Form.Text aria-live="assertive" className="text-danger">
                   {errors.address?.country?.message}
                 </Form.Text>
               </Form.Group>
@@ -327,7 +327,7 @@ const OrganizationDetails = ({ partnerOrgId }: { partnerOrgId: string }) => {
                   control={control}
                   isLoading={isLoading}
                 />
-                <Form.Text className="text-danger">
+                <Form.Text aria-live="assertive" className="text-danger">
                   {errors.tagRequestDTOS?.message}
                 </Form.Text>
               </Form.Group>
@@ -362,7 +362,7 @@ const OrganizationDetails = ({ partnerOrgId }: { partnerOrgId: string }) => {
                   )}
                 />
 
-                <Form.Text className="text-danger">
+                <Form.Text aria-live="assertive" className="text-danger">
                   {errors.orgName?.message}
                 </Form.Text>
               </Form.Group>

@@ -137,7 +137,7 @@ const AddContractNoteModal = ({
                 placeholder="Enter Internal Note"
                 {...register("content")}
               />
-              <Form.Text className="text-danger">
+              <Form.Text aria-live="assertive" className="text-danger">
                 {errors.content?.message}
               </Form.Text>
             </Form.Group>

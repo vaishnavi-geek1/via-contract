@@ -293,10 +293,10 @@ const ContractsDetails = ({ contractId }: { contractId: string }) => {
                   placeholder="Enter Contract Name"
                   {...register("contractName")}
                 />
-                <Form.Text className="text-danger">
+                <Form.Text aria-live="assertive" className="text-danger">
                   {contractNameError}
                 </Form.Text>
-              </Form.Group>
+ aria-live="assertive"              </Form.Group>
             </Col>
             <Col md>
               <Form.Group className="mb-4 mx-4">
@@ -411,7 +411,7 @@ const ContractsDetails = ({ contractId }: { contractId: string }) => {
                     className="border rounded"
                     showIcon
                   />
-                  <Form.Text className="text-danger">
+                  <Form.Text aria-live="assertive" className="text-danger">
                     {expiryDateError}
                   </Form.Text>
                 </div>
@@ -473,7 +473,7 @@ const ContractsDetails = ({ contractId }: { contractId: string }) => {
                     );
                   })}
                 </Form.Select>
-                <Form.Text className="text-danger">
+                <Form.Text aria-live="assertive" className="text-danger">
                   {primaryContactError}
                 </Form.Text>
               </Form.Group>

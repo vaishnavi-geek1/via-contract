@@ -141,7 +141,7 @@ const ConfirmDeletion = ({
                 />
               </Form.Group>
               {deleteMessage !== "DELETE" && (
-                <Form.Text className={styles.errorLogo}>Required</Form.Text>
+                <Form.Text aria-live="assertive" className={styles.errorLogo}>Required</Form.Text>
               )}
               <div className="py-4 px-5 d-flex align-items-center justify-content-center gap-5">
                 <Button
