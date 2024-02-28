@@ -178,24 +178,24 @@ const DocumentList = ({ partnerOrgId }: { partnerOrgId: string }) => {
       cellRenderer: fileDownload,
       headerCheckboxSelection: true,
       checkboxSelection: true,
-      cellStyle: { textAlign: "start", fontWeight: "700" },
+      cellStyle: { justifyContent: "flex-start", fontWeight: "700" },
       getQuickFilterText: (params: any) => params.data.fileDownload,
     },
     {
       field: "associatedContract",
       headerName: "Associated Contract",
-      cellStyle: { textAlign: "center" },
+      cellStyle: { justifyContent: "flex-start" },
     },
     {
       field: "dateUploaded",
       headerName: "Date Uploaded",
-      cellStyle: { textAlign: "center" },
+      cellStyle: { justifyContent: "flex-start" },
     },
     {
       field: "actions",
       headerName: "Delete",
       cellRenderer: Actions,
-      cellStyle: { textAlign: "center" },
+      cellStyle: { justifyContent: "flex-start" },
       valueGetter: (params: any) => ({
         documentId: params.data?.guid,
         documentContractId: params.data?.guid,
@@ -214,6 +214,7 @@ const DocumentList = ({ partnerOrgId }: { partnerOrgId: string }) => {
       minWidth: 100,
       cellStyle: { textAlign: "left" },
       resizable: true,
+      headerClass: "contractHead"
     }),
     []
   );
