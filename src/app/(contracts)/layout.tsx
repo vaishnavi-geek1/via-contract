@@ -1,4 +1,4 @@
-'use client'
+"use client";
 
 import React from "react";
 import { useDispatch } from "react-redux";
@@ -6,6 +6,18 @@ import { useGetCurrentUserQuery } from "@/store/features/api/apiSlice";
 import { useEffect } from "react";
 import { userDetailAuth } from "@/store/features/api/authSlice";
 import { viaAuthResponse } from "@/store/features/api/authViaSlice";
+import { Nunito, Open_Sans } from "next/font/google";
+import { NextFont } from "next/dist/compiled/@next/font";
+
+const open_sans: NextFont = Open_Sans({
+  subsets: ["latin"],
+  display: "swap",
+});
+
+const nunito: NextFont = Nunito({
+  subsets: ["latin"],
+  display: "swap",
+});
 
 const ContractsLayout = ({ children }: { children: React.ReactNode }) => {
   const dispatch = useDispatch();
@@ -32,6 +44,12 @@ const ContractsLayout = ({ children }: { children: React.ReactNode }) => {
 
   return (
     <>
+      <style jsx global>{`
+        :root {
+          --font-nunito: ${nunito.style.fontFamily};
+          --font-open-sans: ${open_sans.style.fontFamily};
+        }
+      `}</style>
       {children}
     </>
   );
