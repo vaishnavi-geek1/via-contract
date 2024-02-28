@@ -92,7 +92,9 @@ const Page = () => {
       " " +
       data?.primaryContactResponse?.lastName;
     let assignedTo =
-      data?.assignedTo?.email;
+      data?.assignedTo?.firstName?.length > 1 ? 
+      `${data?.assignedTo?.email} (${data?.assignedTo?.firstName +' '+data?.assignedTo?.lastName})` :
+      `${data?.assignedTo?.email}`;
     let status = data?.contractStatus?.name;
     let partnerOrganization = data?.partnerOrg?.name;
     let guid = data?.guid;

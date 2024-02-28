@@ -134,7 +134,7 @@ const AddContact = ({
                     placeholder="Enter First Name"
                     {...register("firstName")}
                   />
-                  <Form.Text className="text-danger">
+                  <Form.Text aria-live="assertive" className="text-danger">
                     {errors.firstName?.message}
                   </Form.Text>
                 </Form.Group>
@@ -148,7 +148,7 @@ const AddContact = ({
                     placeholder="Enter Last Name"
                     {...register("lastName")}
                   />
-                  <Form.Text className="text-danger">
+                  <Form.Text aria-live="assertive" className="text-danger">
                     {errors.lastName?.message}
                   </Form.Text>
                 </Form.Group>
@@ -160,7 +160,7 @@ const AddContact = ({
                     placeholder="Enter Email Address"
                     {...register("email")}
                   />
-                  <Form.Text className="text-danger">
+                  <Form.Text aria-live="assertive" className="text-danger">
                     {errors.email?.message}
                   </Form.Text>
                 </Form.Group>
@@ -175,7 +175,7 @@ const AddContact = ({
                     placeholder="Enter Job Title"
                     {...register("jobTitle")}
                   />
-                  <Form.Text className="text-danger">
+                  <Form.Text aria-live="assertive" className="text-danger">
                     {errors.jobTitle?.message}
                   </Form.Text>
                 </Form.Group>
@@ -189,7 +189,7 @@ const AddContact = ({
                     placeholder="Enter Phone Number"
                     {...register("contactNumber")}
                   />
-                  <Form.Text className="text-danger">
+                  <Form.Text aria-live="assertive" className="text-danger">
                     {errors.contactNumber?.message}
                   </Form.Text>
                 </Form.Group>
@@ -204,7 +204,7 @@ const AddContact = ({
                     placeholder="Enter Department"
                     {...register("department")}
                   />
-                  <Form.Text className="text-danger">
+                  <Form.Text aria-live="assertive" className="text-danger">
                     {errors.department?.message}
                   </Form.Text>
                 </Form.Group>
