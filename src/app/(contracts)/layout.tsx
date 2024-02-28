@@ -6,6 +6,17 @@ import { useGetCurrentUserQuery } from "@/store/features/api/apiSlice";
 import { useEffect } from "react";
 import { userDetailAuth } from "@/store/features/api/authSlice";
 import { viaAuthResponse } from "@/store/features/api/authViaSlice";
+import {  Nunito, Open_Sans } from "next/font/google";
+
+export const open_sans = Open_Sans({
+  subsets: ['latin'],
+  display: 'swap',
+})
+
+export const nunito = Nunito({
+  subsets: ['latin'],
+  display: 'swap',
+})
 
 const ContractsLayout = ({ children }: { children: React.ReactNode }) => {
   const dispatch = useDispatch();
@@ -32,6 +43,12 @@ const ContractsLayout = ({ children }: { children: React.ReactNode }) => {
 
   return (
     <>
+          <style jsx global>{`
+        :root {
+          --font-nunito: ${nunito.style.fontFamily};
+          --font-open-sans: ${open_sans.style.fontFamily};
+        }
+      `}</style>
       {children}
     </>
   );

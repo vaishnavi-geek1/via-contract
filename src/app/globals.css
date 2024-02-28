@@ -1,4 +1,4 @@
-@import "@font/nunito";
+/* @import "@font/nunito"; */
 
 :root {
   --quaternary-dark: #896f8e;
@@ -535,7 +535,15 @@ p {
 }
 
 .ag-header-cell-label{
-  font-family: var(--fontFamily-nunito)!important;
+  font-family: var(--font-nunito)!important;
+  font-weight: 700;
+  font-size: var(--fs-300);
+}
+
+.ag-row{
+  font-family: var(--font-open-sans)!important;
+  font-weight: 400;
+  font-size: var(--fs-300);
 }
 
 .ag-theme-alpine{
