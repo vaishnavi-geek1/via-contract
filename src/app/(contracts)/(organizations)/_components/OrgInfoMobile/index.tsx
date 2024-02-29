@@ -47,11 +47,11 @@ const OrgInfoMobile = ({ partnerOrgId }: { partnerOrgId: string }) => {
                   Website
                 </span>
                 <span>
-                  <i className="bi bi-link pe-2"></i>
+                  <span aria-hidden="true" className="bi bi-link pe-2"></span>
                   <Link target="_blank" href={`${partnerOrg?.data.website}`}>
                     {partnerOrg?.data.website}
                   </Link>
-                  <i className="bi bi-box-arrow-up-right ps-2"></i>
+                  <span aria-hidden="true" className="bi bi-box-arrow-up-right ps-2"></span>
                 </span>
               </div>
             ) : (
@@ -64,7 +64,7 @@ const OrgInfoMobile = ({ partnerOrgId }: { partnerOrgId: string }) => {
                   Organization Primary Contact
                 </span>
                 <div className="d-flex align-items-start">
-                  <i className="bi bi-person-circle pe-2"></i>
+                  <span aria-hidden="true" className="bi bi-person-circle pe-2"></span>
                   <div className={`${styles.contact__name} ${styles.text__wrap} d-flex flex-column`}>
                     <span>
                       {

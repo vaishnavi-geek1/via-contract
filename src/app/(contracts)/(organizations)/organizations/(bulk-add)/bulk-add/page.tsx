@@ -170,7 +170,7 @@ const Page = () => {
                       variant="outline-primary"
                       onClick={onBackClick}
                     >
-                      <i className="bi bi-chevron-left pe-1"></i>
+                      <span aria-hidden="true" className="bi bi-chevron-left pe-1"></span>
                       <span className="fw-bold">Back</span>
                     </Button>
                   </div>}

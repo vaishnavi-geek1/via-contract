@@ -27,7 +27,7 @@ const ContractSidebar = ({ contractId }: { contractId: string }) => {
       <div className="h-100">
         <div className="p-4">
           <Button variant="outline-primary" href="/contracts">
-            <i className="bi bi-chevron-left pe-1"></i>
+            <span aria-hidden="true" className="bi bi-chevron-left pe-1"></span>
             <span className="fw-bold">All Contracts</span>
           </Button>
         </div>
@@ -42,7 +42,7 @@ const ContractSidebar = ({ contractId }: { contractId: string }) => {
                     query: { tab: "contract-details" },
                   }}
                 >
-                  <i className="bi bi-pencil-fill pe-2"></i>
+                  <span aria-hidden="true" className="bi bi-pencil-fill pe-2"></span>
                   <span>Edit Details</span>
                 </Link>
               </div>
@@ -56,7 +56,7 @@ const ContractSidebar = ({ contractId }: { contractId: string }) => {
                     {contractData?.data?.contractType?.name}
                   </Badge>
                   <span className={`${styles.status__active} mx-4`}>
-                    <i className="bi bi-circle-fill pe-2"></i>{contractData?.data?.contractStatusDTO?.name}
+                    <span aria-hidden="true" className="bi bi-circle-fill pe-2"></span>{contractData?.data?.contractStatusDTO?.name}
                   </span>
                 </div>
                 <div className="d-flex flex-column mb-3">
@@ -64,11 +64,11 @@ const ContractSidebar = ({ contractId }: { contractId: string }) => {
                     Partner Organization
                   </span>
                   <span className={`${styles.link}`}>
-                    <i className={`bi bi-link pe-2`}></i>
+                    <span aria-hidden="true" className={`bi bi-link pe-2`}></span>
                     <Link target="_blank" href={`/organizations/${contractData?.data?.partnerOrg?.guid}`}>  
                       {contractData?.data?.partnerOrg?.name}
                     </Link>
-                    <i className="bi bi-box-arrow-up-right ps-2"></i>
+                    <span aria-hidden="true" className="bi bi-box-arrow-up-right ps-2"></span>
                   </span>
                 </div>
 
@@ -77,7 +77,7 @@ const ContractSidebar = ({ contractId }: { contractId: string }) => {
                     Effective On - Expires On
                   </span>
                   <span className={`${styles.link}`}>
-                    <i className="bi bi-calendar3 pe-2"></i>
+                    <span aria-hidden="true" className="bi bi-calendar3 pe-2"></span>
                     {`${startDate} - ${expiryDate}`}
                   </span>
                 </div>
@@ -86,7 +86,7 @@ const ContractSidebar = ({ contractId }: { contractId: string }) => {
                   <div>
                     <span className={`${nunito.className} ${styles.label}`}>Contract Primary Contact</span>
                     <div className="d-flex align-items-start">
-                      {contractData?.data?.primaryContactResponse?.firstName && <i className="bi bi-person-circle pe-2"></i>}
+                      {contractData?.data?.primaryContactResponse?.firstName && <span aria-hidden="true" className="bi bi-person-circle pe-2"></span>}
                       <div className={`d-flex flex-column ${styles.link}`}>
                         <span className={`${styles.text__wrap}`}>{contractData?.data?.primaryContactResponse?.firstName + ' ' + contractData?.data?.primaryContactResponse?.lastName}</span>
                         <Link href="#" className={`${styles.text__wrap}`}>{contractData?.data?.primaryContactResponse?.email}</Link>
@@ -127,14 +127,14 @@ const ContractSidebar = ({ contractId }: { contractId: string }) => {
           <div>
             <span className={`${nunito.className} ${styles.label}`}>Created On</span>
             <p>
-              <i className="bi bi-calendar3 pe-2"></i>
+              <span aria-hidden="true" className="bi bi-calendar3 pe-2"></span>
               <span>{createdDateModify}</span>
             </p>
           </div>
           <div>
             <span className={`${nunito.className} ${styles.label}`}>Last Modified</span>
             <p>
-              <i className="bi bi-calendar3 pe-2"></i>
+              <span aria-hidden="true" className="bi bi-calendar3 pe-2"></span>
               <span>{modifyDateModification}</span>
             </p>
           </div>

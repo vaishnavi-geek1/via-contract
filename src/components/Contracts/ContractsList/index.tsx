@@ -240,11 +240,11 @@ const ContractsList = ({ partnerOrgId }: { partnerOrgId: string }) => {
                           )}
                           {contract.contractStatusDTO.id === 1 ? (
                             <span className={`${styles.status__active} mx-4`}>
-                              <i className="bi bi-circle-fill pe-2"></i>Active
+                              <span aria-hidden="true" className="bi bi-circle-fill pe-2"></span>Active
                             </span>
                           ) : (
                             <span className={`${styles.status__expired} mx-4`}>
-                              <i className="bi bi-circle-fill pe-2"></i>Expired
+                              <span aria-hidden="true" className="bi bi-circle-fill pe-2"></span>Expired
                             </span>
                           )}
                         </div>

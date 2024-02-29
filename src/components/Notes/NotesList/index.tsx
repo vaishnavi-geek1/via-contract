@@ -125,7 +125,7 @@ const NotesList = ({ partnerOrgId }: { partnerOrgId: string }) => {
                         className="btn-link-primary"
                         onClick={() => handleShowAddNoteModal(note.guid)}
                       >
-                        <i className="bi bi-pencil-fill pe-2"></i>
+                        <span aria-hidden="true" className="bi bi-pencil-fill pe-2"></span>
                         <span className="d-none d-sm-inline">Edit</span>
                       </Button>
                     </div>

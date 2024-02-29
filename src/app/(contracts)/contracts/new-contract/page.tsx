@@ -856,7 +856,7 @@ const Page = () => {
                         className={`mt-3 ${styles.button}`}
                       >
                         <span className="fw-bold">
-                          <i className="bi bi-chevron-left pe-1"></i>Back
+                          <span aria-hidden="true" className="bi bi-chevron-left pe-1"></span>Back
                         </span>
                       </Button>
                     </div>
