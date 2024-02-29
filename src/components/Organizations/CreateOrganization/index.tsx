@@ -130,6 +130,7 @@ const CreateOrganization = ({ show, handleClose }: PropType) => {
                   <Select
                     id="assignedTo"
                     inputId="assignedTo"
+                    aria-label="Type to select internal assignee"
                     ref={field.ref}
                     placeholder={
                       <div className="select-placeholder-text">
