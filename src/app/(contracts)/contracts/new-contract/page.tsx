@@ -57,7 +57,7 @@ const Page = () => {
   const [associateValueError, setAssociateValueError] = useState("");
   const [contactValueError, setContactValueError] = useState("");
   const [primaryContacts, setPrimaryContacts] = useState([]);
-  const [addContract, { isLoading, isSuccess }] = useAddContractsMutation();
+  const [addContract, { isLoading: isAddingLoad, isSuccess }] = useAddContractsMutation();
   const [addConRes, setAddConRes] = useState("");
   const { data: orgs } = useGetPartnerOrgsQuery(null);
   const [showToast, setShowToast] = useState(false);
@@ -70,6 +70,8 @@ const Page = () => {
     uploadConDocuments,
     { isLoading: isUploading, isSuccess: isUploaded },
   ] = useUploadConDocumentsMutation();
+  console.log(isAddingLoad,'isAddingLoad')
+  console.log(isUploading,'isUploading')
   let partnerOrgId =
     typeof window !== "undefined" && window?.location?.href?.split("=")?.[1];
   const { data: partnerOrg } = useGetPartnerOrgDetailsQuery(partnerOrgId);
@@ -281,7 +283,6 @@ const Page = () => {
 
   const handleUploadSubmit = async () => {
     uploadDocuments();
-    setActiveStep(activeStep + 1);
   };
 
   const uploadDocuments = async () => {
@@ -291,10 +292,17 @@ const Page = () => {
       formData.append(`document`, file, file.name);
     });
 
-    const response = await uploadConDocuments({
-      formData,
-      contractId,
-    }).unwrap();
+    try {
+      const response = await uploadConDocuments({
+        formData,
+        contractId,
+      }).unwrap();
+      if(response){
+        setActiveStep(activeStep + 1);
+      }
+    } catch (error) {
+      setActiveStep(activeStep + 1);
+    }
   };
 
   const resetForm = () => {
@@ -732,7 +740,7 @@ const Page = () => {
       <Col lg={10} className="mx-auto">
         <h5 className="mt-5 mb-2">Upload Contract Documents</h5>
         <p className={`${nunito.className} mb-0`}>
-          Select your contract documents and upload, or select ‘Next’ to skip
+          Select your contract documents and upload, or select Next to skip
           and add later.
         </p>
         <div className="my-4">
@@ -874,9 +882,9 @@ const Page = () => {
                       {activeStep === 1 ? (
                         <Button
                           onClick={handleSubmit(onSubmit)}
-                          disabled={isLoading}
+                          disabled={isAddingLoad}
                         >
-                          {isLoading ? (
+                          {isAddingLoad ? (
                             <>
                               <Spinner
                                 as="span"
