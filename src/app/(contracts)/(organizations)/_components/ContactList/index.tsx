@@ -17,10 +17,10 @@ const Actions = (params: any) => {
   const { contactId, handleShowAddContact, handleShowDelete } = params.value;
   return (
     <>
-      <Button className="py-0" variant="link" onClick={() => handleShowAddContact(contactId)}>
+      <Button id={`action-edit`} aria-label="Edit" className="py-0" variant="link" onClick={() => handleShowAddContact(contactId)}>
         <i className="bi bi-pencil-fill text-dark"></i>
       </Button>
-      <Button className="py-0" variant="link" onClick={() => handleShowDelete(contactId)}>
+      <Button id={`action-delete`} aria-label="Delete" className="py-0" variant="link" onClick={() => handleShowDelete(contactId)}>
         <i className="bi bi-trash-fill"></i>
       </Button>
     </>
@@ -68,7 +68,7 @@ const ContactList = ({ partnerOrgId }: { partnerOrgId: string }) => {
       minWidth: 100,
       headerClass: "contractHead",
       resizable: true,
-      suppressKeyboardEvent: true,
+      //suppressKeyboardEvent: true,
     }),
     []
   );
@@ -137,6 +137,40 @@ const ContactList = ({ partnerOrgId }: { partnerOrgId: string }) => {
     gridRef.current!.api.exportDataAsExcel(params);
   }, []);
 
+  const onCellKeyDown = useCallback((params: any) => {
+    if (params.event.key === "Tab" && params.colDef.field === "actions") {
+      const buttons = params.eventPath[0].querySelectorAll("button[id^='action']");
+      if (buttons.length > 0) {
+        buttons[0].classList.add('focus-ring');
+        buttons[0].tabIndex = 1;
+        buttons[0].focus();
+        buttons[0].addEventListener('keydown', (event: KeyboardEvent) => {
+          if (event.key === 'ArrowRight') {
+            if (buttons[1]) {
+              buttons[1].classList.add('focus-ring');
+              buttons[1].tabIndex = 1;
+              buttons[1].focus();
+            } else if (buttons[0]){
+              buttons[0].classList.add('focus-ring');
+              buttons[0].tabIndex = 1;
+              buttons[0].focus();
+            }
+          } else if (event.key === 'ArrowLeft') {
+            if (buttons[1]) {
+              buttons[1].classList.add('focus-ring');
+              buttons[1].tabIndex = 1;
+              buttons[1].focus();
+            }else if (buttons[0]){
+              buttons[0].classList.add('focus-ring');
+              buttons[0].tabIndex = 1;
+              buttons[0].focus();
+            }
+          }
+        });
+      }
+    }
+  }, []);
+
   return (
     <div className="bg-body p-4 border-start border-end border-bottom rounded shadow">
       <div className="d-block d-sm-flex align-items-end justify-content-between">
@@ -181,6 +215,7 @@ const ContactList = ({ partnerOrgId }: { partnerOrgId: string }) => {
             rowData={contacts?.data}
             paginationPageSize={15}
             quickFilterText={searchText}
+            onCellKeyDown={onCellKeyDown}
           />
         )}
       </div>
