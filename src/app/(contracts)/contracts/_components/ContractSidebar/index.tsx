@@ -52,7 +52,7 @@ const ContractSidebar = ({ contractId }: { contractId: string }) => {
                   <h4 className="mx-0 px-0">{contractData?.data?.contractName}</h4>
                 </div>
                 <div className="mb-3 d-flex justify-content-between">
-                  <Badge className={styles.type__exchange}>
+                  <Badge className={contractData?.data?.contractType?.name === 'Exchange' ? styles.type__exchange : styles.type__general}>
                     {contractData?.data?.contractType?.name}
                   </Badge>
                   <span className={`${styles.status__active} mx-4`}>
