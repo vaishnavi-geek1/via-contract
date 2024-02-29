@@ -683,7 +683,7 @@ const Page = () => {
                 </Form.Select>
               </div>
               {(!associateValue || associateValue === null) && (
-                <Form.Text className="text-danger">
+                <Form.Text aria-live="assertive" className="text-danger">
                   {associateValueError}
                 </Form.Text>
               )}
@@ -717,7 +717,7 @@ const Page = () => {
                   })}
                 </Form.Select>
                 {(!contact || contact === null) && (
-                  <Form.Text className="text-danger">
+                  <Form.Text aria-live="assertive" className="text-danger">
                     {contactValueError}
                   </Form.Text>
                 )}

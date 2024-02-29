@@ -2,6 +2,7 @@ import React, { useCallback, useState } from 'react';
 import { useDropzone, FileWithPath } from 'react-dropzone';
 import styles from "./styles.module.css";
 import Image from 'next/image';
+import { Form } from 'react-bootstrap';
 
 interface FileUploadProps {
   onFilesChange: (files: FileWithPath[]) => void;
@@ -60,7 +61,9 @@ const FileUpload: React.FC<FileUploadProps> = ({ onFilesChange, onFileDelete, er
                 </div>
             })}
         </div>
-        <p className={`${styles.error}`}>{error}</p>
+        <Form.Text aria-live="assertive" className={`${styles.error}`}>
+          {error}
+        </Form.Text>
     </div>
   );
 };
