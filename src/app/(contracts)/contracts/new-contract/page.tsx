@@ -70,8 +70,7 @@ const Page = () => {
     uploadConDocuments,
     { isLoading: isUploading, isSuccess: isUploaded },
   ] = useUploadConDocumentsMutation();
-  console.log(isAddingLoad,'isAddingLoad')
-  console.log(isUploading,'isUploading')
+
   let partnerOrgId =
     typeof window !== "undefined" && window?.location?.href?.split("=")?.[1];
   const { data: partnerOrg } = useGetPartnerOrgDetailsQuery(partnerOrgId);
