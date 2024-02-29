@@ -362,9 +362,10 @@ const OrganizationDetails = ({ partnerOrgId }: { partnerOrgId: string }) => {
                   )}
                 />
 
-                <Form.Text aria-live="assertive" className="text-danger">
-                  {errors.orgName?.message}
-                </Form.Text>
+                {errors.primaryContact &&
+                  <Form.Text aria-live="assertive" className="text-danger">
+                    Primary contact must be selected
+                  </Form.Text>}
               </Form.Group>
             </Col>
           </Row>
