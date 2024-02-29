@@ -29,7 +29,7 @@ const OrgSidebar = ({ partnerOrgId }: PropType) => {
       <div className="h-100">
         <div className="p-4">
           <Button variant="outline-primary" href="/organizations">
-            <i className="bi bi-chevron-left pe-1"></i>
+            <span aria-hidden="true" className="bi bi-chevron-left pe-1"></span>
             <span className="fw-bold">Back to Organizations</span>
           </Button>
         </div>
@@ -44,7 +44,7 @@ const OrgSidebar = ({ partnerOrgId }: PropType) => {
                     query: { tab: "org-details" },
                   }}
                 >
-                  <i className="bi bi-pencil-fill pe-2"></i>
+                  <span aria-hidden="true" className="bi bi-pencil-fill pe-2"></span>
                   <span>Edit Details</span>
                 </Link>
               </div>
@@ -59,14 +59,14 @@ const OrgSidebar = ({ partnerOrgId }: PropType) => {
                       Website
                     </span>
                     <span>
-                      <i className="bi bi-link pe-2"></i>
+                      <span aria-hidden="true" className="bi bi-link pe-2"></span>
                       <Link
                         target="_blank"
                         href={`${partnerOrg?.data.website}`}
                       >
                         {partnerOrg?.data.website}
                       </Link>
-                      <i className="bi bi-box-arrow-up-right ps-2"></i>
+                      <span aria-hidden="true" className="bi bi-box-arrow-up-right ps-2"></span>
                     </span>
                   </div>
                 )}
@@ -76,7 +76,7 @@ const OrgSidebar = ({ partnerOrgId }: PropType) => {
                       Organization Primary Contact
                     </span>
                     <div className="d-flex align-items-start">
-                      <i className="bi bi-person-circle pe-2"></i>
+                      <span aria-hidden="true" className="bi bi-person-circle pe-2"></span>
                       <div
                         className={`${styles.contact__name} ${styles.text__wrap} d-flex flex-column`}
                       >
