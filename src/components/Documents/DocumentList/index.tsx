@@ -166,7 +166,7 @@ const DocumentList = ({ partnerOrgId }: { partnerOrgId: string }) => {
         }
         aria-label="delete document"
       >
-        <i className="bi bi-trash-fill"></i>
+        <span aria-hidden="true" className="bi bi-trash-fill"></span>
       </Button>
     );
   };
@@ -240,7 +240,7 @@ const DocumentList = ({ partnerOrgId }: { partnerOrgId: string }) => {
               id="dropdown-toggle"
             >
               <span className="fw-bold mx-4">
-                Actions<i className="bi bi-chevron-down ps-2"></i>
+                Actions<span aria-hidden="true" className="bi bi-chevron-down ps-2"></span>
               </span>
             </Dropdown.Toggle>
 
