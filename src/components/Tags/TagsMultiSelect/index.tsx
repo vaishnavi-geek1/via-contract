@@ -11,6 +11,7 @@ type PropType = {
   placeholder?: string;
   control: any;
   isLoading?: boolean;
+  inputId?: string;
 };
 
 const TagsMultiSelect = ({
@@ -18,6 +19,7 @@ const TagsMultiSelect = ({
   placeholder,
   control,
   isLoading,
+  inputId
 }: PropType) => {
   const { data: tags } = useGetAllTagsQuery([]);
   const [showManageTags, setShowManageTags] = useState(false);
@@ -110,6 +112,7 @@ const TagsMultiSelect = ({
       render={({ field: { onChange, value, ref } }: any) => (
         <>
           <Select
+            inputId={inputId ? inputId : "Select Organization Tags"}
             aria-label={placeholder ? placeholder : "Select Organization Tags"}
             ref={ref}
             name={name}

@@ -125,10 +125,11 @@ const CreateOrganization = ({ show, handleClose }: PropType) => {
               <Controller
                 control={control}
                 name="assignedTo"
+                aria-labelledby="Type to select internal assignee"
                 render={({ field }) => (
                   <Select
                     id="assignedTo"
-                    aria-label="Type to select internal assignee"
+                    inputId="assignedTo"
                     ref={field.ref}
                     placeholder={
                       <div className="select-placeholder-text">
@@ -314,6 +315,7 @@ const CreateOrganization = ({ show, handleClose }: PropType) => {
                 <TooltipOverlay content="Categorize the organization for internal sorting and reference." />
               </div>
               <TagsMultiSelect
+                inputId="tags"
                 name="tags"
                 control={control}
                 isLoading={isLoading}
