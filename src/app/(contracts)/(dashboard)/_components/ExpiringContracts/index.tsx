@@ -41,11 +41,11 @@ const ExpiringContracts = () => {
   };
 
   const [columnDefs, setColumnDefs] = useState([
-    { field: "contractName", 
+    { 
+      field: "contractName", 
       headerName: "Contract Name",
       cellRenderer: contractName,
-      getQuickFilterText: (params: any) => params.data?.contractName,
-      cellStyle: { cursor:'pointer' },
+      getQuickFilterText: (params: any) => params.data?.contractName
     },
     {
       field: "expiryDate",
