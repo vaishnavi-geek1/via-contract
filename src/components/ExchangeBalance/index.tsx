@@ -48,7 +48,11 @@ const ExchangeBalance = ({ contractId }: { contractId: string }) => {
       " " +
       data?.studentInfo?.lastName;
     let studentId =
-      data?.studentInfo?.studentId
+      data?.studentInfo?.studentId;
+    let primaryMajor = data?.studentInfo?.primaryMajor;
+    let primaryMinor = data?.studentInfo?.primaryMinor;
+    let gpa = data?.studentInfo?.gpa;
+    let homeCampus = data?.studentInfo?.homeCampus;
     let email = data?.studentInfo?.email;
     let date = data?.metaData?.createDate;
     let addedBy = data?.studentEntrySource?.sourceName
@@ -58,6 +62,10 @@ const ExchangeBalance = ({ contractId }: { contractId: string }) => {
     let exchange = {
       studentName,
       studentId,
+      primaryMajor,
+      primaryMinor,
+      gpa,
+      homeCampus,
       email,
       balanceType,
       balanceValue,
@@ -80,6 +88,30 @@ const ExchangeBalance = ({ contractId }: { contractId: string }) => {
       { 
         field: "studentId", 
         headerName: "Student ID",
+        cellStyle: { textAlign: "start" },
+        headerClass: "contractHead"
+      },
+      { 
+        field: "primaryMajor", 
+        headerName: "Primary Major",
+        cellStyle: { textAlign: "start" },
+        headerClass: "contractHead"
+      },
+      { 
+        field: "primaryMinor", 
+        headerName: "Primary Minor",
+        cellStyle: { textAlign: "start" },
+        headerClass: "contractHead"
+      },
+      { 
+        field: "gpa", 
+        headerName: "GPA",
+        cellStyle: { textAlign: "start" },
+        headerClass: "contractHead"
+      },
+      { 
+        field: "homeCampus", 
+        headerName: "Home Campus",
         cellStyle: { textAlign: "start" },
         headerClass: "contractHead"
       },
@@ -146,7 +178,7 @@ const ExchangeBalance = ({ contractId }: { contractId: string }) => {
   const onCSVExport = useCallback(() => {
     const params = {
       fileName: "students.csv",
-      columnKeys: ["studentName", "studentId", "email", "balanceType", "balanceValue", "date","addedBy"],
+      columnKeys: ["studentName", "studentId", "primaryMajor", "primaryMinor", "gpa", "homeCampus", "email", "balanceType", "balanceValue", "date","addedBy"],
     };
     gridRef.current!.api.exportDataAsCsv(params);
   }, []);
@@ -154,7 +186,7 @@ const ExchangeBalance = ({ contractId }: { contractId: string }) => {
   const onExcelExport = useCallback(() => {
     const params = {
       fileName: "students.xlsx",
-      columnKeys: ["studentName", "studentId", "email", "balanceType","balanceValue", "date","addedBy"],
+      columnKeys: ["studentName", "studentId", "primaryMajor", "primaryMinor", "gpa", "homeCampus", "email", "balanceType", "balanceValue", "date","addedBy"],
     };
     gridRef.current!.api.exportDataAsExcel(params);
   }, []);
