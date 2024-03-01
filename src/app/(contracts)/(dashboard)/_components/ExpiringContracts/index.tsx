@@ -27,7 +27,7 @@ const ExpiringContracts = () => {
     []
   );
 
-  const contractName = (params: any) => {
+  const renderContractName = (params: any) => {
     const { contractName, guid } = params.data;
     return (
       <Link
@@ -44,7 +44,7 @@ const ExpiringContracts = () => {
     { 
       field: "contractName", 
       headerName: "Contract Name",
-      cellRenderer: contractName,
+      cellRenderer: renderContractName,
       getQuickFilterText: (params: any) => params.data?.contractName
     },
     {
