@@ -34,6 +34,10 @@
     font-weight: 500;
 }
 
+.contractRadio{
+    font-size: 16px;
+}
+
 .contractRadio input[type='radio'] {
     border: 1px solid #446372;
     background-color: #fff !important;
