@@ -387,6 +387,7 @@ const ContractsDetails = ({ contractId }: { contractId: string }) => {
                     showYearDropdown
                     scrollableMonthYearDropdown
                     placeholderText="MM/DD/YYYY"
+                    id="contractEffectiveDate"
                     className="border rounded"
                     showIcon
                   />
@@ -410,6 +411,7 @@ const ContractsDetails = ({ contractId }: { contractId: string }) => {
                     showYearDropdown
                     scrollableMonthYearDropdown
                     placeholderText="MM/DD/YYYY"
+                    id="contractExpiryDate"
                     className="border rounded"
                     showIcon
                   />
@@ -438,6 +440,7 @@ const ContractsDetails = ({ contractId }: { contractId: string }) => {
                 <Form.Select
                   onChange={(e) => onChangeAssociate(e)}
                   value={associateValue}
+                  id="associated-partner-organization"
                 >
                   <option value="" selected disabled>
                     Select Associated Organization
@@ -463,6 +466,7 @@ const ContractsDetails = ({ contractId }: { contractId: string }) => {
                 <Form.Select
                   value={contact}
                   onChange={(e) => onChangeContact(e)}
+                  id="primaryContact"
                 >
                   <option value="" selected disabled>
                     Select Primary Contract Contact
@@ -546,6 +550,7 @@ const ContractsDetails = ({ contractId }: { contractId: string }) => {
                       <input
                         className="form-check-input"
                         type="checkbox"
+                        title="flexSwitchCheckChecked"
                         checked={onTrackCheck}
                         onChange={inboundToggle}
                         role="switch"
@@ -566,6 +571,7 @@ const ContractsDetails = ({ contractId }: { contractId: string }) => {
                       </Form.Label>
                       <div className={`${styles.input__view}`}>
                         <Form.Control
+                          id="incomingbalance"
                           className="mb-1"
                           placeholder="2"
                           {...register("inComingBalance")}
@@ -579,7 +585,8 @@ const ContractsDetails = ({ contractId }: { contractId: string }) => {
                       </Form.Label>
 
                       <div className={`${styles.input__view}`}>
-                        <input
+                        <Form.Control
+                          id="outgoingbalance"
                           placeholder="3"
                           className="form-control"
                           {...register("outGoingBalance")}
