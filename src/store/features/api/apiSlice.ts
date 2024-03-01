@@ -387,7 +387,7 @@ export const apiSlice = createApi({
     }),
     getExpiringContracts: builder.query({
       query: () => ({
-        url: `/cms/contracts/v1/admin-orgs/${orgId}/expiring-contracts?count=5`,
+        url: `/cms/contracts/v1/admin-orgs/${orgId}/expiring-contracts`,
       }),
       providesTags: ["contractsList"],
     }),
@@ -411,7 +411,7 @@ export const apiSlice = createApi({
     }),
     getRecentOrgs: builder.query({
       query: () => ({
-        url: `/cms/contracts/v1/admin-orgs/${orgId}/recently-added-partner-orgs?count=5`,
+        url: `/cms/contracts/v1/admin-orgs/${orgId}/recently-added-partner-orgs`,
       }),
       providesTags: ["partnerOrgs"],
     }),
