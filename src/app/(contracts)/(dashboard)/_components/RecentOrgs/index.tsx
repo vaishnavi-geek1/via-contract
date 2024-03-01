@@ -8,6 +8,7 @@ import "ag-grid-enterprise";
 import { useCallback, useMemo, useRef, useState } from "react";
 import { useGetRecentOrgsQuery } from "@/store/features/api/apiSlice";
 import { ProcessCellForExportParams } from "ag-grid-enterprise";
+import Link from "next/link";
 
 const RecentOrgs = () => {
   const { data: recentOrgs, isLoading, error } = useGetRecentOrgsQuery([]);
@@ -32,13 +33,33 @@ const RecentOrgs = () => {
       activeContractTypes: data?.contractType,
       assignedTo,
       activeContracts: data?.numberOfActiveContracts,
+      guid: data?.guid
     };
 
     return recentOrg;
   };
 
+  const renderOrgName = (params: any) => {
+    const { orgName, guid } = params.data;
+    return (
+      <Link
+        href={{
+          pathname: `/organizations/${guid}`,
+        }}
+      >
+        {orgName}
+      </Link>
+    );
+  };
+
   const [columnDefs, setColumnDefs] = useState([
-    { field: "orgName", headerName: "Partner Organization", minWidth: 400 },
+    { 
+      field: "orgName", 
+      headerName: "Partner Organization", 
+      minWidth: 400,
+      cellRenderer: renderOrgName,
+      getQuickFilterText: (params: any) => params.data?.orgName
+    },
     {
       field: "activeContracts",
       headerName: "Active Contracts",
