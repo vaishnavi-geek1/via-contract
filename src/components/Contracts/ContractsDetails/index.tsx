@@ -310,6 +310,7 @@ const ContractsDetails = ({ contractId }: { contractId: string }) => {
                   render={({ field: { onChange, value, ref } }) => (
                     <Select
                       ref={ref}
+                      inputId="status"
                       placeholder={
                         <div className="select-placeholder-text">
                           Select the status
@@ -339,6 +340,7 @@ const ContractsDetails = ({ contractId }: { contractId: string }) => {
                   render={({ field: { onChange, value, ref } }: any) => (
                     <Select
                       name="assignedTo"
+                      inputId="assignedTo"
                       placeholder={
                         <div className="select-placeholder-text">
                           Type to select internal assignee
@@ -428,7 +430,7 @@ const ContractsDetails = ({ contractId }: { contractId: string }) => {
           <Row>
             <Col md={6}>
               <Form.Group className="mb-4 mx-4">
-                <Form.Label aria-label="associated-partner-organization" className="d-flex">
+                <Form.Label htmlFor="associated-partner-organization" className="d-flex">
                   Associated Partner Organization
                   <span className={`${styles.star_Icon}`}>*</span>
                   <TooltipOverlay content="Enter the contract partner organization" />
@@ -453,7 +455,7 @@ const ContractsDetails = ({ contractId }: { contractId: string }) => {
             <Col md={6}>
               <Form.Group className="mb-4 mx-4">
                 <div className="d-flex">
-                  <Form.Label aria-label="primaryContact" htmlFor="primaryContact" className="required-field">
+                  <Form.Label  htmlFor="primaryContact" className="required-field">
                     Primary Contact
                   </Form.Label>
                   <TooltipOverlay content="Primary contact for this organization." />
@@ -502,6 +504,7 @@ const ContractsDetails = ({ contractId }: { contractId: string }) => {
                     <>
                       <Select
                         ref={ref}
+                        inputId="contractType"
                         placeholder={
                           <div className="select-placeholder-text">
                             Select Contract Type
@@ -627,7 +630,7 @@ const ContractsDetails = ({ contractId }: { contractId: string }) => {
           className="mx-4"
           onClick={handleShowDelete}
         >
-          <i className="bi bi-trash-fill pe-2"></i>
+          <span aria-hidden="true" className="bi bi-trash-fill pe-2"></span>
           <span>Delete Contract</span>
         </Button>
         <Button
