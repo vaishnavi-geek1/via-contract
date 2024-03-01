@@ -606,6 +606,7 @@ const ContractsDetails = ({ contractId }: { contractId: string }) => {
                     <Form.Group
                       className={`mx-4 d-flex ${styles.contractRadio} gap-4`}
                       onChange={(e: any) => handleOptionChange(e, "time")}
+                      as="legend"
                     >
                       <Form.Check
                         id="alltime"
