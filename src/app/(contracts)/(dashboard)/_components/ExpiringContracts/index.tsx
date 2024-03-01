@@ -8,6 +8,7 @@ import "ag-grid-enterprise";
 import { useCallback, useMemo, useRef, useState } from "react";
 import { useGetExpiringContractsQuery } from "@/store/features/api/apiSlice";
 import { ProcessCellForExportParams } from "ag-grid-enterprise";
+import Link from "next/link";
 
 const ExpiringContracts = () => {
   const {
@@ -26,8 +27,26 @@ const ExpiringContracts = () => {
     []
   );
 
+  const contractName = (params: any) => {
+    const { contractName, guid } = params.data;
+    return (
+      <Link
+        href={{
+          pathname: `/contracts/${guid}`,
+        }}
+      >
+        {contractName}
+      </Link>
+    );
+  };
+
   const [columnDefs, setColumnDefs] = useState([
-    { field: "contractName", headerName: "Contract Name" },
+    { 
+      field: "contractName", 
+      headerName: "Contract Name",
+      cellRenderer: contractName,
+      getQuickFilterText: (params: any) => params.data?.contractName
+    },
     {
       field: "expiryDate",
       headerName: "Expiry Date",
@@ -50,6 +69,7 @@ const ExpiringContracts = () => {
             contractName: contract.contractName,
             expiryDate: contract.expiryDate,
             contractType: contract.contractType.name,
+            guid: contract?.guid
           };
         })
       );
