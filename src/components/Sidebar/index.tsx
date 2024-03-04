@@ -48,7 +48,8 @@ const SidebarNav = () => {
               {userDetailAuth?.organizationDetails?.organizationProducts?.find(
                 (feature: any) => feature.name === "CONTRACTS"
               )?.logoURI ? (
-                <Image
+                  <Image
+                    priority
                   fill
                   src={`${process.env.NEXT_PUBLIC_API_BASEURL}${
                     userDetailAuth?.organizationDetails?.organizationProducts?.find(
