@@ -148,7 +148,7 @@ const ConActivityLog = ({ contractId }: { contractId: string }) => {
           defaultColDef={defaultColDef}
           rowData={rowData}
           gridHeight={754}
-          paginationPageSize={15}
+          paginationPageSize={20}
           quickFilterText={searchText}
         />
         )} 

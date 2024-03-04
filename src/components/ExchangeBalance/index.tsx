@@ -254,7 +254,7 @@ const ExchangeBalance = ({ contractId }: { contractId: string }) => {
             defaultColDef={defaultColDef}
             rowData={rowData}
             enableRangeSelection={true}
-            paginationPageSize={15}
+            paginationPageSize={20}
             quickFilterText={searchText}
           />
         )}
