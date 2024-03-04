@@ -121,7 +121,7 @@ const Page = () => {
   const onCSVExport = useCallback(() => {
     const params = {
       columnKeys: ["orgId", "orgName", "activeContractTypes", "primaryContact", "assignedTo", "activeContracts"],
-      fileName: "contacts.csv",
+      fileName: "organizations.csv",
       processCellCallback: (params: ProcessCellForExportParams) => {
         const { value } = params;
         return value === undefined || null ? "" : value;
@@ -133,7 +133,7 @@ const Page = () => {
   const onExcelExport = useCallback(() => {
     const params = {
       columnKeys: ["orgId", "orgName", "activeContractTypes", "primaryContact", "assignedTo", "activeContracts"],
-      fileName: "contacts.xlsx",
+      fileName: "organizations.xlsx",
       processCellCallback: (params: ProcessCellForExportParams) => {
         const { value } = params;
         return value === undefined || null ? "" : value;
