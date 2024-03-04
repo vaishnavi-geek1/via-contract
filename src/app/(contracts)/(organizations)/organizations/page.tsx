@@ -132,6 +132,7 @@ const Page = () => {
 
   const onExcelExport = useCallback(() => {
     const params = {
+      columnKeys: ["orgId", "orgName", "activeContractTypes", "primaryContact", "assignedTo", "activeContracts"],
       fileName: "contacts.xlsx",
       processCellCallback: (params: ProcessCellForExportParams) => {
         const { value } = params;
