@@ -17,8 +17,8 @@ const Actions = (params: any) => {
   const { studentId, handleShowStudentSec, handleShowDelete } = params.value;
   return (
     <>
-      <Button className={`${styles.icons}`} variant="" onClick={() => handleShowStudentSec(studentId)}>
-        <span aria-hidden="true" className="bi bi-pencil-fill pe-2"></span>
+      <Button className={`${styles.icons} px-0`} variant="" onClick={() => handleShowStudentSec(studentId)}>
+        <span aria-hidden="true" className="bi bi-pencil-fill"></span>
       </Button>
       <Button className={`${styles.icons}`} variant="" onClick={() => handleShowDelete(studentId)}>
         <span aria-hidden="true" className="bi bi-trash-fill"></span>
@@ -83,47 +83,59 @@ const ExchangeBalance = ({ contractId }: { contractId: string }) => {
         headerName: "Student Name",
         cellRenderer: 'First Last',
         cellStyle: { textAlign: "start" },
+        floatingFilter: true,
         headerClass: "contractHead"
       },
       { 
         field: "studentId", 
         headerName: "Student ID",
         cellStyle: { textAlign: "start" },
+        floatingFilter: true,
+        hide: true,
         headerClass: "contractHead"
       },
       { 
         field: "primaryMajor", 
         headerName: "Primary Major",
         cellStyle: { textAlign: "start" },
+        floatingFilter: true,
+        hide: true,
         headerClass: "contractHead"
       },
       { 
         field: "primaryMinor", 
         headerName: "Primary Minor",
         cellStyle: { textAlign: "start" },
+        floatingFilter: true,
+        hide: true,
         headerClass: "contractHead"
       },
       { 
         field: "gpa", 
         headerName: "GPA",
         cellStyle: { textAlign: "start" },
+        floatingFilter: true,
+        hide: true,
         headerClass: "contractHead"
       },
       { 
         field: "homeCampus", 
         headerName: "Home Campus",
         cellStyle: { textAlign: "start" },
+        floatingFilter: true,
+        hide: true,
         headerClass: "contractHead"
       },
-      { field: "email", headerName: "Email",cellStyle: { textAlign: "start" },headerClass: "contractHead"},
-      { field: "balanceType", headerName: "Balance Type" ,cellStyle: { textAlign: "start"},headerClass: "contractHead"},
-      { field: "balanceValue", headerName: "Balance Value" ,cellStyle: { textAlign: "start"},headerClass: "contractHead"},
-      { field: "date", headerName: "Date Added",cellStyle: { textAlign: "start" },headerClass: "contractHead",cellRenderer: 'test'},
-      { field: "addedBy", headerName: "Added By",cellStyle: { textAlign: "start" },headerClass: "contractHead",cellRenderer: 'test1'},
+      { field: "email", headerName: "Email",cellStyle: { textAlign: "start" },floatingFilter: true, headerClass: "contractHead"},
+      { field: "balanceType", headerName: "Balance Type" ,cellStyle: { textAlign: "start"},floatingFilter: true, headerClass: "contractHead"},
+      { field: "balanceValue", headerName: "Balance Value" ,cellStyle: { textAlign: "start"},floatingFilter: true, headerClass: "contractHead"},
+      { field: "date", headerName: "Date Added",cellStyle: { textAlign: "start" },floatingFilter: true, headerClass: "contractHead",cellRenderer: 'test'},
+      { field: "addedBy", headerName: "Added By",cellStyle: { textAlign: "start" },floatingFilter: true, headerClass: "contractHead",cellRenderer: 'test1'},
       {
         field: "actions",
         headerName: "Actions",
         cellRenderer: Actions,
+        floatingFilter: false,
         valueGetter: (params: any) => ({
           studentId: params.data?.guid,
           handleShowStudentSec: handleShowStudentSec,
@@ -143,7 +155,6 @@ const ExchangeBalance = ({ contractId }: { contractId: string }) => {
       flex: 1,
       sortable: true,
       filter: "agTextColumnFilter",
-      floatingFilter: true,
       suppressMenu: true,
       minWidth: 100,
       cellStyle: { textAlign: "center" },
