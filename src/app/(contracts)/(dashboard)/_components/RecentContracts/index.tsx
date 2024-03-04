@@ -25,25 +25,33 @@ const RecentContracts = () => {
         </div>
       </div>
       <div className={`${styles.recent__contracts__container} px-3 py-2`}>
-        {recentContracts?.data.contracts.map((contract: any) => {
-          return (
-            <div
-              key={contract.guid}
-              className="d-flex justify-content-between border-bottom pb-2 pt-3"
-            >
-              <span>{contract.name}</span>
-              <Badge
-                className={
-                  contract.contractType.contractTypeId === 1
-                    ? styles.type__exchange
-                    : styles.type__general
-                }
-              >
-                {contract.contractType.name}
-              </Badge>
-            </div>
-          );
-        })}
+        {isError ? (
+          <div className="d-flex justify-content-center align-items-center h-100">
+            Error fetching contracts. Please try again later.
+          </div>
+        ) : (
+          <>
+            {recentContracts?.data.contracts.map((contract: any) => {
+              return (
+                <div
+                  key={contract.guid}
+                  className="d-flex justify-content-between border-bottom pb-2 pt-3"
+                >
+                  <span>{contract.name}</span>
+                  <Badge
+                    className={
+                      contract.contractType.contractTypeId === 1
+                        ? styles.type__exchange
+                        : styles.type__general
+                    }
+                  >
+                    {contract.contractType.name}
+                  </Badge>
+                </div>
+              );
+            })}
+          </>
+        )}
       </div>
     </div>
   );

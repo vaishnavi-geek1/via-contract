@@ -102,28 +102,34 @@ const BalanceTracker = () => {
           </span>
         </div> */}
       </div>
-      <div className={`${styles.balance__tracker__container} px-3 py-2`}>
-        <Row className="d-flex align-items-center justify-content-center">
-          <Col className={`${styles.pie__chart}`}><AgChartsReact options={options} /></Col>
-          <Col className={styles.legend_container}>
-            <div>
-              <div className="d-flex gap-3 mb-2">
-                <div className={styles.legend__incoming}></div>
-                <div className={styles.legend__wrapper}>
-                  <span>Incoming</span>
-                  <span>000% • 00</span>
+      <div className="px-3 py-2">
+        {isError ? (
+          <div className={styles.fetch__message}>
+            Error fetching balance. Please try again later.
+          </div>
+        ) : (
+          <Row className="d-flex align-items-center justify-content-center pb-2">
+            <Col className={`${styles.pie__chart}`}><AgChartsReact options={options} /></Col>
+            <Col className={styles.legend_container}>
+              <div>
+                <div className="d-flex gap-3 mb-2">
+                  <div className={styles.legend__incoming}></div>
+                  <div className={styles.legend__wrapper}>
+                    <span>Incoming</span>
+                    <span>000% • 00</span>
+                  </div>
+                </div>
+                <div className="d-flex gap-3">
+                  <div className={styles.legend__outgoing}></div>
+                  <div className={styles.legend__wrapper}>
+                    <span>Outgoing</span>
+                    <span>000% • 00</span>
+                  </div>
                 </div>
               </div>
-              <div className="d-flex gap-3">
-                <div className={styles.legend__outgoing}></div>
-                <div className={styles.legend__wrapper}>
-                  <span>Outgoing</span>
-                  <span>000% • 00</span>
-                </div>
-              </div>
-            </div>
-          </Col>
-        </Row>
+            </Col>
+          </Row>
+        )}
       </div>
     </div>
   );

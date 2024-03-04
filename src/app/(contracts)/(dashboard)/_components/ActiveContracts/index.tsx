@@ -81,7 +81,13 @@ const ActiveContracts = () => {
         </div>
       </div>
       <div className={`${styles.active__contracts__container} px-3 py-2`}>
-        <AgChartsReact options={options} />
+        {isError ? (
+          <div className="d-flex justify-content-center align-items-center h-100">
+            Error fetching contracts. Please try again later.
+          </div>
+        ) : (
+          <AgChartsReact options={options} />
+        )}
       </div>
     </div>
   );
