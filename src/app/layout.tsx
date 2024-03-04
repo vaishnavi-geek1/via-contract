@@ -13,8 +13,7 @@ const RootLayout = ({ children }: { children: React.ReactNode }) => {
 
   if (typeof window !== "undefined") {
     const subdomainClient = window.location.hostname.split(".").at(0)
-    console.log('subdomainClient', subdomainClient)
-
+    
     const { subdomain } = cookie
 
     if (subdomainClient !== subdomain) {
