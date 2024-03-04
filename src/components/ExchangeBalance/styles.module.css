@@ -7,7 +7,7 @@
 
 @media (max-width: 1440px) {
     .icons{
-        padding:10px 5px;
+        padding:10px 0px !important;
     }
 }
 
