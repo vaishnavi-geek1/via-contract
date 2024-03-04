@@ -91,6 +91,7 @@ const Page = () => {
   };
 
   const [columnDefs, setColumnDefs] = useState([
+    { field: "orgId", headerName: "Associated Organization ID", hide: true },
     {
       field: "orgName",
       headerName: "Partner Organization",
@@ -119,6 +120,7 @@ const Page = () => {
 
   const onCSVExport = useCallback(() => {
     const params = {
+      columnKeys: ["orgId", "orgName", "activeContractTypes", "primaryContact", "assignedTo", "activeContracts"],
       fileName: "contacts.csv",
       processCellCallback: (params: ProcessCellForExportParams) => {
         const { value } = params;
