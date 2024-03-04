@@ -59,5 +59,11 @@
   height: 16px;
   border-radius: 100px;
   background-color: #6DA6C2;
+}
 
+.fetch__message {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 260px;
 }

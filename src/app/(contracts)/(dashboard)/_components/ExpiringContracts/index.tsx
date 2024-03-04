@@ -41,8 +41,8 @@ const ExpiringContracts = () => {
   };
 
   const [columnDefs, setColumnDefs] = useState([
-    { 
-      field: "contractName", 
+    {
+      field: "contractName",
       headerName: "Contract Name",
       cellRenderer: renderContractName,
       getQuickFilterText: (params: any) => params.data?.contractName
@@ -119,20 +119,32 @@ const ExpiringContracts = () => {
         </div>
       </div>
       <div className="px-3 py-2 ag-theme-alpine" style={{ height: 235 }}>
-        <AgGridReact
-          ref={gridRef}
-          rowData={rowData}
-          defaultColDef={defaultColDef}
-          columnDefs={columnDefs}
-          animateRows={true}
-        />
+        {isError ? (
+          <div className="d-flex justify-content-center align-items-center h-100">
+            Error fetching contracts. Please try again later.
+          </div>
+        ) : rowData?.length === 0 ? (
+          <div className="d-flex justify-content-center align-items-center h-100">
+            No contracts found.
+          </div>
+        ) : (
+          <AgGridReact
+            ref={gridRef}
+            rowData={rowData}
+            defaultColDef={defaultColDef}
+            columnDefs={columnDefs}
+            animateRows={true}
+          />
+        )}
       </div>
       <div>
-        <Button href="/contracts" variant="link" className="px-4 pb-2">
-          <span className={nunito.className}>
-            View All<i className="bi bi-chevron-right ps-2"></i>
-          </span>
-        </Button>
+        {(!isError || rowData?.length !== 0) && (
+          <Button href="/contracts" variant="link" className="px-4 pb-2">
+            <span className={nunito.className}>
+              View All<i className="bi bi-chevron-right ps-2"></i>
+            </span>
+          </Button>
+        )}
       </div>
     </div>
   );

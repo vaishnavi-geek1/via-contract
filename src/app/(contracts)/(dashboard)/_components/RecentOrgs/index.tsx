@@ -11,7 +11,7 @@ import { ProcessCellForExportParams } from "ag-grid-enterprise";
 import Link from "next/link";
 
 const RecentOrgs = () => {
-  const { data: recentOrgs, isLoading, error } = useGetRecentOrgsQuery([]);
+  const { data: recentOrgs, isLoading, isError } = useGetRecentOrgsQuery([]);
 
   const gridRef = useRef<AgGridReact>(null);
 
@@ -53,9 +53,9 @@ const RecentOrgs = () => {
   };
 
   const [columnDefs, setColumnDefs] = useState([
-    { 
-      field: "orgName", 
-      headerName: "Partner Organization", 
+    {
+      field: "orgName",
+      headerName: "Partner Organization",
       minWidth: 400,
       cellRenderer: renderOrgName,
       getQuickFilterText: (params: any) => params.data?.orgName
@@ -126,20 +126,32 @@ const RecentOrgs = () => {
         </div>
       </div>
       <div className="px-3 py-2 ag-theme-alpine" style={{ height: 235 }}>
-        <AgGridReact
-          ref={gridRef}
-          rowData={rowData}
-          defaultColDef={defaultColDef}
-          columnDefs={columnDefs}
-          animateRows={true}
-        />
+        {isError ? (
+          <div className="d-flex justify-content-center align-items-center h-100">
+            Error fetching organizations. Please try again later.
+          </div>
+        ) : rowData?.length === 0 ? (
+          <div className="d-flex justify-content-center align-items-center h-100">
+            No organizations found.
+          </div>
+        ) : (
+          <AgGridReact
+            ref={gridRef}
+            rowData={rowData}
+            defaultColDef={defaultColDef}
+            columnDefs={columnDefs}
+            animateRows={true}
+          />
+        )}
       </div>
       <div>
-        <Button href="/organizations" variant="link" className="px-4 pb-2">
-          <span className={nunito.className}>
-            View All<i className="bi bi-chevron-right ps-2"></i>
-          </span>
-        </Button>
+        {(!isError || rowData?.length !== 0) && (
+          <Button href="/organizations" variant="link" className="px-4 pb-2">
+            <span className={nunito.className}>
+              View All<i className="bi bi-chevron-right ps-2"></i>
+            </span>
+          </Button>
+        )}
       </div>
     </div>
   );
