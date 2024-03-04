@@ -272,7 +272,7 @@ const Page = () => {
                   rowData={rowData}
                   gridHeight={802}
                   onSelectionChanged={onSelectionChanged}
-                  paginationPageSize={15}
+                  paginationPageSize={20}
                   quickFilterText={searchText}
                 />
               )}

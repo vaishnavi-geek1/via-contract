@@ -213,7 +213,7 @@ const ContactList = ({ partnerOrgId }: { partnerOrgId: string }) => {
             columnDefs={columnDefs}
             defaultColDef={defaultColDef}
             rowData={contacts?.data}
-            paginationPageSize={15}
+            paginationPageSize={20}
             quickFilterText={searchText}
             onCellKeyDown={onCellKeyDown}
           />

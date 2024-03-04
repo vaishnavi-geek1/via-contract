@@ -386,7 +386,7 @@ const Page = () => {
                   rowData={rowData}
                   gridHeight={754}
                   enableRangeSelection={true}
-                  paginationPageSize={15}
+                  paginationPageSize={20}
                   onSelectionChanged={onSelectionChanged}
                   quickFilterText={searchText}
                   onCellKeyDown={onCellKeyDown}
