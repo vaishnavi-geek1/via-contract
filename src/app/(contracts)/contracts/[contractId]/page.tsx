@@ -241,7 +241,7 @@ const Page = ({
                 className="w-100 d-flex justify-content-between align-items-center px-3"
               >
                 {selectedTab?.charAt(0).toUpperCase() + selectedTab?.slice(1)}
-                <i className="bi bi-chevron-down ps-2"></i>
+                <span aria-hidden="true" className="bi bi-chevron-down ps-2"></span>
               </Dropdown.Toggle>
 
               <Dropdown.Menu className="w-100 text-center">

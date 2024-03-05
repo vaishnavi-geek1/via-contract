@@ -195,9 +195,9 @@ const OrgInfoMobile = ({ partnerOrgId }: { partnerOrgId: string }) => {
               <span>
                 {!extended ? "View More" : "View Less"}
                 {!extended ? (
-                  <i className="bi bi-chevron-down ps-2"></i>
+                  <span aria-hidden="true" className="bi bi-chevron-down ps-2"></span>
                 ) : (
-                  <i className="bi bi-chevron-up ps-2"></i>
+                  <span aria-hidden="true" className="bi bi-chevron-up ps-2"></span>
                 )}
               </span>
             </Button>
