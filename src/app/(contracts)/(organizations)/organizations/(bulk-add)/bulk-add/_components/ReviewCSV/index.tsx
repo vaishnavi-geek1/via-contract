@@ -28,6 +28,7 @@ const ReviewCSV = (orgList:any) => {
     let assignedTo =
       data?.createPartnerOrganizationRequest?.assignedTo;
     let website = data?.createPartnerOrganizationRequest?.websiteUrl;
+    let phone = data?.createPartnerOrganizationRequest?.phoneNumber;
     let address1 = data?.createPartnerOrganizationRequest?.address1;
     let address2 = data?.createPartnerOrganizationRequest?.address2;
     let city = data?.createPartnerOrganizationRequest?.city;
@@ -43,6 +44,7 @@ const ReviewCSV = (orgList:any) => {
       orgName,
       assignedTo,
       website,
+      phone,
       address1,
       address2,
       city,
@@ -69,6 +71,7 @@ const ReviewCSV = (orgList:any) => {
     },
     { field: "assignedTo", headerName: "Assigned To",tooltipField: 'assignedTo' },
     { field: "website", headerName: "Website URL",tooltipField: 'website' },
+    { field: "phone", headerName: "Phone number",tooltipField: 'phone' },
     { field: "address1", headerName: "Address 1",tooltipField: 'address1' },
     { field: "address2", headerName: "Address 2",tooltipField: 'address2' },
     { field: "city", headerName: "City",tooltipField: 'city' },
