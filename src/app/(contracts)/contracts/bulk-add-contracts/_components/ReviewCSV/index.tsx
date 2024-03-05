@@ -27,12 +27,12 @@ const ReviewCSV = (conList:any) => {
   const _mapOrgs = (data: any) => {
     let conName = data?.contractRequest?.contractName;
     let partnerOrg =
-      data?.contractRequest?.partnerOrganizationDetails?.partnerOrgName;
+      data?.contractRequest?.associatedPartnerOrganization;
     let contractType = data?.contractRequest?.contractType;
     let assignedTo = data?.contractRequest?.assignedTo;
-    let effectiveDate = data?.contractRequest?.effectiveDate;
+    let effectiveDate = data?.contractRequest?.contractEffectiveDate;
     let expiryDate = data?.contractRequest?.contractExpiryDate;
-    let enableBalanceTrack = data?.contractRequest?.enableBalanceTracking;
+    let enableBalanceTrack = data?.contractRequest?.enableBalanceTracking ? 'true' : 'false';
     let incomingBalance = data?.contractRequest?.incomingBalance;
     let outgoingBalance = data?.contractRequest?.outgoingBalance;
     let trackBy = data?.contractRequest?.trackBy;
