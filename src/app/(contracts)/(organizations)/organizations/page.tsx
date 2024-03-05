@@ -235,7 +235,7 @@ const Page = () => {
                   <Dropdown>
                     <Dropdown.Toggle variant="primary" id="dropdown-toggle">
                       <span className="fw-bold">
-                        <i className="bi bi-plus pe-2"></i>
+                        <span aria-hidden="true" className="bi bi-plus pe-2"></span>
                         Add Organization
                       </span>
                     </Dropdown.Toggle>

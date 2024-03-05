@@ -191,7 +191,7 @@ const ContactList = ({ partnerOrgId }: { partnerOrgId: string }) => {
           <div className="mx-2">
             <Button onClick={() => handleShowAddContact(null)}>
               <span className="fw-bold">
-                <i className="bi bi-plus pe-2"></i>
+                <span aria-hidden="true" className="bi bi-plus pe-2"></span>
                 Add Contact
               </span>
             </Button>
