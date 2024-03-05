@@ -133,7 +133,7 @@ const Page = () => {
                       className={`${styles.bulk__step} ${styles.step__completed}`}
                     >
                       <span>
-                        <i className="bi bi-check"></i>
+                        <span aria-hidden="true" className="bi bi-check"></span>
                       </span>
                     </div>
                   )
@@ -154,7 +154,7 @@ const Page = () => {
                       className={`${styles.bulk__step} ${styles.step__completed}`}
                     >
                       <span>
-                        <i className="bi bi-check"></i>
+                        <span aria-hidden="true" className="bi bi-check"></span>
                       </span>
                     </div>
                   )

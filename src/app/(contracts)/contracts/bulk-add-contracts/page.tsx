@@ -209,7 +209,7 @@ const Page = () => {
       return (
         <>
           <div className={`${styles.count} ${styles.succesCount}`}>
-            <i className="bi bi-check"></i>
+            <span aria-hidden="true" className="bi bi-check"></span>
           </div>
           <span>Contract Documents</span>
         </>
@@ -254,7 +254,7 @@ const Page = () => {
                   ) : (
                     (activeStep === 2 || activeStep === 3) && (
                       <div className={`${styles.count} ${styles.succesCount}`}>
-                        <i className="bi bi-check"></i>
+                        <span aria-hidden="true" className="bi bi-check"></span>
                       </div>
                     )
                   )}
