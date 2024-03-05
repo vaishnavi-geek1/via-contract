@@ -205,13 +205,13 @@ const ExchangeBalance = ({ contractId }: { contractId: string }) => {
   return (
     <section className="bg-body py-4 rounded-3 bg-white content-container p-3 shadow">
       <div className="d-xl-flex d-lg-flex align-items-end justify-content-between">
-        <div className="d-xl-flex d-lg-flex d-sm-flex align-items-center justify-content-between">
+        <div className="d-xl-flex d-lg-flex align-items-center justify-content-between">
           <Search
             placeholder="Search Balances"
             handleSearchChange={handleSearchChange}
           />
         </div>
-        <div className="d-xl-flex d-lg-flex d-sm-flex align-items-center justify-content-between">
+        <div className="d-xl-flex d-lg-flex align-items-center justify-content-between">
             <ExportGridButton
               onCSVExport={onCSVExport}
               onExcelExport={onExcelExport}

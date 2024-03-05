@@ -192,7 +192,7 @@ const Page = ({
         <ContractSidebar contractId={contractId} />
         <div className="container-fluid px-4 w-100 bg-light">
           <ContractInfoMobile contractId={contractId} />
-          <div className="mt-2 d-xl-flex d-lg-flex d-md-block d-sm-flex justify-content-between">
+          <div className="mt-2 d-xl-flex d-lg-flex d-md-block justify-content-between">
             <div>
               <Breadcrumb className="pt-3 d-none d-sm-block">
                 <Breadcrumb.Item href="/">Home</Breadcrumb.Item>
