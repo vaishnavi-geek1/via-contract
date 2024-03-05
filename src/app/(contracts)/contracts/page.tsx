@@ -314,7 +314,7 @@ const Page = () => {
                       id="dropdown-toggle"
                     >
                       <span className="fw-bold mx-4">
-                        Actions<i className="bi bi-chevron-down ps-2"></i>
+                        Actions<span aria-hidden="true" className="bi bi-chevron-down ps-2"></span>
                       </span>
                     </Dropdown.Toggle>
 
