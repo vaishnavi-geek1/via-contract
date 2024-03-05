@@ -40,6 +40,7 @@ const ReviewCSV = (conList:any) => {
     let associatedPartnerOrg = data?.contractRequest?.associatedPartnerOrganization;
     let contractPrimaryContact = data?.contractRequest?.contractPrimaryContact;
     let checkValid = data?.valid
+    let errors = data?.validationErrors;
     let contract = {
       conName,
       partnerOrg,
@@ -54,7 +55,8 @@ const ReviewCSV = (conList:any) => {
       totalValue,
       associatedPartnerOrg,
       contractPrimaryContact,
-      checkValid
+      checkValid,
+      errors
     };
 
     return contract;

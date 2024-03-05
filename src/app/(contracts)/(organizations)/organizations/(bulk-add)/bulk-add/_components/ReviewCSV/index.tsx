@@ -40,6 +40,7 @@ const ReviewCSV = (orgList:any) => {
     let primaryContactEmail = data?.createPartnerOrganizationRequest?.primaryContactEmail;
     let primaryContactJobTitle = data?.createPartnerOrganizationRequest?.primaryContactJobTitle;
     let primaryContactDepartment = data?.createPartnerOrganizationRequest?.primaryContactDepartment;
+    let errors = data?.validationErrors;
     let contract = {
       orgName,
       assignedTo,
@@ -55,7 +56,8 @@ const ReviewCSV = (orgList:any) => {
       primaryContactPhone,
       primaryContactEmail,
       primaryContactJobTitle,
-      primaryContactDepartment
+      primaryContactDepartment,
+      errors
     };
 
     return contract;

@@ -77,7 +77,6 @@ const Page = () => {
     try {
       setApiError("");
       setConDocumentsList("");
-      localStorage.setItem("bulkConError", "");
       let uploadData: any = uploadFileArr;
       let formData = new FormData();
       uploadData.forEach((file: any, i: any) => {
@@ -88,14 +87,12 @@ const Page = () => {
       }).unwrap();
 
       if (!response?.data?.areAllContractsCreated) {
+        let showError = response?.data?.uploadBulkContractResponse?.map((item:any) => item?.validationErrors)
+        const combinedValidationErrors = [].concat(...showError);
         setApiError(
-          response?.data?.uploadBulkContractResponse?.[0]?.validationErrors
+          combinedValidationErrors
         );
         setActiveStep(activeStep + 1);
-        localStorage.setItem(
-          "bulkConError",
-          response?.data?.uploadBulkContractResponse?.[0]?.validationErrors
-        );
       } else {
         setActiveStep(3);
       }
