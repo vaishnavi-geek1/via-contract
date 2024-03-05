@@ -2,7 +2,7 @@ import React, { useCallback, useState } from 'react';
 import { useDropzone, FileWithPath } from 'react-dropzone';
 import styles from "./styles.module.css";
 import Image from 'next/image';
-import { Form } from 'react-bootstrap';
+import { Button, Form } from 'react-bootstrap';
 
 interface FileUploadProps {
   onFilesChange: (files: FileWithPath[]) => void;
@@ -41,7 +41,8 @@ const FileUpload: React.FC<FileUploadProps> = ({ onFilesChange, onFileDelete, er
   return (
     <div>
         <div {...getRootProps()} className={`bg-light border rounded w-100 ${styles.uploadButton}`}>
-            <input {...getInputProps()} />
+            <label htmlFor="fileInput" style={{visibility:'hidden'}}>Choose file</label>
+            <input id="fileInput" {...getInputProps()} />
             <Image src="/icon-wrapper.png" fill alt="avatar" className={`uploadImg`} />
             <div className="w-100">
                 <p className={`mt-3 ${styles.text}`}>Click or drag files to this area to upload</p>
@@ -56,8 +57,15 @@ const FileUpload: React.FC<FileUploadProps> = ({ onFilesChange, onFileDelete, er
         <div className="d-flex mt-2 flex-wrap">
             {filesList?.map((item:any,i:any) => {
                 return <div className="border rounded p-3 my-1 mx-1" key={i}>
-                    {item?.name} 
-                    <i className={`bi bi-trash-fill px-2 pt-1 ${styles.deleteIcon}`} onClick={() => onFileDelete(item)}></i>
+                  {item?.name} 
+                  <Button
+                    variant="outline-danger"
+                    className={styles.fileDelBtn}
+                    onClick={() => onFileDelete(item)}
+                    aria-label="delete file"
+                  >
+                    <span aria-hidden="true" className={`bi bi-trash-fill px-2 pt-1 ${styles.deleteIcon}`}></span>
+                  </Button>
                 </div>
             })}
         </div>

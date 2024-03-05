@@ -23,3 +23,13 @@
 .text{
     font-weight: 600;
 }
+
+.fileDelBtn{
+    border: none;
+    padding: 2px;
+    margin: 0 5px;
+}
+
+.fileDelBtn:hover,.fileDelBtn:focus, .fileDelBtn:active{
+    background-color: transparent !important;
+}
