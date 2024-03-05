@@ -780,7 +780,7 @@ const Page = () => {
             <span className="fw-bold">Go Back to Contracts</span>
           </Button>
           <Button onClick={() => renderRedirection()}>
-            Go to Contract <i className="bi bi-arrow-right-short"></i>
+            Go to Contract <span aria-hidden="true" className="bi bi-arrow-right-short"></span>
           </Button>
         </div>
       </Col>
@@ -822,7 +822,7 @@ const Page = () => {
                   ) : (
                     (activeStep === 2 || activeStep === 3) && (
                       <div className={`${styles.count} ${styles.succesCount}`}>
-                        <i className="bi bi-check"></i>
+                        <span aria-hidden="true" className="bi bi-check"></span>
                       </div>
                     )
                   )}
@@ -837,7 +837,7 @@ const Page = () => {
                   ) : (
                     activeStep === 3 && (
                       <div className={`${styles.count} ${styles.succesCount}`}>
-                        <i className="bi bi-check"></i>
+                        <span aria-hidden="true" className="bi bi-check"></span>
                       </div>
                     )
                   )}
@@ -917,12 +917,12 @@ const Page = () => {
                                 aria-hidden="true"
                               />
                               <span className="ps-2">
-                                Next <i className="bi bi-arrow-right-short"></i>
+                                Next <span aria-hidden="true" className="bi bi-arrow-right-short"></span>
                               </span>
                             </>
                           ) : (
                             <span>
-                              Next <i className="bi bi-arrow-right-short"></i>
+                              Next <span aria-hidden="true" className="bi bi-arrow-right-short"></span>
                             </span>
                           )}
                         </Button>
