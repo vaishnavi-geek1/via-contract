@@ -51,7 +51,7 @@
 }
 
 .con_status_text{
-    color: var(--themePrimaryBg);
+    color: var(--success-text, #0E5B2F);
     font-weight: 500;
 }
 
@@ -85,6 +85,12 @@
       width: 250px;
     }
 
+    .actionsCon{
+        margin-bottom: 10px;
+    }
+}
+
+@media (max-width: 480px) {
     .expire_contract{
         margin-bottom: 10px;
     }

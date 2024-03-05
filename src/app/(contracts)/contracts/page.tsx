@@ -242,7 +242,7 @@ const Page = () => {
             <Breadcrumb.Item aria-label="Contract Home" href="/">Home</Breadcrumb.Item>
             <Breadcrumb.Item active>Contracts</Breadcrumb.Item>
           </Breadcrumb>
-          <div className="d-xl-flex d-lg-flex d-sm-flex justify-content-between">
+          <div className="d-xl-flex d-lg-flex justify-content-between">
             <div>
               <h1 className={`mb-0 ${nunito.className} ${styles.page__title}`}>
                 Contracts
@@ -260,7 +260,7 @@ const Page = () => {
                     Expiring Contracts
                     <p className="mb-0">Next 90 Days</p>
                   </div>
-                  <div className="d-xl-flex d-lg-flex d-sm-flex justify-content-between align-items-center">
+                  <div className="d-xl-flex d-lg-flex justify-content-between align-items-center">
                     <div className="px-0">
                       <span aria-hidden="true" className="bi bi-graph-up-arrow"></span>
                     </div>
@@ -276,7 +276,7 @@ const Page = () => {
                     <p className="mb-0">Last 30 Days</p>
                   </div>
 
-                  <div className="d-xl-flex d-lg-flex d-sm-flex justify-content-between align-items-center">
+                  <div className="d-xl-flex d-lg-flex justify-content-between align-items-center">
                     <div className="px-0">
                       <span aria-hidden="true" className="bi bi-graph-up-arrow"></span>
                     </div>
@@ -295,7 +295,7 @@ const Page = () => {
                 placeholder="Search Contracts"
                 handleSearchChange={handleSearchChange}
               />
-              <div className="d-xl-flex d-lg-flex d-sm-flex justify-content-between flex-grow-1 align-items-center">
+              <div className="d-xl-flex d-lg-flex justify-content-between flex-grow-1 align-items-center">
                 <div>
                   {/* <span className="fw-bold">
                   <i className="bi bi-plus"></i> Save View
@@ -306,8 +306,8 @@ const Page = () => {
                   onExcelExport={onExcelExport}
                 />
               </div>
-              <div className="d-xl-flex d-lg-flex d-sm-flex  align-items-center justify-content-evenly">
-                <div className="mx-2">
+              <div className="d-xl-flex d-lg-flex align-items-center justify-content-evenly">
+                <div className={`mx-2 ${styles.actionsCon}`}>
                   <Dropdown className="mb-2 mb-sm-0 mb-xxl-0">
                     <Dropdown.Toggle
                       variant="outline-primary"
