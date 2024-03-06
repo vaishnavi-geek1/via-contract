@@ -12,6 +12,7 @@ import AddStudent from "../Students/AddStudent";
 import { AgGridReact } from "ag-grid-react";
 import ConfirmDeletion from "../common/ConfirmDeletion";
 import ExportGridButton from "../common/ExportGridButton";
+import { useRouter } from "next/navigation";
 
 const Actions = (params: any) => {
   const { studentId, handleShowStudentSec, handleShowDelete } = params.value;
@@ -28,6 +29,7 @@ const Actions = (params: any) => {
 };
 
 const ExchangeBalance = ({ contractId }: { contractId: string }) => {
+  const router = useRouter();
   const [showAddStudent, setAddStudent] = useState(false);
   const [studentId, setStudentId] = useState<string | null>();
   const [showDelete, setShowDelete] = useState(false);
@@ -202,6 +204,10 @@ const ExchangeBalance = ({ contractId }: { contractId: string }) => {
     gridRef.current!.api.exportDataAsExcel(params);
   }, []);
 
+  const handleBulkAddStudents = () => {
+    router.push("/contracts/bulk-add-students");
+  };
+
   return (
     <section className="bg-body py-4 rounded-3 bg-white content-container p-3 shadow">
       <div className="d-xl-flex d-lg-flex align-items-end justify-content-between">
@@ -224,12 +230,18 @@ const ExchangeBalance = ({ contractId }: { contractId: string }) => {
             />
               <div className="mx-2">
                 <Dropdown>
-                  <Dropdown.Toggle variant="primary" id="dropdown-toggle" onClick={() => handleShowStudentSec(null)}>
+                  <Dropdown.Toggle variant="primary" id="dropdown-toggle">
                     <span className="fw-bold">
                       <span aria-hidden="true" className="bi bi-plus pe-2"></span>
                         Add Students
                     </span>
                   </Dropdown.Toggle>
+                  <Dropdown.Menu className="w-100">
+                    <Dropdown.Item className={`text-dark ${styles.menuItem}`} onClick={() => handleShowStudentSec(null)}>
+                      <span>Add Students</span>
+                    </Dropdown.Item>
+                    <Dropdown.Item className={`text-dark ${styles.menuItem}`} onClick={handleBulkAddStudents}><span>Bulk Add</span></Dropdown.Item>
+                  </Dropdown.Menu>
                 </Dropdown>
               </div>
           </div>
