@@ -128,7 +128,7 @@ const ReviewCSV = (orgList:any) => {
           <Info width="45" height="45" />
           <div className={`py-2 px-2`}>
             <span className={`${open_sans.className} ${styles.span1}`}>Unmatched fields detected</span>
-            <p className={`mb-0 ${styles.p}`}>We are failed to upload the current template as it has errors. Please re-upload the template</p>
+            <p className={`mb-0 ${styles.p}`}>We are failed to upload the current template as it has error. Please hover on records to see the errors and re-upload the template.</p>
           </div>
         </div>
       </div>
