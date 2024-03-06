@@ -138,8 +138,8 @@ const Page = () => {
         <p className={`${nunito.className} mb-0`}>
           Select your contract CSV document and upload.
           <Link
-            href="https://ms-api.via-trm-staging.com/via-files/public/templates/import-contracts.csv"
-            className={`${nunito.className} ${styles.subtitle} fw-bold`}
+            href={`${process.env.NEXT_PUBLIC_API_BASEURL}/via-files/public/templates/import-contracts.csv`}
+            className={`${nunito.className} ${styles.subtitle} fw-bold mx-1`}
           >
             Download CSV template
           </Link>
@@ -236,7 +236,7 @@ const Page = () => {
               <span className="d-flex">
                 Bulk upload contracts using a CSV.{"  "}
               <div onClick={() => handleShowBulkCon()}>
-                <Link href="#" className="fw-bold mx-2">
+                <Link href="#" className="fw-bold mx-1">
                   Learn more about bulk adding organizations.
                 </Link>
               </div>
