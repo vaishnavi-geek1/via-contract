@@ -13,10 +13,12 @@ import { useAddOrgBulkFilesMutation } from "@/store/features/api/apiSlice";
 import FileUpload from "@/components/FileUpload";
 import ToastNotification from "@/components/common/ToastNotification";
 import { useRouter } from "next/navigation";
+import Instructions from "./_components/Instructions";
 
 const Page = () => {
   const [activeStep, setActiveStep] = useState(1);
   const [uploadErr, setUploadErr] = useState<string | any>("");
+  const [showBulkOrg, setShowBulkOrg] = useState(false);
   const [uploadFileArr, setUploadFileArr] = useState<string | any>([]);
   const [orgReviewList, setOrgReviewList] = useState<string | any>([]);
   const [showToast, setShowToast] = useState(false);
@@ -25,6 +27,8 @@ const Page = () => {
   const [
     uploadbulkDocuments,{ isLoading, isSuccess }
   ] = useAddOrgBulkFilesMutation();
+  const handleCloseBulkOrg = () => setShowBulkOrg(false);
+  const handleShowBulkOrg = () => setShowBulkOrg(true);
 
   const toggleShowToast = () => {
     setShowToast(!showToast);
@@ -70,11 +74,7 @@ const Page = () => {
         formData,
       }).unwrap();
       if(!response?.data?.areAllOrganizationCreated){
-        let showError = response?.data?.uplodBulkPartnerOrganizationResponse?.map((item:any) => item?.validationErrors)
-        const combinedValidationErrors = [].concat(...showError);
-        setApiError(
-          combinedValidationErrors
-        );
+        setApiError('There was an error while importing a file');
         setActiveStep(activeStep + 1);
       }else{
         setActiveStep(3);
@@ -82,7 +82,7 @@ const Page = () => {
       setOrgReviewList(response?.data?.uplodBulkPartnerOrganizationResponse)
       toggleShowToast();
     } catch (error:any) {
-      setApiError(error?.data?.error?.[0]?.message)
+      setApiError('There was an error while importing a file')
       toggleShowToast();
     }
   };
@@ -113,11 +113,13 @@ const Page = () => {
             <h1 className={`${nunito.className} page-title`}>
               Bulk Add Organizations
             </h1>
-            <span className="">
-              Bulk upload partner organizations using a CSV.{" "}
-              <Link href="#" className="fw-bold">
-                Learn more about bulk adding organizations.
-              </Link>
+            <span className="d-flex">
+              Bulk upload partner organizations using a CSV.{"  "}
+              <div onClick={() => handleShowBulkOrg()}>
+                <Link href="#" className="fw-bold mx-2">
+                  Learn more about bulk adding organizations.
+                </Link>
+              </div>
             </span>
           </div>
           <div className="bg-body mt-3 mb-5 rounded-4 shadow">
@@ -261,6 +263,11 @@ const Page = () => {
           title="Upload Bulk Organization"
           message={isSuccess && !apiError ? "Template uploaded." : apiError ? apiError : "Error Creating"}
           type={isSuccess && !apiError ? "success" : "danger"}
+        />
+
+        <Instructions 
+          show={showBulkOrg}
+          handleClose={handleCloseBulkOrg}
         />
       </main>
     </>
