@@ -1,13 +1,16 @@
-import React from 'react';
+import React, { useMemo } from 'react';
 
-export default () => {
-    let getError = localStorage.getItem("bulkConError");
+export default (props:any) => {
+  const data = useMemo(
+    () => props.api.getDisplayedRowAtIndex(props.rowIndex).data,
+    []
+  );
 
-    return (
-        <div className="custom-tooltip">
-            <p>
-                <span>{getError}</span>
-            </p>
-        </div>
-    );
+  return (
+    <div className="custom-tooltip">
+        <p>
+            <span>{data?.errors}</span>
+        </p>
+    </div>
+  );
 };
