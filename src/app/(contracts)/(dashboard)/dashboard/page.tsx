@@ -30,7 +30,7 @@ const Page = () => {
             <h1 className={`${nunito.className} page-title`}>Dashboard</h1>
             {totalCount && (
               <span>
-                {totalCount?.data.totalContractsCount} Total Contracts with{" "}
+                {totalCount?.data.totalContractsCount} Total Active Contracts with{" "}
                 {totalCount?.data.totalOrganizationsCount} Partner Organizations
               </span>
             )}
