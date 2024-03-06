@@ -277,6 +277,14 @@ export const apiSlice = createApi({
       }),
       invalidatesTags: ["contractsList"],
     }),
+    addStudentsBulkFiles: builder.mutation({
+      query: (data) => ({
+        url: `/cms/contracts/v1/admin-orgs/${orgId}/upload-students`,
+        method: "POST",
+        body: data?.formData,
+      }),
+      invalidatesTags: ["Students"],
+    }),
     getOrgDocuments: builder.query({
       query: (partnerOrgId) => ({
         url: `/cms/contracts/v1/admin-orgs/${orgId}/partner-orgs/${partnerOrgId}/documents`,
@@ -463,6 +471,7 @@ export const {
   useAddContractsMutation,
   useDeleteContractMutation,
   useAddConBulkFilesMutation,
+  useAddStudentsBulkFilesMutation,
   useUploadConDocumentsMutation,
   useGetConDetailsQuery,
   useGetConNotesQuery,

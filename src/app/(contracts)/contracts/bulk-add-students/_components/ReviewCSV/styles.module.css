@@ -1,0 +1,38 @@
+.title {
+    font-size: 21px;
+    font-weight: 600;
+}
+  
+.subtitle {
+    font-size: 14px;
+}
+
+.contractTable{
+    padding: 20px 0px;
+    margin: 20px 0px;
+    margin-bottom: 90px;
+}
+
+.BottomSection{
+    background-color: #FFEFD4;
+    border-radius: 10px;
+}
+
+.span1{
+    font-weight: 600;
+    font-size: 16px;
+}
+
+.p{
+    font-weight: 400;
+}
+
+@media (max-width: 640px){
+    .BottomSection svg{
+        display: none;
+    }
+    .span1,.p{
+        font-weight: 600;
+        font-size: 12px;
+    }
+}
