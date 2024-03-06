@@ -116,7 +116,7 @@ const Page = () => {
             <span className="d-flex">
               Bulk upload partner organizations using a CSV.{"  "}
               <div onClick={() => handleShowBulkOrg()}>
-                <Link href="#" className="fw-bold mx-2">
+                <Link href="#" className="fw-bold mx-1">
                   Learn more about bulk adding organizations.
                 </Link>
               </div>
@@ -185,7 +185,7 @@ const Page = () => {
                         Select your organization CSV document and upload to bulk import organizations.
                         <Link
                           href={`${process.env.NEXT_PUBLIC_API_BASEURL}/via-files/public/templates/import-partner-orgs.csv`}
-                          className={`${nunito.className} ${styles.subtitle} fw-bold`}
+                          className={`${nunito.className} ${styles.subtitle} fw-bold mx-1`}
                         >
                           Download CSV template
                         </Link>
