@@ -1,5 +1,6 @@
 import React from "react";
 import {
+  Button,
   Dropdown,
   DropdownButton,
   OverlayTrigger,
@@ -30,11 +31,13 @@ const ExportGridButton = ({
       <DropdownButton
         role="button"
         title={
-          <span
-            aria-hidden="true"
-            aria-label="export"
-            className="bi bi-cloud-download-fill text-dark"
-          ></span>
+          <Button aria-label="export" className="exportBtn">
+            <span
+              aria-hidden="true"
+              aria-label="export"
+              className="bi bi-cloud-download-fill text-dark"
+            ></span>
+          </Button>
         }
         align="end"
         variant="link"
