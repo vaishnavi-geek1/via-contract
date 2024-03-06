@@ -61,7 +61,6 @@ const Page = () => {
     try {
       setApiError('')
       setOrgReviewList('')
-      localStorage.setItem("bulkError", '');
       let uploadData: any = uploadFileArr;
       let formData = new FormData();
       uploadData.forEach((file: any, i: any) => {
@@ -71,9 +70,12 @@ const Page = () => {
         formData,
       }).unwrap();
       if(!response?.data?.areAllOrganizationCreated){
-        setApiError(response?.data?.uplodBulkPartnerOrganizationResponse?.[0]?.validationErrors)
+        let showError = response?.data?.uplodBulkPartnerOrganizationResponse?.map((item:any) => item?.validationErrors)
+        const combinedValidationErrors = [].concat(...showError);
+        setApiError(
+          combinedValidationErrors
+        );
         setActiveStep(activeStep + 1);
-        localStorage.setItem("bulkError", response?.data?.uplodBulkPartnerOrganizationResponse?.[0]?.validationErrors);
       }else{
         setActiveStep(3);
       }
@@ -163,7 +165,7 @@ const Page = () => {
               </div>
             </div>
             <div className="d-flex justify-content-center">
-              <Col lg={10}>
+              <Col lg={12}>
                 <div className="p-4">
                   {activeStep !== 3 &&<div className="d-flex justify-content-start">
                     <Button
@@ -175,7 +177,7 @@ const Page = () => {
                     </Button>
                   </div>}
                   {activeStep === 1 ? (
-                    <Col lg={10} className="mx-auto">
+                    <Col lg={12} className="mx-auto">
                       <h5 className="mt-5 mb-2">Upload Organization CSV</h5>
                       <p className={`${nunito.className} mb-0`}>
                         Select your organization CSV document and upload to bulk import organizations.
@@ -197,7 +199,7 @@ const Page = () => {
                       </div>
                     </Col>
                   ) : activeStep === 2 ? (
-                    <Col lg={10} className="mx-auto">
+                    <Col lg={12} className="mx-auto">
                       <ReviewCSV orgList={orgReviewList} />
                     </Col>
                   ) : activeStep === 3 ? (
@@ -224,7 +226,7 @@ const Page = () => {
                   ) : (
                     <></>
                   )}
-                  <div className="d-flex justify-content-end gap-3 mb-5 pe-5 me-2">
+                  <div className="d-flex justify-content-end gap-3 mb-5 me-2">
                     {activeStep !== 3 &&
                       <>
                         <Button variant="outline-primary" onClick={() => onRedirect()}>
