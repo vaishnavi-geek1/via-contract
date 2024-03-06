@@ -138,7 +138,7 @@ const Page = () => {
         <p className={`${nunito.className} mb-0`}>
           Select your contract CSV document and upload.
           <Link
-            href="https://ms-api.via-trm-staging.com/via-files/public/templates/import-contracts.csv"
+            href={`${process.env.NEXT_PUBLIC_API_BASEURL}/via-files/public/templates/import-contracts.csv`}
             className={`${nunito.className} ${styles.subtitle} fw-bold`}
           >
             Download CSV template

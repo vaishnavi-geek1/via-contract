@@ -184,7 +184,7 @@ const Page = () => {
                       <p className={`${nunito.className} mb-0`}>
                         Select your organization CSV document and upload to bulk import organizations.
                         <Link
-                          href="https://ms-api.via-trm-staging.com/via-files/public/templates/import-partner-orgs.csv"
+                          href={`${process.env.NEXT_PUBLIC_API_BASEURL}/via-files/public/templates/import-partner-orgs.csv`}
                           className={`${nunito.className} ${styles.subtitle} fw-bold`}
                         >
                           Download CSV template
