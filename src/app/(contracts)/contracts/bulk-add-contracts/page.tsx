@@ -18,6 +18,7 @@ import Header from "@/components/Header";
 import FileUpload from "@/components/FileUpload";
 import Link from "next/link";
 import ReviewCSV from "./_components/ReviewCSV";
+import Instructions from "./_components/Instructions";
 
 type PropType = {
   show: boolean;
@@ -33,12 +34,15 @@ const Page = () => {
   const [position, setPosition] = useState<string | any>("");
   const [activeStep, setActiveStep] = useState(1);
   const [showToast, setShowToast] = useState(false);
+  const [showBulkCon, setShowBulkCon] = useState(false);
   const [uploadErr, setUploadErr] = useState<string | any>("");
   const [uploadFileArr, setUploadFileArr] = useState<string | any>([]);
   const [conDocumentList, setConDocumentsList] = useState<string | any>([]);
   const [apiError, setApiError] = useState<string | any>("");
   const [uploadbulkDocuments, { isLoading, isSuccess }] =
     useAddConBulkFilesMutation();
+  const handleCloseBulkCon = () => setShowBulkCon(false);
+  const handleShowBulkCon = () => setShowBulkCon(true);
 
   useEffect(() => {
     if (window?.innerWidth < 640) {
@@ -87,11 +91,7 @@ const Page = () => {
       }).unwrap();
 
       if (!response?.data?.areAllContractsCreated) {
-        let showError = response?.data?.uploadBulkContractResponse?.map((item:any) => item?.validationErrors)
-        const combinedValidationErrors = [].concat(...showError);
-        setApiError(
-          combinedValidationErrors
-        );
+        setApiError('There was an error while importing a file');
         setActiveStep(activeStep + 1);
       } else {
         setActiveStep(3);
@@ -99,7 +99,7 @@ const Page = () => {
       setConDocumentsList(response?.data?.uploadBulkContractResponse);
       toggleShowToast();
     } catch (error: any) {
-      setApiError(error?.data?.error?.[0]?.message);
+      setApiError('There was an error while importing a file');
       toggleShowToast();
     }
   };
@@ -131,7 +131,7 @@ const Page = () => {
 
   const renderStepOne = () => {
     return (
-      <Col lg={10} className="mx-auto">
+      <Col lg={12} className="mx-auto">
         <h6 className={`mt-5 ${nunito.className} ${styles.title}`}>
           Upload Contract CSV
         </h6>
@@ -233,10 +233,14 @@ const Page = () => {
               <h1 className={`${nunito.className} ${styles.page__title}`}>
                 Bulk Add Contracts
               </h1>
-              <span className="">
-                Bulk upload contracts using a CSV. Learn more about bulk adding
-                contracts.
-              </span>
+              <span className="d-flex">
+                Bulk upload contracts using a CSV.{"  "}
+              <div onClick={() => handleShowBulkCon()}>
+                <Link href="#" className="fw-bold mx-2">
+                  Learn more about bulk adding organizations.
+                </Link>
+              </div>
+            </span>
             </div>
           </div>
 
@@ -267,7 +271,7 @@ const Page = () => {
               <hr></hr>
 
               <Row>
-                <Col lg={10} className="mx-auto">
+                <Col lg={12} className="mx-auto">
                   {activeStep !== 3 && (
                     <div className={`${styles.conBtn}`}>
                       <Button
@@ -285,7 +289,7 @@ const Page = () => {
                   {activeStep === 1 ? (
                     renderStepOne()
                   ) : activeStep === 2 ? (
-                    <Col lg={10} className="mx-auto">
+                    <Col lg={12} className="mx-auto">
                       <ReviewCSV conList={conDocumentList} />
                     </Col>
                   ) : (
@@ -337,6 +341,11 @@ const Page = () => {
               : "Error Creating"
           }
           type={isSuccess && !apiError ? "success" : "danger"}
+        />
+
+        <Instructions 
+          show={showBulkCon}
+          handleClose={handleCloseBulkCon}
         />
       </main>
     </>
