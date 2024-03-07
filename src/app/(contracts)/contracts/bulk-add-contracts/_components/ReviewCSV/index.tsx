@@ -26,8 +26,6 @@ const ReviewCSV = (conList:any) => {
 
   const _mapOrgs = (data: any) => {
     let conName = data?.contractRequest?.contractName;
-    let partnerOrg =
-      data?.contractRequest?.associatedPartnerOrganization;
     let contractType = data?.contractRequest?.contractType;
     let assignedTo = data?.contractRequest?.assignedTo;
     let effectiveDate = data?.contractRequest?.contractEffectiveDate;
@@ -43,7 +41,6 @@ const ReviewCSV = (conList:any) => {
     let errors = data?.validationErrors;
     let contract = {
       conName,
-      partnerOrg,
       contractType,
       assignedTo,
       effectiveDate,
@@ -70,7 +67,6 @@ const ReviewCSV = (conList:any) => {
       tooltipField: 'conName',
       tooltipComponentParams: { color: '#FFF'},
     },
-    { field: "partnerOrg", headerName: "Partner Organization",tooltipField: 'partnerOrg' },
     { field: "contractType", headerName: "Contract Type",tooltipField: 'contractType' },
     { field: "assignedTo", headerName: "Assigned To",tooltipField: 'assignedTo' },
     { field: "effectiveDate", headerName: "Effective Date",tooltipField: 'effectiveDate' },
