@@ -237,7 +237,7 @@ const Page = () => {
                 Bulk upload contracts using a CSV.{"  "}
               <div onClick={() => handleShowBulkCon()}>
                 <Link href="#" className="fw-bold mx-1">
-                  Learn more about bulk adding organizations.
+                  Learn more about bulk adding contracts.
                 </Link>
               </div>
             </span>

@@ -296,7 +296,7 @@ const ContractsList = ({ partnerOrgId }: { partnerOrgId: string }) => {
                           className="ms-sm-4 me-3"
                           onClick={() => handleShowDelete(contract.guid)}
                         >
-                          <i className="bi bi-trash-fill"></i>
+                          <span aria-hidden="true" className="bi bi-trash-fill"></span>
                         </Button>
                         <Link
                           className={styles.view__btn}

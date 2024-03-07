@@ -116,7 +116,7 @@ const NotesList = ({ partnerOrgId }: { partnerOrgId: string }) => {
                         onClick={() => handleShowDelete(note.guid)}
                       >
                         <span className="d-none d-sm-inline">
-                          <i className="bi bi-trash-fill pe-2"></i>
+                          <span aria-hidden="true" className="bi bi-trash-fill pe-2"></span>
                           Delete
                         </span>
                       </Button>

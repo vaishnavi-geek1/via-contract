@@ -345,7 +345,7 @@ const ManageTagsOffcanvas = ({ show, handleClose, handleShow }: PropType) => {
                   onClick={() => handleShowDelete(tagID)}
                 >
                   <span>
-                    <i className="bi bi-trash-fill pe-2"></i>
+                    <span aria-hidden="true" className="bi bi-trash-fill pe-2"></span>
                     Delete Tag
                   </span>
                 </Button>

@@ -31,8 +31,8 @@ type StudentSchema = z.infer<typeof StudentSchema>;
 const AddStudent = ({ show, handleClose, contractId, studentId }: PropType) => {
   const isAddMode = !studentId;
 
-  const [addStudent, { isLoading, isSuccess }] = useAddStudentsMutation();
-  const [updateStudent, { isLoading: isUpdating, isSuccess: isUpdated }] =
+  const [addStudent, { isLoading: isAddLoading, isSuccess: isAddSuccess }] = useAddStudentsMutation();
+  const [updateStudent, { isLoading: isUpdateLoading, isSuccess: isUpdated }] =
     useUpdateStudentMutation();
 
   const [skip, setSkip] = useState(true)
@@ -305,10 +305,10 @@ const AddStudent = ({ show, handleClose, contractId, studentId }: PropType) => {
               </Button>
               <Button
                 variant="primary"
-                disabled={isLoading}
+                disabled={isAddLoading || isUpdateLoading}
                 onClick={handleSubmit(onSubmit)}
               >
-                {isLoading ? (
+                {isAddLoading || isUpdateLoading? (
                   <>
                     <Spinner
                       as="span"
@@ -317,7 +317,7 @@ const AddStudent = ({ show, handleClose, contractId, studentId }: PropType) => {
                       role="status"
                       aria-hidden="true"
                     />
-                    <span className="ps-2">Creating...</span>
+                    <span className="ps-2">{isAddLoading ? 'Creating...' : 'Saving...'}</span>
                   </>
                 ) : (
                   <span>{isAddMode ? 'Add Student' : 'Save'}</span>
@@ -330,9 +330,9 @@ const AddStudent = ({ show, handleClose, contractId, studentId }: PropType) => {
       <ToastNotification
         show={showToast}
         toggleShow={toggleShowToast}
-        title="Student"
-        message={isSuccess || isUpdated ? isSuccess ? "Student Created" : "Changes Saved" : "Error Adding"}
-        type={isSuccess || isUpdated ? "success" : "danger"}
+        title="Student Balance"
+        message={isAddSuccess || isUpdated ? isAddSuccess ? "Student Created" : "Changes Saved" : "Error Adding"}
+        type={isAddSuccess || isUpdated ? "success" : "danger"}
       />
     </>
   );
