@@ -228,12 +228,12 @@ const DocumentList = ({ partnerOrgId }: { partnerOrgId: string }) => {
 
   return (
     <section className="bg-body p-4 border-start border-end border-bottom rounded shadow">
-      <div className="d-flex align-items-end justify-content-between">
+      <div className="d-flex flex-column flex-sm-row align-items-md-end justify-content-between">
         <Search
           placeholder="Search Documents"
           handleSearchChange={handleSearchChange}
         />
-        <div className="d-xl-flex d-lg-flex d-sm-flex  align-items-center justify-content-evenly">
+        <div>
           <Dropdown className={`${styles.documentMenu}`}>
             <Dropdown.Toggle
               variant="outline-primary"

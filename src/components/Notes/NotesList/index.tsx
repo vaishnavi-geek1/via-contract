@@ -64,12 +64,12 @@ const NotesList = ({ partnerOrgId }: { partnerOrgId: string }) => {
 
   return (
     <section className="bg-body p-4 border-start border-end border-bottom rounded shadow">
-      <div className="d-flex align-items-end justify-content-between">
+      <div className="d-flex flex-column flex-sm-row align-items-sm-end justify-content-between">
         <Search
           placeholder="Search Notes"
           handleSearchChange={handleSearchChange}
         />
-        <div>
+        <div className="mt-2 mt-sm-0">
           <Button
             className={styles.add__note__btn}
             onClick={() => handleShowAddNoteModal(null)}
