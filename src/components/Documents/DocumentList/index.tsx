@@ -124,7 +124,7 @@ const DocumentList = ({ partnerOrgId }: { partnerOrgId: string }) => {
     let document: any = params?.data?.selectedDocument;
 
     return (
-      <div className="d-flex align-items-center justify-content-start">
+      <div  className="d-flex align-items-center justify-content-start">
         <div className={`${styles.icon__container} me-2`}>
           <span>
             <span
@@ -140,7 +140,7 @@ const DocumentList = ({ partnerOrgId }: { partnerOrgId: string }) => {
             className={`${styles.file__name} me-2 mb-2`}
             download
           >
-            <span className="">{fileDownload}</span>
+            <span className="text-truncate">{fileDownload}</span>
             <span
               aria-hidden="true"
               className="bi bi-file-earmark-arrow-down-fill ps-2"
@@ -178,7 +178,9 @@ const DocumentList = ({ partnerOrgId }: { partnerOrgId: string }) => {
       cellRenderer: fileDownload,
       headerCheckboxSelection: true,
       checkboxSelection: true,
-      cellStyle: { justifyContent: "flex-start", fontWeight: "700" },
+      flex: 1,
+      minWidth: 220,
+      cellStyle: { justifyContent: "flex-start", fontWeight: "700"},
       getQuickFilterText: (params: any) => params.data.fileDownload,
     },
     {
