@@ -377,7 +377,7 @@ const OrganizationDetails = ({ partnerOrgId }: { partnerOrgId: string }) => {
           className="mx-4"
           onClick={handleShowDelete}
         >
-          <i className="bi bi-trash-fill pe-2"></i>
+          <span aria-hidden="true" className="bi bi-trash-fill pe-2"></span>
           <span>Delete Organization</span>
         </Button>
         <Button

@@ -18,10 +18,10 @@ const Actions = (params: any) => {
   return (
     <>
       <Button id={`action-edit`} aria-label="Edit" className="py-0" variant="link" onClick={() => handleShowAddContact(contactId)}>
-        <i className="bi bi-pencil-fill text-dark"></i>
+        <span aria-hidden="true" className="bi bi-pencil-fill text-dark"></span>
       </Button>
       <Button id={`action-delete`} aria-label="Delete" className="py-0" variant="link" onClick={() => handleShowDelete(contactId)}>
-        <i className="bi bi-trash-fill"></i>
+        <span aria-hidden="true" className="bi bi-trash-fill"></span>
       </Button>
     </>
   );

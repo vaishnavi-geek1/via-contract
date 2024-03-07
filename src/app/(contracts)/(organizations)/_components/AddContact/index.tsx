@@ -182,6 +182,7 @@ const AddContact = ({
                 <Form.Group className="mb-3">
                   <div className="d-flex">
                     <Form.Label htmlFor="phoneNumber">Phone Number</Form.Label>
+                    <TooltipOverlay content="Specify the phone number of the primary contact." />
                   </div>
                   <Form.Control
                     id="phoneNumber"
