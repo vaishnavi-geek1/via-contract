@@ -27,6 +27,7 @@ const ReviewCSV = (studentListing:any) => {
   const _mapOrgs = (data: any) => {
     let studentName = data?.studentRequest?.firstName +' '+data?.studentRequest?.lastName;
     let studentId = data?.studentRequest?.studentId;
+    let contractId = data?.studentRequest?.contractId;
     let primaryMajor = data?.studentRequest?.primaryMajor;
     let primaryMinor = data?.studentRequest?.primaryMinor;
     let gpa = data?.studentRequest?.gpa;
@@ -40,6 +41,7 @@ const ReviewCSV = (studentListing:any) => {
     let student = {
       studentName,
       studentId,
+      contractId,
       primaryMajor,
       primaryMinor,
       gpa,
@@ -68,6 +70,13 @@ const ReviewCSV = (studentListing:any) => {
       cellStyle: { textAlign: "start" },
       headerClass: "contractHead",
       tooltipField: 'studentId',
+    },
+    { 
+      field: "contractId", 
+      headerName: "Contract ID",
+      cellStyle: { textAlign: "start" },
+      headerClass: "contractHead",
+      tooltipField: 'contractId',
     },
     { 
       field: "primaryMajor", 
