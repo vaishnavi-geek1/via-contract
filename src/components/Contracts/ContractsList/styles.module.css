@@ -94,3 +94,14 @@
   font-weight: 700;
   padding: 4px 8px;
 }
+
+@media (max-width:767px) {
+  .orgViewBtn{
+    display: inherit !important;
+  }
+
+  .orgViewBtn button, .orgViewBtn a{
+    margin-top: 10px;
+    margin-left: 0 !important;
+  }
+}

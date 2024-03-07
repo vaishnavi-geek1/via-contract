@@ -272,7 +272,7 @@ const ContractsList = ({ partnerOrgId }: { partnerOrgId: string }) => {
                         </div>
                       </div>
                     </div>
-                    <div className="mx-2 mx-sm-4 d-flex align-items-center gap-4 justify-content-between">
+                    <div className={`mx-2 mx-sm-4 d-flex align-items-center gap-4 justify-content-between ${styles.orgViewBtn}`}>
                       {contract.contractType.id === 2 && (
                         <div className="d-flex gap-4">
                           <div>
