@@ -205,7 +205,7 @@ const ExchangeBalance = ({ contractId }: { contractId: string }) => {
   }, []);
 
   const handleBulkAddStudents = () => {
-    router.push("/contracts/bulk-add-students");
+    router.push(`/contracts/${contractId}/bulk-add-students`);
   };
 
   return (
@@ -233,12 +233,12 @@ const ExchangeBalance = ({ contractId }: { contractId: string }) => {
                   <Dropdown.Toggle variant="primary" id="dropdown-toggle">
                     <span className="fw-bold">
                       <span aria-hidden="true" className="bi bi-plus pe-2"></span>
-                        Add Students
+                        Add Student
                     </span>
                   </Dropdown.Toggle>
                   <Dropdown.Menu className="w-100">
                     <Dropdown.Item className={`text-dark ${styles.menuItem}`} onClick={() => handleShowStudentSec(null)}>
-                      <span>Add Students</span>
+                      <span>Add Student</span>
                     </Dropdown.Item>
                     <Dropdown.Item className={`text-dark ${styles.menuItem}`} onClick={handleBulkAddStudents}><span>Bulk Add</span></Dropdown.Item>
                   </Dropdown.Menu>

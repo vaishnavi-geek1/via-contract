@@ -1,6 +1,6 @@
 "use client";
 
-import { nunito, open_sans } from "@/app/fonts";
+import { nunito } from "@/app/fonts";
 import styles from "./styles.module.css";
 import Sidebar from "@/components/Sidebar";
 import { Col, Row, Form, Button, Breadcrumb } from "react-bootstrap";
@@ -9,10 +9,6 @@ import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import Image from "next/image";
 import { useAddStudentsBulkFilesMutation } from "@/store/features/api/apiSlice";
-import { SubmitHandler, useForm, Controller } from "react-hook-form";
-import { z } from "zod";
-import { zodResolver } from "@hookform/resolvers/zod";
-import { ContractSchema } from "@/schema/ContractSchema";
 import ToastNotification from "@/components/common/ToastNotification";
 import Header from "@/components/Header";
 import FileUpload from "@/components/FileUpload";
@@ -20,16 +16,12 @@ import Link from "next/link";
 import ReviewCSV from "./_components/ReviewCSV";
 import Instructions from "./_components/Instructions";
 
-type PropType = {
-  show: boolean;
-  handleClose: () => void;
-  conResponse?: any;
-  conIds?: any;
-};
-
-type ContractSchema = z.infer<typeof ContractSchema>;
-
-const Page = () => {
+const Page = ({
+  params
+}: {
+  params: { contractId: string };
+}) => {
+  const { contractId } = params;
   const router = useRouter();
   const [position, setPosition] = useState<string | any>("");
   const [activeStep, setActiveStep] = useState(1);
@@ -43,7 +35,7 @@ const Page = () => {
   useAddStudentsBulkFilesMutation();
   const handleCloseBulkCon = () => setShowBulkCon(false);
   const handleShowBulkCon = () => setShowBulkCon(true);
-
+ 
   useEffect(() => {
     if (window?.innerWidth < 640) {
       setPosition("bottom");
@@ -58,19 +50,11 @@ const Page = () => {
 
   const onBackClick = () => {
     if (activeStep <= 1) {
-      router.push("/contracts");
+      router.push(`/contracts/${contractId}`);
     }
     setActiveStep(activeStep - 1);
     setUploadFileArr([]);
-    resetForm();
   };
-
-  const {
-    formState: { errors, isSubmitSuccessful },
-    reset,
-  } = useForm<ContractSchema>({
-    resolver: zodResolver(ContractSchema),
-  });
 
   const uploadDocuments = async () => {
     if (!uploadFileArr?.length) {
@@ -104,16 +88,12 @@ const Page = () => {
     }
   };
 
-  const resetForm = () => {
-    reset();
-  };
-
   const onRedirect = () => {
     if (activeStep == 2) {
       setActiveStep(activeStep - 1);
       setUploadFileArr([]);
     } else {
-      router.push("/contracts");
+      router.push(`/contracts/${contractId}`);
     }
   };
 
@@ -175,7 +155,7 @@ const Page = () => {
           className={`mt-5 mb-5 d-flex justify-content-center gap-4 ${styles.finalBtns}`}
         >
           <Button
-            onClick={() => router.push("/contracts")}
+            onClick={() => router.push(`/contracts/${contractId}`)}
             variant="outline-secondary"
           >
             <span className="fw-bold">Go Back to Students</span>
@@ -190,7 +170,7 @@ const Page = () => {
       return (
         <>
           <div className={`${styles.count}`}>2</div>
-          <span>Contract Documents </span>
+          <span>CSV Review </span>
         </>
       );
     }
@@ -208,7 +188,7 @@ const Page = () => {
           <div className={`${styles.count} ${styles.succesCount}`}>
             <span aria-hidden="true" className="bi bi-check"></span>
           </div>
-          <span>Contract Documents</span>
+          <span>CSV Review</span>
         </>
       );
     }
@@ -223,7 +203,7 @@ const Page = () => {
         <div className="container-fluid px-4 bg-light">
           <Breadcrumb className="pt-3">
             <Breadcrumb.Item href="/">Home</Breadcrumb.Item>
-            <Breadcrumb.Item href="/contracts">Students</Breadcrumb.Item>
+            <Breadcrumb.Item href={`/contracts/${contractId}`}>{contractId}</Breadcrumb.Item>
             <Breadcrumb.Item href="#" active>
               Bulk Add Students
             </Breadcrumb.Item>
@@ -246,7 +226,7 @@ const Page = () => {
 
           <div className="d-xl-flex d-lg-flex d-sm-flex justify-content-between">
             <div className={`mt-5 w-100 ${styles.create_contract_con}`}>
-              {/* <div className="d-xl-flex d-lg-flex d-sm-flex">
+              <div className="d-xl-flex d-lg-flex d-sm-flex">
                 <div className="d-flex">
                   {activeStep === 1 ? (
                     <div className={`${styles.count} ${styles.activeCount}`}>
@@ -259,16 +239,13 @@ const Page = () => {
                       </div>
                     )
                   )}
-                  {activeStep === 1 || activeStep === 2 ? (
-                    <span>Upload CSV</span>
-                  ) : (
-                    <span>Contract Information</span>
-                  )}
+                  
+                  <span>Upload CSV</span>
                 </div>
                 <div className={`${styles.stepperBar}`}></div>
                 <div className="d-flex">{renderStepper()}</div>
               </div>
-              <hr></hr> */}
+              <hr></hr>
 
               <Row>
                 <Col lg={12} className="mx-auto">
@@ -332,7 +309,7 @@ const Page = () => {
         <ToastNotification
           show={showToast}
           toggleShow={toggleShowToast}
-          title="Upload Bulk Contract"
+          title="Upload Bulk Student"
           message={
             isSuccess && !apiError
               ? "Template uploaded."
