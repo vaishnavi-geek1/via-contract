@@ -128,7 +128,7 @@ const ContractDocumentList = ({ contractId }: { contractId: string }) => {
             className={`${styles.file__name} me-2 mb-2`}
             download
           >
-            <span>{fileDownload}</span>
+            <span className="text-truncate">{fileDownload}</span>
             <span
               aria-hidden="true"
               className="bi bi-file-earmark-arrow-down-fill ps-2"
@@ -165,7 +165,8 @@ const ContractDocumentList = ({ contractId }: { contractId: string }) => {
       headerName: "File Download",
       cellRenderer: fileDownload,
       headerCheckboxSelection: true,
-      checkboxSelection: true,
+      flex: 1,
+      minWidth: 220,
       cellStyle: { justifyContent: "flex-start", fontWeight: "700" },
       getQuickFilterText: (params: any) => params.data.fileDownload,
     },
@@ -204,7 +205,7 @@ const ContractDocumentList = ({ contractId }: { contractId: string }) => {
       cellStyle: { textAlign: "left" },
       resizable: true,
       headerClass: "contractHead"
-    }),[]
+    }), []
   );
 
   const onSelectionChanged = (event: any) => {
@@ -250,13 +251,13 @@ const ContractDocumentList = ({ contractId }: { contractId: string }) => {
             </Dropdown.Toggle>
 
             <Dropdown.Menu>
-              <Dropdown.Item 
-                className="text-dark" 
+              <Dropdown.Item
+                className="text-dark"
                 eventKey="action2">
-                  <span>
-                    <span aria-hidden="true" className="bi bi-box-arrow-down pe-2"></span>
-                    Download
-                  </span>
+                <span>
+                  <span aria-hidden="true" className="bi bi-box-arrow-down pe-2"></span>
+                  Download
+                </span>
               </Dropdown.Item>
             </Dropdown.Menu>
           </Dropdown>
