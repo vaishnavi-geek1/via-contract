@@ -376,6 +376,7 @@ const Page = () => {
               className="mb-1"
               placeholder="Enter Contract Name"
               {...register("contractName")}
+              maxLength={50}
             />
             <Form.Text aria-live="assertive" className="text-danger">
               {errors.contractName?.message}
@@ -579,6 +580,7 @@ const Page = () => {
                               className="mb-1"
                               placeholder="2"
                               {...register("inComingBalance")}
+                              maxLength={999999999}
                             />
                           </div>
                           <Form.Text aria-live="assertive" className="text-danger">
@@ -599,6 +601,7 @@ const Page = () => {
                               placeholder="3"
                               className="form-control"
                               {...register("outGoingBalance")}
+                              maxLength={999999999}
                             />
                           </div>
                           <Form.Text aria-live="assertive" className="text-danger">

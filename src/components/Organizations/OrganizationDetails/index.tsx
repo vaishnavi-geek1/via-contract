@@ -173,6 +173,7 @@ const OrganizationDetails = ({ partnerOrgId }: { partnerOrgId: string }) => {
                   className="mb-1"
                   placeholder="Enter Organization Name"
                   {...register("orgName")}
+                  maxLength={50}
                 />
                 <Form.Text aria-live="assertive" className="text-danger">
                   {errors.orgName?.message}
@@ -240,6 +241,7 @@ const OrganizationDetails = ({ partnerOrgId }: { partnerOrgId: string }) => {
                   className="mb-1"
                   placeholder="Enter Address 1"
                   {...register("address.address1")}
+                  maxLength={100}
                 />
                 <Form.Text aria-live="assertive" className="text-danger">
                   {errors.address?.address1?.message}
@@ -255,6 +257,7 @@ const OrganizationDetails = ({ partnerOrgId }: { partnerOrgId: string }) => {
                   id="address2-detail"
                   placeholder="Enter Address 2"
                   {...register("address.address2")}
+                  maxLength={100}
                 />
                 <Form.Text aria-live="assertive" className="text-danger">
                   {errors.address?.address2?.message}
@@ -272,6 +275,7 @@ const OrganizationDetails = ({ partnerOrgId }: { partnerOrgId: string }) => {
                   className="mb-1"
                   placeholder="Enter City"
                   {...register("address.city")}
+                  maxLength={50}
                 />
                 <Form.Text aria-live="assertive" className="text-danger">
                   {errors.address?.city?.message}
@@ -291,6 +295,7 @@ const OrganizationDetails = ({ partnerOrgId }: { partnerOrgId: string }) => {
                   className="mb-1"
                   placeholder="Enter State/Region"
                   {...register("address.state")}
+                  maxLength={50}
                 />
                 <Form.Text aria-live="assertive" className="text-danger">
                   {errors.address?.state?.message}
@@ -308,6 +313,7 @@ const OrganizationDetails = ({ partnerOrgId }: { partnerOrgId: string }) => {
                   className="mb-1"
                   placeholder="Enter Country"
                   {...register("address.country")}
+                  maxLength={50}
                 />
                 <Form.Text aria-live="assertive" className="text-danger">
                   {errors.address?.country?.message}

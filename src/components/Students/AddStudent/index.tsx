@@ -163,6 +163,7 @@ const AddStudent = ({ show, handleClose, contractId, studentId }: PropType) => {
                 className="mb-1"
                 placeholder="Enter First Name"
                 {...register("studentInfo.firstName")}
+                maxLength={50}
               />
               <Form.Text aria-live="assertive" className="text-danger">
                 {errors?.studentInfo?.firstName?.message}
@@ -175,6 +176,7 @@ const AddStudent = ({ show, handleClose, contractId, studentId }: PropType) => {
                 className="mb-1"
                 placeholder="Enter Last Name"
                 {...register("studentInfo.lastName")}
+                maxLength={50}
               />
               <Form.Text aria-live="assertive" className="text-danger">
                 {errors?.studentInfo?.lastName?.message}
@@ -187,6 +189,7 @@ const AddStudent = ({ show, handleClose, contractId, studentId }: PropType) => {
                 className="mb-1"
                 placeholder="Enter Email Address"
                 {...register("studentInfo.email")}
+                maxLength={50}
               />
               <Form.Text aria-live="assertive" className="text-danger">
                 {errors?.studentInfo?.email?.message}
@@ -262,6 +265,7 @@ const AddStudent = ({ show, handleClose, contractId, studentId }: PropType) => {
                 className="mb-1"
                 placeholder="Enter Student's Major"
                 {...register("studentInfo.primaryMajor")}
+                maxLength={255}
               />
             </Form.Group>
 
@@ -273,6 +277,7 @@ const AddStudent = ({ show, handleClose, contractId, studentId }: PropType) => {
                 className="mb-1"
                 placeholder="Enter Student's Minor"
                 {...register("studentInfo.primaryMinor")}
+                maxLength={255}
               />
             </Form.Group>
 
@@ -284,6 +289,7 @@ const AddStudent = ({ show, handleClose, contractId, studentId }: PropType) => {
                 className="mb-1"
                 placeholder="Enter Student's GPA"
                 {...register("studentInfo.gpa")}
+                maxLength={50}
               />
             </Form.Group>
 
@@ -295,6 +301,7 @@ const AddStudent = ({ show, handleClose, contractId, studentId }: PropType) => {
                 className="mb-1"
                 placeholder="Enter Student's Home Campus"
                 {...register("studentInfo.homeCampus")}
+                maxLength={255}
               />
             </Form.Group>
 
