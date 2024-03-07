@@ -35,7 +35,6 @@ const ReviewCSV = (studentListing:any) => {
     let email = data?.studentRequest?.email;
     let balanceType = data?.studentRequest?.balanceType;
     let balanceValue = data?.studentRequest?.balanceValue;
-  
     let checkValid = data?.valid
     let errors = data?.validationErrors;
     let student = {
