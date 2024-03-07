@@ -6,7 +6,6 @@ import TooltipOverlay from "@/components/common/TooltipOverlay";
 import {
   useAddOrganizationMutation,
   useGetAllAssigneesQuery,
-  useGetAllTagsQuery,
 } from "@/store/features/api/apiSlice";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Controller, SubmitHandler, useForm } from "react-hook-form";
@@ -62,7 +61,6 @@ const CreateOrganization = ({ show, handleClose }: PropType) => {
 
   const onSubmit: SubmitHandler<OrganizationSchema> = async (data) => {
     try {
-      console.log("data", data);
       const tags = getValues("tags");
       data.tags = tags;
       const response = await addOrg(data).unwrap();
@@ -112,6 +110,7 @@ const CreateOrganization = ({ show, handleClose }: PropType) => {
                 className="mb-1"
                 placeholder="Enter Organization Name"
                 {...register("orgName")}
+                maxLength={50}
               />
               <Form.Text  aria-live="assertive" className="text-danger">
                 {errors.orgName?.message}
@@ -156,6 +155,7 @@ const CreateOrganization = ({ show, handleClose }: PropType) => {
                 className="mb-1"
                 placeholder="Enter Website URL"
                 {...register("website")}
+                maxLength={255}
               />
               <Form.Text  aria-live="assertive" className="text-danger">
                 {errors.website?.message}
@@ -183,6 +183,7 @@ const CreateOrganization = ({ show, handleClose }: PropType) => {
                 className="mb-1"
                 placeholder="Enter Address 1"
                 {...register("addressDTO.address1")}
+                maxLength={100}
               />
               <Form.Text  aria-live="assertive" className="text-danger">
                 {errors.addressDTO?.address1?.message}
@@ -194,6 +195,7 @@ const CreateOrganization = ({ show, handleClose }: PropType) => {
                 id="address2"
                 placeholder="Enter Address 2"
                 {...register("addressDTO.address2")}
+                maxLength={100}
               />
               <Form.Text  aria-live="assertive" className="text-danger">
                 {errors.addressDTO?.address2?.message}
@@ -209,6 +211,7 @@ const CreateOrganization = ({ show, handleClose }: PropType) => {
                 className="mb-1"
                 placeholder="Enter City"
                 {...register("addressDTO.city")}
+                maxLength={50}
               />
               <Form.Text  aria-live="assertive" className="text-danger">
                 {errors.addressDTO?.city?.message}
@@ -224,6 +227,7 @@ const CreateOrganization = ({ show, handleClose }: PropType) => {
                 className="mb-1"
                 placeholder="Enter State/Region"
                 {...register("addressDTO.state")}
+                maxLength={50}
               />
               <Form.Text  aria-live="assertive" className="text-danger">
                 {errors.addressDTO?.state?.message}
@@ -239,6 +243,7 @@ const CreateOrganization = ({ show, handleClose }: PropType) => {
                 className="mb-1"
                 placeholder="Enter Country"
                 {...register("addressDTO.country")}
+                maxLength={50}
               />
               <Form.Text  aria-live="assertive" className="text-danger">
                 {errors.addressDTO?.country?.message}

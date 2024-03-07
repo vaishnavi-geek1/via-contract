@@ -133,6 +133,7 @@ const AddContact = ({
                     className="mb-1"
                     placeholder="Enter First Name"
                     {...register("firstName")}
+                    maxLength={255}
                   />
                   <Form.Text aria-live="assertive" className="text-danger">
                     {errors.firstName?.message}
@@ -147,6 +148,7 @@ const AddContact = ({
                     className="mb-1"
                     placeholder="Enter Last Name"
                     {...register("lastName")}
+                    maxLength={255}
                   />
                   <Form.Text aria-live="assertive" className="text-danger">
                     {errors.lastName?.message}
@@ -159,6 +161,7 @@ const AddContact = ({
                     className="mb-1"
                     placeholder="Enter Email Address"
                     {...register("email")}
+                    maxLength={255}
                   />
                   <Form.Text aria-live="assertive" className="text-danger">
                     {errors.email?.message}
@@ -174,6 +177,7 @@ const AddContact = ({
                     className="mb-1"
                     placeholder="Enter Job Title"
                     {...register("jobTitle")}
+                    maxLength={50}
                   />
                   <Form.Text aria-live="assertive" className="text-danger">
                     {errors.jobTitle?.message}
@@ -189,6 +193,7 @@ const AddContact = ({
                     className="mb-1"
                     placeholder="Enter Phone Number"
                     {...register("contactNumber")}
+                    maxLength={20}
                   />
                   <Form.Text aria-live="assertive" className="text-danger">
                     {errors.contactNumber?.message}
@@ -204,6 +209,7 @@ const AddContact = ({
                     id="department"
                     placeholder="Enter Department"
                     {...register("department")}
+                    maxLength={50}
                   />
                   <Form.Text aria-live="assertive" className="text-danger">
                     {errors.department?.message}
