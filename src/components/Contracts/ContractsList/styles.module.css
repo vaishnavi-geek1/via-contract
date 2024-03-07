@@ -27,7 +27,7 @@
 }
 
 .status__active {
-  color: var(--success);
+  color: var(--success-text,#0e5b2f);
   font-size: 14px;
   font-weight: 600;
   text-wrap: nowrap;
