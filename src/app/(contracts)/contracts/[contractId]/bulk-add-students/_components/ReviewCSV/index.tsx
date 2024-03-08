@@ -25,7 +25,9 @@ const ReviewCSV = (studentListing:any) => {
   );
 
   const _mapOrgs = (data: any) => {
-    let studentName = data?.studentRequest?.firstName +' '+data?.studentRequest?.lastName;
+    console.log(data,'data')
+    let studentFirstName = data?.studentRequest?.firstName;
+    let studentLastName = data?.studentRequest?.lastName;
     let studentId = data?.studentRequest?.studentId;
     let contractId = data?.studentRequest?.contractId;
     let primaryMajor = data?.studentRequest?.primaryMajor;
@@ -38,7 +40,8 @@ const ReviewCSV = (studentListing:any) => {
     let checkValid = data?.valid
     let errors = data?.validationErrors;
     let student = {
-      studentName,
+      studentFirstName,
+      studentLastName,
       studentId,
       contractId,
       primaryMajor,
@@ -57,11 +60,18 @@ const ReviewCSV = (studentListing:any) => {
 
   const [columnDefs, setColumnDefs] = useState([
     {
-      field: "studentName",
-      headerName: "Student Name",
+      field: "studentFirstName",
+      headerName: "First Name",
       cellStyle: { textAlign: "start" },
       headerClass: "contractHead",
-      tooltipField: 'studentName',
+      tooltipField: 'studentFirstName',
+    },
+    {
+      field: "studentLastName",
+      headerName: "Last Name",
+      cellStyle: { textAlign: "start" },
+      headerClass: "contractHead",
+      tooltipField: 'studentLastName',
     },
     { 
       field: "studentId", 
