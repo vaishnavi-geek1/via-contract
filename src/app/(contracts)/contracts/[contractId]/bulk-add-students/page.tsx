@@ -8,7 +8,7 @@ import "react-datepicker/dist/react-datepicker.css";
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import Image from "next/image";
-import { useAddStudentsBulkFilesMutation } from "@/store/features/api/apiSlice";
+import { useAddStudentsBulkFilesMutation, useGetConDetailsQuery } from "@/store/features/api/apiSlice";
 import ToastNotification from "@/components/common/ToastNotification";
 import Header from "@/components/Header";
 import FileUpload from "@/components/FileUpload";
@@ -33,6 +33,7 @@ const Page = ({
   const [apiError, setApiError] = useState<string | any>("");
   const [uploadbulkStudents, { isLoading, isSuccess }] =
   useAddStudentsBulkFilesMutation();
+  const { data: contractData } = useGetConDetailsQuery(contractId);
   const handleCloseBulkCon = () => setShowBulkCon(false);
   const handleShowBulkCon = () => setShowBulkCon(true);
  
@@ -203,7 +204,7 @@ const Page = ({
         <div className="container-fluid px-4 bg-light">
           <Breadcrumb className="pt-3">
             <Breadcrumb.Item href="/">Home</Breadcrumb.Item>
-            <Breadcrumb.Item href={`/contracts/${contractId}`}>{contractId}</Breadcrumb.Item>
+            <Breadcrumb.Item href={`/contracts/${contractId}`}>{contractData?.data?.contractName}</Breadcrumb.Item>
             <Breadcrumb.Item href="#" active>
               Bulk Add Students
             </Breadcrumb.Item>
