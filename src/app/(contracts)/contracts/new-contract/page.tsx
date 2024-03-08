@@ -901,7 +901,7 @@ const Page = () => {
                             </>
                           ) : (
                             <span>
-                              Next <i className="bi bi-chevron-right"></i>
+                              Next <span className="bi bi-chevron-right"/>
                             </span>
                           )}
                         </Button>
