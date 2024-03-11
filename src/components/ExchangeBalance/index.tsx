@@ -80,71 +80,79 @@ const ExchangeBalance = ({ contractId }: { contractId: string }) => {
   };
 
   const [columnDefs, setColumnDefs] = useState([
-      {
-        field: "studentName",
-        headerName: "Student Name",
-        cellRenderer: 'First Last',
-        cellStyle: { textAlign: "start" },
-        floatingFilter: true,
-        headerClass: "contractHead"
-      },
-      { 
-        field: "studentId", 
-        headerName: "Student ID",
-        cellStyle: { textAlign: "start" },
-        floatingFilter: true,
-        hide: true,
-        headerClass: "contractHead"
-      },
-      { 
-        field: "primaryMajor", 
-        headerName: "Primary Major",
-        cellStyle: { textAlign: "start" },
-        floatingFilter: true,
-        hide: true,
-        headerClass: "contractHead"
-      },
-      { 
-        field: "primaryMinor", 
-        headerName: "Primary Minor",
-        cellStyle: { textAlign: "start" },
-        floatingFilter: true,
-        hide: true,
-        headerClass: "contractHead"
-      },
-      { 
-        field: "gpa", 
-        headerName: "GPA",
-        cellStyle: { textAlign: "start" },
-        floatingFilter: true,
-        hide: true,
-        headerClass: "contractHead"
-      },
-      { 
-        field: "homeCampus", 
-        headerName: "Home Campus",
-        cellStyle: { textAlign: "start" },
-        floatingFilter: true,
-        hide: true,
-        headerClass: "contractHead"
-      },
-      { field: "email", headerName: "Email",cellStyle: { textAlign: "start" },floatingFilter: true, headerClass: "contractHead"},
-      { field: "balanceType", headerName: "Balance Type" ,cellStyle: { textAlign: "start"},floatingFilter: true, headerClass: "contractHead"},
-      { field: "balanceValue", headerName: "Balance Value" ,cellStyle: { textAlign: "start"},floatingFilter: true, headerClass: "contractHead"},
-      { field: "date", headerName: "Date Added",cellStyle: { textAlign: "start" },floatingFilter: true, headerClass: "contractHead",cellRenderer: 'test'},
-      { field: "addedBy", headerName: "Added By",cellStyle: { textAlign: "start" },floatingFilter: true, headerClass: "contractHead",cellRenderer: 'test1'},
-      {
-        field: "actions",
-        headerName: "Actions",
-        cellRenderer: Actions,
-        floatingFilter: false,
-        valueGetter: (params: any) => ({
-          studentId: params.data?.guid,
-          handleShowStudentSec: handleShowStudentSec,
-          handleShowDelete: handleShowDelete,
-        }),
-      },
-    ]);
+    {
+      field: "studentName",
+      headerName: "Student Name",
+      cellRenderer: 'First Last',
+      cellStyle: { textAlign: "start" },
+      floatingFilter: true,
+      headerClass: "contractHead"
+    },
+    { 
+      field: "studentId", 
+      headerName: "Student ID",
+      cellStyle: { textAlign: "start" },
+      floatingFilter: true,
+      hide: true,
+      headerClass: "contractHead"
+    },
+    { 
+      field: "guid", 
+      headerName: "Contract ID",
+      cellStyle: { textAlign: "start" },
+      floatingFilter: true,
+      hide: true,
+      headerClass: "contractHead"
+    },
+    { 
+      field: "primaryMajor", 
+      headerName: "Primary Major",
+      cellStyle: { textAlign: "start" },
+      floatingFilter: true,
+      hide: true,
+      headerClass: "contractHead"
+    },
+    { 
+      field: "primaryMinor", 
+      headerName: "Primary Minor",
+      cellStyle: { textAlign: "start" },
+      floatingFilter: true,
+      hide: true,
+      headerClass: "contractHead"
+    },
+    { 
+      field: "gpa", 
+      headerName: "GPA",
+      cellStyle: { textAlign: "start" },
+      floatingFilter: true,
+      hide: true,
+      headerClass: "contractHead"
+    },
+    { 
+      field: "homeCampus", 
+      headerName: "Home Campus",
+      cellStyle: { textAlign: "start" },
+      floatingFilter: true,
+      hide: true,
+      headerClass: "contractHead"
+    },
+    { field: "email", headerName: "Email",cellStyle: { textAlign: "start" },floatingFilter: true, headerClass: "contractHead"},
+    { field: "balanceType", headerName: "Balance Type" ,cellStyle: { textAlign: "start"},floatingFilter: true, headerClass: "contractHead"},
+    { field: "balanceValue", headerName: "Balance Value" ,cellStyle: { textAlign: "start"},floatingFilter: true, headerClass: "contractHead"},
+    { field: "date", headerName: "Date Added",cellStyle: { textAlign: "start" },floatingFilter: true, headerClass: "contractHead",cellRenderer: 'test'},
+    { field: "addedBy", headerName: "Added By",cellStyle: { textAlign: "start" },floatingFilter: true, headerClass: "contractHead",cellRenderer: 'test1'},
+    {
+      field: "actions",
+      headerName: "Actions",
+      cellRenderer: Actions,
+      floatingFilter: false,
+      valueGetter: (params: any) => ({
+        studentId: params.data?.guid,
+        handleShowStudentSec: handleShowStudentSec,
+        handleShowDelete: handleShowDelete,
+      }),
+    },
+  ]);
 
   useMemo(() => {
     if (studentsData?.data) {
@@ -191,7 +199,7 @@ const ExchangeBalance = ({ contractId }: { contractId: string }) => {
   const onCSVExport = useCallback(() => {
     const params = {
       fileName: "students.csv",
-      columnKeys: ["studentName", "studentId", "primaryMajor", "primaryMinor", "gpa", "homeCampus", "email", "balanceType", "balanceValue", "date","addedBy"],
+      columnKeys: ["studentName", "studentId", "guid", "primaryMajor", "primaryMinor", "gpa", "homeCampus", "email", "balanceType", "balanceValue", "date","addedBy"],
     };
     gridRef.current!.api.exportDataAsCsv(params);
   }, []);
@@ -199,7 +207,7 @@ const ExchangeBalance = ({ contractId }: { contractId: string }) => {
   const onExcelExport = useCallback(() => {
     const params = {
       fileName: "students.xlsx",
-      columnKeys: ["studentName", "studentId", "primaryMajor", "primaryMinor", "gpa", "homeCampus", "email", "balanceType", "balanceValue", "date","addedBy"],
+      columnKeys: ["studentName", "studentId", "guid", "primaryMajor", "primaryMinor", "gpa", "homeCampus", "email", "balanceType", "balanceValue", "date","addedBy"],
     };
     gridRef.current!.api.exportDataAsExcel(params);
   }, []);
