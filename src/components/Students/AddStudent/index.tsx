@@ -157,10 +157,11 @@ const AddStudent = ({ show, handleClose, contractId, studentId }: PropType) => {
 
             <Form.Group className="mb-3">
               <div className="d-flex">
-                <Form.Label className="required-field">First Name</Form.Label>
+                <Form.Label htmlFor="firstName" className="required-field">First Name</Form.Label>
               </div>
               <Form.Control
                 className="mb-1"
+                id="firstName"
                 placeholder="Enter First Name"
                 {...register("studentInfo.firstName")}
                 maxLength={50}
@@ -171,9 +172,10 @@ const AddStudent = ({ show, handleClose, contractId, studentId }: PropType) => {
             </Form.Group>
 
             <Form.Group className="mb-3">
-              <Form.Label className="required-field">Last Name</Form.Label>
+              <Form.Label htmlFor="lastName" className="required-field">Last Name</Form.Label>
               <Form.Control
                 className="mb-1"
+                id="lastName"
                 placeholder="Enter Last Name"
                 {...register("studentInfo.lastName")}
                 maxLength={50}
@@ -184,9 +186,10 @@ const AddStudent = ({ show, handleClose, contractId, studentId }: PropType) => {
             </Form.Group>
 
             <Form.Group className="mb-3">
-              <Form.Label className="required-field">Email</Form.Label>
+              <Form.Label htmlFor="email" className="required-field">Email</Form.Label>
               <Form.Control
                 className="mb-1"
+                id="email"
                 placeholder="Enter Email Address"
                 {...register("studentInfo.email")}
                 maxLength={50}
@@ -198,7 +201,7 @@ const AddStudent = ({ show, handleClose, contractId, studentId }: PropType) => {
 
             <Form.Group className="mb-3">
               <div className="d-flex">
-                <Form.Label className="required-field d-flex">Balance Type
+                <Form.Label htmlFor="balanceType" className="required-field d-flex">Balance Type
                   <TooltipOverlay content="Enter the balance type" /></Form.Label>
               </div>
 
@@ -208,6 +211,7 @@ const AddStudent = ({ show, handleClose, contractId, studentId }: PropType) => {
                 render={({ field: { onChange, value, ref } }) => (
                   <Select
                     ref={ref}
+                    inputId="balanceType"
                     placeholder={<div className="select-placeholder-text">Select Balance Type</div>}
                     value={balanceList?.find((item: any) => Number(item?.value) === Number(value))}
                     options={balanceList}
@@ -222,7 +226,7 @@ const AddStudent = ({ show, handleClose, contractId, studentId }: PropType) => {
 
             <Form.Group className="mb-3">
               <div className="d-flex">
-                <Form.Label className="required-field d-flex">Balance Value
+                <Form.Label htmlFor="balanceValue" className="required-field d-flex">Balance Value
                   <TooltipOverlay content="Enter the balance value" /></Form.Label>
               </div>
 
@@ -232,6 +236,7 @@ const AddStudent = ({ show, handleClose, contractId, studentId }: PropType) => {
                 render={({ field: { onChange, value, ref } }) => (
                   <Select
                     ref={ref}
+                    inputId="balanceValue"
                     placeholder={<div className="select-placeholder-text">Select Balance Value</div>}
                     value={balanceValueList?.find((item: any) => Number(item?.value) === Number(value))}
                     options={balanceValueList}
@@ -247,22 +252,24 @@ const AddStudent = ({ show, handleClose, contractId, studentId }: PropType) => {
             <FormDivider label="Additional Information" />
 
             <Form.Group className="mb-3">
-              <Form.Label className="d-flex">Student Id
+              <Form.Label htmlFor="studentId" className="d-flex">Student Id
                 <TooltipOverlay content="Enter the student id" />
               </Form.Label>
               <Form.Control
                 className="mb-1"
+                id="studentId"
                 placeholder="Enter Student Id"
                 {...register("studentInfo.studentId")}
               />
             </Form.Group>
 
             <Form.Group className="mb-3">
-              <Form.Label className="d-flex">Primary Major
+              <Form.Label htmlFor="primaryMajor" className="d-flex">Primary Major
                 <TooltipOverlay content="Enter the primary major" />
               </Form.Label>
               <Form.Control
                 className="mb-1"
+                id="primaryMajor"
                 placeholder="Enter Student's Major"
                 {...register("studentInfo.primaryMajor")}
                 maxLength={255}
@@ -270,11 +277,12 @@ const AddStudent = ({ show, handleClose, contractId, studentId }: PropType) => {
             </Form.Group>
 
             <Form.Group className="mb-3">
-              <Form.Label className="d-flex">Primary Minor
+              <Form.Label htmlFor="primaryMinor" className="d-flex">Primary Minor
                 <TooltipOverlay content="Enter the primary minor" />
               </Form.Label>
               <Form.Control
                 className="mb-1"
+                id="primaryMinor"
                 placeholder="Enter Student's Minor"
                 {...register("studentInfo.primaryMinor")}
                 maxLength={255}
@@ -282,11 +290,12 @@ const AddStudent = ({ show, handleClose, contractId, studentId }: PropType) => {
             </Form.Group>
 
             <Form.Group className="mb-3">
-              <Form.Label className="d-flex">GPA
+              <Form.Label htmlFor="gpa" className="d-flex">GPA
                 <TooltipOverlay content="Enter the gpa" />
               </Form.Label>
               <Form.Control
                 className="mb-1"
+                id="gpa"
                 placeholder="Enter Student's GPA"
                 {...register("studentInfo.gpa")}
                 maxLength={50}
@@ -294,11 +303,12 @@ const AddStudent = ({ show, handleClose, contractId, studentId }: PropType) => {
             </Form.Group>
 
             <Form.Group className="mb-3">
-              <Form.Label className="d-flex">Home Campus
+              <Form.Label htmlFor="homeCampus" className="d-flex">Home Campus
                 <TooltipOverlay content="Enter the home campus" />
               </Form.Label>
               <Form.Control
                 className="mb-1"
+                id="homeCampus"
                 placeholder="Enter Student's Home Campus"
                 {...register("studentInfo.homeCampus")}
                 maxLength={255}
