@@ -14,7 +14,11 @@ module.exports = {
       {
         protocol: 'https',
         hostname: 'ms-api.via-trm-staging.com',
-      }
+      },
+      {
+        protocol: 'https',
+        hostname: 'ms-api.via-trm.com',
+      },
     ],
   },
   webpack(config) {
