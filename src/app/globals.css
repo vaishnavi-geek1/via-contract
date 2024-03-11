@@ -575,3 +575,7 @@ p {
 .ag-theme-alpine{
   --ag-alpine-active-color: var(--secondary-darkest)!important;
 }
+
+.select-placeholder-text{
+  color: #666666 !important
+}
