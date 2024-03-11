@@ -25,7 +25,6 @@ const ReviewCSV = (studentListing:any) => {
   );
 
   const _mapOrgs = (data: any) => {
-    console.log(data,'data')
     let studentName = data?.studentRequest?.firstName +' '+data?.studentRequest?.lastName;
     let studentId = data?.studentRequest?.studentId;
     let contractId = data?.studentRequest?.contractId;
