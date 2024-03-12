@@ -459,6 +459,14 @@ const Page = () => {
                   }
                   options={AssigneeList}
                   onChange={(e: any) => field.onChange(e.value)}
+                  theme={(theme) => ({
+                    ...theme,
+                    colors: {
+                      ...theme.colors,
+                      primary25: '#DEE2E6',
+                      primary: '#446372',
+                    },
+                  })}
                 />
               )}
             />
@@ -494,6 +502,14 @@ const Page = () => {
                       }
                       options={ContractTypeList}
                       onChange={(e: any) => field.onChange(e.label)}
+                      theme={(theme) => ({
+                        ...theme,
+                        colors: {
+                          ...theme.colors,
+                          primary25: '#DEE2E6',
+                          primary: '#446372',
+                        },
+                      })}
                     />
                   )}
                 />

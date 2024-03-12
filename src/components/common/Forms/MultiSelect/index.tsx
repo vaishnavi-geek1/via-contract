@@ -18,6 +18,14 @@ const MultiSelect = ({ options, placeholder, defaultValue }: PropType) => {
       isMulti
       options={options}
       defaultValue={defaultValue}
+      theme={(theme) => ({
+        ...theme,
+        colors: {
+          ...theme.colors,
+          primary25: '#DEE2E6',
+          primary: '#446372',
+        },
+      })}
     />
   );
 };

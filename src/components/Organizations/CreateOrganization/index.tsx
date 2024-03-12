@@ -138,6 +138,14 @@ const CreateOrganization = ({ show, handleClose }: PropType) => {
                     }
                     options={AssigneeList}
                     onChange={(e: any) => field.onChange(e.value)}
+                    theme={(theme) => ({
+                      ...theme,
+                      colors: {
+                        ...theme.colors,
+                        primary25: '#DEE2E6',
+                        primary: '#446372',
+                      },
+                    })}
                   />
                 )}
               />

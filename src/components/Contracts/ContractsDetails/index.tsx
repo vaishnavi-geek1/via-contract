@@ -320,6 +320,14 @@ const ContractsDetails = ({ contractId }: { contractId: string }) => {
                       options={StatusList}
                       value={value}
                       onChange={onChange}
+                      theme={(theme) => ({
+                        ...theme,
+                        colors: {
+                          ...theme.colors,
+                          primary25: '#DEE2E6',
+                          primary: '#446372',
+                        },
+                      })}
                     />
                   )}
                 />
@@ -351,6 +359,14 @@ const ContractsDetails = ({ contractId }: { contractId: string }) => {
                       options={AssigneeList}
                       value={value}
                       onChange={onChange}
+                      theme={(theme) => ({
+                        ...theme,
+                        colors: {
+                          ...theme.colors,
+                          primary25: '#DEE2E6',
+                          primary: '#446372',
+                        },
+                      })}
                     />
                   )}
                 />
@@ -518,6 +534,14 @@ const ContractsDetails = ({ contractId }: { contractId: string }) => {
                         value={value}
                         options={ContractTypeList}
                         onChange={onChange}
+                        theme={(theme) => ({
+                          ...theme,
+                          colors: {
+                            ...theme.colors,
+                            primary25: '#DEE2E6',
+                            primary: '#446372',
+                          },
+                        })}
                       />
                     </>
                   )}

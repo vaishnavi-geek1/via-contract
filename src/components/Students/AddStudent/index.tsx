@@ -216,6 +216,14 @@ const AddStudent = ({ show, handleClose, contractId, studentId }: PropType) => {
                     value={balanceList?.find((item: any) => Number(item?.value) === Number(value))}
                     options={balanceList}
                     onChange={(e: any) => onChange(e.value.toString())}
+                    theme={(theme) => ({
+                      ...theme,
+                      colors: {
+                        ...theme.colors,
+                        primary25: '#DEE2E6',
+                        primary: '#446372',
+                      },
+                    })}
                   />
                 )}
               />
@@ -241,6 +249,14 @@ const AddStudent = ({ show, handleClose, contractId, studentId }: PropType) => {
                     value={balanceValueList?.find((item: any) => Number(item?.value) === Number(value))}
                     options={balanceValueList}
                     onChange={(e: any) => onChange(e.value.toString())}
+                    theme={(theme) => ({
+                      ...theme,
+                      colors: {
+                        ...theme.colors,
+                        primary25: '#DEE2E6',
+                        primary: '#446372',
+                      },
+                    })}
                   />
                 )}
               />
