@@ -203,6 +203,14 @@ const OrganizationDetails = ({ partnerOrgId }: { partnerOrgId: string }) => {
                       options={AssigneeList}
                       value={value}
                       onChange={onChange}
+                      theme={(theme) => ({
+                        ...theme,
+                        colors: {
+                          ...theme.colors,
+                          primary25: '#DEE2E6',
+                          primary: '#446372',
+                        },
+                      })}
                     />
                   )}
                 />
@@ -364,6 +372,14 @@ const OrganizationDetails = ({ partnerOrgId }: { partnerOrgId: string }) => {
                       isLoading={isContactLoading}
                       value={value ? value : ""}
                       onChange={onChange}
+                      theme={(theme) => ({
+                        ...theme,
+                        colors: {
+                          ...theme.colors,
+                          primary25: '#DEE2E6',
+                          primary: '#446372',
+                        },
+                      })}
                     />
                   )}
                 />

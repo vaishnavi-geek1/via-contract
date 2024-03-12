@@ -19,7 +19,7 @@ const TagsMultiSelect = ({
   placeholder,
   control,
   isLoading,
-  inputId
+  inputId,
 }: PropType) => {
   const { data: tags } = useGetAllTagsQuery([]);
   const [showManageTags, setShowManageTags] = useState(false);
@@ -112,6 +112,14 @@ const TagsMultiSelect = ({
       render={({ field: { onChange, value, ref } }: any) => (
         <>
           <Select
+            theme={(theme) => ({
+              ...theme,
+              colors: {
+                ...theme.colors,
+                primary25: "#DEE2E6",
+                primary: "#446372",
+              },
+            })}
             inputId={inputId ? inputId : "Select Organization Tags"}
             aria-label={placeholder ? placeholder : "Select Organization Tags"}
             ref={ref}
