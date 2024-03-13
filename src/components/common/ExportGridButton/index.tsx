@@ -28,30 +28,32 @@ const ExportGridButton = ({
       delay={{ show: 250, hide: 400 }}
       overlay={renderTooltip}
     >
-      <DropdownButton
-        role="button"
-        title={
-          <Button aria-label="export" className="exportBtn">
-            <span
-              aria-hidden="true"
-              aria-label="export"
-              className="bi bi-cloud-download-fill text-dark"
-            ></span>
-          </Button>
-        }
-        align="end"
-        variant="link"
+      <Dropdown className="mb-2 mb-sm-0 mb-xxl-0">
+      <Dropdown.Toggle
+        variant="outline-primary"
         id="dropdown-toggle"
+        className="exportCsvButton"
+        aria-label="Export"
       >
-        <Dropdown.Item className="text-dark" onClick={onCSVExport}>
-          <span aria-hidden="true" className="bi bi-filetype-csv pe-2"></span>
+        <span
+          aria-hidden="true"
+          className="bi bi-cloud-download-fill text-dark"
+        >
+        </span>
+      </Dropdown.Toggle>
+      
+      <Dropdown.Menu className="w-100">
+      <Dropdown.Item className="text-dark" onClick={onCSVExport}>
+        <span aria-hidden="true" className="bi bi-filetype-csv pe-2"></span>
           CSV Export
-        </Dropdown.Item>
-        <Dropdown.Item className="text-dark" onClick={onExcelExport}>
-          <span aria-hidden="true" className="bi bi-file-earmark-excel pe-2"></span>
-          Excel Export
-        </Dropdown.Item>
-      </DropdownButton>
+      </Dropdown.Item>
+      <Dropdown.Item className="text-dark" onClick={onExcelExport}>
+        <span aria-hidden="true" className="bi bi-file-earmark-excel pe-2"></span>
+        Excel Export
+      </Dropdown.Item>
+      
+      </Dropdown.Menu>
+      </Dropdown>
     </OverlayTrigger>
   );
 };

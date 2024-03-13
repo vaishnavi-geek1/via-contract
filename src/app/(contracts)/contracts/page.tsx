@@ -200,8 +200,8 @@ const Page = () => {
     },
     {
       field: "incomingBalance",
-      headerName: "Incoming Balanc",
-      cellStyle: { textAlign: "start" },
+      headerName: "Incoming Balance",
+      cellStyle: { textAlign: "start"},
       headerClass: "contractHead",
       filter: 'agNumberColumnFilter',
       hide: true,
