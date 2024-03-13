@@ -270,7 +270,7 @@ const CreateOrganization = ({ show, handleClose }: PropType) => {
                 className="mb-1"
                 placeholder="Enter First Name"
                 {...register("primaryContactDTO.firstName")}
-                maxLength={255}
+                maxLength={50}
               />
               <Form.Text  aria-live="assertive" className="text-danger">
                 {errors.primaryContactDTO?.firstName?.message}
@@ -285,7 +285,7 @@ const CreateOrganization = ({ show, handleClose }: PropType) => {
                 className="mb-1"
                 placeholder="Enter Last Name"
                 {...register("primaryContactDTO.lastName")}
-                maxLength={255}
+                maxLength={50}
               />
               <Form.Text  aria-live="assertive" className="text-danger">
                 {errors.primaryContactDTO?.lastName?.message}
@@ -300,7 +300,7 @@ const CreateOrganization = ({ show, handleClose }: PropType) => {
                 className="mb-1"
                 placeholder="Enter Email Address"
                 {...register("primaryContactDTO.email")}
-                maxLength={255}
+                maxLength={100}
               />
               <Form.Text  aria-live="assertive" className="text-danger">
                 {errors.primaryContactDTO?.email?.message}
