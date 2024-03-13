@@ -276,6 +276,7 @@ const AddStudent = ({ show, handleClose, contractId, studentId }: PropType) => {
                 id="studentId"
                 placeholder="Enter Student Id"
                 {...register("studentInfo.studentId")}
+                maxLength={50}
               />
             </Form.Group>
 

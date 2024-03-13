@@ -232,6 +232,7 @@ const OrganizationDetails = ({ partnerOrgId }: { partnerOrgId: string }) => {
                   className="mb-1"
                   placeholder="Enter Website URL"
                   {...register("website")}
+                  maxLength={255}
                 />
                 <Form.Text aria-live="assertive" className="text-danger">
                   {errors.website?.message}
