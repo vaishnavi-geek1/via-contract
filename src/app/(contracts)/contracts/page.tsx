@@ -198,7 +198,7 @@ const Page = () => {
     },
     {
       field: "incomingBalance",
-      headerName: "Incoming Balanc",
+      headerName: "Incoming Balance",
       cellStyle: { textAlign: "start"},
       headerClass: "contractHead",
       hide: true,
