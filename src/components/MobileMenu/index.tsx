@@ -17,13 +17,13 @@ const MobileMenu = () => {
   const { subdomain } = cookie;
   return (
     <Dropdown>
-      <Dropdown.Toggle variant="link" id="dropdown-toggle">
+      <Dropdown.Toggle variant="link" id="dropdown-toggle" aria-label="app launcher">
         <div
           role="button"
           aria-label="app launcher"
           className={`menu__icon d-flex align-items-center justify-content-center`}
         >
-          <i className="bi bi-list"></i>
+          <span aria-hidden="true" className="bi bi-list"></span>
         </div>
       </Dropdown.Toggle>
 
@@ -85,7 +85,7 @@ const MobileMenu = () => {
             href={`https://${subdomain}.${process.env.NEXT_PUBLIC_SETTINGS_URL!}`}
             className="d-flex justify-content-center align-items-center border border-dark rounded-3 p-2 flex-grow-1 mx-3 text-decoration-none text-dark"
           >
-            <i className="bi bi-gear-fill"></i>
+            <span aria-hidden="true" className="bi bi-gear-fill"></span>
             <span className={`${nunito.className} ps-2`}>
               Organization Settings
             </span>

@@ -32,7 +32,7 @@ const Page = () => {
                 href={`https://${subdomain}.${process.env.NEXT_PUBLIC_SETTINGS_URL!}`}
                 className="d-flex justify-content-center align-items-center bg-body rounded-3 px-3 py-1 mb-4 text-decoration-none text-dark"
               >
-                <i className="bi bi-gear-fill"></i>
+                <span aria-hidden="true" className="bi bi-gear-fill"></span>
 
                 <span className={`${nunito.className} ps-2`}>
                   Organization Settings

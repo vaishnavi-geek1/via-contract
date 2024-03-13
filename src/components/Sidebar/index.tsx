@@ -37,9 +37,9 @@ const SidebarNav = () => {
               onClick={toggleIsOpen}
             >
               {isOpen ? (
-                <i className="bi bi-arrow-left-circle-fill"></i>
+                <span aria-hidden="true" className="bi bi-arrow-left-circle-fill"></span>
               ) : (
-                <i className="bi bi-arrow-right-circle-fill"></i>
+                <span aria-hidden="true" className="bi bi-arrow-right-circle-fill"></span>
               )}
             </Button>
           </div>
@@ -133,7 +133,7 @@ const SidebarNav = () => {
                 styles.org__settings__btn
               } d-flex justify-content-center align-items-center p-2 border rounded-3 text-decoration-none`}
             >
-              <i className="bi bi-gear-fill"></i>
+              <span aria-hidden="true" className="bi bi-gear-fill"></span>
               <span
                 className={`ps-1 text-dark ${isOpen ? "d-block" : "d-none"}`}
               >

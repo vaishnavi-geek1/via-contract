@@ -23,7 +23,7 @@ const Page = () => {
         <Sidebar />
         <div className="container-fluid px-4 w-100 bg-light">
           <Breadcrumb className="pt-3">
-            <Breadcrumb.Item href="#">Home</Breadcrumb.Item>
+            <Breadcrumb.Item active>Home</Breadcrumb.Item>
             <Breadcrumb.Item active>Dashboard</Breadcrumb.Item>
           </Breadcrumb>
           <div>

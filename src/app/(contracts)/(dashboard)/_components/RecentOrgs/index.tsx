@@ -148,7 +148,7 @@ const RecentOrgs = () => {
         {(!isError || rowData?.length !== 0) && (
           <Button href="/organizations" variant="link" className="px-4 pb-2">
             <span className={nunito.className}>
-              View All<i className="bi bi-chevron-right ps-2"></i>
+              View All<span aria-hidden="true" className="bi bi-chevron-right ps-2"></span>
             </span>
           </Button>
         )}
