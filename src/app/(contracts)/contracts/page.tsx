@@ -98,6 +98,16 @@ const Page = () => {
     let status = data?.contractStatus?.name;
     let partnerOrganization = data?.partnerOrg?.name;
     let guid = data?.guid;
+
+    let effectiveDate = data?.effectiveDate;
+    let expiryDate = data?.expiryDate;
+    let country = data?.partnerOrg?.country;
+    let incomingBalance = data?.incomingBalance;
+    let outgoingBalance = data?.outgoingBalance;
+    // let incomingTotal = data?.guid;
+    // let outgoingTotal = data?.guid;
+    let createdDate = data?.metaDataResponse?.createDate;
+
     let contract = {
       contractName,
       contractType,
@@ -106,12 +116,27 @@ const Page = () => {
       assignedTo,
       status,
       guid,
+      effectiveDate,
+      expiryDate,
+      country,
+      incomingBalance,
+      outgoingBalance,
+      // incomingTotal,
+      // outgoingTotal,
+      createdDate
     };
 
     return contract;
   };
 
   const [columnDefs, setColumnDefs] = useState([
+    {
+      field: "guid",
+      headerName: "Contract ID",
+      cellStyle: { textAlign: "start"},
+      headerClass: "contractHead",
+      hide: true,
+    },
     {
       field: "contractName",
       headerName: "Contract Name",
@@ -121,13 +146,6 @@ const Page = () => {
       cellStyle: { textAlign: "start", fontWeight: "700" },
       headerClass: "contractHead",
       getQuickFilterText: (params: any) => params.data?.contractName,
-    },
-    {
-      field: "guid",
-      headerName: "Contract ID",
-      cellStyle: { textAlign: "start"},
-      headerClass: "contractHead",
-      hide: true,
     },
     {
       field: "partnerOrganization",
@@ -155,6 +173,63 @@ const Page = () => {
       headerName: "Contract Status",
       cellRenderer: StatusName,
       headerClass: "contractHead",
+    },
+    
+    {
+      field: "effectiveDate",
+      headerName: "Contract Effective Date",
+      cellStyle: { textAlign: "start"},
+      headerClass: "contractHead",
+      hide: true,
+    },
+    {
+      field: "expiryDate",
+      headerName: "Contract Expiry Date",
+      cellStyle: { textAlign: "start"},
+      headerClass: "contractHead",
+      hide: true,
+    },
+    {
+      field: "country",
+      headerName: "Organization Country",
+      cellStyle: { textAlign: "start"},
+      headerClass: "contractHead",
+      hide: true,
+    },
+    {
+      field: "incomingBalance",
+      headerName: "Incoming Balanc",
+      cellStyle: { textAlign: "start"},
+      headerClass: "contractHead",
+      hide: true,
+    },
+    {
+      field: "outgoingBalance",
+      headerName: "Outgoing Balance",
+      cellStyle: { textAlign: "start"},
+      headerClass: "contractHead",
+      hide: true,
+    },
+    // {
+    //   field: "incomingTotal",
+    //   headerName: "Incoming Total",
+    //   cellStyle: { textAlign: "start"},
+    //   headerClass: "contractHead",
+    //   hide: true,
+    // },
+    // {
+    //   field: "outgoingTotal",
+    //   headerName: "Outgoing Total",
+    //   cellStyle: { textAlign: "start"},
+    //   headerClass: "contractHead",
+    //   hide: true,
+    // },
+    {
+      field: "createdDate",
+      headerName: "Created Date",
+      cellStyle: { textAlign: "start"},
+      headerClass: "contractHead",
+      hide: true,
     },
   ]);
 
@@ -187,6 +262,8 @@ const Page = () => {
 
   const onCSVExport = useCallback(() => {
     const params = {
+      columnKeys: ["guid", "contractName", "partnerOrganization", "contractType", "primaryContact", "assignedTo", "status", "effectiveDate",
+      "expiryDate", "country", "incomingBalance", "outgoingBalance", "createdDate"],
       fileName: "contacts.csv",
       processCellCallback: (params: ProcessCellForExportParams) => {
         const { value } = params;
@@ -198,6 +275,8 @@ const Page = () => {
 
   const onExcelExport = useCallback(() => {
     const params = {
+      columnKeys: ["guid", "contractName", "partnerOrganization", "contractType", "primaryContact", "assignedTo", "status", "effectiveDate",
+      "expiryDate", "country", "incomingBalance", "outgoingBalance", "createdDate"],
       fileName: "contacts.xlsx",
       processCellCallback: (params: ProcessCellForExportParams) => {
         const { value } = params;
