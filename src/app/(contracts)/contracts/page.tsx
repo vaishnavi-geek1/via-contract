@@ -210,20 +210,20 @@ const Page = () => {
       headerClass: "contractHead",
       hide: true,
     },
-    {
-      field: "incomingTotal",
-      headerName: "Incoming Total",
-      cellStyle: { textAlign: "start"},
-      headerClass: "contractHead",
-      hide: true,
-    },
-    {
-      field: "outgoingTotal",
-      headerName: "Outgoing Total",
-      cellStyle: { textAlign: "start"},
-      headerClass: "contractHead",
-      hide: true,
-    },
+    // {
+    //   field: "incomingTotal",
+    //   headerName: "Incoming Total",
+    //   cellStyle: { textAlign: "start"},
+    //   headerClass: "contractHead",
+    //   hide: true,
+    // },
+    // {
+    //   field: "outgoingTotal",
+    //   headerName: "Outgoing Total",
+    //   cellStyle: { textAlign: "start"},
+    //   headerClass: "contractHead",
+    //   hide: true,
+    // },
     {
       field: "createdDate",
       headerName: "Created Date",
@@ -262,7 +262,8 @@ const Page = () => {
 
   const onCSVExport = useCallback(() => {
     const params = {
-      columnKeys: ["guid", "contractName", "partnerOrganization", "contractType", "primaryContact", "assignedTo", "status"],
+      columnKeys: ["guid", "contractName", "partnerOrganization", "contractType", "primaryContact", "assignedTo", "status", "effectiveDate",
+      "expiryDate", "country", "incomingBalance", "outgoingBalance", "createdDate"],
       fileName: "contacts.csv",
       processCellCallback: (params: ProcessCellForExportParams) => {
         const { value } = params;
@@ -274,7 +275,8 @@ const Page = () => {
 
   const onExcelExport = useCallback(() => {
     const params = {
-      columnKeys: ["guid", "contractName", "partnerOrganization", "contractType", "primaryContact", "assignedTo", "status"],
+      columnKeys: ["guid", "contractName", "partnerOrganization", "contractType", "primaryContact", "assignedTo", "status", "effectiveDate",
+      "expiryDate", "country", "incomingBalance", "outgoingBalance", "createdDate"],
       fileName: "contacts.xlsx",
       processCellCallback: (params: ProcessCellForExportParams) => {
         const { value } = params;
