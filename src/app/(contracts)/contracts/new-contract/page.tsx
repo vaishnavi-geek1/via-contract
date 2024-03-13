@@ -449,6 +449,7 @@ const Page = () => {
               name="assignedTo"
               render={({ field }) => (
                 <Select
+                inputId="assignedTo"
                   id="assignedTo"
                   aria-label="Select Assigned To"
                   ref={field.ref}
@@ -492,6 +493,8 @@ const Page = () => {
                   name="contractType"
                   render={({ field }) => (
                     <Select
+
+                      inputId="contract-type"
                       id="contract-type"
                       aria-label="Select Contract type"
                       ref={field.ref}
