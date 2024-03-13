@@ -92,9 +92,9 @@ const Page = () => {
       " " +
       data?.primaryContactResponse?.lastName;
     let assignedTo =
-      data?.assignedTo?.firstName?.length > 1 ? 
-      `${data?.assignedTo?.email} (${data?.assignedTo?.firstName +' '+data?.assignedTo?.lastName})` :
-      `${data?.assignedTo?.email}`;
+      data?.assignedTo?.firstName?.length > 1 ?
+        `${data?.assignedTo?.email} (${data?.assignedTo?.firstName + ' ' + data?.assignedTo?.lastName})` :
+        `${data?.assignedTo?.email}`;
     let status = data?.contractStatus?.name;
     let partnerOrganization = data?.partnerOrg?.name;
     let guid = data?.guid;
@@ -133,7 +133,7 @@ const Page = () => {
     {
       field: "guid",
       headerName: "Contract ID",
-      cellStyle: { textAlign: "start"},
+      cellStyle: { textAlign: "start" },
       headerClass: "contractHead",
       hide: true,
     },
@@ -174,25 +174,27 @@ const Page = () => {
       cellRenderer: StatusName,
       headerClass: "contractHead",
     },
-    
+
     {
       field: "effectiveDate",
       headerName: "Contract Effective Date",
-      cellStyle: { textAlign: "start"},
+      cellStyle: { textAlign: "start" },
       headerClass: "contractHead",
+      filter: 'agDateColumnFilter',
       hide: true,
     },
     {
       field: "expiryDate",
       headerName: "Contract Expiry Date",
-      cellStyle: { textAlign: "start"},
+      cellStyle: { textAlign: "start" },
       headerClass: "contractHead",
+      filter: 'agDateColumnFilter',
       hide: true,
     },
     {
       field: "country",
       headerName: "Organization Country",
-      cellStyle: { textAlign: "start"},
+      cellStyle: { textAlign: "start" },
       headerClass: "contractHead",
       hide: true,
     },
@@ -201,13 +203,15 @@ const Page = () => {
       headerName: "Incoming Balance",
       cellStyle: { textAlign: "start"},
       headerClass: "contractHead",
+      filter: 'agNumberColumnFilter',
       hide: true,
     },
     {
       field: "outgoingBalance",
       headerName: "Outgoing Balance",
-      cellStyle: { textAlign: "start"},
+      cellStyle: { textAlign: "start" },
       headerClass: "contractHead",
+      filter: 'agNumberColumnFilter',
       hide: true,
     },
     // {
@@ -227,7 +231,7 @@ const Page = () => {
     {
       field: "createdDate",
       headerName: "Created Date",
-      cellStyle: { textAlign: "start"},
+      cellStyle: { textAlign: "start" },
       headerClass: "contractHead",
       hide: true,
     },
@@ -263,7 +267,7 @@ const Page = () => {
   const onCSVExport = useCallback(() => {
     const params = {
       columnKeys: ["guid", "contractName", "partnerOrganization", "contractType", "primaryContact", "assignedTo", "status", "effectiveDate",
-      "expiryDate", "country", "incomingBalance", "outgoingBalance", "createdDate"],
+        "expiryDate", "country", "incomingBalance", "outgoingBalance", "createdDate"],
       fileName: "contacts.csv",
       processCellCallback: (params: ProcessCellForExportParams) => {
         const { value } = params;
@@ -276,7 +280,7 @@ const Page = () => {
   const onExcelExport = useCallback(() => {
     const params = {
       columnKeys: ["guid", "contractName", "partnerOrganization", "contractType", "primaryContact", "assignedTo", "status", "effectiveDate",
-      "expiryDate", "country", "incomingBalance", "outgoingBalance", "createdDate"],
+        "expiryDate", "country", "incomingBalance", "outgoingBalance", "createdDate"],
       fileName: "contacts.xlsx",
       processCellCallback: (params: ProcessCellForExportParams) => {
         const { value } = params;
@@ -297,7 +301,7 @@ const Page = () => {
 
   return (
     <>
-    <title>Contract</title>
+      <title>Contract</title>
       <Header />
       <main className="d-flex">
         <Sidebar />
@@ -414,7 +418,7 @@ const Page = () => {
 
                 <div className="mx-2">
                   <Dropdown>
-                    <Dropdown.Toggle  variant="primary" id="dropdown-toggle">
+                    <Dropdown.Toggle variant="primary" id="dropdown-toggle">
                       <span className="fw-bold">
                         <span aria-hidden="true" className="bi bi-plus pe-2"></span>
                         Add Contracts
@@ -442,7 +446,7 @@ const Page = () => {
               ) : contracts?.data.length === 0 ? (
                 <div className={styles.fetch__message}>No Contracts found.</div>
               ) : (
-                
+
                 <AgGrid
                   gridRef={gridRef}
                   columnDefs={columnDefs}
