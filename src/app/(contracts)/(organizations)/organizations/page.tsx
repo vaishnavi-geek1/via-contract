@@ -54,7 +54,6 @@ const Page = () => {
   );
 
   const _mapOrgs = (data: any) => {
-    console.log(data,'data')
     let contractTypeSet = new Set();
     data?.partnerOrganizationContractResponseDTO.listOfPartnerOrganizationContracts.map(
       (contract: any) => {
