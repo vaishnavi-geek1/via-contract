@@ -123,6 +123,13 @@ const Page = () => {
       getQuickFilterText: (params: any) => params.data?.contractName,
     },
     {
+      field: "guid",
+      headerName: "Contract ID",
+      cellStyle: { textAlign: "start"},
+      headerClass: "contractHead",
+      hide: true,
+    },
+    {
       field: "partnerOrganization",
       headerName: "Partner Organization",
       headerClass: "contractHead",
