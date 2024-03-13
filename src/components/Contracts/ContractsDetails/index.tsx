@@ -289,6 +289,7 @@ const ContractsDetails = ({ contractId }: { contractId: string }) => {
                 </div>
                 <Form.Control
                   id="contractName"
+                  aria-label="contractName"
                   className="mb-1"
                   placeholder="Enter Contract Name"
                   {...register("contractName")}
