@@ -54,6 +54,7 @@ const Page = () => {
   );
 
   const _mapOrgs = (data: any) => {
+    console.log(data,'data')
     let contractTypeSet = new Set();
     data?.partnerOrganizationContractResponseDTO.listOfPartnerOrganizationContracts.map(
       (contract: any) => {
@@ -65,18 +66,16 @@ const Page = () => {
       data?.primaryContactResponse?.firstName +
       " " +
       data?.primaryContactResponse?.lastName;
-
-    // {
-    //   user.name.length > 1
-    //   ? `${user.email} (${user.name}),`
-    //   : `${user.email},`
-    // }
     let assignedToName = data?.assigneeResponseDTO &&
       data?.assigneeResponseDTO?.firstName +
       " " +
       data?.assigneeResponseDTO?.lastName;
 
-    let assignedTo = assignedToName?.length > 1 ? `${data?.assigneeResponseDTO?.email} (${assignedToName})` : data?.assigneeResponseDTO?.email ? `${data?.assigneeResponseDTO?.email}` : ""
+    let assignedTo = assignedToName?.length > 1 ? `${data?.assigneeResponseDTO?.email} (${assignedToName})` : data?.assigneeResponseDTO?.email ? `${data?.assigneeResponseDTO?.email}` : "";
+
+    let state = data?.addressResponseDTO?.state;
+    let country = data?.addressResponseDTO?.country;
+    let createdDate = data?.metaDataResponseDTO?.createDate;
 
     let org = {
       orgId: data?.guid,
@@ -85,6 +84,9 @@ const Page = () => {
       primaryContact,
       assignedTo,
       activeContracts: data?.numberOfContract,
+      state,
+      country,
+      createdDate
     };
 
     return org;
@@ -105,6 +107,10 @@ const Page = () => {
     { field: "primaryContact", headerName: "Primary Contact" },
     { field: "assignedTo", headerName: "Assigned To" },
     { field: "activeContracts", headerName: "Active Contracts" },
+
+    { field: "state", headerName: "Organization State/Region",hide: true },
+    { field: "country", headerName: "Organization Country",hide: true },
+    { field: "createdDate", headerName: "Created Date",hide: true },
   ]);
 
   const onSelectionChanged = (event: any) => {
@@ -120,7 +126,7 @@ const Page = () => {
 
   const onCSVExport = useCallback(() => {
     const params = {
-      columnKeys: ["orgId", "orgName", "activeContractTypes", "primaryContact", "assignedTo", "activeContracts"],
+      columnKeys: ["orgId", "orgName", "activeContractTypes", "primaryContact", "assignedTo", "activeContracts","state","country","createdDate"],
       fileName: "organizations.csv",
       processCellCallback: (params: ProcessCellForExportParams) => {
         const { value } = params;
@@ -132,7 +138,7 @@ const Page = () => {
 
   const onExcelExport = useCallback(() => {
     const params = {
-      columnKeys: ["orgId", "orgName", "activeContractTypes", "primaryContact", "assignedTo", "activeContracts"],
+      columnKeys: ["orgId", "orgName", "activeContractTypes", "primaryContact", "assignedTo", "activeContracts","state","country","createdDate"],
       fileName: "organizations.xlsx",
       processCellCallback: (params: ProcessCellForExportParams) => {
         const { value } = params;
