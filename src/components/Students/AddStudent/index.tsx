@@ -58,8 +58,10 @@ const AddStudent = ({ show, handleClose, contractId, studentId }: PropType) => {
     (balance: any) => ({
       value: balance.id,
       label: balance.value,
+      selected: balance.selected
     })
   );
+  const defaultBalanceValue = Number(balanceValueList?.find((option:any) => option.selected)?.value);
 
   const [studengtResponse, setStudentResponse] = useState({
     data: {
@@ -80,6 +82,7 @@ const AddStudent = ({ show, handleClose, contractId, studentId }: PropType) => {
     register,
     reset,
     setValue,
+    watch
   } = useForm<StudentSchema>({
     resolver: zodResolver(StudentSchema),
   });
@@ -87,7 +90,7 @@ const AddStudent = ({ show, handleClose, contractId, studentId }: PropType) => {
   const onSubmit: SubmitHandler<StudentSchema> = async (data) => {
     try {
       data.balanceType = balanceList?.find((item: any) => Number(item?.value) === Number(data?.balanceType)).label as unknown as string
-      data.balanceValue = balanceValueList?.find((item: any) => Number(item?.value) === Number(data?.balanceValue)).label as unknown as string
+      data.balanceValue = balanceValueList?.find((item: any) => Number(item?.value) === Number(data?.balanceValue)).label as unknown as number
       if (isAddMode) {
         let dataObj = {
           data: {
@@ -134,8 +137,10 @@ const AddStudent = ({ show, handleClose, contractId, studentId }: PropType) => {
       setValue("studentInfo.gpa", student?.data?.studentInfo.gpa);
       setValue("studentInfo.homeCampus", student?.data?.studentInfo.homeCampus);
       setValue("balanceType", student?.data?.balanceType?.id.toString());
-      setValue("balanceValue", student?.data?.balanceValue?.id.toString());
+      setValue("balanceValue", student?.data?.balanceValue?.id);
     } else {
+      setValue("balanceType", '0');
+      setValue("balanceValue", 0);
       reset();
     }
   }, [student?.data, isAddMode, setValue, reset]);
@@ -237,10 +242,10 @@ const AddStudent = ({ show, handleClose, contractId, studentId }: PropType) => {
                 <Form.Label htmlFor="balanceValue" className="required-field d-flex">Balance Value
                   <TooltipOverlay content="Enter the balance value" /></Form.Label>
               </div>
-
               <Controller
                 control={control}
                 name="balanceValue"
+                defaultValue={defaultBalanceValue}
                 render={({ field: { onChange, value, ref } }) => (
                   <Select
                     ref={ref}
@@ -248,7 +253,7 @@ const AddStudent = ({ show, handleClose, contractId, studentId }: PropType) => {
                     placeholder={<div className="select-placeholder-text">Select Balance Value</div>}
                     value={balanceValueList?.find((item: any) => Number(item?.value) === Number(value))}
                     options={balanceValueList}
-                    onChange={(e: any) => onChange(e.value.toString())}
+                    onChange={(e: any) => onChange(e.value)}
                     theme={(theme) => ({
                       ...theme,
                       colors: {
