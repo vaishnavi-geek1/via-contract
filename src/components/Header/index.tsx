@@ -25,8 +25,8 @@ const Header = () => {
         </div>
 
         <div className="mail__profile__icon d-flex align-items-center justify-content-between ps-xxl-2 ps-xl-3">
-          <Button variant="link">
-            <i className="bi bi-envelope-fill"></i>
+          <Button variant="link" aria-label="notification">
+            <span aria-hidden="true" className="bi bi-envelope-fill"></span>
           </Button>
           <AdminAvatar />
         </div>

@@ -15,9 +15,10 @@ const AppLauncher = () => {
 
   return (
     <Dropdown>
-      <Dropdown.Toggle variant="link" id="dropdown-toggle">
+      <Dropdown.Toggle variant="link" id="dropdown-toggle"  aria-label="app launcher">
         <div className="menu__icon d-flex align-items-center justify-content-center">
-          <i className="bi bi-grid-3x3-gap-fill"></i>
+        <span
+          aria-hidden="true" className="bi bi-grid-3x3-gap-fill"></span>
         </div>
       </Dropdown.Toggle>
 
@@ -58,7 +59,7 @@ const AppLauncher = () => {
               href={`https://${subdomain}.${process.env.NEXT_PUBLIC_SETTINGS_URL!}`}
               className={` ${styles.org__settings__btn} d-flex align-items-center text-decoration-none text-dark`}
             >
-              <i className="bi bi-gear-fill"></i>
+              <span aria-hidden="true" className="bi bi-gear-fill"></span>
               <span className="ps-2">Organization Settings</span>
             </Link>
           </div>

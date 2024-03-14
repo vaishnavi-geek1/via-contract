@@ -71,7 +71,7 @@ const AdminAvatar = () => {
             href={`https://${subdomain}.${process.env.NEXT_PUBLIC_ACCOUNT_SETTINGS_URL!}`}
             className="my-2 py-1 px-3 d-flex align-items-center bg-body text-decoration-none text-dark"
           >
-            <i className="bi bi-gear-fill"></i>
+            <span aria-hidden="true" className="bi bi-gear-fill"></span>
             <span className="ps-2">Account Settings</span>
           </Button>
           <Link
