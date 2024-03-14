@@ -104,8 +104,8 @@ const Page = () => {
     let country = data?.partnerOrg?.country;
     let incomingBalance = data?.incomingBalance;
     let outgoingBalance = data?.outgoingBalance;
-    // let incomingTotal = data?.guid;
-    // let outgoingTotal = data?.guid;
+    let incomingTotal = data?.totalIncomingBalance;
+    let outgoingTotal = data?.totalOutgoingBalance;
     let createdDate = data?.metaDataResponse?.createDate;
 
     let contract = {
@@ -121,8 +121,8 @@ const Page = () => {
       country,
       incomingBalance,
       outgoingBalance,
-      // incomingTotal,
-      // outgoingTotal,
+      incomingTotal,
+      outgoingTotal,
       createdDate
     };
 
@@ -214,20 +214,20 @@ const Page = () => {
       filter: 'agNumberColumnFilter',
       hide: true,
     },
-    // {
-    //   field: "incomingTotal",
-    //   headerName: "Incoming Total",
-    //   cellStyle: { textAlign: "start"},
-    //   headerClass: "contractHead",
-    //   hide: true,
-    // },
-    // {
-    //   field: "outgoingTotal",
-    //   headerName: "Outgoing Total",
-    //   cellStyle: { textAlign: "start"},
-    //   headerClass: "contractHead",
-    //   hide: true,
-    // },
+    {
+      field: "incomingTotal",
+      headerName: "Incoming Total",
+      cellStyle: { textAlign: "start"},
+      headerClass: "contractHead",
+      hide: true,
+    },
+    {
+      field: "outgoingTotal",
+      headerName: "Outgoing Total",
+      cellStyle: { textAlign: "start"},
+      headerClass: "contractHead",
+      hide: true,
+    },
     {
       field: "createdDate",
       headerName: "Created Date",
@@ -267,7 +267,7 @@ const Page = () => {
   const onCSVExport = useCallback(() => {
     const params = {
       columnKeys: ["guid", "contractName", "partnerOrganization", "contractType", "primaryContact", "assignedTo", "status", "effectiveDate",
-        "expiryDate", "country", "incomingBalance", "outgoingBalance", "createdDate"],
+        "expiryDate", "country", "incomingBalance", "outgoingBalance", "incomingTotal", "outgoingTotal", "createdDate"],
       fileName: "contacts.csv",
       processCellCallback: (params: ProcessCellForExportParams) => {
         const { value } = params;
@@ -280,7 +280,7 @@ const Page = () => {
   const onExcelExport = useCallback(() => {
     const params = {
       columnKeys: ["guid", "contractName", "partnerOrganization", "contractType", "primaryContact", "assignedTo", "status", "effectiveDate",
-        "expiryDate", "country", "incomingBalance", "outgoingBalance", "createdDate"],
+        "expiryDate", "country", "incomingBalance", "outgoingBalance", "incomingTotal", "outgoingTotal", "createdDate"],
       fileName: "contacts.xlsx",
       processCellCallback: (params: ProcessCellForExportParams) => {
         const { value } = params;
