@@ -6,6 +6,7 @@ import { ProcessCellForExportParams } from "ag-grid-community";
 import { AgGridReact } from "ag-grid-react";
 import React, { useCallback, useMemo, useRef, useState } from "react";
 import { useGetOrgActivitiesQuery } from "@/store/features/api/apiSlice";
+import { dateComparator } from "@/lib/utils/dateComparator";
 
 const OrgActivityLog = ({ partnerOrgId }: { partnerOrgId: string }) => {
   const { data: activity, isLoading, isError } = useGetOrgActivitiesQuery(partnerOrgId);
@@ -33,32 +34,37 @@ const OrgActivityLog = ({ partnerOrgId }: { partnerOrgId: string }) => {
     {
       field: "action",
       headerName: "Action Taken",
-      cellStyle: (params:any) => {
-        if(params?.value === 'Item Added'){
-          return {color: '#0E5B2F' , fontWeight: '700'};
+      cellStyle: (params: any) => {
+        if (params?.value === 'Item Added') {
+          return { color: '#0E5B2F', fontWeight: '700' };
         }
-        if(params?.value === 'Item Edited'){
-          return {color: '#BC8C3F' , fontWeight: '700'};
+        if (params?.value === 'Item Edited') {
+          return { color: '#BC8C3F', fontWeight: '700' };
         }
-        if(params?.value === 'Item Deleted'){
-          return {color: '#8B1313' , fontWeight: '700'};
+        if (params?.value === 'Item Deleted') {
+          return { color: '#8B1313', fontWeight: '700' };
         }
       }
     },
     { field: "area", headerName: "Area" },
     { field: "description", headerName: "Description" },
     { field: "admin", headerName: "Administrator" },
-    { field: "createDate", headerName: "Date" },
+    {
+      field: "createDate", headerName: "Date",
+      filterParams: {
+        comparator: dateComparator
+      },
+    },
   ]);
 
-  const renderActionText = (data:any) => {
-    if(data?.action?.name === 'ADDED'){
+  const renderActionText = (data: any) => {
+    if (data?.action?.name === 'ADDED') {
       return 'Item Added'
     }
-    if(data?.action?.name === 'EDITED'){
+    if (data?.action?.name === 'EDITED') {
       return 'Item Edited'
     }
-    if(data?.action?.name === 'DELETED'){
+    if (data?.action?.name === 'DELETED') {
       return 'Item Deleted'
     }
   }
