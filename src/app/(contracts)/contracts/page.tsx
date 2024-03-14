@@ -27,6 +27,7 @@ import Search from "@/components/common/Forms/Search";
 import { ProcessCellForExportParams } from "ag-grid-community";
 import ExportGridButton from "@/components/common/ExportGridButton";
 import Header from "@/components/Header";
+import { dateComparator } from "@/lib/utils/dateComparator";
 
 const StatusName = (params: any) => {
   const { status } = params?.data;
@@ -182,6 +183,9 @@ const Page = () => {
       headerClass: "contractHead",
       filter: 'agDateColumnFilter',
       hide: true,
+      filterParams: {
+        comparator: dateComparator
+      },
     },
     {
       field: "expiryDate",
@@ -190,6 +194,9 @@ const Page = () => {
       headerClass: "contractHead",
       filter: 'agDateColumnFilter',
       hide: true,
+      filterParams: {
+        comparator: dateComparator
+      },
     },
     {
       field: "country",
@@ -201,7 +208,7 @@ const Page = () => {
     {
       field: "incomingBalance",
       headerName: "Incoming Balance",
-      cellStyle: { textAlign: "start"},
+      cellStyle: { textAlign: "start" },
       headerClass: "contractHead",
       filter: 'agNumberColumnFilter',
       hide: true,
@@ -217,14 +224,14 @@ const Page = () => {
     {
       field: "incomingTotal",
       headerName: "Incoming Total",
-      cellStyle: { textAlign: "start"},
+      cellStyle: { textAlign: "start" },
       headerClass: "contractHead",
       hide: true,
     },
     {
       field: "outgoingTotal",
       headerName: "Outgoing Total",
-      cellStyle: { textAlign: "start"},
+      cellStyle: { textAlign: "start" },
       headerClass: "contractHead",
       hide: true,
     },
@@ -234,6 +241,9 @@ const Page = () => {
       cellStyle: { textAlign: "start" },
       headerClass: "contractHead",
       hide: true,
+      filterParams: {
+        comparator: dateComparator
+      },
     },
   ]);
 

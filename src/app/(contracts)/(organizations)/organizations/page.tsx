@@ -14,6 +14,7 @@ import { AgGridReact } from "ag-grid-react";
 import { ProcessCellForExportParams } from "ag-grid-community";
 import ExportGridButton from "@/components/common/ExportGridButton";
 import Header from "@/components/Header";
+import { dateComparator } from "@/lib/utils/dateComparator";
 
 const PartnerOrganization = (params: any) => {
   const { orgId, orgName } = params.data;
@@ -43,7 +44,7 @@ const Page = () => {
     () => ({
       flex: 1,
       sortable: true,
-
+      filter: "agTextColumnFilter",
       floatingFilter: true,
       suppressMenu: true,
       minWidth: 100,
@@ -91,31 +92,6 @@ const Page = () => {
     return org;
   };
 
-  const dateComparator = ({ date1, date2 }: any) => {
-    const date1Number = monthToComparableNumber(date1);
-    const date2Number = monthToComparableNumber(date2);
-    if (date1Number === null && date2Number === null) {
-      return 0;
-    }
-    if (date1Number === null) {
-      return -1;
-    }
-    if (date2Number === null) {
-      return 1;
-    }
-    return date1Number - date2Number;
-  };
-
-  const monthToComparableNumber = (date: any) => {
-    if (date === undefined || date === null || date.length !== 10) {
-      return null;
-    }
-    const yearNumber = Number.parseInt(date.substring(6, 10));
-    const monthNumber = Number.parseInt(date.substring(3, 5));
-    const dayNumber = Number.parseInt(date.substring(0, 2));
-    return yearNumber * 10000 + monthNumber * 100 + dayNumber;
-  };
-
   const [columnDefs, setColumnDefs] = useState([
     { field: "orgId", headerName: "Associated Organization ID", hide: true },
     {
@@ -123,19 +99,26 @@ const Page = () => {
       headerName: "Partner Organization",
       cellRenderer: PartnerOrganization,
       getQuickFilterText: (params: any) => params.data?.orgName,
-      filter: "agTextColumnFilter",
       headerCheckboxSelection: true,
       checkboxSelection: true,
       cellStyle: { textAlign: "start", fontWeight: "700" },
     },
-    { field: "activeContractTypes", headerName: "Active Contract Types", filter: "agTextColumnFilter", },
-    { field: "primaryContact", headerName: "Primary Contact", filter: "agTextColumnFilter", },
-    { field: "assignedTo", headerName: "Assigned To", filter: "agTextColumnFilter", },
-    { field: "activeContracts", headerName: "Active Contracts", filter: 'agNumberColumnFilter', },
+    { field: "activeContractTypes", headerName: "Active Contract Types" },
+    { field: "primaryContact", headerName: "Primary Contact" },
+    { field: "assignedTo", headerName: "Assigned To" },
+    { field: "activeContracts", headerName: "Active Contracts", filter: 'agNumberColumnFilter' },
 
-    { field: "state", headerName: "Organization State/Region", filter: "agTextColumnFilter", hide: true },
-    { field: "country", headerName: "Organization Country", filter: "agTextColumnFilter", hide: true },
-    { field: "createdDate", headerName: "Created Date", filter: 'agDateColumnFilter', comparator: dateComparator, hide: true },
+    { field: "state", headerName: "Organization State/Region", hide: true },
+    { field: "country", headerName: "Organization Country", hide: true },
+    {
+      field: "createdDate",
+      headerName: "Created Date",
+      filter: 'agDateColumnFilter',
+      hide: true,
+      filterParams: {
+        comparator: dateComparator
+      },
+    }
   ]);
 
   const onSelectionChanged = (event: any) => {

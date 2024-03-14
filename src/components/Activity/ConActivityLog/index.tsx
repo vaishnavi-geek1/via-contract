@@ -6,6 +6,7 @@ import { ProcessCellForExportParams } from "ag-grid-community";
 import { AgGridReact } from "ag-grid-react";
 import React, { useCallback, useMemo, useRef, useState } from "react";
 import { useGetConActivitiesQuery } from "@/store/features/api/apiSlice";
+import { dateComparator } from "@/lib/utils/dateComparator";
 
 const ConActivityLog = ({ contractId }: { contractId: string }) => {
   const { data: activity, isLoading, isError } = useGetConActivitiesQuery(contractId);
@@ -33,36 +34,41 @@ const ConActivityLog = ({ contractId }: { contractId: string }) => {
     {
       field: "action",
       headerName: "Action Taken",
-      cellStyle: (params:any) => {
-        if(params?.value === 'Item Added'){
-          return {color: '#0E5B2F' , fontWeight: '700'};
+      cellStyle: (params: any) => {
+        if (params?.value === 'Item Added') {
+          return { color: '#0E5B2F', fontWeight: '700' };
         }
-        if(params?.value === 'Item Edited'){
-          return {color: '#BC8C3F' , fontWeight: '700'};
+        if (params?.value === 'Item Edited') {
+          return { color: '#BC8C3F', fontWeight: '700' };
         }
-        if(params?.value === 'Item Deleted'){
-          return {color: '#8B1313' , fontWeight: '700'};
+        if (params?.value === 'Item Deleted') {
+          return { color: '#8B1313', fontWeight: '700' };
         }
       }
     },
     { field: "area", headerName: "Area" },
     { field: "description", headerName: "Description" },
     { field: "userId", headerName: "Administrator" },
-    { field: "createDate", headerName: "Date" },
+    {
+      field: "createDate", headerName: "Date",
+      filterParams: {
+        comparator: dateComparator
+      },
+    },
   ]);
 
   const handleSearchChange = (e: any) => {
     setSearchText(e.target.value);
   };
 
-  const renderActionText = (data:any) => {
-    if(data?.action?.name === 'ADDED'){
+  const renderActionText = (data: any) => {
+    if (data?.action?.name === 'ADDED') {
       return 'Item Added'
     }
-    if(data?.action?.name === 'EDITED'){
+    if (data?.action?.name === 'EDITED') {
       return 'Item Edited'
     }
-    if(data?.action?.name === 'DELETED'){
+    if (data?.action?.name === 'DELETED') {
       return 'Item Deleted'
     }
   }
@@ -115,7 +121,7 @@ const ConActivityLog = ({ contractId }: { contractId: string }) => {
 
   return (
     <div className="bg-body py-4 rounded-3 bg-white content-container p-3 shadow">
-      
+
       <div className="d-xl-flex d-lg-flex align-items-end justify-content-between">
         <div className="d-xl-flex d-lg-flex d-sm-flex align-items-center justify-content-between mb-md-0 mb-3">
           <Search
@@ -142,16 +148,16 @@ const ConActivityLog = ({ contractId }: { contractId: string }) => {
         ) : activity?.length === 0 ? (
           <div className={styles.fetch__message}>No activities found.</div>
         ) : (
-        <AgGrid
-          gridRef={gridRef}
-          columnDefs={columnDefs}
-          defaultColDef={defaultColDef}
-          rowData={rowData}
-          gridHeight={754}
-          paginationPageSize={20}
-          quickFilterText={searchText}
-        />
-        )} 
+          <AgGrid
+            gridRef={gridRef}
+            columnDefs={columnDefs}
+            defaultColDef={defaultColDef}
+            rowData={rowData}
+            gridHeight={754}
+            paginationPageSize={20}
+            quickFilterText={searchText}
+          />
+        )}
       </div>
     </div>
   );
