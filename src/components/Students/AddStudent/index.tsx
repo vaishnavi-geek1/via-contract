@@ -139,11 +139,18 @@ const AddStudent = ({ show, handleClose, contractId, studentId }: PropType) => {
       setValue("balanceType", student?.data?.balanceType?.id.toString());
       setValue("balanceValue", student?.data?.balanceValue?.id);
     } else {
-      setValue("balanceType", '0');
-      setValue("balanceValue", 0);
+      // setValue("balanceType", '');
+      // setValue("balanceValue", defaultBalanceValue);
       reset();
     }
   }, [student?.data, isAddMode, setValue, reset]);
+
+  // useEffect(() => {
+  //  if(isAddMode){
+  //   setValue("balanceType", '');
+  //   setValue("balanceValue", defaultBalanceValue);
+  //  }
+  // }, [isAddMode]);
 
   const onCancel = () => {
     reset();
