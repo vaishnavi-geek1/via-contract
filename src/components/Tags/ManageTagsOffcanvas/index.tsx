@@ -285,7 +285,7 @@ const ManageTagsOffcanvas = ({ show, handleClose, handleShow }: PropType) => {
                       className={styles.edit__btn}
                       onClick={() => showEditForm(tag)}
                     >
-                      <i className="bi bi-pencil"></i>
+                      <span aria-hidden="true" className="bi bi-pencil"></span>
                     </Button>
                   </div>
                   <div className={styles.tag__desc}>{tag.description}</div>

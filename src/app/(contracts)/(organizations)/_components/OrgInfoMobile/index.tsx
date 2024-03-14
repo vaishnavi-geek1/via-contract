@@ -36,7 +36,7 @@ const OrgInfoMobile = ({ partnerOrgId }: { partnerOrgId: string }) => {
                     query: { tab: "org-details" },
                   }}
                 >
-                  <i className="bi bi-pencil"></i>
+                  <span aria-hidden="true" className="bi bi-pencil"></span>
                 </Link>
               </div>
             </div>
