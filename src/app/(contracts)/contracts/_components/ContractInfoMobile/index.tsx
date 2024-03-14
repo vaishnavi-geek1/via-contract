@@ -38,7 +38,7 @@ const ContractInfoMobile = ({ contractId }: { contractId: string }) => {
                     query: { tab: "contract-details" },
                   }}
                 >
-                  <i className="bi bi-pencil"></i>
+                  <span aria-hidden="true" className="bi bi-pencil"></span>
                 </Link>
               </div>
             </div>
@@ -131,9 +131,9 @@ const ContractInfoMobile = ({ contractId }: { contractId: string }) => {
             >
               {!extended ? "View More" : "View Less"}
               {!extended ? (
-                <i className="bi bi-chevron-down ps-2"></i>
+                <span aria-hidden="true" className="bi bi-chevron-down ps-2"></span>
               ) : (
-                <i className="bi bi-chevron-up ps-2"></i>
+                <span aria-hidden="true" className="bi bi-chevron-up ps-2"></span>
               )}
             </Button>
           </div>

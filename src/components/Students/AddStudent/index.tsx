@@ -4,9 +4,9 @@ import { Button, Form, Offcanvas, Spinner } from "react-bootstrap";
 import FormDivider from "@/components/common/Forms/FormDivider";
 import {
   useAddStudentsMutation,
-  useGetBalanceTypeQuery,
-  useGetBalanceValueQuery,
-  useGetStudentQuery,
+  useLazyGetBalanceTypeQuery,
+  useLazyGetBalanceValueQuery,
+  useLazyGetStudentQuery,
   useUpdateStudentMutation
 } from "@/store/features/api/apiSlice";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -36,6 +36,9 @@ const AddStudent = ({ show, handleClose, contractId, studentId }: PropType) => {
     useUpdateStudentMutation();
 
   const [skip, setSkip] = useState(true)
+  const [studentData, setStudentData] = useState<any>('')
+  const [list, setList] = useState<any>([])
+  const [balanceValues, setBalanceValues] = useState<any>([])
 
   useEffect(() => {
     if (contractId && studentId) {
@@ -43,18 +46,40 @@ const AddStudent = ({ show, handleClose, contractId, studentId }: PropType) => {
     }
   }, [contractId, studentId])
 
-  const { data: student } = useGetStudentQuery({ contractId, studentId }, { skip: skip });
-  const { data: list } = useGetBalanceTypeQuery(contractId);
-  const { data: balanceValues } = useGetBalanceValueQuery(contractId);
+  const [ getStudents ] = useLazyGetStudentQuery();
+  const [ getBalanceTypeQuery ] = useLazyGetBalanceTypeQuery();
+  const [ getBalanceValueQuery ] = useLazyGetBalanceValueQuery();
 
-  const balanceList = list?.data.balanceTypeList.map(
+  useEffect(() => {
+    const fetchData = async () => {
+      if (studentId) {
+        const { data: student } = await getStudents({ contractId, studentId }).unwrap();
+        setStudentData(student)
+      }
+    };
+    fetchData();
+  }, [contractId,studentId]);
+
+  useEffect(() => {
+    const fetchData = async () => {
+      if (contractId) {
+        const { data: list } = await getBalanceTypeQuery(contractId).unwrap();
+        const { data: balanceValues } = await getBalanceValueQuery(contractId).unwrap();
+        setList(list)
+        setBalanceValues(balanceValues)
+      }
+    };
+    fetchData();
+  }, [contractId]);
+
+  const balanceList = list?.balanceTypeList?.map(
     (balance: any) => ({
       value: balance.id,
       label: balance.name,
     })
   );
 
-  const balanceValueList = balanceValues?.data.balaceValueList.map(
+  const balanceValueList = balanceValues?.balaceValueList?.map(
     (balance: any) => ({
       value: balance.id,
       label: balance.value,
@@ -110,7 +135,7 @@ const AddStudent = ({ show, handleClose, contractId, studentId }: PropType) => {
         let dataObj = {
           data: {
             guid: studentId,
-            studentEntrySourceId: student?.data?.studentEntrySource?.sourceName,
+            studentEntrySourceId: studentData?.studentEntrySource?.sourceName,
             ...data
           },
           contractId
@@ -128,29 +153,26 @@ const AddStudent = ({ show, handleClose, contractId, studentId }: PropType) => {
 
   useEffect(() => {
     if (!isAddMode) {
-      setValue("studentInfo.firstName", student?.data?.studentInfo.firstName);
-      setValue("studentInfo.lastName", student?.data?.studentInfo?.lastName);
-      setValue("studentInfo.email", student?.data?.studentInfo?.email);
-      setValue("studentInfo.studentId", student?.data?.studentInfo.studentId);
-      setValue("studentInfo.primaryMajor", student?.data?.studentInfo.primaryMajor);
-      setValue("studentInfo.primaryMinor", student?.data?.studentInfo.primaryMinor);
-      setValue("studentInfo.gpa", student?.data?.studentInfo.gpa);
-      setValue("studentInfo.homeCampus", student?.data?.studentInfo.homeCampus);
-      setValue("balanceType", student?.data?.balanceType?.id.toString());
-      setValue("balanceValue", student?.data?.balanceValue?.id);
+      setValue("studentInfo.firstName", studentData.studentInfo?.firstName);
+      setValue("studentInfo.lastName", studentData.studentInfo?.lastName);
+      setValue("studentInfo.email", studentData.studentInfo?.email);
+      setValue("studentInfo.studentId", studentData.studentInfo?.studentId);
+      setValue("studentInfo.primaryMajor", studentData.studentInfo?.primaryMajor);
+      setValue("studentInfo.primaryMinor", studentData.studentInfo?.primaryMinor);
+      setValue("studentInfo.gpa", studentData.studentInfo?.gpa);
+      setValue("studentInfo.homeCampus", studentData.studentInfo?.homeCampus);
+      setValue("balanceType", studentData.balanceType?.id.toString());
+      setValue("balanceValue", studentData.balanceValue?.id);
     } else {
-      // setValue("balanceType", '');
-      // setValue("balanceValue", defaultBalanceValue);
       reset();
     }
-  }, [student?.data, isAddMode, setValue, reset]);
+  }, [studentData?.studentInfo,studentData.balanceType,studentData.balanceValue, isAddMode, setValue, reset]);
 
-  // useEffect(() => {
-  //  if(isAddMode){
-  //   setValue("balanceType", '');
-  //   setValue("balanceValue", defaultBalanceValue);
-  //  }
-  // }, [isAddMode]);
+  useEffect(() => {
+   if(isAddMode){
+    setStudentData('')
+   }
+  }, [isAddMode]);
 
   const onCancel = () => {
     reset();
@@ -216,7 +238,6 @@ const AddStudent = ({ show, handleClose, contractId, studentId }: PropType) => {
                 <Form.Label htmlFor="balanceType" className="required-field d-flex">Balance Type
                   <TooltipOverlay content="Enter the balance type" /></Form.Label>
               </div>
-
               <Controller
                 control={control}
                 name="balanceType"

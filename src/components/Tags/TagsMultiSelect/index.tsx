@@ -97,7 +97,7 @@ const TagsMultiSelect = ({
           onClick={() => handleShowManageTags(true)}
           onTouchStart={() => handleShowManageTags(true)}
         >
-          <i className="bi bi-pencil pe-2"></i>
+          <span aria-hidden="true" className="bi bi-pencil pe-2"></span>
 
           <span>Edit / Create Tags</span>
         </Button>
