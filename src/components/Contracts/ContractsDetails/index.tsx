@@ -285,7 +285,7 @@ const ContractsDetails = ({ contractId }: { contractId: string }) => {
                   <Form.Label htmlFor="contractName" className="required-field">
                     Contract Name
                   </Form.Label>
-                  <TooltipOverlay content="Give a descriptive name of the contract for easy identification." />
+                  <TooltipOverlay placement={position} content="Give a descriptive name of the contract for easy identification." />
                 </div>
                 <Form.Control
                   id="contractName"
@@ -304,7 +304,7 @@ const ContractsDetails = ({ contractId }: { contractId: string }) => {
               <Form.Group className="mb-4 mx-4">
                 <div className="d-flex">
                   <Form.Label htmlFor="status" className="required-field">Status</Form.Label>
-                  <TooltipOverlay content="Select the status." />
+                  <TooltipOverlay placement={position} content="Select the status." />
                 </div>
                 <Controller
                   control={control}
@@ -342,7 +342,7 @@ const ContractsDetails = ({ contractId }: { contractId: string }) => {
                   <Form.Label htmlFor="assignedTo" className="required-field">
                     Assigned To
                   </Form.Label>
-                  <TooltipOverlay content="Select the internal team member responsible for overseeing this contract." />
+                  <TooltipOverlay placement={position} content="Select the internal team member responsible for overseeing this contract." />
                 </div>
                 <Controller
                   name="assignedTo"
@@ -379,7 +379,7 @@ const ContractsDetails = ({ contractId }: { contractId: string }) => {
                   <Form.Label htmlFor="contractValue" className="required-field">
                     Contract Value
                   </Form.Label>
-                  <TooltipOverlay content="Enter Contract Value" />
+                  <TooltipOverlay placement={position} content="Enter Contract Value" />
                 </div>
                 <Form.Control
                   id="contractValue"
@@ -396,7 +396,7 @@ const ContractsDetails = ({ contractId }: { contractId: string }) => {
                 <Form.Label htmlFor="contractEffectiveDate" className="d-flex">
                   Contract Effective Date
                   <span className={`${styles.star_Icon}`}>*</span>
-                  <TooltipOverlay content="Enter the contract effective date" />
+                  <TooltipOverlay placement={position} content="Enter the contract effective date" />
                 </Form.Label>
                 <div className={`${styles.contractDropdown}`}>
                   <DatePicker
@@ -417,7 +417,7 @@ const ContractsDetails = ({ contractId }: { contractId: string }) => {
                 <Form.Label htmlFor="contractExpiryDate" className="d-flex">
                   Contract Expiry Date
                   <span className={`${styles.star_Icon}`}>*</span>
-                  <TooltipOverlay content="Enter the contract expiry date" />
+                  <TooltipOverlay placement={position} content="Enter the contract expiry date" />
                 </Form.Label>
                 <div className={`${styles.contractDropdown}`}>
                   <DatePicker
@@ -453,7 +453,7 @@ const ContractsDetails = ({ contractId }: { contractId: string }) => {
                 <Form.Label htmlFor="associated-partner-organization" className="d-flex">
                   Associated Partner Organization
                   <span className={`${styles.star_Icon}`}>*</span>
-                  <TooltipOverlay content="Enter the contract partner organization" />
+                  <TooltipOverlay placement={position} content="Enter the contract partner organization" />
                 </Form.Label>
                 <Form.Select
                   onChange={(e) => onChangeAssociate(e)}
@@ -479,7 +479,7 @@ const ContractsDetails = ({ contractId }: { contractId: string }) => {
                   <Form.Label  htmlFor="primaryContact" className="required-field">
                     Primary Contact
                   </Form.Label>
-                  <TooltipOverlay content="Primary contact for this organization." />
+                  <TooltipOverlay placement={position} content="Primary contact for this organization." />
                 </div>
                 <Form.Select
                   value={contact}
@@ -516,7 +516,7 @@ const ContractsDetails = ({ contractId }: { contractId: string }) => {
                   <Form.Label htmlFor="contractType" className="required-field">
                     Contract Type
                   </Form.Label>
-                  <TooltipOverlay content="Enter the contract type" />
+                  <TooltipOverlay placement={position} content="Enter the contract type" />
                 </div>
 
                 <Controller
@@ -566,7 +566,7 @@ const ContractsDetails = ({ contractId }: { contractId: string }) => {
                 <Col md={10} className="px-0">
                   <h6 className={`${open_sans.className} d-flex`}>
                     Balance Tracking
-                    <TooltipOverlay content="Enter the balace track" />
+                    <TooltipOverlay placement={position} content="Enter the balace track" />
                   </h6>
                   <div className="d-flex">
                     <p className={`${open_sans.className} pe-3`}>
@@ -593,7 +593,7 @@ const ContractsDetails = ({ contractId }: { contractId: string }) => {
                     <Col md={3}>
                       <Form.Label htmlFor="incomingbalance" className="d-flex">
                         Incoming Balance
-                        <TooltipOverlay content="Enter the incoming balance" />
+                        <TooltipOverlay placement={position} content="Enter the incoming balance" />
                       </Form.Label>
                       <div className={`${styles.input__view}`}>
                         <Form.Control
@@ -608,7 +608,7 @@ const ContractsDetails = ({ contractId }: { contractId: string }) => {
                     <Col md={3}>
                       <Form.Label htmlFor="outgoingbalance" className="d-flex">
                         Outgoing Balance
-                        <TooltipOverlay content="Enter the outcoming balance" />
+                        <TooltipOverlay placement={position} content="Enter the outcoming balance" />
                       </Form.Label>
 
                       <div className={`${styles.input__view}`}>
