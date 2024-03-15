@@ -5,8 +5,13 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
+    "build:staging": "env-cmd -f .env.staging next build",
+    "build:prod": "env-cmd -f .env.prod next build",
     "start": "next start",
-    "lint": "next lint"
+    "start:staging": "env-cmd -f .env.staging next start",
+    "start:prod": "env-cmd -f .env.prod next start",
+    "lint": "next lint",
+    "test": "jest"
   },
   "dependencies": {
     "@ag-grid-enterprise/core": "^31.0.1",
