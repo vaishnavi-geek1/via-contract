@@ -21,7 +21,7 @@ jobs:
           AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
 
       - name: Build Docker Image
-        run: docker build -t your-image-name .
+        run: docker build -t your-image-name -f Dockerfile.staging .
 
       - name: Tag Docker Image
         run: docker tag your-image-name:latest 797624372972.dkr.ecr.us-west-2.amazonaws.com/contract_react:latest
@@ -30,7 +30,7 @@ jobs:
         run: docker push 797624372972.dkr.ecr.us-west-2.amazonaws.com/contract_react:latest
 
   deploy:
-    needs: build-and-push  
+    needs: build-and-push
     runs-on: [self-hosted, ContractsReact_Server]
     steps:
       - name: Login to AWS ECR (Deploy)
