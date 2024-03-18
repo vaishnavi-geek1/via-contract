@@ -95,6 +95,12 @@
   padding: 4px 8px;
 }
 
+@media (max-width:1182px) {
+  .orgAddContract{
+    display: none !important;
+  }
+}
+
 @media (max-width:767px) {
   .orgViewBtn{
     display: inherit !important;
@@ -103,5 +109,11 @@
   .orgViewBtn button, .orgViewBtn a{
     margin-top: 10px;
     margin-left: 0 !important;
+  }
+}
+
+@media (max-width:640px) {
+  .orgAddContract{
+    display: block !important;
   }
 }
