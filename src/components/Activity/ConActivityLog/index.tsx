@@ -51,9 +51,7 @@ const ConActivityLog = ({ contractId }: { contractId: string }) => {
     { field: "userId", headerName: "Administrator" },
     {
       field: "createDate", headerName: "Date",
-      filterParams: {
-        comparator: dateComparator
-      },
+      filter: 'agDateColumnFilter',
     },
   ]);
 

@@ -51,9 +51,7 @@ const OrgActivityLog = ({ partnerOrgId }: { partnerOrgId: string }) => {
     { field: "admin", headerName: "Administrator" },
     {
       field: "createDate", headerName: "Date",
-      filterParams: {
-        comparator: dateComparator
-      },
+      filter: 'agDateColumnFilter',
     },
   ]);
 
