@@ -11,16 +11,18 @@ import cookie from "@/lib/cookie";
 
 const RootLayout = ({ children }: { children: React.ReactNode }) => {
 
-  if (typeof window !== "undefined") {
-    const subdomainClient = window.location.hostname.split(".").at(0)
-    
-    const { subdomain } = cookie
+  if (process.env.NEXT_PUBLIC_ENVIRONMENT !== "DEVELOPMENT") {
+    if (typeof window !== "undefined") {
+      const subdomainClient = window.location.hostname.split(".").at(0)
 
-    if (subdomainClient !== subdomain) {
-      if (subdomain) {
-        window.location.replace(`https://${subdomain}.${process.env.NEXT_PUBLIC_LOGIN_URL!}`)
-      } else {
-        window.location.replace(`https://www.${process.env.NEXT_PUBLIC_LOGIN_URL!}`)
+      const { subdomain } = cookie
+
+      if (subdomainClient !== subdomain) {
+        if (subdomain) {
+          window.location.replace(`https://${subdomain}.${process.env.NEXT_PUBLIC_LOGIN_URL!}`)
+        } else {
+          window.location.replace(`https://www.${process.env.NEXT_PUBLIC_LOGIN_URL!}`)
+        }
       }
     }
   }
