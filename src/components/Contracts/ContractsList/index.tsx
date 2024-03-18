@@ -128,6 +128,19 @@ const ContractsList = ({ partnerOrgId }: { partnerOrgId: string }) => {
     //router.push(`/contracts/new-contract?orgId=${partnerOrgId}`);
   };
 
+  const renderAddContracts = () => {
+    return <Dropdown.Toggle
+      variant="primary"
+      id="dropdown-toggle"
+      onClick={handleAddContract}
+    >
+      <span className="fw-bold">
+        <span aria-hidden="true" className="bi bi-plus pe-2"></span>
+        Add Contracts
+      </span>
+    </Dropdown.Toggle>
+  }
+
   return (
     <section className="bg-body p-4 border-start border-end border-bottom rounded-bottom rounded-end shadow">
       <div className="d-block d-xl-flex align-items-end justify-content-between">
@@ -194,19 +207,11 @@ const ContractsList = ({ partnerOrgId }: { partnerOrgId: string }) => {
               </Link>
             </ButtonGroup>
             <div className="mx-2">
-              <Dropdown.Toggle
-                variant="primary"
-                id="dropdown-toggle"
-                onClick={handleAddContract}
-              >
-                <span className="fw-bold">
-                  <span aria-hidden="true" className="bi bi-plus pe-2"></span>
-                  Add Contracts
-                </span>
-              </Dropdown.Toggle>
+              {renderAddContracts()}
             </div>
           </div>
         </div>
+        <div className={`d-lg-none d-md-none d-sm-block mt-2 mt-xl-0 ${styles.orgAddContract}`}>{renderAddContracts()}</div>
       </div>
       <div>
         {isLoading ? (
