@@ -39,7 +39,7 @@ const ContractsFilter = ({
         <div className="d-flex flex-column align-items-center gap-4">
           <Form.Group className="mb-2 px-2 w-100">
             <Form.Label aria-label="contract-type">Contract Type</Form.Label>
-            <Form.Select defaultValue={status!} onChange={handleFilterChange}>
+            <Form.Select defaultValue={type!} onChange={handleFilterChange}>
               <option value="all">All</option>
               <option value="general">General</option>
               <option value="exchange">Exchange</option>
@@ -51,9 +51,8 @@ const ContractsFilter = ({
             </Form.Label>
             <ButtonGroup className="mb-2 w-100">
               <Link
-                className={`${styles.status__toggle__btn} rounded-start w-100 ${
-                  status === "all" ? `${styles.active} text-light` : ""
-                }`}
+                className={`${styles.status__toggle__btn} rounded-start w-100 ${status === "all" ? `${styles.active} text-light` : ""
+                  }`}
                 replace={true}
                 href={{
                   pathname: `${partnerOrgId}`,
@@ -63,9 +62,8 @@ const ContractsFilter = ({
                 <span>All</span>
               </Link>
               <Link
-                className={`${styles.status__toggle__btn} w-100 ${
-                  status === "active" ? `${styles.active} text-light` : ""
-                }`}
+                className={`${styles.status__toggle__btn} w-100 ${status === "active" ? `${styles.active} text-light` : ""
+                  }`}
                 replace={true}
                 href={{
                   pathname: `${partnerOrgId}`,
@@ -75,9 +73,8 @@ const ContractsFilter = ({
                 <span>Active</span>
               </Link>
               <Link
-                className={`${styles.status__toggle__btn} w-100 rounded-end ${
-                  status === "expired" ? `${styles.active} text-light` : ""
-                }`}
+                className={`${styles.status__toggle__btn} w-100 rounded-end ${status === "expired" ? `${styles.active} text-light` : ""
+                  }`}
                 replace={true}
                 href={{
                   pathname: `${partnerOrgId}`,
