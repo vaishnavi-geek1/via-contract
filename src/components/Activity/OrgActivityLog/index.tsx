@@ -52,6 +52,28 @@ const OrgActivityLog = ({ partnerOrgId }: { partnerOrgId: string }) => {
     {
       field: "createDate", headerName: "Date",
       filter: 'agDateColumnFilter',
+      filterParams: {
+        comparator: (filterLocalDateAtMidnight: any, cellValue: any) => {
+          const dateAsString = cellValue;
+
+          if (dateAsString == null) {
+            return 0;
+          }
+
+          const dateParts = dateAsString.split('-');
+          const year = Number(dateParts[0]);
+          const month = Number(dateParts[1]) - 1;
+          const day = Number(dateParts[2]);
+          const cellDate = new Date(year, month, day);
+
+          if (cellDate < filterLocalDateAtMidnight) {
+            return -1;
+          } else if (cellDate > filterLocalDateAtMidnight) {
+            return 1;
+          }
+          return 0;
+        }
+      }
     },
   ]);
 
