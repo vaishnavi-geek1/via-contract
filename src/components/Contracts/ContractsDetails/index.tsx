@@ -715,5 +715,4 @@ const ContractsDetails = ({ contractId }: { contractId: string }) => {
     </div>
   );
 };
-
 export default ContractsDetails;
