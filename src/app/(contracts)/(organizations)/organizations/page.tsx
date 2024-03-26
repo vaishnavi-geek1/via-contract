@@ -136,7 +136,7 @@ const Page = () => {
     const params = {
       columnKeys: ["orgId", "orgName", "activeContractTypes", "primaryContact", "assignedTo", "activeContracts", "state", "country", "createdDate"],
       fileName: "organizations.csv",
-      processCellCallback: (params: ProcessCellForExportParams) => {
+      processCellCallback: (params: any) => {
         const { value } = params;
         return value === undefined || null ? "" : value;
       },
@@ -148,7 +148,7 @@ const Page = () => {
     const params = {
       columnKeys: ["orgId", "orgName", "activeContractTypes", "primaryContact", "assignedTo", "activeContracts", "state", "country", "createdDate"],
       fileName: "organizations.xlsx",
-      processCellCallback: (params: ProcessCellForExportParams) => {
+      processCellCallback: (params: any) => {
         const { value } = params;
         return value === undefined || null ? "" : value;
       },

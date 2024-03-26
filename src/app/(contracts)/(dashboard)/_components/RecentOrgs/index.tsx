@@ -88,7 +88,7 @@ const RecentOrgs = () => {
   const onCSVExport = useCallback(() => {
     const params = {
       fileName: "recent-orgs",
-      processCellCallback: (params: ProcessCellForExportParams) => {
+      processCellCallback: (params: any) => {
         return params.value;
       },
     };
@@ -98,7 +98,7 @@ const RecentOrgs = () => {
   const onExcelExport = useCallback(() => {
     const params = {
       fileName: "recent-orgs",
-      processCellCallback: (params: ProcessCellForExportParams) => {
+      processCellCallback: (params: any) => {
         return params.value;
       },
     };
