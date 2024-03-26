@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useState,useId } from "react";
 import { Button, Col, Container, Form, Row, Spinner } from "react-bootstrap";
 import styles from "./styles.module.css";
 import { Controller, useForm } from "react-hook-form";
@@ -23,6 +23,7 @@ import { open_sans } from "@/app/fonts";
 import moment from "moment";
 
 const ContractsDetails = ({ contractId }: { contractId: string }) => {
+  const uniqueId = useId();
   const [position, setPosition] = useState<string | any>("");
   const [trackBalance, setTrackBalance] = useState("yes");
   const [onTrackCheck, setOnTrackCheck] = useState(true);
@@ -273,7 +274,8 @@ const ContractsDetails = ({ contractId }: { contractId: string }) => {
     dateObj.setDate(dateObj.getDate() + 1);
     return dateObj;
   };
-
+  
+  console.log(uniqueId,'uniqueId')
   return (
     <div className="bg-body p-4 border-start border-end border-bottom rounded shadow">
       <Form>
@@ -282,14 +284,14 @@ const ContractsDetails = ({ contractId }: { contractId: string }) => {
             <Col md>
               <Form.Group className="mb-4 mx-4">
                 <div className="d-flex">
-                  <Form.Label htmlFor="contractName" className="required-field">
+                  <Form.Label htmlFor={`contract-detail-label ${uniqueId}`} className="required-field">
                     Contract Name
                   </Form.Label>
                   <TooltipOverlay placement={position} content="Give a descriptive name of the contract for easy identification." />
                 </div>
                 <Form.Control
-                  id="contractName"
-                  aria-label="contractName"
+                  id={`contract-detail-label ${uniqueId}`}
+                  aria-label={`contract-detail-label ${uniqueId}`}
                   className="mb-1"
                   placeholder="Enter Contract Name"
                   {...register("contractName")}
@@ -303,7 +305,7 @@ const ContractsDetails = ({ contractId }: { contractId: string }) => {
             <Col md>
               <Form.Group className="mb-4 mx-4">
                 <div className="d-flex">
-                  <Form.Label htmlFor="status" className="required-field">Status</Form.Label>
+                  <Form.Label htmlFor={`status ${uniqueId}`} className="required-field">Status</Form.Label>
                   <TooltipOverlay placement={position} content="Select the status." />
                 </div>
                 <Controller
@@ -312,7 +314,7 @@ const ContractsDetails = ({ contractId }: { contractId: string }) => {
                   render={({ field: { onChange, value, ref } }) => (
                     <Select
                       ref={ref}
-                      inputId="status"
+                      inputId={`status ${uniqueId}`}
                       placeholder={
                         <div className="select-placeholder-text">
                           Select the status
@@ -339,7 +341,7 @@ const ContractsDetails = ({ contractId }: { contractId: string }) => {
             <Col md>
               <Form.Group className="mb-4 mx-4">
                 <div className="d-flex">
-                  <Form.Label htmlFor="assignedTo" className="required-field">
+                  <Form.Label htmlFor={`assignedTo ${uniqueId}`} className="required-field">
                     Assigned To
                   </Form.Label>
                   <TooltipOverlay placement={position} content="Select the internal team member responsible for overseeing this contract." />
@@ -350,7 +352,7 @@ const ContractsDetails = ({ contractId }: { contractId: string }) => {
                   render={({ field: { onChange, value, ref } }: any) => (
                     <Select
                       name="assignedTo"
-                      inputId="assignedTo"
+                      inputId={`assignedTo ${uniqueId}`}
                       placeholder={
                         <div className="select-placeholder-text">
                           Type to select internal assignee
@@ -376,13 +378,13 @@ const ContractsDetails = ({ contractId }: { contractId: string }) => {
             <Col md>
               <Form.Group className="mb-4 mx-4">
                 <div className="d-flex">
-                  <Form.Label htmlFor="contractValue" className="required-field">
+                  <Form.Label htmlFor={`contractValue ${uniqueId}`} className="required-field">
                     Contract Value
                   </Form.Label>
                   <TooltipOverlay placement={position} content="Enter Contract Value" />
                 </div>
                 <Form.Control
-                  id="contractValue"
+                  id={`contractValue ${uniqueId}`}
                   className="mb-1"
                   placeholder="Enter Contract Value"
                   {...register("totalValue")}
@@ -393,7 +395,7 @@ const ContractsDetails = ({ contractId }: { contractId: string }) => {
           <Row>
             <Col md>
               <Form.Group className="mb-4 mx-4">
-                <Form.Label htmlFor="contractEffectiveDate" className="d-flex">
+                <Form.Label htmlFor={`contractEffectiveDate ${uniqueId}`} className="d-flex">
                   Contract Effective Date
                   <span className={`${styles.star_Icon}`}>*</span>
                   <TooltipOverlay placement={position} content="Enter the contract effective date" />
@@ -405,7 +407,7 @@ const ContractsDetails = ({ contractId }: { contractId: string }) => {
                     showYearDropdown
                     scrollableMonthYearDropdown
                     placeholderText="MM/DD/YYYY"
-                    id="contractEffectiveDate"
+                    id={`contractEffectiveDate ${uniqueId}`}
                     className="border rounded"
                     showIcon
                   />
@@ -414,7 +416,7 @@ const ContractsDetails = ({ contractId }: { contractId: string }) => {
             </Col>
             <Col md>
               <Form.Group className="mb-4 mx-4">
-                <Form.Label htmlFor="contractExpiryDate" className="d-flex">
+                <Form.Label htmlFor={`contractExpiryDate ${uniqueId}`} className="d-flex">
                   Contract Expiry Date
                   <span className={`${styles.star_Icon}`}>*</span>
                   <TooltipOverlay placement={position} content="Enter the contract expiry date" />
@@ -429,7 +431,7 @@ const ContractsDetails = ({ contractId }: { contractId: string }) => {
                     showYearDropdown
                     scrollableMonthYearDropdown
                     placeholderText="MM/DD/YYYY"
-                    id="contractExpiryDate"
+                    id={`contractExpiryDate ${uniqueId}`}
                     className="border rounded"
                     showIcon
                   />
@@ -450,7 +452,7 @@ const ContractsDetails = ({ contractId }: { contractId: string }) => {
           <Row>
             <Col md={6}>
               <Form.Group className="mb-4 mx-4">
-                <Form.Label htmlFor="associated-partner-organization" className="d-flex">
+                <Form.Label htmlFor={`associated-partner-organization ${uniqueId}`} className="d-flex">
                   Associated Partner Organization
                   <span className={`${styles.star_Icon}`}>*</span>
                   <TooltipOverlay placement={position} content="Enter the contract partner organization" />
@@ -458,7 +460,7 @@ const ContractsDetails = ({ contractId }: { contractId: string }) => {
                 <Form.Select
                   onChange={(e) => onChangeAssociate(e)}
                   value={associateValue}
-                  id="associated-partner-organization"
+                  id={`associated-partner-organization ${uniqueId}`}
                 >
                   <option value="" selected disabled>
                     Select Associated Organization
@@ -476,7 +478,7 @@ const ContractsDetails = ({ contractId }: { contractId: string }) => {
             <Col md={6}>
               <Form.Group className="mb-4 mx-4">
                 <div className="d-flex">
-                  <Form.Label  htmlFor="primaryContact" className="required-field">
+                  <Form.Label  htmlFor={`primaryContact ${uniqueId}`} className="required-field">
                     Primary Contact
                   </Form.Label>
                   <TooltipOverlay placement={position} content="Primary contact for this organization." />
@@ -484,7 +486,7 @@ const ContractsDetails = ({ contractId }: { contractId: string }) => {
                 <Form.Select
                   value={contact}
                   onChange={(e) => onChangeContact(e)}
-                  id="primaryContact"
+                  id={`primaryContact ${uniqueId}`}
                 >
                   <option value="" selected disabled>
                     Select Primary Contract Contact
@@ -513,7 +515,7 @@ const ContractsDetails = ({ contractId }: { contractId: string }) => {
             <Col md={6}>
               <Form.Group className="mt-1 mx-4">
                 <div className="d-flex">
-                  <Form.Label htmlFor="contractType" className="required-field">
+                  <Form.Label htmlFor={`contractType ${uniqueId}`} className="required-field">
                     Contract Type
                   </Form.Label>
                   <TooltipOverlay placement={position} content="Enter the contract type" />
@@ -526,7 +528,7 @@ const ContractsDetails = ({ contractId }: { contractId: string }) => {
                     <>
                       <Select
                         ref={ref}
-                        inputId="contractType"
+                        inputId={`contractType ${uniqueId}`}
                         placeholder={
                           <div className="select-placeholder-text">
                             Select Contract Type
@@ -591,13 +593,13 @@ const ContractsDetails = ({ contractId }: { contractId: string }) => {
                 <>
                   <Row className="mt-4 mb-4 mx-3">
                     <Col md={3}>
-                      <Form.Label htmlFor="incomingbalance" className="d-flex">
+                      <Form.Label htmlFor={`incomingbalance ${uniqueId}`} className="d-flex">
                         Incoming Balance
                         <TooltipOverlay placement={position} content="Enter the incoming balance" />
                       </Form.Label>
                       <div className={`${styles.input__view}`}>
                         <Form.Control
-                          id="incomingbalance"
+                          id={`incomingbalance ${uniqueId}`}
                           className="mb-1"
                           placeholder="2"
                           {...register("inComingBalance")}
@@ -606,14 +608,14 @@ const ContractsDetails = ({ contractId }: { contractId: string }) => {
                       </div>
                     </Col>
                     <Col md={3}>
-                      <Form.Label htmlFor="outgoingbalance" className="d-flex">
+                      <Form.Label htmlFor={`outgoingbalance ${uniqueId}`} className="d-flex">
                         Outgoing Balance
                         <TooltipOverlay placement={position} content="Enter the outcoming balance" />
                       </Form.Label>
 
                       <div className={`${styles.input__view}`}>
                         <Form.Control
-                          id="outgoingbalance"
+                          id={`outgoingbalance ${uniqueId}`}
                           placeholder="3"
                           className="form-control"
                           {...register("outGoingBalance")}
@@ -637,14 +639,14 @@ const ContractsDetails = ({ contractId }: { contractId: string }) => {
                       as="legend"
                     >
                       <Form.Check
-                        id="alltime"
+                        id={`alltime ${uniqueId}`}
                         type="radio"
                         label="All Time"
                         value="All Time"
                         checked={trackTime === "All Time"}
                       />
                       <Form.Check
-                        id="yearly"
+                        id={`yearly ${uniqueId}`}
                         type="radio"
                         label="Yearly"
                         value="Yearly"
