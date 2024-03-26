@@ -78,7 +78,7 @@ const ExpiringContracts = () => {
 
   const onCSVExport = useCallback(() => {
     const params = {
-      fileName: "expiring-contracts",
+      fileName: "expiring-contracts.csv",
       processCellCallback: (params: ProcessCellForExportParams) => {
         return params.value;
       },
@@ -88,7 +88,7 @@ const ExpiringContracts = () => {
 
   const onExcelExport = useCallback(() => {
     const params = {
-      fileName: "expiring-contracts",
+      fileName: "expiring-contracts.xlsx",
       processCellCallback: (params: ProcessCellForExportParams) => {
         return params.value;
       },
