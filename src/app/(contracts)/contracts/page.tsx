@@ -279,7 +279,7 @@ const Page = () => {
       columnKeys: ["guid", "contractName", "partnerOrganization", "contractType", "primaryContact", "assignedTo", "status", "effectiveDate",
         "expiryDate", "country", "incomingBalance", "outgoingBalance", "incomingTotal", "outgoingTotal", "createdDate"],
       fileName: "contacts.csv",
-      processCellCallback: (params: ProcessCellForExportParams) => {
+      processCellCallback: (params: any) => {
         const { value } = params;
         return value === undefined || null ? "" : value;
       },
@@ -292,7 +292,7 @@ const Page = () => {
       columnKeys: ["guid", "contractName", "partnerOrganization", "contractType", "primaryContact", "assignedTo", "status", "effectiveDate",
         "expiryDate", "country", "incomingBalance", "outgoingBalance", "incomingTotal", "outgoingTotal", "createdDate"],
       fileName: "contacts.xlsx",
-      processCellCallback: (params: ProcessCellForExportParams) => {
+      processCellCallback: (params: any) => {
         const { value } = params;
         return value === undefined || null ? "" : value;
       },

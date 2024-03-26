@@ -120,7 +120,7 @@ const ConActivityLog = ({ contractId }: { contractId: string }) => {
   const onCSVExport = useCallback(() => {
     const params = {
       fileName: "activity-log.csv",
-      processCellCallback: (params: ProcessCellForExportParams) => {
+      processCellCallback: (params: any) => {
         const { value } = params;
         return value === undefined || null ? "" : value;
       },
@@ -131,7 +131,7 @@ const ConActivityLog = ({ contractId }: { contractId: string }) => {
   const onExcelExport = useCallback(() => {
     const params = {
       fileName: "activity-log.xlsx",
-      processCellCallback: (params: ProcessCellForExportParams) => {
+      processCellCallback: (params: any) => {
         const { value } = params;
         return value === undefined || null ? "" : value;
       },
