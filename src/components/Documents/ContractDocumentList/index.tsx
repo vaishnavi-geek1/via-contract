@@ -5,7 +5,7 @@ import {
   useDeleteOrgDocumentMutation,
   useGetConDocumentsQuery,
 } from "@/store/features/api/apiSlice";
-import { Button, Col, Dropdown, ListGroup, Row } from "react-bootstrap";
+import { Button, Col, Dropdown, ListGroup, OverlayTrigger, Row, Tooltip } from "react-bootstrap";
 import ConfirmDeletion from "@/components/common/ConfirmDeletion";
 import AddDocument from "../AddDocument";
 import cookie from "@/lib/cookie";
@@ -165,6 +165,7 @@ const ContractDocumentList = ({ contractId }: { contractId: string }) => {
       headerName: "File Download",
       cellRenderer: fileDownload,
       headerCheckboxSelection: true,
+      checkboxSelection: true,
       flex: 1,
       minWidth: 220,
       cellStyle: { justifyContent: "flex-start", fontWeight: "700" },
@@ -232,6 +233,10 @@ const ContractDocumentList = ({ contractId }: { contractId: string }) => {
     setShowAddDocument(!showAddDocument);
   };
 
+  const handleBulkDownload = () => {
+    console.log(documentsIds,'documentsIds')
+  }
+
   return (
     <section className="bg-body p-4 border-start border-end border-bottom rounded shadow">
       <div className="mb-4 d-xl-flex d-lg-flex d-sm-flex align-items-end justify-content-between">
@@ -251,14 +256,28 @@ const ContractDocumentList = ({ contractId }: { contractId: string }) => {
             </Dropdown.Toggle>
 
             <Dropdown.Menu>
-              <Dropdown.Item
-                className="text-dark"
-                eventKey="action2">
-                <span>
-                  <span aria-hidden="true" className="bi bi-box-arrow-down pe-2"></span>
-                  Download
-                </span>
-              </Dropdown.Item>
+              {documentsIds?.length! > 0 ? (
+                <Dropdown.Item
+                  className="text-dark"
+                  onClick={handleBulkDownload}
+                  disabled={documentsIds?.length! === 0}
+                >
+                  <span aria-hidden="true" className="bi bi-box-arrow-down pe-2"></span>Download
+                </Dropdown.Item>
+              ) : (
+                <OverlayTrigger
+                  delay={{ show: 250, hide: 400 }}
+                  overlay={
+                    <Tooltip>Select at least one document</Tooltip>
+                  }
+                >
+                  <div>
+                    <Dropdown.Item disabled className="text-dark">
+                      <span aria-hidden="true" className="bi bi-box-arrow-down pe-2"></span>Download
+                    </Dropdown.Item>
+                  </div>
+                </OverlayTrigger>
+              )}
             </Dropdown.Menu>
           </Dropdown>
           <Button onClick={() => handleShowAddDocument()}>
