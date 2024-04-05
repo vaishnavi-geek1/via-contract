@@ -60,14 +60,13 @@ const Page = () => {
 
   const contractName = (params: any) => {
     const { contractName, guid } = params.data;
+    console.log(guid,'guid')
     return (
-      <Link
-        href={{
-          pathname: `/contracts/${guid}`,
-        }}
+      <a
+        href={`/contracts/${guid}`}
       >
         {contractName}
-      </Link>
+      </a>
     );
   };
 
@@ -303,9 +302,7 @@ const Page = () => {
   const onCellKeyDown = useCallback((params: any) => {
     if (params.event.key === "Enter" && params.colDef.field === "contractName") {
       const id = params.data.guid;
-      router.push(
-        `/contracts/${id}`
-      );
+      window.location.href = `/contracts/${id}`;
     }
   }, []);
 
