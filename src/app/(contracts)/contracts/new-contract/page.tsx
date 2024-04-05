@@ -676,7 +676,7 @@ const Page = () => {
             <div>
               <Form.Label className="d-flex" htmlFor="partner-org">
                 Associated Partner Organization
-                <span className={`${styles.star_Icon}`}>*</span>
+                {!associateValue && <span className={`${styles.star_Icon}`}>*</span>}
                 <TooltipOverlay
                   placement={position}
                   content="Link the contract to a partner organization."
@@ -688,6 +688,7 @@ const Page = () => {
                   aria-label="partner-org"
                   onChange={(e) => onChangeAssociate(e)}
                   value={associateValue}
+                  disabled={associateValue && true}
                 >
                   <option value="" selected disabled>
                     Select Associated Organization
