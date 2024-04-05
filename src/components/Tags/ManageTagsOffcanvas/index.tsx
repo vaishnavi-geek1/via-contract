@@ -354,7 +354,7 @@ const ManageTagsOffcanvas = ({ show, handleClose, handleShow }: PropType) => {
             <div className="p-2">
               <Form.Group className="mb-3">
                 <Form.Label
-                  className={`${nunito.className} ${styles.form__label} required-field`}
+                  className={`${nunito.className} required-field`}
                 >
                   Organization Tag Name
                 </Form.Label>
@@ -380,7 +380,7 @@ const ManageTagsOffcanvas = ({ show, handleClose, handleShow }: PropType) => {
                   )}
                 />
                 {!errors.name?.message && (
-                  <Form.Text aria-live="assertive" className={styles.form__text}>
+                  <Form.Text aria-live="assertive">
                     {tagNameLength - tagName?.length} Characters Remaining
                   </Form.Text>
                 )}
@@ -388,7 +388,7 @@ const ManageTagsOffcanvas = ({ show, handleClose, handleShow }: PropType) => {
                   {errors.name?.message}
                 </Form.Text>
               </Form.Group>
-              <Form.Label className={styles.form__label}>Emoji</Form.Label>
+              <Form.Label>Emoji</Form.Label>
               {!selectedEmojis && (
                 <Button
                   aria-label="Emoji"
@@ -426,7 +426,7 @@ const ManageTagsOffcanvas = ({ show, handleClose, handleShow }: PropType) => {
               )}
               <Form.Group className="mb-3">
                 <Form.Label
-                  className={`${nunito.className} ${styles.form__label}`}
+                  className={`${nunito.className}`}
                 >
                   Tag Description
                 </Form.Label>
@@ -451,7 +451,7 @@ const ManageTagsOffcanvas = ({ show, handleClose, handleShow }: PropType) => {
                     ></Form.Control>
                   )}
                 />
-                <Form.Text aria-live="assertive" className={styles.form__text}>
+                <Form.Text aria-live="assertive">
                   {tagDescriptionLength -
                     (tagDescription ? tagDescription.length : 0)}{" "}
                   Characters Remaining
@@ -459,7 +459,7 @@ const ManageTagsOffcanvas = ({ show, handleClose, handleShow }: PropType) => {
               </Form.Group>
               <Form.Group className="mb-3">
                 <Form.Label
-                  className={`${nunito.className} ${styles.form__label} mb-2`}
+                  className={`${nunito.className} mb-2`}
                 >
                   Tag Color
                 </Form.Label>
@@ -471,7 +471,6 @@ const ManageTagsOffcanvas = ({ show, handleClose, handleShow }: PropType) => {
               <div className="d-flex justify-content-end gap-3">
                 <Button
                   variant="outline-primary"
-                  className={styles.cancel__btn}
                   onClick={onClose}
                 >
                   <span>Cancel</span>
@@ -480,7 +479,6 @@ const ManageTagsOffcanvas = ({ show, handleClose, handleShow }: PropType) => {
                   onClick={handleSubmit(onSubmit)}
                   variant="primary"
                   disabled={isAdding || isUpdating}
-                  className={styles.save__tag__btn}
                 >
                   {isAdding || isUpdating ? (
                     <>
