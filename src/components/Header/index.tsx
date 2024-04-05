@@ -6,17 +6,17 @@ import { Button, Navbar } from "react-bootstrap";
 import AdminAvatar from "../AdminAvatar";
 import AppLauncher from "../AppLauncher";
 import MobileMenu from "../MobileMenu";
-import { useGetCurrentUserQuery } from "@/store/features/api/apiSlice";
+import { useGetOrgDetailsQuery } from "@/store/features/api/apiSlice";
 
 
 const Header = () => {
-  const { data } = useGetCurrentUserQuery(null)
+  const { data: org } = useGetOrgDetailsQuery(null)
   const timestamp = new Date().getTime();
-  const logoUrl = `${process.env.NEXT_PUBLIC_API_BASEURL}${data?.data?.userDetails?.organizationDetails?.organizationProducts?.find(
+  const logoUrl = `${process.env.NEXT_PUBLIC_API_BASEURL}${org?.data?.organizationProducts?.find(
     (feature: any) => feature.name === "INBOUND"
   )?.logoURI
     }`;
-  const orglogo = `${process.env.NEXT_PUBLIC_API_BASEURL}${data?.data?.userDetails?.organizationDetails?.branding?.logoURI}`
+  const orglogo = `${process.env.NEXT_PUBLIC_API_BASEURL}${org?.data?.branding?.logoURI}`
   return (
     <header>
       <Navbar
@@ -30,7 +30,7 @@ const Header = () => {
         </div>
         <div className="d-block d-md-none">
           <div className="avatar">
-            {data?.data?.userDetails?.organizationDetails?.organizationProducts?.find(
+            {org?.data?.organizationProducts?.find(
               (feature: any) => feature.name === "INBOUND"
             )?.logoURI ? (
               <Image
@@ -41,7 +41,7 @@ const Header = () => {
                 unoptimized={true}
               />
             ) : (
-              data?.data?.userDetails?.organizationDetails?.branding?.logoURI ? (
+              org?.data?.branding?.logoURI ? (
                 <Image
                   fill
                   src={`${orglogo}?${timestamp}`}

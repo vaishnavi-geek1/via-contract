@@ -9,7 +9,7 @@ export async function middleware(request: NextRequest) {
     const parsedToken = JSON.parse(token?.value as unknown as string);
     const userId = request.cookies.get("user_id");
     const apiResponse = await fetch(
-      `${process.env.NEXT_PUBLIC_API_BASEURL}/aas/v2/user/${userId?.value}/auth?module=contracts`,
+      `${process.env.NEXT_PUBLIC_API_BASEURL}/aas/v3/user/${userId?.value}/auth`,
       {
         headers: {
           "X-User-Email": parsedToken["X-User-Email"],
@@ -20,24 +20,33 @@ export async function middleware(request: NextRequest) {
       }
     );
 
-    const data = await apiResponse.json();
+    const auth = await apiResponse.json();
+    
     try {
-      response.cookies.set("jwt-token", data?.data?.jwtToken, {
-        path: "/",
-      });
-      response.cookies.set(
-        "orgId",
-        data?.data?.userDetails?.organizationDetails?.guid,
-        {
-          path: "/",
-        }
-      );
+      response.cookies.set("jwt-token", auth?.data?.jwtToken, { path: "/" });
     } catch (error) {
-      console.error("Error setting cookie:", error);
+      console.error("Error setting jwtToken:", error);
+    }
+
+    const orgResponse = await fetch(
+      `${process.env.NEXT_PUBLIC_API_BASEURL}/orgs/settings/v1/orgs/org-details`,
+      {
+        headers: {
+          Authorization: `Bearer ${auth?.data?.jwtToken}`,
+        },
+      }
+    );
+
+    const org = await orgResponse.json();
+
+    try {
+      response.cookies.set("orgId", org?.data?.guid, { path: "/" });
+    } catch (error) {
+      console.error("Error setting orgId:", error);
     }
 
     if (
-      !data?.data?.userDetails?.organizationDetails?.organizationProducts?.find(
+      !org?.data?.organizationProducts?.find(
         (product: any) => product?.name === "CONTRACTS"
       ).allocated
     ) {

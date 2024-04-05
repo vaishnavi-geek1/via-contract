@@ -5,7 +5,7 @@ import { useEffect, useState } from "react";
 import {
   useDeleteConNoteMutation,
   useGetConNotesQuery,
-  useGetCurrentUserQuery,
+  useGetUserDetailsQuery,
 } from "@/store/features/api/apiSlice";
 import ConfirmDeletion from "@/components/common/ConfirmDeletion";
 import AddContractNoteModal from "../AddContractNoteModal";
@@ -16,7 +16,7 @@ type Note = {
 };
 
 const ContractNotesList = ({ contractId }: { contractId: string }) => {
-  const { data: currentUser } = useGetCurrentUserQuery(null)
+  const { data: user } = useGetUserDetailsQuery(null)
 
   const [skip, setSkip] = useState(true)
 
@@ -109,7 +109,7 @@ const ContractNotesList = ({ contractId }: { contractId: string }) => {
                       </span>
                     </div>
                   </div>
-                  {note.metaData.createdBy.guid === currentUser?.data?.userDetails?.guid &&
+                  {note.metaData.createdBy.guid === user?.data?.guid &&
                     (<div className="d-flex align-items-center">
                       <Button
                         variant="link-danger"

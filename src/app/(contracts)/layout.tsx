@@ -1,11 +1,8 @@
 "use client";
 
 import React from "react";
-import { useDispatch } from "react-redux";
-import { useGetCurrentUserQuery } from "@/store/features/api/apiSlice";
+import { useGetOrgDetailsQuery } from "@/store/features/api/apiSlice";
 import { useEffect } from "react";
-import { userDetailAuth } from "@/store/features/api/authSlice";
-import { viaAuthResponse } from "@/store/features/api/authViaSlice";
 import { Nunito, Open_Sans } from "next/font/google";
 import { NextFont } from "next/dist/compiled/@next/font";
 
@@ -20,18 +17,15 @@ const nunito: NextFont = Nunito({
 });
 
 const ContractsLayout = ({ children }: { children: React.ReactNode }) => {
-  const dispatch = useDispatch();
-  const { data, isLoading } = useGetCurrentUserQuery(null);
+  const { data: org, isLoading } = useGetOrgDetailsQuery(null);
   useEffect(() => {
-    if (data) {
+    if (org) {
       document.documentElement.style.setProperty(
         "--quaternary-dark",
-        data?.data?.userDetails?.organizationDetails?.branding?.primaryColor
+        org?.data?.branding?.primaryColor
       );
-      dispatch(userDetailAuth(data?.data?.userDetails));
-      dispatch(viaAuthResponse(data?.data?.viaAuthResponse));
     }
-  }, [data, dispatch]);
+  }, [org]);
   if (isLoading) {
     return (
       <>

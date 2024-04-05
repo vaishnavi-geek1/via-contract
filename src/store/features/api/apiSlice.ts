@@ -21,10 +21,19 @@ export const apiSlice = createApi({
   ],
 
   endpoints: (builder) => ({
-    getCurrentUser: builder.query({
+    getOrgDetails: builder.query({
       query: () => ({
-        headers: token,
-        url: `/aas/v2/user/${userId}/auth?module=contracts`,
+        url: `/orgs/settings/v1/orgs/org-details`,
+      }),
+    }),
+    getUserDetails: builder.query({
+      query: () => ({
+        url: `orgs/settings/v1/orgs/user-details`,
+      }),
+    }),
+    getProductFeatures: builder.query({
+      query: () => ({
+        url: `/orgs/settings/v1/orgs/${orgId}/organization-products/VPR245d7b163/features`,
       }),
     }),
     getPartnerOrgs: builder.query({
@@ -462,7 +471,9 @@ export const apiSlice = createApi({
 });
 
 export const {
-  useGetCurrentUserQuery,
+  useGetOrgDetailsQuery,
+  useGetProductFeaturesQuery,
+  useGetUserDetailsQuery,
   useGetPartnerOrgsQuery,
   useAddOrganizationMutation,
   useGetPartnerOrgDetailsQuery,
@@ -528,5 +539,5 @@ export const {
   useGetContractsOrgsCountQuery,
   useGetOrgActivitiesQuery,
   useAddOrgBulkFilesMutation,
-  useGetConActivitiesQuery
+  useGetConActivitiesQuery,
 } = apiSlice;
