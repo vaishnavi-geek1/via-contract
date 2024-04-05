@@ -19,8 +19,11 @@ const FileUpload: React.FC<FileUploadProps> = ({ onFilesChange, onFileDelete, er
     'image/jpeg': [], 
     'image/png':[], 
     'application/pdf':[], 
-    'application/msword':[], 
-    'application/vnd.ms-excel':[]
+    'application/msword':[],
+    'application/vnd.openxmlformats-officedocument.wordprocessingml.document': [], 
+    'application/vnd.ms-excel':[],
+    'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet': [],
+    'text/csv': [], 
   };
 
   const allowCsvFile:any = {
