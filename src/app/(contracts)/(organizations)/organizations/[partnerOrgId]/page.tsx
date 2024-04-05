@@ -78,12 +78,12 @@ const Page = ({
               {partnerOrg?.data.orgName}
             </Breadcrumb.Item>
           </Breadcrumb>
-          <div className="mt-4 d-none d-sm-block">
+          <div className="mt-4 mb-2 d-none d-sm-block">
             <h1 className={`${nunito.className} page-title`}>
               Organization Overview
             </h1>
           </div>
-          <div className={`${styles.tabs__container} d-none d-lg-block py-3`}>
+          <div className={`${styles.tabs__container} d-none d-lg-block mb-3`}>
             <Tabs activeKey={selectedTab}>
               {tabs.map((tab) => {
                 return (

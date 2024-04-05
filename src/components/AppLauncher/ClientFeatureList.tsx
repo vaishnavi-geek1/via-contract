@@ -1,13 +1,12 @@
+import { useGetOrgDetailsQuery } from "@/store/features/api/apiSlice";
 import ViaInbound from "@/svg/Product Type=Inbound V2";
 import ViaContacts from "@/svg/Product Type=Via Contracts";
 import ViaCourses from "@/svg/Product Type=Via Courses";
 import ViaGlobal from "@/svg/Product Type=Via Global";
 import ViaTravel from "@/svg/Product Type=Via Travel";
-import { useSelector } from "react-redux";
 
 export default function ClientFeatureList() {
-  const { userDetailAuth } = useSelector((store: any) => store.userAuth);
-
+  const { data: org } = useGetOrgDetailsQuery(null)
   const ClientFeatureListData = [
     {
       icon: <ViaGlobal width="40" height="40" />,
@@ -37,19 +36,21 @@ export default function ClientFeatureList() {
   ];
 
   const matchedIcons =
-    userDetailAuth?.organizationDetails?.organizationProducts?.filter((product: any) => product.name !== "SETTINGS").map(
-      (item: any) => {
-        const matchingIcon = ClientFeatureListData.find(
-          (localIcon) => localIcon.name === item.name
-        );
+    org?.data?.organizationProducts
+      ?.filter((product: any) => product.name !== "SETTINGS")
+      .map(
+        (item: any) => {
+          const matchingIcon = ClientFeatureListData.find(
+            (localIcon) => localIcon.name === item.name
+          );
 
-        return {
-          ...item,
-          icon: matchingIcon ? matchingIcon.icon : "",
-          iconsmall: matchingIcon ? matchingIcon.iconsmall : "",
-        };
-      }
-    );
+          return {
+            ...item,
+            icon: matchingIcon ? matchingIcon.icon : "",
+            iconsmall: matchingIcon ? matchingIcon.iconsmall : "",
+          };
+        }
+      );
 
   return matchedIcons;
 }

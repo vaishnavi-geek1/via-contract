@@ -3,14 +3,14 @@ import styles from "./styles.module.css";
 import Image from "next/image";
 import Link from "next/link";
 import { nunito } from "@/app/fonts";
-import { useSelector } from "react-redux";
 import UserDefault from "@/svg/UserDefault";
 import { useCookies } from 'react-cookie';
 import { useRouter } from "next/navigation";
 import cookie from "@/lib/cookie";
+import { useGetUserDetailsQuery } from "@/store/features/api/apiSlice";
 
 const AdminAvatar = () => {
-  const { userDetailAuth } = useSelector((store: any) => store.userAuth);
+  const { data: user } = useGetUserDetailsQuery(null)
   const [setCookie, removeCookie] = useCookies();
   const router = useRouter()
   const { subdomain } = cookie
@@ -30,9 +30,9 @@ const AdminAvatar = () => {
         className="header-toggle pe-0"
       >
         <div className="avatar">
-          {userDetailAuth?.profilePictureURI && !userDetailAuth?.profilePictureURI?.endsWith("svg") ? (
+          {user?.data?.profilePictureURI && !user?.data?.profilePictureURI?.endsWith("svg") ? (
             <Image
-              src={`${userDetailAuth?.profilePictureURI}?${timestamp}`}
+              src={`${user?.data?.profilePictureURI}?${timestamp}`}
               alt="avatar"
               fill
               className="rounded-5"
@@ -49,9 +49,9 @@ const AdminAvatar = () => {
       >
         <div className="d-flex flex-column align-items-center my-3">
           <div className={`mb-2 ${styles.admin__avatar__img}`}>
-            {userDetailAuth?.profilePictureURI && !userDetailAuth?.profilePictureURI?.endsWith("svg") ? (
+            {user?.data?.profilePictureURI && !user?.data?.profilePictureURI?.endsWith("svg") ? (
               <Image
-                src={`${userDetailAuth?.profilePictureURI}?${timestamp}`}
+                src={`${user?.data?.profilePictureURI}?${timestamp}`}
                 alt="avatar"
                 width={80}
                 height={80}
@@ -61,11 +61,11 @@ const AdminAvatar = () => {
             )}
           </div>
           <span className={` ${nunito.className} pt-2 fw-bold`}>
-            {userDetailAuth
-              ? `Hi, ${userDetailAuth?.firstName} ${userDetailAuth?.lastName}`
+            {user
+              ? `Hi, ${user?.data?.firstName} ${user?.data?.lastName}`
               : ""}
           </span>
-          <span className="pb-2">{userDetailAuth?.permissionGroup?.name}</span>
+          <span className="pb-2">{user?.data?.permissionGroup?.name}</span>
           <Button
             variant="link"
             href={`https://${subdomain}.${process.env.NEXT_PUBLIC_ACCOUNT_SETTINGS_URL!}`}

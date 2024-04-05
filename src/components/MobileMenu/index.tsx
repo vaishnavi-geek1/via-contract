@@ -1,16 +1,14 @@
 import { nunito } from "@/app/fonts";
-import { Col, Container, Dropdown, Row, Stack } from "react-bootstrap";
+import { Dropdown, Stack } from "react-bootstrap";
 import styles from "./styles.module.css";
 import Link from "next/link";
 import { SideNavData } from "../Sidebar/SideNavData";
 import { usePathname } from "next/navigation";
-import { useGetCurrentUserQuery } from "@/store/features/api/apiSlice";
 import ClientFeatureList from "@/components/AppLauncher/ClientFeatureList";
 import cookie from "@/lib/cookie";
 
 const MobileMenu = () => {
   const currentPath = usePathname();
-  const { data } = useGetCurrentUserQuery(null);
   const featureList = ClientFeatureList();
   const d = new Date();
   let currentYear = d.getFullYear();
