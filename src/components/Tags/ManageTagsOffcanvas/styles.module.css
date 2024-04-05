@@ -37,10 +37,6 @@
   font-size: 600;
 }
 
-.form__text {
-  font-size: 14px;
-}
-
 .emoji__btn {
   display: flex;
   align-items: center;
@@ -57,14 +53,6 @@
   display: flex;
   flex-wrap: wrap;
   gap: 4px 0px;
-}
-
-.save__tag__btn {
-  background-color: #D74B73 !important;
-}
-
-.cancel__btn {
-  background-color: #EEEEEE !important;
 }
 
 .delete__tag__btn span {

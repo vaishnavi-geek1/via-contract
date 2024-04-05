@@ -9,7 +9,7 @@ import Link from "next/link";
 import ContractsList from "@/components/Contracts/ContractsList";
 import OrganizationDetails from "@/components/Organizations/OrganizationDetails";
 import { useGetPartnerOrgDetailsQuery } from "@/store/features/api/apiSlice";
-import { usePathname } from "next/navigation";
+import { usePathname, useSearchParams } from "next/navigation";
 import OrgInfoMobile from "../../_components/OrgInfoMobile";
 import ContactList from "../../_components/ContactList";
 import DocumentList from "@/components/Documents/DocumentList";
@@ -18,12 +18,12 @@ import OrgActivityLog from "@/components/Activity/OrgActivityLog";
 
 const Page = ({
   params,
-  searchParams,
 }: {
   params: { partnerOrgId: string; orgName: string };
-  searchParams: { [key: string]: string };
 }) => {
-  const selectedTab = searchParams.tab ? searchParams.tab : "contracts";
+  const searchParams = useSearchParams()
+
+  const selectedTab = searchParams.get('tab') || 'contracts'
   const { partnerOrgId } = params;
 
   const { data: partnerOrg } = useGetPartnerOrgDetailsQuery(partnerOrgId);
