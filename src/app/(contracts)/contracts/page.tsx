@@ -60,7 +60,6 @@ const Page = () => {
 
   const contractName = (params: any) => {
     const { contractName, guid } = params.data;
-    console.log(guid,'guid')
     return (
       <a
         href={`/contracts/${guid}`}

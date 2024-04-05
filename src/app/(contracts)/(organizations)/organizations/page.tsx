@@ -18,7 +18,7 @@ import { dateComparator } from "@/lib/utils/dateComparator";
 
 const PartnerOrganization = (params: any) => {
   const { orgId, orgName } = params.data;
-  return <Link href={`/organizations/${orgId}`}>{orgName}</Link>;
+  return <a href={`/organizations/${orgId}`}>{orgName}</a>;
 };
 
 const Page = () => {
