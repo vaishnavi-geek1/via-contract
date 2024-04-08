@@ -21,6 +21,7 @@ const DocumentList = ({ partnerOrgId }: { partnerOrgId: string }) => {
   const { orgId, userId, jwtToken } = cookie;
   const [documentsIds, setDocumentsIds] = useState<string[]>();
   const [selectedDocument, setSelectedDocument] = useState<string | any>("");
+  const [selectedDocumentRecord, setSelectedDocumentRecord] = useState<string | any>("");
   const [deleteDocument, { isLoading: isDeleting, isSuccess: isDeleted }] =
     useDeleteOrgDocumentMutation();
 
@@ -227,11 +228,62 @@ const DocumentList = ({ partnerOrgId }: { partnerOrgId: string }) => {
     const selectedDocs = event.api
       .getSelectedRows()
       .map((row: any) => row.guid);
+    const selectedDocRecord = event.api
+       .getSelectedRows()
+       .map((row: any) => row)
     setDocumentsIds(selectedDocs);
+    setSelectedDocumentRecord(selectedDocRecord)
   };
 
   const handleBulkDownload = () => {
-    console.log(documentsIds,'documentsIds')
+    const fetchData = async () => {
+      if (selectedDocumentRecord) {
+        const documentBulkDownloadRequests = selectedDocumentRecord.map((document:any) => ({
+          contractGuid: document?.selectedDocument?.contract.guid,
+          documentGuid: document?.selectedDocument?.guid
+        }));
+        const requestBody = {
+          "documentBulkDownloadRequests": documentBulkDownloadRequests
+        };
+
+        fetch(
+          `${process.env.NEXT_PUBLIC_API_BASEURL}/cms/contracts/v1/admin-orgs/${orgId}/partner-orgs/${partnerOrgId}/documents/bulk-download`,
+          {
+            method: "POST",
+            headers: {
+              'Content-Type': 'application/json',
+              Authorization: `Bearer ${jwtToken}`,
+              orgId: orgId,
+              userId: userId,
+            },
+            body: JSON.stringify(requestBody)
+          }
+        )
+          .then((response) => {
+            if (!response.ok) {
+              throw new Error("Network response was not ok");
+            }
+            return response.blob();
+          })
+          .then((blob) => {
+            const url = window.URL.createObjectURL(blob);
+            const a = document.createElement("a");
+            a.href = url;
+            a.download = "documents.zip"; // specify the filename you want for the zip file
+
+            // Append the link to the body and trigger the download
+            document.body.appendChild(a);
+            a.click();
+
+            // Clean up
+            window.URL.revokeObjectURL(url);
+        
+            // Clear selected document
+            setSelectedDocument("");
+          });
+      }
+    };
+    fetchData();
   }
 
   return (
