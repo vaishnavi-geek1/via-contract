@@ -359,8 +359,6 @@ const Page = () => {
     return dateObj;
   };
 
-  console.log(associateValue,'associateValue')
-  console.log(activeNewContractType,'activeNewContractType')
   const renderStepOneForm = () => {
     if(activeNewContractType){
       if(!associateValue){
