@@ -309,8 +309,10 @@ const Page = () => {
     reset();
     setEffectiveDate(null);
     setExpiryDate(null);
-    setAssociateValue(null);
-    setContact(null);
+    if(!activeNewContractType){
+      setAssociateValue(null);
+      setContact(null);
+    }
     setEffectiveDateError("");
     setExpiryDateError("");
     setAssociateValueError("");
