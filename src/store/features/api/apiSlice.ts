@@ -307,12 +307,6 @@ export const apiSlice = createApi({
       }),
       invalidatesTags: ["Documents"],
     }),
-    bulkDownloadDocuments: builder.query({
-      query: (arg) => ({
-        url: `/cms/contracts/v1/admin-orgs/${orgId}/partner-orgs/${arg.partnerOrgId}/contract/${arg.contractId}/documents/bulk-download`,
-      }),
-      providesTags: ["Documents"],
-    }),
     addStudents: builder.mutation({
       query: (arg) => ({
         url: `/cms/contracts/v1/admin-orgs/${orgId}/contracts/${arg?.contractId}/exchange-balance/student`,
@@ -514,7 +508,6 @@ export const {
   useGetOrgDocumentsQuery,
   useDeleteOrgDocumentMutation,
   useAddStudentsMutation,
-  useBulkDownloadDocumentsQuery,
   useGetStudentsQuery,
   useDeleteStudentMutation,
   useGetStudentQuery,

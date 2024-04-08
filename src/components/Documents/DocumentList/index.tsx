@@ -198,6 +198,7 @@ const DocumentList = ({ partnerOrgId }: { partnerOrgId: string }) => {
       field: "actions",
       headerName: "Delete",
       cellRenderer: Actions,
+      floatingFilter: false,
       cellStyle: { justifyContent: "flex-start" },
       valueGetter: (params: any) => ({
         documentId: params.data?.guid,
