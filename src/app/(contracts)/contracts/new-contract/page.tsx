@@ -309,8 +309,10 @@ const Page = () => {
     reset();
     setEffectiveDate(null);
     setExpiryDate(null);
-    setAssociateValue(null);
-    setContact(null);
+    if(!activeNewContractType){
+      setAssociateValue(null);
+      setContact(null);
+    }
     setEffectiveDateError("");
     setExpiryDateError("");
     setAssociateValueError("");
@@ -357,6 +359,8 @@ const Page = () => {
     return dateObj;
   };
 
+  console.log(associateValue,'associateValue')
+  console.log(activeNewContractType,'activeNewContractType')
   const renderStepOneForm = () => {
     if(activeNewContractType){
       if(!associateValue){
