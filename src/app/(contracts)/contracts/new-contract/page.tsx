@@ -70,6 +70,7 @@ const Page = () => {
     uploadConDocuments,
     { isLoading: isUploading, isSuccess: isUploaded },
   ] = useUploadConDocumentsMutation();
+  let activeNewContractType = window?.location?.href?.split('?')?.[1]
 
   let partnerOrgId =
     typeof window !== "undefined" && window?.location?.href?.split("=")?.[1];
@@ -355,6 +356,20 @@ const Page = () => {
     dateObj.setDate(dateObj.getDate() + 1);
     return dateObj;
   };
+
+  const renderStepOneForm = () => {
+    if(activeNewContractType){
+      if(!associateValue){
+        return <div className="d-flex justify-content-center align-items-center mx-3 p-4 bg-body rounded-4 vh-100">
+                Loading. Please wait...
+              </div>
+      }else{
+        return renderStepOne()
+      }
+    }else{
+      return renderStepOne()
+    }
+  }
 
   const renderStepOne = () => {
     return (
@@ -886,7 +901,7 @@ const Page = () => {
                   )}
 
                   {activeStep === 1
-                    ? renderStepOne()
+                    ? renderStepOneForm()
                     : activeStep === 2
                     ? renderStepTwo()
                     : renderFinalStep()}
