@@ -107,6 +107,7 @@ const Page = () => {
           contactId
         ).unwrap();
         setPrimaryContacts(contacts);
+        setContact("")
       }
     };
 
@@ -129,7 +130,9 @@ const Page = () => {
   useEffect(() => {
     if (partnerOrgId != undefined) {
       setAssociateValue(partnerOrg?.data?.orgName);
-      setContact(primaryContact?.guid);
+      if(activeNewContractType){
+        setContact(primaryContact?.guid);
+      }
     }
   }, [partnerOrg, primaryContact]);
 
@@ -693,7 +696,7 @@ const Page = () => {
             <div>
               <Form.Label className="d-flex" htmlFor="partner-org">
                 Associated Partner Organization
-                {!associateValue && <span className={`${styles.star_Icon}`}>*</span>}
+                {!activeNewContractType && <span className={`${styles.star_Icon}`}>*</span>}
                 <TooltipOverlay
                   placement={position}
                   content="Link the contract to a partner organization."
@@ -705,7 +708,7 @@ const Page = () => {
                   aria-label="partner-org"
                   onChange={(e) => onChangeAssociate(e)}
                   value={associateValue}
-                  disabled={associateValue && true}
+                  disabled={associateValue && activeNewContractType && true}
                 >
                   <option value="" selected disabled>
                     Select Associated Organization
