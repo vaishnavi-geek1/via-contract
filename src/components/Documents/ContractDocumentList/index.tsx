@@ -242,17 +242,26 @@ const ContractDocumentList = ({ contractId }: { contractId: string }) => {
   const handleBulkDownload = () => {
     const fetchData = async () => {
       if (selectedDocumentRecord) {
-        const partnerOrgId = selectedDocumentRecord?.[0]?.selectedDocument?.partnerOrg?.guid;
-        const contractId =selectedDocumentRecord?.[0]?.selectedDocument?.contract?.guid;
+        const documentBulkDownloadRequests = selectedDocumentRecord.map((document:any) => ({
+          contractGuid: document?.selectedDocument?.contract.guid,
+          documentGuid: document?.selectedDocument?.guid
+        }));
+        let partnerOrgId = selectedDocumentRecord?.[0]?.selectedDocument?.partnerOrg?.guid
+        const requestBody = {
+          "documentBulkDownloadRequests": documentBulkDownloadRequests
+        };
+
         fetch(
-          `${process.env.NEXT_PUBLIC_API_BASEURL}/cms/contracts/v1/admin-orgs/${orgId}/partner-orgs/${partnerOrgId}/contract/${contractId}/documents/bulk-download?documentGuids=${documentsIds}`,
+          `${process.env.NEXT_PUBLIC_API_BASEURL}/cms/contracts/v1/admin-orgs/${orgId}/partner-orgs/${partnerOrgId}/documents/bulk-download`,
           {
-            method: "GET",
+            method: "POST",
             headers: {
+              'Content-Type': 'application/json',
               Authorization: `Bearer ${jwtToken}`,
               orgId: orgId,
               userId: userId,
-            }
+            },
+            body: JSON.stringify(requestBody)
           }
         )
           .then((response) => {
