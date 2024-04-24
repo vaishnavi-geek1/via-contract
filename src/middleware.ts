@@ -15,42 +15,63 @@ export async function middleware(request: NextRequest) {
           "X-User-Email": parsedToken["X-User-Email"],
           "X-User-Token": parsedToken["X-User-Token"],
           "Content-Type": "application/json",
-          "Accept": "application/json",
+          Accept: "application/json",
         },
       }
     );
 
     const auth = await apiResponse.json();
-    
-    try {
-      response.cookies.set("jwt-token", auth?.data?.jwtToken, { path: "/" });
-    } catch (error) {
-      console.error("Error setting jwtToken:", error);
-    }
 
-    const orgResponse = await fetch(
-      `${process.env.NEXT_PUBLIC_API_BASEURL}/orgs/settings/v1/orgs/org-details`,
-      {
-        headers: {
-          Authorization: `Bearer ${auth?.data?.jwtToken}`,
-        },
+    if (auth.status === "Success") {
+      try {
+        response.cookies.set("jwt-token", auth?.data?.jwtToken, { path: "/" });
+      } catch (error) {
+        console.error("Error setting jwtToken:", error);
       }
-    );
 
-    const org = await orgResponse.json();
+      const orgResponse = await fetch(
+        `${process.env.NEXT_PUBLIC_API_BASEURL}/orgs/settings/v1/orgs/org-details`,
+        {
+          headers: {
+            Authorization: `Bearer ${auth?.data?.jwtToken}`,
+          },
+        }
+      );
 
-    try {
-      response.cookies.set("orgId", org?.data?.guid, { path: "/" });
-    } catch (error) {
-      console.error("Error setting orgId:", error);
-    }
+      const org = await orgResponse.json();
 
-    if (
-      !org?.data?.organizationProducts?.find(
-        (product: any) => product?.name === "CONTRACTS"
-      ).allocated
-    ) {
-      return NextResponse.redirect(new URL("/restrict-access", request.url));
+      try {
+        response.cookies.set("orgId", org?.data?.guid, { path: "/" });
+      } catch (error) {
+        console.error("Error setting orgId:", error);
+      }
+
+      try {
+        response.cookies.set(
+          "productId",
+          org?.data?.organizationProducts?.find(
+            (product: any) => product?.name === "INBOUND"
+          ).guid,
+          { path: "/" }
+        );
+      } catch (error) {
+        console.error("Error setting productId:", error);
+      }
+
+      if (
+        !org?.data?.organizationProducts?.find(
+          (product: any) => product?.name === "CONTRACTS"
+        ).allocated
+      ) {
+        return NextResponse.redirect(new URL("/restrict-access", request.url));
+      }
+    } else {
+      return NextResponse.redirect(
+        new URL(
+          `https://www.${process.env.NEXT_PUBLIC_LOGIN_URL!}`,
+          request.url
+        )
+      );
     }
   } else {
     return NextResponse.redirect(

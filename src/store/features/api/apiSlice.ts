@@ -1,7 +1,7 @@
 import cookie from "@/lib/cookie";
 import { createApi, fetchBaseQuery } from "@reduxjs/toolkit/query/react";
 
-const { token, jwtToken, userId, orgId } = cookie;
+const { jwtToken, orgId, productId } = cookie;
 
 export const apiSlice = createApi({
   reducerPath: "api",
@@ -33,7 +33,7 @@ export const apiSlice = createApi({
     }),
     getProductFeatures: builder.query({
       query: () => ({
-        url: `/orgs/settings/v1/orgs/${orgId}/organization-products/VPR245d7b163/features`,
+        url: `/orgs/settings/v1/orgs/${orgId}/organization-products/${productId}/features`,
       }),
     }),
     getPartnerOrgs: builder.query({
