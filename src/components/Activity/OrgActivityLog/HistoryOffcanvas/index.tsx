@@ -1,0 +1,268 @@
+import React, { useEffect, useMemo, useState } from "react";
+import { Card, Offcanvas } from "react-bootstrap";
+import styles from "./styles.module.css";
+import { nunito } from "@/app/fonts";
+import { getFieldHistory } from "@/lib/utils/getFieldHistory";
+import { useGetDocumentLogDetailQuery } from "@/store/features/api/activity-logs/documentsLogsSlice";
+
+type PropType = {
+  itemName: string;
+  show: boolean;
+  handleClose: () => void;
+  url: any;
+};
+
+const HistoryOffcanvas = ({ itemName, show, url, handleClose }: PropType) => {
+  const [arrayOfObjects, setArrayOfObjects] = useState([{}]);
+
+  const {
+    data: history,
+    isLoading,
+    isFetching,
+  } = useGetDocumentLogDetailQuery(url) as any;
+  console.log(history);
+
+  const _mapHistory = (data: any) => {
+    let createDate = `${data?.createDate} @${data?.createTime}`;
+    let guid = data?.fieldCurrentState?.guid;
+    let name = data?.fieldCurrentState?.name;
+    let changedBy = `${data?.userDetails?.email} (${data?.userDetails?.firstName} ${data?.userDetails?.lastName})`;
+    let firstName = data?.fieldCurrentState?.primaryContactDTO?.firstName;
+    let lastName = data?.fieldCurrentState?.primaryContactDTO?.lastName;
+    let email = data?.fieldCurrentState?.primaryContactDTO?.email;
+    let contactNumber =
+      data?.fieldCurrentState?.primaryContactDTO?.contactNumber;
+    let jobTitle = data?.fieldCurrentState?.primaryContactDTO?.jobTitle;
+    let website = data?.fieldCurrentState?.website;
+    let address1 = data?.fieldCurrentState?.addressDTO?.address1;
+    let address2 = data?.fieldCurrentState?.addressDTO?.address2;
+    let city = data?.fieldCurrentState?.addressDTO?.city;
+    let state = data?.fieldCurrentState?.addressDTO?.state;
+    let country = data?.fieldCurrentState?.addressDTO?.country;
+
+    let historyObj = {
+      createDate,
+      guid,
+      name,
+      changedBy,
+      firstName,
+      lastName,
+      email,
+      contactNumber,
+      jobTitle,
+      website,
+      address1,
+      address2,
+      city,
+      state,
+      country,
+    };
+
+    return historyObj;
+  };
+
+  useMemo(() => {
+    if (history) {
+      setArrayOfObjects(history?.map((data: any) => _mapHistory(data)));
+    }
+  }, [history]);
+
+  const modifiedArray = getFieldHistory(arrayOfObjects);
+
+  return (
+    <>
+      <Offcanvas
+        placement="end"
+        show={show}
+        onHide={handleClose}
+        backdrop={false}
+        style={{ width: "580px" }}
+      >
+        <Offcanvas.Header className="border-bottom" closeButton>
+          <Offcanvas.Title>History</Offcanvas.Title>
+        </Offcanvas.Header>
+        <Offcanvas.Body>
+          <div className="mb-3">
+            <span className={`${nunito.className} fw-bold`}>{itemName}</span>
+          </div>
+          {isLoading || isFetching ? (
+            <div className="d-flex align-items-center justify-content-center vh-75">
+              Loading...
+            </div>
+          ) : (
+            <div className="d-flex flex-column gap-3">
+              {modifiedArray?.map((item: any) => {
+                return (
+                  <Card key={item.guid}>
+                    {/* <div
+                    key={item.guid}
+                    className={`${styles.history__container} border rounded px-3 py-2 mb-3`}
+                  > */}
+                    <Card.Header>
+                      <div className="d-flex gap-3">
+                        <span className={`${nunito.className} ${styles.title}`}>
+                          Changes made on:{" "}
+                        </span>
+                        {item?.createDate?.value}
+                      </div>
+                      <div className="d-flex gap-3">
+                        <span className={`${nunito.className} ${styles.title}`}>
+                          Changes made by:{" "}
+                        </span>
+                        {item?.changedBy?.value}
+                      </div>
+                    </Card.Header>
+                    <Card.Body>
+                      <div className="d-flex mb-1">
+                        <span className={`${nunito.className} ${styles.title}`}>
+                          First Name:
+                        </span>
+                        <div
+                          className={`px-2 rounded ${
+                            item?.firstName?.changed ? "bg-warning ms-1" : ""
+                          }`}
+                        >
+                          {item?.firstName?.value}
+                        </div>
+                      </div>
+                      <div className="d-flex mb-1">
+                        <span className={`${nunito.className} ${styles.title}`}>
+                          Last Name:
+                        </span>
+                        <div
+                          className={`px-2 rounded ${
+                            item?.lastName?.changed ? "bg-warning ms-1" : ""
+                          }`}
+                        >
+                          {item?.lastName?.value}
+                        </div>
+                      </div>
+                      <div className="d-flex mb-1">
+                        <span className={`${nunito.className} ${styles.title}`}>
+                          Email:
+                        </span>
+                        <div
+                          className={`px-2 rounded ${
+                            item?.email?.changed ? "bg-warning ms-1" : ""
+                          }`}
+                        >
+                          {item?.email?.value}
+                        </div>
+                      </div>
+                      <div className="d-flex mb-1">
+                        <span className={`${nunito.className} ${styles.title}`}>
+                          Contact Number:
+                        </span>
+                        <div
+                          className={`px-2 rounded ${
+                            item?.contactNumber?.changed
+                              ? "bg-warning ms-1"
+                              : ""
+                          }`}
+                        >
+                          {item?.contactNumber?.value}
+                        </div>
+                      </div>
+                      <div className="d-flex mb-1">
+                        <span className={`${nunito.className} ${styles.title}`}>
+                          Job Title:
+                        </span>
+                        <div
+                          className={`px-2 rounded ${
+                            item?.jobTitle?.changed ? "bg-warning ms-1" : ""
+                          }`}
+                        >
+                          {item?.jobTitle?.value}
+                        </div>
+                      </div>
+
+                      <div className="d-flex mb-1">
+                        <span className={`${nunito.className} ${styles.title}`}>
+                          Website:
+                        </span>
+                        <div
+                          className={`px-2 rounded ${
+                            item?.website?.changed ? "bg-warning ms-1" : ""
+                          }`}
+                        >
+                          {item?.website?.value}
+                        </div>
+                      </div>
+
+                      <div className="d-flex mb-1">
+                        <span className={`${nunito.className} ${styles.title}`}>
+                          Address 1:
+                        </span>
+                        <div
+                          className={`px-2 rounded ${
+                            item?.address1?.changed ? "bg-warning ms-1" : ""
+                          }`}
+                        >
+                          {item?.address1?.value}
+                        </div>
+                      </div>
+
+                      <div className="d-flex mb-1">
+                        <span className={`${nunito.className} ${styles.title}`}>
+                          Address 2:
+                        </span>
+                        <div
+                          className={`px-2 rounded ${
+                            item?.address2?.changed ? "bg-warning ms-1" : ""
+                          }`}
+                        >
+                          {item?.address2?.value}
+                        </div>
+                      </div>
+
+                      <div className="d-flex mb-1">
+                        <span className={`${nunito.className} ${styles.title}`}>
+                          City:
+                        </span>
+                        <div
+                          className={`px-2 rounded ${
+                            item?.city?.changed ? "bg-warning ms-1" : ""
+                          }`}
+                        >
+                          {item?.city?.value}
+                        </div>
+                      </div>
+
+                      <div className="d-flex mb-1">
+                        <span className={`${nunito.className} ${styles.title}`}>
+                          State:
+                        </span>
+                        <div
+                          className={`px-2 rounded ${
+                            item?.state?.changed ? "bg-warning ms-1" : ""
+                          }`}
+                        >
+                          {item?.state?.value}
+                        </div>
+                      </div>
+
+                      <div className="d-flex mb-1">
+                        <span className={`${nunito.className} ${styles.title}`}>
+                          Country:
+                        </span>
+                        <div
+                          className={`px-2 rounded ${
+                            item?.country?.changed ? "bg-warning ms-1" : ""
+                          }`}
+                        >
+                          {item?.country?.value}
+                        </div>
+                      </div>
+                    </Card.Body>
+                  </Card>
+                );
+              })}
+            </div>
+          )}
+        </Offcanvas.Body>
+      </Offcanvas>
+    </>
+  );
+};
+
+export default HistoryOffcanvas;
