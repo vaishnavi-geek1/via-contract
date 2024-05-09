@@ -7,6 +7,33 @@ import { AgGridReact } from "ag-grid-react";
 import React, { useCallback, useMemo, useRef, useState } from "react";
 import { useGetOrgActivitiesQuery } from "@/store/features/api/apiSlice";
 import { dateComparator } from "@/lib/utils/dateComparator";
+import { Button } from "react-bootstrap";
+import HistoryOffcanvas from "./HistoryOffcanvas";
+
+const EmptyCell = () => {
+  return <></>;
+};
+
+const Actions = (params: any) => {
+  const { itemName, setItemName, handleShowHistoryOffcanvas, setUrl, url } =
+    params.value;
+  return (
+    <div className="d-flex justify-content-center align-items-center">
+      <Button
+        variant=""
+        aria-label="view field history"
+        title="View field history"
+        onClick={() => {
+          setItemName(itemName);
+          handleShowHistoryOffcanvas();
+          setUrl(url);
+        }}
+      >
+        <span className="bi bi-eye" />
+      </Button>
+    </div>
+  );
+};
 
 const OrgActivityLog = ({ partnerOrgId }: { partnerOrgId: string }) => {
   const { data: activity, isLoading, isError } = useGetOrgActivitiesQuery(partnerOrgId);
@@ -15,6 +42,9 @@ const OrgActivityLog = ({ partnerOrgId }: { partnerOrgId: string }) => {
   const [rowData, setRowData] = useState([{}]);
 
   const gridRef = useRef<AgGridReact>(null);
+  const [itemName, setItemName] = useState("");
+  const [url, setUrl] = useState("");
+  const [showHistoryOffcanvas, setShowHistoryOffcanvas] = useState(false);
 
   const defaultColDef = useMemo(
     () => ({
@@ -75,6 +105,29 @@ const OrgActivityLog = ({ partnerOrgId }: { partnerOrgId: string }) => {
         }
       }
     },
+    {
+      field: "actions",
+      headerName: "Actions",
+      cellRendererSelector: (params: any) => {
+        if (params?.data?.url === "null") {
+          return { component: EmptyCell };
+        } else {
+          return { component: Actions };
+        }
+      },
+      valueGetter: (params: any) => (
+        console.log(params),
+        {
+          url: params?.data?.url,
+          itemName: params?.data?.itemName,
+          setUrl: setUrl,
+          setItemName: setItemName,
+          handleShowHistoryOffcanvas: () => setShowHistoryOffcanvas(true),
+        }
+      ),
+      sortable: false,
+      filter: false,
+    },
   ]);
 
   const renderActionText = (data: any) => {
@@ -102,7 +155,9 @@ const OrgActivityLog = ({ partnerOrgId }: { partnerOrgId: string }) => {
       area,
       description,
       admin,
-      createDate: data?.createDate
+      createDate: data?.createDate,
+      url: data?.jsonReferenceId,
+      itemName: data?.action?.itemName,
     }
 
     return activity
@@ -180,6 +235,14 @@ const OrgActivityLog = ({ partnerOrgId }: { partnerOrgId: string }) => {
           />
         )}
       </div>
+      {showHistoryOffcanvas && (
+        <HistoryOffcanvas
+          itemName={itemName}
+          show={showHistoryOffcanvas}
+          handleClose={() => setShowHistoryOffcanvas(false)}
+          url={url}
+        />
+      )}
     </div>
   );
 };

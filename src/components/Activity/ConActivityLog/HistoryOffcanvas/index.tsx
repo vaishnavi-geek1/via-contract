@@ -1,0 +1,186 @@
+import React, { useEffect, useMemo, useState } from "react";
+import { Card, Offcanvas } from "react-bootstrap";
+import styles from "./styles.module.css";
+import { nunito } from "@/app/fonts";
+import { getFieldHistory } from "@/lib/utils/getFieldHistory";
+import { useGetDocumentLogDetailQuery } from "@/store/features/api/activity-logs/documentsLogsSlice";
+
+type PropType = {
+  itemName: string;
+  show: boolean;
+  handleClose: () => void;
+  url: any;
+};
+
+const HistoryOffcanvas = ({ itemName, show, url, handleClose }: PropType) => {
+  const [arrayOfObjects, setArrayOfObjects] = useState([{}]);
+
+  const {
+    data: history,
+    isLoading,
+    isFetching,
+  } = useGetDocumentLogDetailQuery(url) as any;
+  console.log(history);
+
+  const _mapHistory = (data: any) => {
+    let createDate = `${data?.createDate} @${data?.createTime}`;
+    let guid = data?.fieldCurrentState?.guid;
+    let name = data?.fieldCurrentState?.name;
+    let changedBy = `${data?.userDetails?.email} (${data?.userDetails?.firstName} ${data?.userDetails?.lastName})`;
+    let effectiveDate = data?.fieldCurrentState?.effectiveDate;
+    let expiryDate = data?.fieldCurrentState?.expiryDate;
+    let contractType = data?.fieldCurrentState?.contractType;
+    let totalValue = data?.fieldCurrentState?.totalValue;
+    let trackBalances = data?.fieldCurrentState?.trackBalances;
+
+
+    let historyObj = {
+      createDate,
+      guid,
+      name,
+      changedBy,
+      effectiveDate,
+      expiryDate,
+      contractType,
+      totalValue,
+      trackBalances
+    };
+
+    return historyObj;
+  };
+
+  useMemo(() => {
+    if (history) {
+      setArrayOfObjects(history?.map((data: any) => _mapHistory(data)));
+    }
+  }, [history]);
+
+  const modifiedArray = getFieldHistory(arrayOfObjects);
+
+  return (
+    <>
+      <Offcanvas
+        placement="end"
+        show={show}
+        onHide={handleClose}
+        backdrop={false}
+        style={{ width: "580px" }}
+      >
+        <Offcanvas.Header className="border-bottom" closeButton>
+          <Offcanvas.Title>History</Offcanvas.Title>
+        </Offcanvas.Header>
+        <Offcanvas.Body>
+          <div className="mb-3">
+            <span className={`${nunito.className} fw-bold`}>{itemName}</span>
+          </div>
+          {isLoading || isFetching ? (
+            <div className="d-flex align-items-center justify-content-center vh-75">
+              Loading...
+            </div>
+          ) : (
+            <div className="d-flex flex-column gap-3">
+              {modifiedArray?.map((item: any) => {
+                return (
+                  <Card key={item.guid}>
+                    {/* <div
+                    key={item.guid}
+                    className={`${styles.history__container} border rounded px-3 py-2 mb-3`}
+                  > */}
+                    <Card.Header>
+                      <div className="d-flex gap-3">
+                        <span className={`${nunito.className} ${styles.title}`}>
+                          Changes made on:{" "}
+                        </span>
+                        {item?.createDate?.value}
+                      </div>
+                      <div className="d-flex gap-3">
+                        <span className={`${nunito.className} ${styles.title}`}>
+                          Changes made by:{" "}
+                        </span>
+                        {item?.changedBy?.value}
+                      </div>
+                    </Card.Header>
+                    <Card.Body>
+                      <div className="d-flex mb-1">
+                        <span className={`${nunito.className} ${styles.title}`}>
+                        Contract Type:
+                        </span>
+                        <div
+                          className={`px-2 rounded ${
+                            item?.contractType?.changed ? "bg-warning ms-1" : ""
+                          }`}
+                        >
+                          {item?.contractType?.value}
+                        </div>
+                      </div>
+                      <div className="d-flex mb-1">
+                        <span className={`${nunito.className} ${styles.title}`}>
+                        Effective Date:
+                        </span>
+                        <div
+                          className={`px-2 rounded ${
+                            item?.effectiveDate?.changed
+                              ? "bg-warning ms-1"
+                              : ""
+                          }`}
+                        >
+                          {item?.effectiveDate?.value}
+                        </div>
+                      </div>
+                      <div className="d-flex mb-1">
+                        <span className={`${nunito.className} ${styles.title}`}>
+                        Expiry Date:
+                        </span>
+                        <div
+                          className={`px-2 rounded ${
+                            item?.expiryDate?.changed
+                              ? "bg-warning ms-1"
+                              : ""
+                          }`}
+                        >
+                          {item?.expiryDate?.value}
+                        </div>
+                      </div>
+                      <div className="d-flex mb-1">
+                        <span className={`${nunito.className} ${styles.title}`}>
+                        Total Value:
+                        </span>
+                        <div
+                          className={`px-2 rounded ${
+                            item?.totalValue?.changed
+                              ? "bg-warning ms-1"
+                              : ""
+                          }`}
+                        >
+                          {item?.totalValue?.value}
+                        </div>
+                      </div>
+                      <div className="d-flex">
+                        <span className={`${nunito.className} ${styles.title}`}>
+                        Track Balances:
+                        </span>
+                        <div
+                          className={`px-2 rounded ${
+                            item?.trackBalances?.changed
+                              ? "bg-warning ms-1"
+                              : ""
+                          }`}
+                        >
+                          {item?.trackBalances?.value
+                            ? "TRUE"
+                            : "FALSE"}
+                        </div>
+                      </div>
+                    </Card.Body>
+                  </Card>
+                );
+              })}
+            </div>
+          )}
+        </Offcanvas.Body>
+      </Offcanvas>
+    </>
+  );
+};
+
+export default HistoryOffcanvas;
