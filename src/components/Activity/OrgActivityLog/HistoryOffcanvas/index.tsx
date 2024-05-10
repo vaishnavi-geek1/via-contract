@@ -39,6 +39,19 @@ const HistoryOffcanvas = ({ itemName, show, url, handleClose }: PropType) => {
     let city = data?.fieldCurrentState?.addressDTO?.city;
     let state = data?.fieldCurrentState?.addressDTO?.state;
     let country = data?.fieldCurrentState?.addressDTO?.country;
+    let message = data?.fieldCurrentState?.message;
+    let noteContent = data?.fieldCurrentState?.content;
+    let contactPersonName = data?.fieldCurrentState?.contactPersonName;
+    let contactType = data?.fieldCurrentState?.contactType;
+    let contactEmail = data?.fieldCurrentState?.email;
+    let contact_Number = data?.fieldCurrentState?.contactNumber;
+    let job_Title = data?.fieldCurrentState?.jobTitle;
+    let department = data?.fieldCurrentState?.department;
+    let effectiveDate = data?.fieldCurrentState?.effectiveDate;
+    let expiryDate = data?.fieldCurrentState?.expiryDate;
+    let contractType = data?.fieldCurrentState?.contractType;
+    let totalValue = data?.fieldCurrentState?.totalValue;
+    let trackBalances = data?.fieldCurrentState?.trackBalances;
 
     let historyObj = {
       createDate,
@@ -56,6 +69,19 @@ const HistoryOffcanvas = ({ itemName, show, url, handleClose }: PropType) => {
       city,
       state,
       country,
+      message,
+      noteContent,
+      contactPersonName,
+      contactType,
+      contactEmail,
+      contact_Number,
+      job_Title,
+      department,
+      effectiveDate,
+      expiryDate,
+      contractType,
+      totalValue,
+      trackBalances,
     };
 
     return historyObj;
@@ -113,146 +139,389 @@ const HistoryOffcanvas = ({ itemName, show, url, handleClose }: PropType) => {
                       </div>
                     </Card.Header>
                     <Card.Body>
-                      <div className="d-flex mb-1">
+                      <div className="d-flex gap-3">
                         <span className={`${nunito.className} ${styles.title}`}>
-                          First Name:
+                          Action:
                         </span>
-                        <div
-                          className={`px-2 rounded ${
-                            item?.firstName?.changed ? "bg-warning ms-1" : ""
-                          }`}
-                        >
-                          {item?.firstName?.value}
-                        </div>
+                        {item?.message?.value}
                       </div>
-                      <div className="d-flex mb-1">
-                        <span className={`${nunito.className} ${styles.title}`}>
-                          Last Name:
-                        </span>
-                        <div
-                          className={`px-2 rounded ${
-                            item?.lastName?.changed ? "bg-warning ms-1" : ""
-                          }`}
-                        >
-                          {item?.lastName?.value}
-                        </div>
-                      </div>
-                      <div className="d-flex mb-1">
-                        <span className={`${nunito.className} ${styles.title}`}>
-                          Email:
-                        </span>
-                        <div
-                          className={`px-2 rounded ${
-                            item?.email?.changed ? "bg-warning ms-1" : ""
-                          }`}
-                        >
-                          {item?.email?.value}
-                        </div>
-                      </div>
-                      <div className="d-flex mb-1">
-                        <span className={`${nunito.className} ${styles.title}`}>
-                          Contact Number:
-                        </span>
-                        <div
-                          className={`px-2 rounded ${
-                            item?.contactNumber?.changed
-                              ? "bg-warning ms-1"
-                              : ""
-                          }`}
-                        >
-                          {item?.contactNumber?.value}
-                        </div>
-                      </div>
-                      <div className="d-flex mb-1">
-                        <span className={`${nunito.className} ${styles.title}`}>
-                          Job Title:
-                        </span>
-                        <div
-                          className={`px-2 rounded ${
-                            item?.jobTitle?.changed ? "bg-warning ms-1" : ""
-                          }`}
-                        >
-                          {item?.jobTitle?.value}
-                        </div>
-                      </div>
+                      {item?.message?.value === "Organization created." && (
+                        <>
+                          <div className="d-flex mb-1">
+                            <span
+                              className={`${nunito.className} ${styles.title}`}
+                            >
+                              First Name:
+                            </span>
+                            <div
+                              className={`px-2 rounded ${
+                                item?.firstName?.changed
+                                  ? "bg-warning ms-1"
+                                  : ""
+                              }`}
+                            >
+                              {item?.firstName?.value}
+                            </div>
+                          </div>
+                          <div className="d-flex mb-1">
+                            <span
+                              className={`${nunito.className} ${styles.title}`}
+                            >
+                              Last Name:
+                            </span>
+                            <div
+                              className={`px-2 rounded ${
+                                item?.lastName?.changed ? "bg-warning ms-1" : ""
+                              }`}
+                            >
+                              {item?.lastName?.value}
+                            </div>
+                          </div>
+                          <div className="d-flex mb-1">
+                            <span
+                              className={`${nunito.className} ${styles.title}`}
+                            >
+                              Email:
+                            </span>
+                            <div
+                              className={`px-2 rounded ${
+                                item?.email?.changed ? "bg-warning ms-1" : ""
+                              }`}
+                            >
+                              {item?.email?.value}
+                            </div>
+                          </div>
+                          <div className="d-flex mb-1">
+                            <span
+                              className={`${nunito.className} ${styles.title}`}
+                            >
+                              Contact Number:
+                            </span>
+                            <div
+                              className={`px-2 rounded ${
+                                item?.contactNumber?.changed
+                                  ? "bg-warning ms-1"
+                                  : ""
+                              }`}
+                            >
+                              {item?.contactNumber?.value}
+                            </div>
+                          </div>
+                          <div className="d-flex mb-1">
+                            <span
+                              className={`${nunito.className} ${styles.title}`}
+                            >
+                              Job Title:
+                            </span>
+                            <div
+                              className={`px-2 rounded ${
+                                item?.jobTitle?.changed ? "bg-warning ms-1" : ""
+                              }`}
+                            >
+                              {item?.jobTitle?.value}
+                            </div>
+                          </div>
 
-                      <div className="d-flex mb-1">
-                        <span className={`${nunito.className} ${styles.title}`}>
-                          Website:
-                        </span>
-                        <div
-                          className={`px-2 rounded ${
-                            item?.website?.changed ? "bg-warning ms-1" : ""
-                          }`}
-                        >
-                          {item?.website?.value}
-                        </div>
-                      </div>
+                          <div className="d-flex mb-1">
+                            <span
+                              className={`${nunito.className} ${styles.title}`}
+                            >
+                              Website:
+                            </span>
+                            <div
+                              className={`px-2 rounded ${
+                                item?.website?.changed ? "bg-warning ms-1" : ""
+                              }`}
+                            >
+                              {item?.website?.value}
+                            </div>
+                          </div>
 
-                      <div className="d-flex mb-1">
-                        <span className={`${nunito.className} ${styles.title}`}>
-                          Address 1:
-                        </span>
-                        <div
-                          className={`px-2 rounded ${
-                            item?.address1?.changed ? "bg-warning ms-1" : ""
-                          }`}
-                        >
-                          {item?.address1?.value}
-                        </div>
-                      </div>
+                          <div className="d-flex mb-1">
+                            <span
+                              className={`${nunito.className} ${styles.title}`}
+                            >
+                              Address 1:
+                            </span>
+                            <div
+                              className={`px-2 rounded ${
+                                item?.address1?.changed ? "bg-warning ms-1" : ""
+                              }`}
+                            >
+                              {item?.address1?.value}
+                            </div>
+                          </div>
 
-                      <div className="d-flex mb-1">
-                        <span className={`${nunito.className} ${styles.title}`}>
-                          Address 2:
-                        </span>
-                        <div
-                          className={`px-2 rounded ${
-                            item?.address2?.changed ? "bg-warning ms-1" : ""
-                          }`}
-                        >
-                          {item?.address2?.value}
-                        </div>
-                      </div>
+                          <div className="d-flex mb-1">
+                            <span
+                              className={`${nunito.className} ${styles.title}`}
+                            >
+                              Address 2:
+                            </span>
+                            <div
+                              className={`px-2 rounded ${
+                                item?.address2?.changed ? "bg-warning ms-1" : ""
+                              }`}
+                            >
+                              {item?.address2?.value}
+                            </div>
+                          </div>
 
-                      <div className="d-flex mb-1">
-                        <span className={`${nunito.className} ${styles.title}`}>
-                          City:
-                        </span>
-                        <div
-                          className={`px-2 rounded ${
-                            item?.city?.changed ? "bg-warning ms-1" : ""
-                          }`}
-                        >
-                          {item?.city?.value}
-                        </div>
-                      </div>
+                          <div className="d-flex mb-1">
+                            <span
+                              className={`${nunito.className} ${styles.title}`}
+                            >
+                              City:
+                            </span>
+                            <div
+                              className={`px-2 rounded ${
+                                item?.city?.changed ? "bg-warning ms-1" : ""
+                              }`}
+                            >
+                              {item?.city?.value}
+                            </div>
+                          </div>
 
-                      <div className="d-flex mb-1">
-                        <span className={`${nunito.className} ${styles.title}`}>
-                          State:
-                        </span>
-                        <div
-                          className={`px-2 rounded ${
-                            item?.state?.changed ? "bg-warning ms-1" : ""
-                          }`}
-                        >
-                          {item?.state?.value}
-                        </div>
-                      </div>
+                          <div className="d-flex mb-1">
+                            <span
+                              className={`${nunito.className} ${styles.title}`}
+                            >
+                              State:
+                            </span>
+                            <div
+                              className={`px-2 rounded ${
+                                item?.state?.changed ? "bg-warning ms-1" : ""
+                              }`}
+                            >
+                              {item?.state?.value}
+                            </div>
+                          </div>
 
-                      <div className="d-flex mb-1">
-                        <span className={`${nunito.className} ${styles.title}`}>
-                          Country:
-                        </span>
-                        <div
-                          className={`px-2 rounded ${
-                            item?.country?.changed ? "bg-warning ms-1" : ""
-                          }`}
-                        >
-                          {item?.country?.value}
-                        </div>
-                      </div>
+                          <div className="d-flex mb-1">
+                            <span
+                              className={`${nunito.className} ${styles.title}`}
+                            >
+                              Country:
+                            </span>
+                            <div
+                              className={`px-2 rounded ${
+                                item?.country?.changed ? "bg-warning ms-1" : ""
+                              }`}
+                            >
+                              {item?.country?.value}
+                            </div>
+                          </div>
+                        </>
+                      )}
+                      {(item?.message?.value ===
+                        "Note added for organization." ||
+                        item?.message?.value ===
+                          "A partner org note is modified.") && (
+                        <>
+                          <div className="d-flex mb-1">
+                            <span
+                              className={`${nunito.className} ${styles.title}`}
+                            >
+                              Content:
+                            </span>
+                            <div
+                              className={`px-2 rounded ${
+                                item?.noteContent?.changed
+                                  ? "bg-warning ms-1"
+                                  : ""
+                              }`}
+                            >
+                              {item?.noteContent?.value}
+                            </div>
+                          </div>
+                        </>
+                      )}
+                      {(item?.message?.value === "Primary contact added." ||
+                        item?.message?.value ===
+                          "Primary contact updated.") && (
+                        <>
+                          <div className="d-flex mb-1">
+                            <span
+                              className={`${nunito.className} ${styles.title}`}
+                            >
+                              Contact Person Name:
+                            </span>
+                            <div
+                              className={`px-2 rounded ${
+                                item?.contactPersonName?.changed
+                                  ? "bg-warning ms-1"
+                                  : ""
+                              }`}
+                            >
+                              {item?.contactPersonName?.value}
+                            </div>
+                          </div>
+                          <div className="d-flex mb-1">
+                            <span
+                              className={`${nunito.className} ${styles.title}`}
+                            >
+                              Contact Type:
+                            </span>
+                            <div
+                              className={`px-2 rounded ${
+                                item?.contactType?.changed
+                                  ? "bg-warning ms-1"
+                                  : ""
+                              }`}
+                            >
+                              {item?.contactType?.value}
+                            </div>
+                          </div>
+                          <div className="d-flex mb-1">
+                            <span
+                              className={`${nunito.className} ${styles.title}`}
+                            >
+                              Email:
+                            </span>
+                            <div
+                              className={`px-2 rounded ${
+                                item?.contactEmail?.changed
+                                  ? "bg-warning ms-1"
+                                  : ""
+                              }`}
+                            >
+                              {item?.contactEmail?.value}
+                            </div>
+                          </div>
+                          <div className="d-flex mb-1">
+                            <span
+                              className={`${nunito.className} ${styles.title}`}
+                            >
+                              Contact Number:
+                            </span>
+                            <div
+                              className={`px-2 rounded ${
+                                item?.contact_Number?.changed
+                                  ? "bg-warning ms-1"
+                                  : ""
+                              }`}
+                            >
+                              {item?.contact_Number?.value}
+                            </div>
+                          </div>
+                          <div className="d-flex mb-1">
+                            <span
+                              className={`${nunito.className} ${styles.title}`}
+                            >
+                              Job Title:
+                            </span>
+                            <div
+                              className={`px-2 rounded ${
+                                item?.job_Title?.changed
+                                  ? "bg-warning ms-1"
+                                  : ""
+                              }`}
+                            >
+                              {item?.job_Title?.value}
+                            </div>
+                          </div>
+                          <div className="d-flex mb-1">
+                            <span
+                              className={`${nunito.className} ${styles.title}`}
+                            >
+                              Department:
+                            </span>
+                            <div
+                              className={`px-2 rounded ${
+                                item?.department?.changed
+                                  ? "bg-warning ms-1"
+                                  : ""
+                              }`}
+                            >
+                              {item?.department?.value}
+                            </div>
+                          </div>
+                        </>
+                      )}
+                      {(item?.message?.value === "A contract created." || item?.message?.value === "A contract updated") && (
+                        <>
+                          <div className="d-flex mb-1">
+                            <span
+                              className={`${nunito.className} ${styles.title}`}
+                            >
+                              Contract Type:
+                            </span>
+                            <div
+                              className={`px-2 rounded ${
+                                item?.contractType?.changed
+                                  ? "bg-warning ms-1"
+                                  : ""
+                              }`}
+                            >
+                              {item?.contractType?.value}
+                            </div>
+                          </div>
+                          <div className="d-flex mb-1">
+                            <span
+                              className={`${nunito.className} ${styles.title}`}
+                            >
+                              Effective Date:
+                            </span>
+                            <div
+                              className={`px-2 rounded ${
+                                item?.effectiveDate?.changed
+                                  ? "bg-warning ms-1"
+                                  : ""
+                              }`}
+                            >
+                              {item?.effectiveDate?.value}
+                            </div>
+                          </div>
+                          <div className="d-flex mb-1">
+                            <span
+                              className={`${nunito.className} ${styles.title}`}
+                            >
+                              Expiry Date:
+                            </span>
+                            <div
+                              className={`px-2 rounded ${
+                                item?.expiryDate?.changed
+                                  ? "bg-warning ms-1"
+                                  : ""
+                              }`}
+                            >
+                              {item?.expiryDate?.value}
+                            </div>
+                          </div>
+                          <div className="d-flex mb-1">
+                            <span
+                              className={`${nunito.className} ${styles.title}`}
+                            >
+                              Total Value:
+                            </span>
+                            <div
+                              className={`px-2 rounded ${
+                                item?.totalValue?.changed
+                                  ? "bg-warning ms-1"
+                                  : ""
+                              }`}
+                            >
+                              {item?.totalValue?.value}
+                            </div>
+                          </div>
+                          <div className="d-flex">
+                            <span
+                              className={`${nunito.className} ${styles.title}`}
+                            >
+                              Track Balances:
+                            </span>
+                            <div
+                              className={`px-2 rounded ${
+                                item?.trackBalances?.changed
+                                  ? "bg-warning ms-1"
+                                  : ""
+                              }`}
+                            >
+                              {item?.trackBalances?.value ? "TRUE" : "FALSE"}
+                            </div>
+                          </div>
+                        </>
+                      )}
                     </Card.Body>
                   </Card>
                 );
