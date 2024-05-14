@@ -32,7 +32,7 @@ const HistoryOffcanvas = ({ itemName, show, url, handleClose }: PropType) => {
     let contractType = data?.fieldCurrentState?.contractType;
     let totalValue = data?.fieldCurrentState?.totalValue;
     let trackBalances = data?.fieldCurrentState?.trackBalances;
-
+    let trackBy = data?.fieldCurrentState?.trackBy;
 
     let historyObj = {
       createDate,
@@ -43,7 +43,8 @@ const HistoryOffcanvas = ({ itemName, show, url, handleClose }: PropType) => {
       expiryDate,
       contractType,
       totalValue,
-      trackBalances
+      trackBalances,
+      trackBy,
     };
 
     return historyObj;
@@ -103,7 +104,19 @@ const HistoryOffcanvas = ({ itemName, show, url, handleClose }: PropType) => {
                     <Card.Body>
                       <div className="d-flex mb-1">
                         <span className={`${nunito.className} ${styles.title}`}>
-                        Contract Type:
+                          Contract Name:
+                        </span>
+                        <div
+                          className={`px-2 rounded ${
+                            item?.name?.changed ? "bg-warning ms-1" : ""
+                          }`}
+                        >
+                          {item?.name?.value}
+                        </div>
+                      </div>
+                      <div className="d-flex mb-1">
+                        <span className={`${nunito.className} ${styles.title}`}>
+                          Contract Type:
                         </span>
                         <div
                           className={`px-2 rounded ${
@@ -115,7 +128,7 @@ const HistoryOffcanvas = ({ itemName, show, url, handleClose }: PropType) => {
                       </div>
                       <div className="d-flex mb-1">
                         <span className={`${nunito.className} ${styles.title}`}>
-                        Effective Date:
+                          Effective Date:
                         </span>
                         <div
                           className={`px-2 rounded ${
@@ -129,13 +142,11 @@ const HistoryOffcanvas = ({ itemName, show, url, handleClose }: PropType) => {
                       </div>
                       <div className="d-flex mb-1">
                         <span className={`${nunito.className} ${styles.title}`}>
-                        Expiry Date:
+                          Expiry Date:
                         </span>
                         <div
                           className={`px-2 rounded ${
-                            item?.expiryDate?.changed
-                              ? "bg-warning ms-1"
-                              : ""
+                            item?.expiryDate?.changed ? "bg-warning ms-1" : ""
                           }`}
                         >
                           {item?.expiryDate?.value}
@@ -143,13 +154,11 @@ const HistoryOffcanvas = ({ itemName, show, url, handleClose }: PropType) => {
                       </div>
                       <div className="d-flex mb-1">
                         <span className={`${nunito.className} ${styles.title}`}>
-                        Total Value:
+                          Total Value:
                         </span>
                         <div
                           className={`px-2 rounded ${
-                            item?.totalValue?.changed
-                              ? "bg-warning ms-1"
-                              : ""
+                            item?.totalValue?.changed ? "bg-warning ms-1" : ""
                           }`}
                         >
                           {item?.totalValue?.value}
@@ -157,7 +166,7 @@ const HistoryOffcanvas = ({ itemName, show, url, handleClose }: PropType) => {
                       </div>
                       <div className="d-flex">
                         <span className={`${nunito.className} ${styles.title}`}>
-                        Track Balances:
+                          Track Balances:
                         </span>
                         <div
                           className={`px-2 rounded ${
@@ -166,9 +175,19 @@ const HistoryOffcanvas = ({ itemName, show, url, handleClose }: PropType) => {
                               : ""
                           }`}
                         >
-                          {item?.trackBalances?.value
-                            ? "TRUE"
-                            : "FALSE"}
+                          {item?.trackBalances?.value ? "TRUE" : "FALSE"}
+                        </div>
+                      </div>
+                      <div className="d-flex">
+                        <span className={`${nunito.className} ${styles.title}`}>
+                          Track By:
+                        </span>
+                        <div
+                          className={`px-2 rounded ${
+                            item?.trackBy?.changed ? "bg-warning ms-1" : ""
+                          }`}
+                        >
+                          {item?.trackBy?.value}
                         </div>
                       </div>
                     </Card.Body>
