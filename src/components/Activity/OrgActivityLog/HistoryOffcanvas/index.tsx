@@ -145,7 +145,7 @@ const HistoryOffcanvas = ({ itemName, show, url, handleClose }: PropType) => {
                         </span>
                         {item?.message?.value}
                       </div>
-                      {item?.message?.value === "Organization created." && (
+                      {(item?.message?.value === "Organization created." || item?.message?.value ==="Organization updated.") && (
                         <>
                           <div className="d-flex mb-1">
                             <span
