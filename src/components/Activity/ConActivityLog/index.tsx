@@ -9,6 +9,7 @@ import { useGetConActivitiesQuery } from "@/store/features/api/apiSlice";
 import { dateComparator } from "@/lib/utils/dateComparator";
 import { Button } from "react-bootstrap";
 import HistoryOffcanvas from "./HistoryOffcanvas";
+import useExportData from "@/lib/utils/csv_excelExport";
 
 const EmptyCell = () => {
   return <></>;
@@ -36,6 +37,7 @@ const Actions = (params: any) => {
 };
 
 const ConActivityLog = ({ contractId }: { contractId: string }) => {
+  const exportData = useExportData();
   const {
     data: activity,
     isLoading,
@@ -178,26 +180,42 @@ const ConActivityLog = ({ contractId }: { contractId: string }) => {
   }, [activity]);
 
   const onCSVExport = useCallback(() => {
-    const params = {
-      fileName: "activity-log.csv",
-      processCellCallback: (params: any) => {
-        const { value } = params;
-        return value === undefined || null ? "" : value;
-      },
-    };
-    gridRef.current!.api.exportDataAsCsv(params);
-  }, []);
+    exportData("activity-log.csv", "csv", columnDefs, gridRef);
+  }, [exportData, columnDefs, gridRef]);
 
   const onExcelExport = useCallback(() => {
-    const params = {
-      fileName: "activity-log.xlsx",
-      processCellCallback: (params: any) => {
-        const { value } = params;
-        return value === undefined || null ? "" : value;
-      },
-    };
-    gridRef.current!.api.exportDataAsExcel(params);
-  }, []);
+    exportData("activity-log.xlsx", "excel", columnDefs, gridRef);
+  }, [exportData, columnDefs, gridRef]);
+
+  // const onCSVExport = useCallback(() => {
+  //   const filteredColumnDefs = columnDefs.filter(
+  //     (column) => column.field !== "actions"
+  //   );
+  //   const params = {
+  //     fileName: "activity-log.csv",
+  //     processCellCallback: (params: any) => {
+  //       const { value } = params;
+  //       return value === undefined || null ? "" : value;
+  //     },
+  //     columnKeys: filteredColumnDefs.map((column) => column.field),
+  //   };
+  //   gridRef.current!.api.exportDataAsCsv(params);
+  // }, [columnDefs]);
+
+  // const onExcelExport = useCallback(() => {
+  //   const filteredColumnDefs = columnDefs.filter(
+  //     (column) => column.field !== "actions"
+  //   );
+  //   const params = {
+  //     fileName: "activity-log.xlsx",
+  //     processCellCallback: (params: any) => {
+  //       const { value } = params;
+  //       return value === undefined || null ? "" : value;
+  //     },
+  //     columnKeys: filteredColumnDefs.map((column) => column.field),
+  //   };
+  //   gridRef.current!.api.exportDataAsExcel(params);
+  // }, [columnDefs]);
 
   return (
     <div className="bg-body py-4 rounded-3 bg-white content-container p-3 shadow">
