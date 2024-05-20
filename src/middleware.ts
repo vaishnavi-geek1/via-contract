@@ -29,6 +29,27 @@ export async function middleware(request: NextRequest) {
         console.error("Error setting jwtToken:", error);
       }
 
+      const userResponse = await fetch(
+        `${process.env.NEXT_PUBLIC_API_BASEURL}/orgs/settings/v1/orgs/user-details`,
+        {
+          headers: {
+            Authorization: `Bearer ${auth?.data?.jwtToken}`,
+          },
+        }
+      );
+
+      const userDetails = await userResponse.json();
+      try {
+        // if (userDetails?.data?.userRole?.id==1 && request.nextUrl.pathname.startsWith("/intl")) {
+        //   return NextResponse.redirect(new URL("/restrict-access", request.url));
+        // }
+        if (userDetails?.data?.userRole?.id==3 && request.nextUrl.pathname.startsWith("/")) {
+          return NextResponse.redirect(new URL("/restrict-access", request.url));
+        }
+      } catch (error) {
+        console.error("userDetails",error);
+      }
+
       const orgResponse = await fetch(
         `${process.env.NEXT_PUBLIC_API_BASEURL}/orgs/settings/v1/orgs/org-details`,
         {
@@ -74,9 +95,9 @@ export async function middleware(request: NextRequest) {
       );
     }
   } else {
-    return NextResponse.redirect(
-      new URL(`https://www.${process.env.NEXT_PUBLIC_LOGIN_URL!}`, request.url)
-    );
+    // return NextResponse.redirect(
+    //   new URL(`https://www.${process.env.NEXT_PUBLIC_LOGIN_URL!}`, request.url)
+    // );
   }
   return response;
 }
