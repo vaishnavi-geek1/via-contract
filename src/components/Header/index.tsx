@@ -8,15 +8,15 @@ import AppLauncher from "../AppLauncher";
 import MobileMenu from "../MobileMenu";
 import { useGetOrgDetailsQuery } from "@/store/features/api/apiSlice";
 
-
 const Header = () => {
-  const { data: org } = useGetOrgDetailsQuery(null)
+  const { data: org } = useGetOrgDetailsQuery(null);
   const timestamp = new Date().getTime();
-  const logoUrl = `${process.env.NEXT_PUBLIC_API_BASEURL}${org?.data?.organizationProducts?.find(
-    (feature: any) => feature.name === "INBOUND"
-  )?.logoURI
-    }`;
-  const orglogo = `${process.env.NEXT_PUBLIC_API_BASEURL}${org?.data?.branding?.logoURI}`
+  const logoUrl = `${process.env.NEXT_PUBLIC_API_BASEURL}${
+    org?.data?.organizationProducts?.find(
+      (feature: any) => feature.name === "INBOUND"
+    )?.logoURI
+  }`;
+  const orglogo = `${process.env.NEXT_PUBLIC_API_BASEURL}${org?.data?.branding?.logoURI}`;
   return (
     <header>
       <Navbar
@@ -40,26 +40,25 @@ const Header = () => {
                 priority={true}
                 unoptimized={true}
               />
-            ) : (
-              org?.data?.branding?.logoURI ? (
-                <Image
-                  fill
-                  src={`${orglogo}?${timestamp}`}
-                  alt="organization logo"
-                  priority={true}
-                  unoptimized={true}
-                />
-              ) : null
-            )}
+            ) : org?.data?.branding?.logoURI ? (
+              <Image
+                fill
+                src={`${orglogo}?${timestamp}`}
+                alt="organization logo"
+                priority={true}
+                unoptimized={true}
+              />
+            ) : null}
           </div>
         </div>
 
-        <div className="mail__profile__icon d-flex align-items-center justify-content-between ps-xxl-2 ps-xl-3">
+        {/* <div className="mail__profile__icon d-flex align-items-center justify-content-between ps-xxl-2 ps-xl-3">
           <Button variant="link" aria-label="notification">
             <span aria-hidden="true" className="bi bi-envelope-fill"></span>
           </Button>
           <AdminAvatar />
-        </div>
+        </div> */}
+        <AdminAvatar />
       </Navbar>
     </header>
   );
