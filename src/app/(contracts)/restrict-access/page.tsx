@@ -9,10 +9,21 @@ import { FooterArtwork } from "@/components/svgs";
 import Header from "@/components/Header";
 import Blocked from "@/svg/blocked";
 import cookie from "@/lib/cookie";
+import { useGetUserDetailsQuery } from "@/store/features/api/apiSlice";
 
 const Page = () => {
   const products = ClientFeatureList();
-  const { subdomain } = cookie
+  const { data: user_detail } = useGetUserDetailsQuery(null);
+
+  const { subdomain } = cookie;
+
+  // Fallback URL for settings if subdomain is undefined
+  const settingsUrl = subdomain
+    ? `https://${subdomain}.${process.env.NEXT_PUBLIC_SETTINGS_URL}`
+    : "#";
+
+  // Check if user role id is 3
+  const isRestrictedUser = user_detail?.data?.userRole?.id === 3;
 
   return (
     <>
@@ -26,28 +37,40 @@ const Page = () => {
               Please select a module from below screen.
             </h5>
 
-            <div className="px-4 py-2 d-lg-flex justify-content-end">
-              <Link
-                target="_blank"
-                href={`https://${subdomain}.${process.env.NEXT_PUBLIC_SETTINGS_URL!}`}
-                className="d-flex justify-content-center align-items-center bg-body rounded-3 px-3 py-1 mb-4 text-decoration-none text-dark"
-              >
-                <span aria-hidden="true" className="bi bi-gear-fill"></span>
-
-                <span className={`${nunito.className} ps-2`}>
-                  Organization Settings
-                </span>
-              </Link>
-            </div>
-
+            {!isRestrictedUser && (
+              <div className="px-4 py-2 d-lg-flex justify-content-end">
+                <Link
+                  target="_blank"
+                  href={settingsUrl}
+                  className="d-flex justify-content-center align-items-center bg-body rounded-3 px-3 py-1 mb-4 text-decoration-none text-dark"
+                >
+                  <span aria-hidden="true" className="bi bi-gear-fill"></span>
+                  <span className={`${nunito.className} ps-2`}>
+                    Organization Settings
+                  </span>
+                </Link>
+              </div>
+            )}
             <Row className="">
               {products?.map((product: any) => {
+                // Hide contract product for restricted user
+                if (
+                  isRestrictedUser &&
+                  product.label.toLowerCase() === "contract"
+                ) {
+                  return null;
+                }
+
+                const productLink = product?.productLink || "#";
+                const unblockAccessUrl =
+                  process.env.NEXT_PUBLIC_UNBLOCK_ACCESS_URL || "#";
+
                 if (product?.allocated) {
                   return (
                     <Col key={product.label} md={6} lg={4}>
                       <Link
                         target="_blank"
-                        href={product.productLink!}
+                        href={productLink}
                         className="text-decoration-none text-dark"
                       >
                         <div
@@ -71,16 +94,13 @@ const Page = () => {
                     <Col key={product.label} md={6} lg={4}>
                       <Link
                         target="_blank"
-                        href={process.env.NEXT_PUBLIC_UNBLOCK_ACCESS_URL!}
+                        href={unblockAccessUrl}
                         className="text-decoration-none text-dark"
                       >
                         <div
                           className={`${styles.feature__icon} bg-light p-4 mb-5 text-decoration-none rounded-4 shadow`}
                         >
-                          {/* <div className="d-flex justify-content-between">
-                            {product.icon} */}
                           <Blocked width="40" height="40" />
-                          {/* </div> */}
                           <span
                             className={`${nunito.className} ${styles.label} text-muted pt-3`}
                           >
