@@ -38,7 +38,11 @@ const Actions = (params: any) => {
 
 const OrgActivityLog = ({ partnerOrgId }: { partnerOrgId: string }) => {
   const exportData = useExportData();
-  const { data: activity, isLoading, isError } = useGetOrgActivitiesQuery(partnerOrgId);
+  const {
+    data: activity,
+    isLoading,
+    isError,
+  } = useGetOrgActivitiesQuery(partnerOrgId);
   const [searchText, setSearchText] = useState("");
 
   const [rowData, setRowData] = useState([{}]);
@@ -57,7 +61,7 @@ const OrgActivityLog = ({ partnerOrgId }: { partnerOrgId: string }) => {
       suppressMenu: true,
       minWidth: 100,
       cellStyle: { textAlign: "left" },
-      resizable: true
+      resizable: true,
     }),
     []
   );
@@ -67,45 +71,27 @@ const OrgActivityLog = ({ partnerOrgId }: { partnerOrgId: string }) => {
       field: "action",
       headerName: "Action Taken",
       cellStyle: (params: any) => {
-        if (params?.value === 'Item Added') {
-          return { color: '#0E5B2F', fontWeight: '700' };
+        if (params?.value === "Item Added") {
+          return { color: "#0E5B2F", fontWeight: "700" };
         }
-        if (params?.value === 'Item Edited') {
-          return { color: '#BC8C3F', fontWeight: '700' };
+        if (params?.value === "Item Edited") {
+          return { color: "#BC8C3F", fontWeight: "700" };
         }
-        if (params?.value === 'Item Deleted') {
-          return { color: '#8B1313', fontWeight: '700' };
+        if (params?.value === "Item Deleted") {
+          return { color: "#8B1313", fontWeight: "700" };
         }
-      }
+      },
     },
     { field: "area", headerName: "Area" },
     { field: "description", headerName: "Description" },
     { field: "admin", headerName: "Administrator" },
     {
-      field: "createDate", headerName: "Date",
-      filter: 'agDateColumnFilter',
+      field: "createDate",
+      headerName: "Date",
+      filter: "agDateColumnFilter",
       filterParams: {
-        comparator: (filterLocalDateAtMidnight: any, cellValue: any) => {
-          const dateAsString = cellValue;
-
-          if (dateAsString == null) {
-            return 0;
-          }
-
-          const dateParts = dateAsString.split('-');
-          const year = Number(dateParts[0]);
-          const month = Number(dateParts[1]) - 1;
-          const day = Number(dateParts[2]);
-          const cellDate = new Date(year, month, day);
-
-          if (cellDate < filterLocalDateAtMidnight) {
-            return -1;
-          } else if (cellDate > filterLocalDateAtMidnight) {
-            return 1;
-          }
-          return 0;
-        }
-      }
+        comparator: dateComparator,
+      },
     },
     {
       field: "actions",
@@ -133,24 +119,30 @@ const OrgActivityLog = ({ partnerOrgId }: { partnerOrgId: string }) => {
   ]);
 
   const renderActionText = (data: any) => {
-    if (data?.action?.name === 'ADDED') {
-      return 'Item Added'
+    if (data?.action?.name === "ADDED") {
+      return "Item Added";
     }
-    if (data?.action?.name === 'EDITED') {
-      return 'Item Edited'
+    if (data?.action?.name === "EDITED") {
+      return "Item Edited";
     }
-    if (data?.action?.name === 'DELETED') {
-      return 'Item Deleted'
+    if (data?.action?.name === "DELETED") {
+      return "Item Deleted";
     }
-  }
+  };
 
   const _mapActivities = (data: any) => {
-    const actionText = renderActionText(data)
-    let action = actionText
-    let area = data?.action?.areaName
-    let description = data?.action?.description
-    let adminName = data?.userDetails?.firstName + " " + data?.userDetails?.lastName
-    let admin = adminName?.length > 1 ? `${data?.userDetails?.email} (${adminName})` : data?.userDetails?.email ? `${data?.userDetails?.email}` : ""
+    const actionText = renderActionText(data);
+    let action = actionText;
+    let area = data?.action?.areaName;
+    let description = data?.action?.description;
+    let adminName =
+      data?.userDetails?.firstName + " " + data?.userDetails?.lastName;
+    let admin =
+      adminName?.length > 1
+        ? `${data?.userDetails?.email} (${adminName})`
+        : data?.userDetails?.email
+        ? `${data?.userDetails?.email}`
+        : "";
 
     let activity = {
       action,
@@ -160,11 +152,10 @@ const OrgActivityLog = ({ partnerOrgId }: { partnerOrgId: string }) => {
       createDate: data?.createDate,
       url: data?.jsonReferenceId,
       itemName: data?.action?.itemName,
-    }
+    };
 
-    return activity
-
-  }
+    return activity;
+  };
 
   useMemo(() => {
     if (activity) {
