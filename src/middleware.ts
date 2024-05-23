@@ -79,6 +79,18 @@ export async function middleware(request: NextRequest) {
         console.error("Error setting productId:", error);
       }
 
+       try {
+         response.cookies.set(
+           "dateFormat",
+           org?.data?.dateFormat?.dateFormatValue,
+           {
+             path: "/",
+           }
+         );
+       } catch (error) {
+         console.error("Error setting dateFormat:", error);
+       }
+
       if (
         !org?.data?.organizationProducts?.find(
           (product: any) => product?.name === "CONTRACTS"

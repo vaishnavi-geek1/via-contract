@@ -6,6 +6,7 @@ const orgId = cookies.get("orgId");
 const productId = cookies.get("productId");
 const jwtToken = cookies.get("jwt-token");
 const subdomain = cookies.get("sub-domain");
+const dateFormat = cookies.get("dateFormat");
 
 const cookie = {
   token,
@@ -13,7 +14,8 @@ const cookie = {
   orgId,
   productId,
   jwtToken,
-  subdomain
+  subdomain,
+  dateFormat,
 };
 
 export default cookie;
