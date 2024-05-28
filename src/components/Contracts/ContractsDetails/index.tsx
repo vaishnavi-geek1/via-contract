@@ -1,4 +1,4 @@
-import React, { useEffect, useState,useId } from "react";
+import React, { useEffect, useState,useId, useRef } from "react";
 import { Button, Col, Container, Form, Row, Spinner } from "react-bootstrap";
 import styles from "./styles.module.css";
 import { Controller, useForm } from "react-hook-form";
@@ -23,6 +23,7 @@ import { open_sans } from "@/app/fonts";
 import moment from "moment";
 
 const ContractsDetails = ({ contractId }: { contractId: string }) => {
+  const datePickerRef = useRef<any>(null);
   const uniqueId = useId();
   const [position, setPosition] = useState<string | any>("");
   const [trackBalance, setTrackBalance] = useState("yes");
@@ -146,6 +147,7 @@ const ContractsDetails = ({ contractId }: { contractId: string }) => {
     let isPassExpiry: any = modifyExpiryDate < modifyEffectiveDate;
     if (isPassExpiry !== undefined && isPassExpiry) {
       setExpiryDateError("Expiry date should be greater than effective date");
+      datePickerRef.current && datePickerRef.current.setFocus();
       return;
     }
     if (!data?.contractName) {
@@ -423,6 +425,7 @@ const ContractsDetails = ({ contractId }: { contractId: string }) => {
                 </Form.Label>
                 <div className={`${styles.contractDropdown}`}>
                   <DatePicker
+                    ref={datePickerRef}
                     selected={expiryDate}
                     onChange={(date: any) => onChangeExpiry(date)}
                     minDate={
