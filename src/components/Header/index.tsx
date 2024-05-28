@@ -13,7 +13,7 @@ const Header = () => {
   const timestamp = new Date().getTime();
   const logoUrl = `${process.env.NEXT_PUBLIC_API_BASEURL}${
     org?.data?.organizationProducts?.find(
-      (feature: any) => feature.name === "INBOUND"
+      (feature: any) => feature.name === "CONTRACT"
     )?.logoURI
   }`;
   const orglogo = `${process.env.NEXT_PUBLIC_API_BASEURL}${org?.data?.branding?.logoURI}`;
