@@ -340,6 +340,10 @@ p {
   height: 50px;
 }
 
+.avatar img {
+  border-radius: 50%;
+}
+
 .header-toggle {
   padding: 0px;
 }
