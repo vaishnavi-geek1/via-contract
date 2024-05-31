@@ -17,6 +17,7 @@ const Header = () => {
     )?.logoURI
   }`;
   const orglogo = `${process.env.NEXT_PUBLIC_API_BASEURL}${org?.data?.branding?.logoURI}`;
+
   return (
     <header>
       <Navbar
@@ -31,14 +32,17 @@ const Header = () => {
         <div className="d-block d-md-none">
           <div className="avatar">
             {org?.data?.organizationProducts?.find(
-              (feature: any) => feature.name === "CONTRACT"
+              (feature: any) => feature.name === "CONTRACTS"
             )?.logoURI ? (
               <Image
+                priority
                 fill
-                src={`${logoUrl}?${timestamp}`}
+                src={`${process.env.NEXT_PUBLIC_API_BASEURL}${
+                  org?.data?.organizationProducts?.find(
+                    (feature: any) => feature.name === "CONTRACTS"
+                  )?.logoURI
+                }?${timestamp}`}
                 alt="organization logo"
-                priority={true}
-                unoptimized={true}
               />
             ) : org?.data?.branding?.logoURI ? (
               <Image
