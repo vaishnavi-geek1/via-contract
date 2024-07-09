@@ -68,22 +68,14 @@ const BalanceTracker = () => {
         ],
         legend: {
           enabled: false
-          // position: "right",
-          // item: {
-          //   label: {
-          //     fontSize: 16,
-          //     maxLength: 25,
-          //   },
-          //   marker: {
-          //     size: 16,
-          //     shape: "circle",
-          //   },
-          // },
         },
       };
       setOptions(initialOptions);
     }
   }, [balanceTracker]);
+  const total = options?.data?.[0]?.noOfStudents + options?.data?.[1]?.noOfStudents
+  const incomingPercent = ((options?.data?.[0]?.noOfStudents / total) * 100).toFixed(2)
+  const outgoingPercent = ((options?.data?.[1]?.noOfStudents / total) * 100).toFixed(2)
 
   return (
     <div className="bg-body rounded-4 shadow mt-4">
@@ -109,21 +101,23 @@ const BalanceTracker = () => {
           </div>
         ) : (
           <Row className="d-flex align-items-center justify-content-center pb-2">
-            <Col className={`${styles.pie__chart}`}><AgChartsReact options={options} /></Col>
+            <Col className={styles.pie__chart}>
+              <AgChartsReact options={options} />
+            </Col>
             <Col className={styles.legend_container}>
               <div>
                 <div className="d-flex gap-3 mb-2">
                   <div className={styles.legend__incoming}></div>
                   <div className={styles.legend__wrapper}>
                     <span>Incoming</span>
-                    <span>000% • 00</span>
+                    <span>{`${incomingPercent}% • ${options?.data?.[0]?.noOfStudents}`}</span>
                   </div>
                 </div>
                 <div className="d-flex gap-3">
                   <div className={styles.legend__outgoing}></div>
                   <div className={styles.legend__wrapper}>
                     <span>Outgoing</span>
-                    <span>000% • 00</span>
+                    <span>{`${outgoingPercent}% • ${options?.data?.[1]?.noOfStudents}`}</span>
                   </div>
                 </div>
               </div>
