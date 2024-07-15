@@ -137,7 +137,8 @@ const HistoryOffcanvas = ({ itemName, show, url, handleClose }: PropType) => {
                     </Card.Header>
                     <Card.Body>
                       {item?.message?.value !== "A Note added ." &&
-                        item?.message?.value !== "Document uploaded." && (
+                        item?.message?.value !== "Document uploaded." && item?.message?.value !==
+                        "A note is updated for a contract."&& (
                           <>
                             {!item?.isStudent?.value && (
                               <>
@@ -430,7 +431,9 @@ const HistoryOffcanvas = ({ itemName, show, url, handleClose }: PropType) => {
                             )}
                           </>
                         )}
-                      {item?.message?.value === "A Note added ." && (
+                      {(item?.message?.value === "A Note added ." ||
+                        item?.message?.value ===
+                          "A note is updated for a contract.") && (
                         <>
                           <div className="d-flex gap-3">
                             <span
