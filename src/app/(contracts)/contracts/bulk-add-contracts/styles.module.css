@@ -24,6 +24,10 @@
     padding: 20px
 }
 
+.nextLoader{
+    margin-right: 4px;
+}
+
 .back_btn{
     color: var(--secondary-darkest, #446372);
     font-family: Nunito;

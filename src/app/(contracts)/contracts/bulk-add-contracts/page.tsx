@@ -3,7 +3,7 @@
 import { nunito, open_sans } from "@/app/fonts";
 import styles from "./styles.module.css";
 import Sidebar from "@/components/Sidebar";
-import { Col, Row, Form, Button, Breadcrumb } from "react-bootstrap";
+import { Col, Row, Form, Button, Breadcrumb, Spinner } from "react-bootstrap";
 import "react-datepicker/dist/react-datepicker.css";
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
@@ -307,10 +307,29 @@ const Page = () => {
                         <span className="fw-bold">Cancel</span>
                       </Button>
                       {activeStep === 1 ? (
-                        <Button onClick={() => uploadDocuments()}>
-                          <span>
-                            Next <i className="bi bi-chevron-right"></i>
-                          </span>
+                        <Button 
+                          onClick={() => uploadDocuments()}
+                          disabled={isLoading}
+                        > 
+                          {isLoading ? (
+                            <>
+                              <Spinner
+                                as="span"
+                                animation="border"
+                                size="sm"
+                                role="status"
+                                aria-hidden="true"
+                                className={styles.nextLoader}
+                              />
+                              <span>
+                                Next... <i className="bi bi-chevron-right"></i>
+                              </span>
+                            </>
+                          ) : (
+                            <span>
+                              Next <i className="bi bi-chevron-right"></i>
+                            </span>
+                          )}
                         </Button>
                       ) : (
                         activeStep !== 2 && (
