@@ -23,6 +23,7 @@ import ContractDocumentList from "@/components/Documents/ContractDocumentList";
 import Header from "@/components/Header";
 import ContractInfoMobile from "../_components/ContractInfoMobile";
 import ConActivityLog from "@/components/Activity/ConActivityLog";
+import AccessWrapper from "@/components/AccessWrapper";
 
 const Page = ({
   params,
@@ -188,107 +189,113 @@ const Page = ({
     <>
       <title>Contract Overview</title>
       <Header />
-      <main className="d-flex">
-        <ContractSidebar contractId={contractId} />
-        <div className="container-fluid px-4 w-100 bg-light">
-          <ContractInfoMobile contractId={contractId} />
-          <div className="mt-2 d-xl-flex d-lg-flex d-md-block justify-content-between">
-            <div>
-              <Breadcrumb className="pt-3 d-none d-sm-block">
-                <Breadcrumb.Item href="/">Home</Breadcrumb.Item>
-                <Breadcrumb.Item href="/contracts">Contracts</Breadcrumb.Item>
-                <Breadcrumb.Item href="#" active>
-                  {contractData?.data?.contractName}
-                </Breadcrumb.Item>
-              </Breadcrumb>
-              <div className="mt-4 d-xl-flex d-lg-flex d-sm-flex justify-content-start">
-                <h1 className={`${nunito.className} page-title`}>
-                  Contract Overview
-                </h1>
+      <AccessWrapper pageName="contract details" featureName="Contracts">
+        <main className="d-flex">
+          <ContractSidebar contractId={contractId} />
+          <div className="container-fluid px-4 w-100 bg-light">
+            <ContractInfoMobile contractId={contractId} />
+            <div className="mt-2 d-xl-flex d-lg-flex d-md-block justify-content-between">
+              <div>
+                <Breadcrumb className="pt-3 d-none d-sm-block">
+                  <Breadcrumb.Item href="/">Home</Breadcrumb.Item>
+                  <Breadcrumb.Item href="/contracts">Contracts</Breadcrumb.Item>
+                  <Breadcrumb.Item href="#" active>
+                    {contractData?.data?.contractName}
+                  </Breadcrumb.Item>
+                </Breadcrumb>
+                <div className="mt-4 d-xl-flex d-lg-flex d-sm-flex justify-content-start">
+                  <h1 className={`${nunito.className} page-title`}>
+                    Contract Overview
+                  </h1>
+                </div>
               </div>
+              {contractData?.data?.contractType?.id !== 1 &&
+                renderBalanceCount()}
             </div>
-            {contractData?.data?.contractType?.id !== 1 && renderBalanceCount()}
-          </div>
 
-          <div className={`${styles.tabs__container} d-none d-lg-block`}>
-            <Tabs activeKey={selectedTab}>
-              {tabs.map((tab) => {
-                return (
-                  (contractData?.data?.contractType?.id !== 1 ||
-                    tab?.eventKey !== "exchange-balance") && (
-                    <Tab
-                      key={tab.eventKey}
-                      eventKey={tab.eventKey}
-                      title={
-                        <Link replace={true} href={`?tab=${tab.eventKey}`}>
-                          {tab.label}
-                        </Link>
-                      }
-                    >
-                      {tab.content}
-                    </Tab>
-                  )
-                );
-              })}
-            </Tabs>
-          </div>
-
-          <div className={`${styles.tabs__container} d-block d-lg-none`}>
-            <Dropdown className="d-flex justify-content-center my-4">
-              <Dropdown.Toggle
-                variant="primary"
-                id="dropdown-toggle"
-                className="w-100 d-flex justify-content-between align-items-center px-3"
-              >
-                {selectedTab?.charAt(0).toUpperCase() + selectedTab?.slice(1)}
-                <span aria-hidden="true" className="bi bi-chevron-down ps-2"></span>
-              </Dropdown.Toggle>
-
-              <Dropdown.Menu className="w-100 text-center">
+            <div className={`${styles.tabs__container} d-none d-lg-block`}>
+              <Tabs activeKey={selectedTab}>
                 {tabs.map((tab) => {
                   return (
                     (contractData?.data?.contractType?.id !== 1 ||
                       tab?.eventKey !== "exchange-balance") && (
-                      <Dropdown.Item
+                      <Tab
                         key={tab.eventKey}
-                        className={
-                          selectedTab === tab.eventKey
-                            ? `${styles.active__link}`
-                            : "bg-body"
+                        eventKey={tab.eventKey}
+                        title={
+                          <Link replace={true} href={`?tab=${tab.eventKey}`}>
+                            {tab.label}
+                          </Link>
                         }
                       >
-                        <Link
-                          replace={true}
-                          href={`?tab=${tab.eventKey}`}
-                          className={
-                            selectedTab === tab.eventKey
-                              ? "text-light"
-                              : "text-dark"
-                          }
-                        >
-                          {tab.label}
-                        </Link>
-                      </Dropdown.Item>
+                        {tab.content}
+                      </Tab>
                     )
                   );
                 })}
-              </Dropdown.Menu>
-            </Dropdown>
-            {tabs.map((tab) => {
-              return (
-                <div
-                  className={` ${
-                    tab.eventKey === selectedTab ? "d-block" : "d-none"
-                  }`}
-                  key={tab.eventKey}
+              </Tabs>
+            </div>
+
+            <div className={`${styles.tabs__container} d-block d-lg-none`}>
+              <Dropdown className="d-flex justify-content-center my-4">
+                <Dropdown.Toggle
+                  variant="primary"
+                  id="dropdown-toggle"
+                  className="w-100 d-flex justify-content-between align-items-center px-3"
                 >
-                  {tab.content}
-                </div>
-              );
-            })}
+                  {selectedTab?.charAt(0).toUpperCase() + selectedTab?.slice(1)}
+                  <span
+                    aria-hidden="true"
+                    className="bi bi-chevron-down ps-2"
+                  ></span>
+                </Dropdown.Toggle>
+
+                <Dropdown.Menu className="w-100 text-center">
+                  {tabs.map((tab) => {
+                    return (
+                      (contractData?.data?.contractType?.id !== 1 ||
+                        tab?.eventKey !== "exchange-balance") && (
+                        <Dropdown.Item
+                          key={tab.eventKey}
+                          className={
+                            selectedTab === tab.eventKey
+                              ? `${styles.active__link}`
+                              : "bg-body"
+                          }
+                        >
+                          <Link
+                            replace={true}
+                            href={`?tab=${tab.eventKey}`}
+                            className={
+                              selectedTab === tab.eventKey
+                                ? "text-light"
+                                : "text-dark"
+                            }
+                          >
+                            {tab.label}
+                          </Link>
+                        </Dropdown.Item>
+                      )
+                    );
+                  })}
+                </Dropdown.Menu>
+              </Dropdown>
+              {tabs.map((tab) => {
+                return (
+                  <div
+                    className={` ${
+                      tab.eventKey === selectedTab ? "d-block" : "d-none"
+                    }`}
+                    key={tab.eventKey}
+                  >
+                    {tab.content}
+                  </div>
+                );
+              })}
+            </div>
           </div>
-        </div>
-      </main>
+        </main>
+      </AccessWrapper>
       <div className="d-block d-lg-none p-4 bg-body shadow border-top d-flex align-items-center justify-content-center sticky-bottom">
         <Button variant="outline-primary" href="/contracts">
           <i className="bi bi-chevron-left pe-2"></i>

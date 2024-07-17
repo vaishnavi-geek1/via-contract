@@ -1,0 +1,17 @@
+.no__access_container {
+  width: 80%;
+  height: 90vh
+}
+
+.no__access_container p {
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.fetch__message {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100vh;
+}

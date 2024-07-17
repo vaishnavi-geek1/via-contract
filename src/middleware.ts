@@ -71,7 +71,7 @@ export async function middleware(request: NextRequest) {
         response.cookies.set(
           "productId",
           org?.data?.organizationProducts?.find(
-            (product: any) => product?.name === "INBOUND"
+            (product: any) => product?.name === "CONTRACTS"
           ).guid,
           { path: "/" }
         );

@@ -4,17 +4,16 @@ import styles from "./styles.module.css";
 import { Breadcrumb, Dropdown, OverlayTrigger, Tooltip } from "react-bootstrap";
 import AgGrid from "@/components/common/AgGrid";
 import { useCallback, useMemo, useRef, useState } from "react";
-import Link from "next/link";
 import Sidebar from "@/components/Sidebar";
 import CreateOrganization from "@/components/Organizations/CreateOrganization";
 import AddNoteModal from "@/components/Notes/AddNote";
 import { useGetPartnerOrgsQuery } from "@/store/features/api/apiSlice";
 import Search from "@/components/common/Forms/Search";
 import { AgGridReact } from "ag-grid-react";
-import { ProcessCellForExportParams } from "ag-grid-community";
 import ExportGridButton from "@/components/common/ExportGridButton";
 import Header from "@/components/Header";
 import { dateComparator } from "@/lib/utils/dateComparator";
+import AccessWrapper from "@/components/AccessWrapper";
 
 const PartnerOrganization = (params: any) => {
   const { orgId, orgName } = params.data;
@@ -22,7 +21,12 @@ const PartnerOrganization = (params: any) => {
 };
 
 const Page = () => {
-  const { data: orgs, isLoading, isError } = useGetPartnerOrgsQuery(null);
+  const {
+    data: orgs,
+    isLoading,
+    isError,
+    error,
+  } = useGetPartnerOrgsQuery(null);
 
   const [partnerOrgIds, setPartnerOrgIds] = useState<string[]>();
 
@@ -49,7 +53,7 @@ const Page = () => {
       suppressMenu: true,
       minWidth: 100,
       cellStyle: { textAlign: "center" },
-      resizable: true
+      resizable: true,
     }),
     []
   );
@@ -62,16 +66,23 @@ const Page = () => {
       }
     );
     let activeContractTypes = Array.from(contractTypeSet).join(", ");
-    let primaryContact = data?.primaryContactResponse?.firstName &&
+    let primaryContact =
+      data?.primaryContactResponse?.firstName &&
       data?.primaryContactResponse?.firstName +
-      " " +
-      data?.primaryContactResponse?.lastName;
-    let assignedToName = data?.assigneeResponseDTO &&
+        " " +
+        data?.primaryContactResponse?.lastName;
+    let assignedToName =
+      data?.assigneeResponseDTO &&
       data?.assigneeResponseDTO?.firstName +
-      " " +
-      data?.assigneeResponseDTO?.lastName;
+        " " +
+        data?.assigneeResponseDTO?.lastName;
 
-    let assignedTo = assignedToName?.length > 1 ? `${data?.assigneeResponseDTO?.email} (${assignedToName})` : data?.assigneeResponseDTO?.email ? `${data?.assigneeResponseDTO?.email}` : "";
+    let assignedTo =
+      assignedToName?.length > 1
+        ? `${data?.assigneeResponseDTO?.email} (${assignedToName})`
+        : data?.assigneeResponseDTO?.email
+        ? `${data?.assigneeResponseDTO?.email}`
+        : "";
 
     let state = data?.addressResponseDTO?.state;
     let country = data?.addressResponseDTO?.country;
@@ -86,7 +97,7 @@ const Page = () => {
       activeContracts: data?.numberOfContract,
       state,
       country,
-      createdDate
+      createdDate,
     };
 
     return org;
@@ -106,19 +117,23 @@ const Page = () => {
     { field: "activeContractTypes", headerName: "Active Contract Types" },
     { field: "primaryContact", headerName: "Primary Contact" },
     { field: "assignedTo", headerName: "Assigned To" },
-    { field: "activeContracts", headerName: "Active Contracts", filter: 'agNumberColumnFilter' },
+    {
+      field: "activeContracts",
+      headerName: "Active Contracts",
+      filter: "agNumberColumnFilter",
+    },
 
     { field: "state", headerName: "Organization State/Region", hide: true },
     { field: "country", headerName: "Organization Country", hide: true },
     {
       field: "createdDate",
       headerName: "Created Date",
-      filter: 'agDateColumnFilter',
+      filter: "agDateColumnFilter",
       hide: true,
       filterParams: {
-        comparator: dateComparator
+        comparator: dateComparator,
       },
-    }
+    },
   ]);
 
   const onSelectionChanged = (event: any) => {
@@ -134,7 +149,17 @@ const Page = () => {
 
   const onCSVExport = useCallback(() => {
     const params = {
-      columnKeys: ["orgId", "orgName", "activeContractTypes", "primaryContact", "assignedTo", "activeContracts", "state", "country", "createdDate"],
+      columnKeys: [
+        "orgId",
+        "orgName",
+        "activeContractTypes",
+        "primaryContact",
+        "assignedTo",
+        "activeContracts",
+        "state",
+        "country",
+        "createdDate",
+      ],
       fileName: "organizations.csv",
       processCellCallback: (params: any) => {
         const { value } = params;
@@ -146,7 +171,17 @@ const Page = () => {
 
   const onExcelExport = useCallback(() => {
     const params = {
-      columnKeys: ["orgId", "orgName", "activeContractTypes", "primaryContact", "assignedTo", "activeContracts", "state", "country", "createdDate"],
+      columnKeys: [
+        "orgId",
+        "orgName",
+        "activeContractTypes",
+        "primaryContact",
+        "assignedTo",
+        "activeContracts",
+        "state",
+        "country",
+        "createdDate",
+      ],
       fileName: "organizations.xlsx",
       processCellCallback: (params: any) => {
         const { value } = params;
@@ -168,139 +203,153 @@ const Page = () => {
       <Header />
       <main className="d-flex">
         <Sidebar />
-        <div className="container-fluid px-4 w-100 bg-light">
-          <Breadcrumb className="pt-3">
-            <Breadcrumb.Item href="/">Home</Breadcrumb.Item>
-            <Breadcrumb.Item active>Partner Organizations</Breadcrumb.Item>
-          </Breadcrumb>
-          <div className="mt-4">
-            <h1 className={`${nunito.className} page-title`}>
-              Partner Organizations
-            </h1>
-            <span className="">
-              {orgs?.data.length} Total Partner Organizations
-            </span>
-          </div>
-          <div className="my-3">
-            <div className="d-xl-flex d-lg-flex align-items-end justify-content-between">
-              <div className="d-xl-flex d-lg-flex d-sm-flex align-items-center justify-content-between mb-md-0 mb-3">
-                <Search
-                  placeholder="Search Organizations"
-                  handleSearchChange={handleSearchChange}
-                />
-              </div>
-              <div className="d-xl-flex d-lg-flex d-sm-flex align-items-center justify-content-between">
-                <div>
-                  <ExportGridButton
-                    onCSVExport={onCSVExport}
-                    onExcelExport={onExcelExport}
+        <AccessWrapper pageName="organizations" featureName="Organizations">
+          <div className="container-fluid px-4 w-100 bg-light">
+            <Breadcrumb className="pt-3">
+              <Breadcrumb.Item href="/">Home</Breadcrumb.Item>
+              <Breadcrumb.Item active>Partner Organizations</Breadcrumb.Item>
+            </Breadcrumb>
+            <div className="mt-4">
+              <h1 className={`${nunito.className} page-title`}>
+                Partner Organizations
+              </h1>
+              <span className="">
+                {orgs?.data.length} Total Partner Organizations
+              </span>
+            </div>
+            <div className="my-3">
+              <div className="d-xl-flex d-lg-flex align-items-end justify-content-between">
+                <div className="d-xl-flex d-lg-flex d-sm-flex align-items-center justify-content-between mb-md-0 mb-3">
+                  <Search
+                    placeholder="Search Organizations"
+                    handleSearchChange={handleSearchChange}
                   />
                 </div>
-                <div className="mx-2">
-                  <Dropdown className="mb-2 mb-sm-0 mb-xxl-0">
-                    <Dropdown.Toggle
-                      variant="outline-primary"
-                      id="dropdown-toggle"
-                    >
-                      <span className="fw-bold mx-4">
-                        Actions<span aria-hidden="true" className="bi bi-chevron-down ps-2"></span>
-                      </span>
-                    </Dropdown.Toggle>
-                    <Dropdown.Menu className="w-100">
-                      {partnerOrgIds?.length! > 0 ? (
-                        <Dropdown.Item
-                          className="text-dark"
-                          onClick={handleShowAddNoteModal}
-                          disabled={partnerOrgIds?.length! === 0}
-                        >
-                          <i className="bi bi-file-text pe-2"></i>Add Note
-                        </Dropdown.Item>
-                      ) : (
-                        <OverlayTrigger
-                          delay={{ show: 250, hide: 400 }}
-                          overlay={
-                            <Tooltip>Select at least one organization</Tooltip>
-                          }
-                        >
-                          <div>
-                            <Dropdown.Item disabled className="text-dark">
-                              <i className="bi bi-file-text pe-2"></i>Add Note
-                            </Dropdown.Item>
-                          </div>
-                        </OverlayTrigger>
-                      )}
-                      {/* <Dropdown.Item
+                <div className="d-xl-flex d-lg-flex d-sm-flex align-items-center justify-content-between">
+                  <div>
+                    <ExportGridButton
+                      onCSVExport={onCSVExport}
+                      onExcelExport={onExcelExport}
+                    />
+                  </div>
+                  <div className="mx-2">
+                    <Dropdown className="mb-2 mb-sm-0 mb-xxl-0">
+                      <Dropdown.Toggle
+                        variant="outline-primary"
+                        id="dropdown-toggle"
+                      >
+                        <span className="fw-bold mx-4">
+                          Actions
+                          <span
+                            aria-hidden="true"
+                            className="bi bi-chevron-down ps-2"
+                          ></span>
+                        </span>
+                      </Dropdown.Toggle>
+                      <Dropdown.Menu className="w-100">
+                        {partnerOrgIds?.length! > 0 ? (
+                          <Dropdown.Item
+                            className="text-dark"
+                            onClick={handleShowAddNoteModal}
+                            disabled={partnerOrgIds?.length! === 0}
+                          >
+                            <i className="bi bi-file-text pe-2"></i>Add Note
+                          </Dropdown.Item>
+                        ) : (
+                          <OverlayTrigger
+                            delay={{ show: 250, hide: 400 }}
+                            overlay={
+                              <Tooltip>
+                                Select at least one organization
+                              </Tooltip>
+                            }
+                          >
+                            <div>
+                              <Dropdown.Item disabled className="text-dark">
+                                <i className="bi bi-file-text pe-2"></i>Add Note
+                              </Dropdown.Item>
+                            </div>
+                          </OverlayTrigger>
+                        )}
+                        {/* <Dropdown.Item
                       className="text-danger"
                       onClick={handleShowConfirmDeletion}
                     >
                       <i className="bi bi-trash-fill pe-2"></i>Delete
                       Organization
                     </Dropdown.Item> */}
-                    </Dropdown.Menu>
-                  </Dropdown>
-                </div>
+                      </Dropdown.Menu>
+                    </Dropdown>
+                  </div>
 
-                <CreateOrganization
-                  show={showCreateOrg}
-                  handleClose={handleCloseCreateOrg}
-                />
+                  <CreateOrganization
+                    show={showCreateOrg}
+                    handleClose={handleCloseCreateOrg}
+                  />
 
-                <div className="mx-2">
-                  <Dropdown>
-                    <Dropdown.Toggle variant="primary" id="dropdown-toggle">
-                      <span className="fw-bold">
-                        <span aria-hidden="true" className="bi bi-plus pe-2"></span>
-                        Add Organization
-                      </span>
-                    </Dropdown.Toggle>
-                    <Dropdown.Menu className="w-100">
-                      <Dropdown.Item
-                        className="text-dark"
-                        onClick={() => handleShowCreateOrg()}
-                      >
-                        Add Organization
-                      </Dropdown.Item>
-                      <Dropdown.Item className="text-dark" href="/organizations/bulk-add">
-                        Bulk Add
-                      </Dropdown.Item>
-                    </Dropdown.Menu>
-                  </Dropdown>
+                  <div className="mx-2">
+                    <Dropdown>
+                      <Dropdown.Toggle variant="primary" id="dropdown-toggle">
+                        <span className="fw-bold">
+                          <span
+                            aria-hidden="true"
+                            className="bi bi-plus pe-2"
+                          ></span>
+                          Add Organization
+                        </span>
+                      </Dropdown.Toggle>
+                      <Dropdown.Menu className="w-100">
+                        <Dropdown.Item
+                          className="text-dark"
+                          onClick={() => handleShowCreateOrg()}
+                        >
+                          Add Organization
+                        </Dropdown.Item>
+                        <Dropdown.Item
+                          className="text-dark"
+                          href="/organizations/bulk-add"
+                        >
+                          Bulk Add
+                        </Dropdown.Item>
+                      </Dropdown.Menu>
+                    </Dropdown>
+                  </div>
                 </div>
               </div>
+              <div>
+                {isLoading ? (
+                  <div className={styles.fetch__message}>
+                    Loading. Please wait...
+                  </div>
+                ) : isError ? (
+                  <div className={styles.fetch__message}>
+                    Error fetching organizations. Please try again later.
+                  </div>
+                ) : orgs?.data.length === 0 ? (
+                  <div className={styles.fetch__message}>
+                    No organizations found.
+                  </div>
+                ) : (
+                  <AgGrid
+                    gridRef={gridRef}
+                    columnDefs={columnDefs}
+                    defaultColDef={defaultColDef}
+                    rowData={rowData}
+                    gridHeight={802}
+                    onSelectionChanged={onSelectionChanged}
+                    paginationPageSize={20}
+                    quickFilterText={searchText}
+                  />
+                )}
+              </div>
+              <AddNoteModal
+                show={showAddNoteModal}
+                handleClose={handleCloseAddNoteModal}
+                partnerOrgIds={partnerOrgIds}
+              />
             </div>
-            <div>
-              {isLoading ? (
-                <div className={styles.fetch__message}>
-                  Loading. Please wait...
-                </div>
-              ) : isError ? (
-                <div className={styles.fetch__message}>
-                  Error fetching organizations. Please try again later.
-                </div>
-              ) : orgs?.data.length === 0 ? (
-                <div className={styles.fetch__message}>
-                  No organizations found.
-                </div>
-              ) : (
-                <AgGrid
-                  gridRef={gridRef}
-                  columnDefs={columnDefs}
-                  defaultColDef={defaultColDef}
-                  rowData={rowData}
-                  gridHeight={802}
-                  onSelectionChanged={onSelectionChanged}
-                  paginationPageSize={20}
-                  quickFilterText={searchText}
-                />
-              )}
-            </div>
-            <AddNoteModal
-              show={showAddNoteModal}
-              handleClose={handleCloseAddNoteModal}
-              partnerOrgIds={partnerOrgIds}
-            />
           </div>
-        </div>
+        </AccessWrapper>
       </main>
     </>
   );
