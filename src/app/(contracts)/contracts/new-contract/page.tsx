@@ -29,6 +29,7 @@ import Select from "react-select";
 import CreateOrganization from "@/components/Organizations/CreateOrganization";
 import Header from "@/components/Header";
 import FileUpload from "@/components/FileUpload";
+import AccessWrapper from "@/components/AccessWrapper";
 
 type PropType = {
   show: boolean;
@@ -57,7 +58,8 @@ const Page = () => {
   const [associateValueError, setAssociateValueError] = useState("");
   const [contactValueError, setContactValueError] = useState("");
   const [primaryContacts, setPrimaryContacts] = useState([]);
-  const [addContract, { isLoading: isAddingLoad, isSuccess }] = useAddContractsMutation();
+  const [addContract, { isLoading: isAddingLoad, isSuccess }] =
+    useAddContractsMutation();
   const [addConRes, setAddConRes] = useState("");
   const { data: orgs } = useGetPartnerOrgsQuery(null);
   const [showToast, setShowToast] = useState(false);
@@ -70,7 +72,7 @@ const Page = () => {
     uploadConDocuments,
     { isLoading: isUploading, isSuccess: isUploaded },
   ] = useUploadConDocumentsMutation();
-  let activeNewContractType = window?.location?.href?.split('?')?.[1]
+  let activeNewContractType = window?.location?.href?.split("?")?.[1];
 
   let partnerOrgId =
     typeof window !== "undefined" && window?.location?.href?.split("=")?.[1];
@@ -107,7 +109,7 @@ const Page = () => {
           contactId
         ).unwrap();
         setPrimaryContacts(contacts);
-        setContact("")
+        setContact("");
       }
     };
 
@@ -130,7 +132,7 @@ const Page = () => {
   useEffect(() => {
     if (partnerOrgId != undefined) {
       setAssociateValue(partnerOrg?.data?.orgName);
-      if(activeNewContractType){
+      if (activeNewContractType) {
         setContact(primaryContact?.guid);
       }
     }
@@ -267,7 +269,7 @@ const Page = () => {
           partnerOrgId: partnerOrgGuid?.[0]?.guid,
           primaryContactPersonId: contactGuid,
         },
-        trackBy:trackTime
+        trackBy: trackTime,
       };
 
       if (activeStep === 1) {
@@ -300,7 +302,7 @@ const Page = () => {
         formData,
         contractId,
       }).unwrap();
-      if(response){
+      if (response) {
         setActiveStep(activeStep + 1);
       }
     } catch (error) {
@@ -312,7 +314,7 @@ const Page = () => {
     reset();
     setEffectiveDate(null);
     setExpiryDate(null);
-    if(!activeNewContractType){
+    if (!activeNewContractType) {
       setAssociateValue(null);
       setContact(null);
     }
@@ -363,24 +365,30 @@ const Page = () => {
   };
 
   const renderStepOneForm = () => {
-    if(activeNewContractType){
-      if(!associateValue){
-        return <div className="d-flex justify-content-center align-items-center mx-3 p-4 bg-body rounded-4 vh-100">
-                Loading. Please wait...
-              </div>
-      }else{
-        return renderStepOne()
+    if (activeNewContractType) {
+      if (!associateValue) {
+        return (
+          <div className="d-flex justify-content-center align-items-center mx-3 p-4 bg-body rounded-4 vh-100">
+            Loading. Please wait...
+          </div>
+        );
+      } else {
+        return renderStepOne();
       }
-    }else{
-      return renderStepOne()
+    } else {
+      return renderStepOne();
     }
-  }
+  };
 
   const renderStepOne = () => {
     return (
-      <>
+      <section>
         <title>New Contract</title>
-        <h2 className={`mt-5 mb-0 ${nunito.className} ${styles.subHead} ${styles.title}`}>Contract Details</h2>
+        <h2
+          className={`mt-5 mb-0 ${nunito.className} ${styles.subHead} ${styles.title}`}
+        >
+          Contract Details
+        </h2>
         <div className={`mt-3 ${styles.contract_form}`}>
           <div>
             <Form.Label className="d-flex" htmlFor="contractName">
@@ -451,14 +459,18 @@ const Page = () => {
                   className="border rounded"
                   showIcon
                 />
-                <Form.Text aria-live="assertive" className="text-danger">{expiryDateError}</Form.Text>
+                <Form.Text aria-live="assertive" className="text-danger">
+                  {expiryDateError}
+                </Form.Text>
               </div>
             </Col>
           </Row>
 
           <Form.Group className="mt-4">
             <div className="d-flex">
-              <Form.Label className="required-field" htmlFor="assignedTo">Assigned To</Form.Label>
+              <Form.Label className="required-field" htmlFor="assignedTo">
+                Assigned To
+              </Form.Label>
               <TooltipOverlay
                 placement={position}
                 content="Select the internal team member responsible for overseeing this contract."
@@ -469,7 +481,7 @@ const Page = () => {
               name="assignedTo"
               render={({ field }) => (
                 <Select
-                inputId="assignedTo"
+                  inputId="assignedTo"
                   id="assignedTo"
                   aria-label="Select Assigned To"
                   ref={field.ref}
@@ -484,8 +496,8 @@ const Page = () => {
                     ...theme,
                     colors: {
                       ...theme.colors,
-                      primary25: '#DEE2E6',
-                      primary: '#446372',
+                      primary25: "#DEE2E6",
+                      primary: "#446372",
                     },
                   })}
                 />
@@ -500,7 +512,10 @@ const Page = () => {
             <Col md={6}>
               <Form.Group className="mt-1">
                 <div className="d-flex">
-                  <Form.Label className="required-field" htmlFor="contract-type">
+                  <Form.Label
+                    className="required-field"
+                    htmlFor="contract-type"
+                  >
                     Contract Type
                   </Form.Label>
                   <TooltipOverlay
@@ -513,7 +528,6 @@ const Page = () => {
                   name="contractType"
                   render={({ field }) => (
                     <Select
-
                       inputId="contract-type"
                       id="contract-type"
                       aria-label="Select Contract type"
@@ -529,8 +543,8 @@ const Page = () => {
                         ...theme,
                         colors: {
                           ...theme.colors,
-                          primary25: '#DEE2E6',
-                          primary: '#446372',
+                          primary25: "#DEE2E6",
+                          primary: "#446372",
                         },
                       })}
                     />
@@ -606,7 +620,10 @@ const Page = () => {
                     <>
                       <Row className="mt-4 mb-4">
                         <Col md={4}>
-                          <Form.Label htmlFor="incoming-balance"  className="d-flex">
+                          <Form.Label
+                            htmlFor="incoming-balance"
+                            className="d-flex"
+                          >
                             Incoming Balance
                             <TooltipOverlay
                               placement={position}
@@ -622,12 +639,18 @@ const Page = () => {
                               maxLength={999999999}
                             />
                           </div>
-                          <Form.Text aria-live="assertive" className="text-danger">
+                          <Form.Text
+                            aria-live="assertive"
+                            className="text-danger"
+                          >
                             {errors.inComingBalance?.message}
                           </Form.Text>
                         </Col>
                         <Col md={4}>
-                          <Form.Label className="d-flex" htmlFor="outgoing-balance">
+                          <Form.Label
+                            className="d-flex"
+                            htmlFor="outgoing-balance"
+                          >
                             Outgoing Balance
                             <TooltipOverlay
                               placement={position}
@@ -643,7 +666,10 @@ const Page = () => {
                               maxLength={999999999}
                             />
                           </div>
-                          <Form.Text aria-live="assertive" className="text-danger">
+                          <Form.Text
+                            aria-live="assertive"
+                            className="text-danger"
+                          >
                             {errors.outGoingBalance?.message}
                           </Form.Text>
                         </Col>
@@ -691,12 +717,16 @@ const Page = () => {
 
           <hr></hr>
 
-          <h2 className={`mt-3 ${nunito.className} ${styles.subHead}`}>Partner Organization Details</h2>
+          <h2 className={`mt-3 ${nunito.className} ${styles.subHead}`}>
+            Partner Organization Details
+          </h2>
           <div className="mt-3">
             <div>
               <Form.Label className="d-flex" htmlFor="partner-org">
                 Associated Partner Organization
-                {!activeNewContractType && <span className={`${styles.star_Icon}`}>*</span>}
+                {!activeNewContractType && (
+                  <span className={`${styles.star_Icon}`}>*</span>
+                )}
                 <TooltipOverlay
                   placement={position}
                   content="Link the contract to a partner organization."
@@ -773,7 +803,7 @@ const Page = () => {
             </div>
           </div>
         </div>
-      </>
+      </section>
     );
   };
 
@@ -782,8 +812,8 @@ const Page = () => {
       <Col lg={10} className="mx-auto">
         <h5 className="mt-5 mb-2">Upload Contract Documents</h5>
         <p className={`${nunito.className} mb-0`}>
-          Select your contract documents and upload, or select Next to skip
-          and add later.
+          Select your contract documents and upload, or select Next to skip and
+          add later.
         </p>
         <div className="my-4">
           <FileUpload
@@ -823,7 +853,8 @@ const Page = () => {
             <span className="fw-bold">Go Back to Contracts</span>
           </Button>
           <Button onClick={() => renderRedirection()}>
-            Go to Contract <span aria-hidden="true" className="bi bi-arrow-right-short"></span>
+            Go to Contract{" "}
+            <span aria-hidden="true" className="bi bi-arrow-right-short"></span>
           </Button>
         </div>
       </Col>
@@ -835,148 +866,172 @@ const Page = () => {
       <Header />
       <main className="d-flex">
         <Sidebar />
-        <div className="container-fluid px-4 bg-light">
-          <Breadcrumb className="pt-3">
-            <Breadcrumb.Item href="/">Home</Breadcrumb.Item>
-            <Breadcrumb.Item href="/contracts">Contracts</Breadcrumb.Item>
-            <Breadcrumb.Item href="#" active>
-              New Contract
-            </Breadcrumb.Item>
-          </Breadcrumb>
-          <div className="d-xl-flex d-lg-flex d-sm-flex justify-content-between">
-            <div>
-              <h1 className={`${nunito.className} ${styles.page__title}`}>
+        <AccessWrapper pageName="new contract" featureName="Contracts">
+          <div className="container-fluid px-4 bg-light">
+            <Breadcrumb className="pt-3">
+              <Breadcrumb.Item href="/">Home</Breadcrumb.Item>
+              <Breadcrumb.Item href="/contracts">Contracts</Breadcrumb.Item>
+              <Breadcrumb.Item href="#" active>
                 New Contract
-              </h1>
-              <span className="">
-                Enter the required information below to create a contract.
-              </span>
-            </div>
-          </div>
-
-          <div className="d-xl-flex d-lg-flex d-sm-flex justify-content-between">
-            <div className={`mt-5 w-100 ${styles.create_contract_con}`}>
-              <div className="d-xl-flex d-lg-flex d-sm-flex">
-                <div className="d-flex">
-                  {activeStep === 1 ? (
-                    <div className={`${styles.count} ${styles.activeCount}`}>
-                      1
-                    </div>
-                  ) : (
-                    (activeStep === 2 || activeStep === 3) && (
-                      <div className={`${styles.count} ${styles.succesCount}`}>
-                        <span aria-hidden="true" className="bi bi-check"></span>
-                      </div>
-                    )
-                  )}
-                  <span>Contract Information </span>
-                </div>
-                <div className={`${styles.stepperBar}`}></div>
-                <div className="d-flex">
-                  {activeStep === 1 || activeStep === 2 ? (
-                    <div className={`${styles.count} ${styles.activeCount}`}>
-                      2
-                    </div>
-                  ) : (
-                    activeStep === 3 && (
-                      <div className={`${styles.count} ${styles.succesCount}`}>
-                        <span aria-hidden="true" className="bi bi-check"></span>
-                      </div>
-                    )
-                  )}
-                  <span>Contract Documents </span>
-                </div>
+              </Breadcrumb.Item>
+            </Breadcrumb>
+            <div className="d-xl-flex d-lg-flex d-sm-flex justify-content-between">
+              <div>
+                <h1 className={`${nunito.className} ${styles.page__title}`}>
+                  New Contract
+                </h1>
+                <span className="">
+                  Enter the required information below to create a contract.
+                </span>
               </div>
-              <hr></hr>
+            </div>
 
-              <Row>
-                <Col lg={10} className="mx-auto">
-                  {activeStep !== 3 && (
-                    <div className={`${styles.conBtn}`}>
-                      <Button
-                        variant="outline-secondary"
-                        onClick={onBackClick}
-                        className={`mt-3 ${styles.button}`}
-                      >
-                        <span className="fw-bold">
-                          <span aria-hidden="true" className="bi bi-chevron-left pe-1"></span>Back
-                        </span>
-                      </Button>
-                    </div>
-                  )}
-
-                  {activeStep === 1
-                    ? renderStepOneForm()
-                    : activeStep === 2
-                    ? renderStepTwo()
-                    : renderFinalStep()}
-
-                  {activeStep !== 3 && (
-                    <div
-                      className={`mt-5 d-flex justify-content-end gap-4 ${styles.conBtn}`}
-                    >
-                      <Button
-                        variant="outline-secondary"
-                        onClick={() => router.push("/contracts")}
-                      >
-                        <span className="fw-bold">Cancel</span>
-                      </Button>
-                      {activeStep === 1 ? (
-                        <Button
-                          onClick={handleSubmit(onSubmit)}
-                          disabled={isAddingLoad}
+            <div className="d-xl-flex d-lg-flex d-sm-flex justify-content-between">
+              <div className={`mt-5 w-100 ${styles.create_contract_con}`}>
+                <div className="d-xl-flex d-lg-flex d-sm-flex">
+                  <div className="d-flex">
+                    {activeStep === 1 ? (
+                      <div className={`${styles.count} ${styles.activeCount}`}>
+                        1
+                      </div>
+                    ) : (
+                      (activeStep === 2 || activeStep === 3) && (
+                        <div
+                          className={`${styles.count} ${styles.succesCount}`}
                         >
-                          {isAddingLoad ? (
-                            <>
-                              <Spinner
-                                as="span"
-                                animation="border"
-                                size="sm"
-                                role="status"
-                                aria-hidden="true"
-                              />
-                              <span className="ps-2">
-                                Next <i className="bi bi-chevron-right"></i>
-                              </span>
-                            </>
-                          ) : (
-                            <span>
-                              Next <span className="bi bi-chevron-right"/>
-                            </span>
-                          )}
-                        </Button>
-                      ) : (
-                        <Button
-                          onClick={() => handleUploadSubmit()}
-                          disabled={isUploading}
+                          <span
+                            aria-hidden="true"
+                            className="bi bi-check"
+                          ></span>
+                        </div>
+                      )
+                    )}
+                    <span>Contract Information </span>
+                  </div>
+                  <div className={`${styles.stepperBar}`}></div>
+                  <div className="d-flex">
+                    {activeStep === 1 || activeStep === 2 ? (
+                      <div className={`${styles.count} ${styles.activeCount}`}>
+                        2
+                      </div>
+                    ) : (
+                      activeStep === 3 && (
+                        <div
+                          className={`${styles.count} ${styles.succesCount}`}
                         >
-                          {isUploading ? (
-                            <>
-                              <Spinner
-                                as="span"
-                                animation="border"
-                                size="sm"
-                                role="status"
-                                aria-hidden="true"
-                              />
-                              <span className="ps-2">
-                                Next <span aria-hidden="true" className="bi bi-arrow-right-short"></span>
-                              </span>
-                            </>
-                          ) : (
-                            <span>
-                              Next <span aria-hidden="true" className="bi bi-arrow-right-short"></span>
-                            </span>
-                          )}
+                          <span
+                            aria-hidden="true"
+                            className="bi bi-check"
+                          ></span>
+                        </div>
+                      )
+                    )}
+                    <span>Contract Documents </span>
+                  </div>
+                </div>
+                <hr></hr>
+
+                <Row>
+                  <Col lg={10} className="mx-auto">
+                    {activeStep !== 3 && (
+                      <div className={`${styles.conBtn}`}>
+                        <Button
+                          variant="outline-secondary"
+                          onClick={onBackClick}
+                          className={`mt-3 ${styles.button}`}
+                        >
+                          <span className="fw-bold">
+                            <span
+                              aria-hidden="true"
+                              className="bi bi-chevron-left pe-1"
+                            ></span>
+                            Back
+                          </span>
                         </Button>
-                      )}
-                    </div>
-                  )}
-                </Col>
-              </Row>
+                      </div>
+                    )}
+
+                    {activeStep === 1
+                      ? renderStepOneForm()
+                      : activeStep === 2
+                      ? renderStepTwo()
+                      : renderFinalStep()}
+
+                    {activeStep !== 3 && (
+                      <div
+                        className={`mt-5 d-flex justify-content-end gap-4 ${styles.conBtn}`}
+                      >
+                        <Button
+                          variant="outline-secondary"
+                          onClick={() => router.push("/contracts")}
+                        >
+                          <span className="fw-bold">Cancel</span>
+                        </Button>
+                        {activeStep === 1 ? (
+                          <Button
+                            onClick={handleSubmit(onSubmit)}
+                            disabled={isAddingLoad}
+                          >
+                            {isAddingLoad ? (
+                              <>
+                                <Spinner
+                                  as="span"
+                                  animation="border"
+                                  size="sm"
+                                  role="status"
+                                  aria-hidden="true"
+                                />
+                                <span className="ps-2">
+                                  Next <i className="bi bi-chevron-right"></i>
+                                </span>
+                              </>
+                            ) : (
+                              <span>
+                                Next <span className="bi bi-chevron-right" />
+                              </span>
+                            )}
+                          </Button>
+                        ) : (
+                          <Button
+                            onClick={() => handleUploadSubmit()}
+                            disabled={isUploading}
+                          >
+                            {isUploading ? (
+                              <>
+                                <Spinner
+                                  as="span"
+                                  animation="border"
+                                  size="sm"
+                                  role="status"
+                                  aria-hidden="true"
+                                />
+                                <span className="ps-2">
+                                  Next{" "}
+                                  <span
+                                    aria-hidden="true"
+                                    className="bi bi-arrow-right-short"
+                                  ></span>
+                                </span>
+                              </>
+                            ) : (
+                              <span>
+                                Next{" "}
+                                <span
+                                  aria-hidden="true"
+                                  className="bi bi-arrow-right-short"
+                                ></span>
+                              </span>
+                            )}
+                          </Button>
+                        )}
+                      </div>
+                    )}
+                  </Col>
+                </Row>
+              </div>
             </div>
           </div>
-        </div>
+        </AccessWrapper>
 
         <ToastNotification
           show={showToast}
