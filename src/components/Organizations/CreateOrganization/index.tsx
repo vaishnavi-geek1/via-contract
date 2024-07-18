@@ -71,7 +71,7 @@ const CreateOrganization = ({ show, handleClose }: PropType) => {
       setOrgResponse(response?.data);
       reset();
       handleClose();
-    } catch (error) {
+    } catch (error: any) {
       console.log("error", error);
       setApiResponseMsg(error?.data?.error[0]?.message);
       toggleShowToast();
