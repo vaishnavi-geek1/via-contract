@@ -31,26 +31,31 @@ const AddContractNoteModal = ({
   handleClose,
   contractsIds,
   conNoteId,
-  pageType
+  pageType,
 }: PropType) => {
   const contractCount = contractsIds?.length;
 
-  const isAddMode = !conNoteId
+  const isAddMode = !conNoteId;
 
-  const [skip, setSkip] = useState(true)
+  const [skip, setSkip] = useState(true);
+  const [apiResponseMsg, setApiResponseMsg] = useState<string>("");
 
   useEffect(() => {
     if (contractsIds && conNoteId) {
-      setSkip(false)
+      setSkip(false);
     }
-  }, [contractsIds, conNoteId])
+  }, [contractsIds, conNoteId]);
 
-  const { data: note } = useGetConNoteDetailsQuery({
-    contractId: contractsIds?.at(0),
-    conNoteId,
-  }, { skip: skip });
+  const { data: note } = useGetConNoteDetailsQuery(
+    {
+      contractId: contractsIds?.at(0),
+      conNoteId,
+    },
+    { skip: skip }
+  );
 
-  const [addNote, { isLoading: isAdding, isSuccess: isAdded }] = useAddConNotesMutation();
+  const [addNote, { isLoading: isAdding, isSuccess: isAdded }] =
+    useAddConNotesMutation();
   const [updateConNote, { isLoading: isUpdating, isSuccess: isUpdated }] =
     useUpdateConNoteMutation();
 
@@ -73,7 +78,8 @@ const AddContractNoteModal = ({
   const onSubmit: SubmitHandler<NoteSchema> = async (content) => {
     try {
       if (isAddMode) {
-        await addNote({ ...content, contractsIds }).unwrap();
+        const response = await addNote({ ...content, contractsIds }).unwrap();
+        setApiResponseMsg(response?.message);
         toggleShowToast();
         reset();
         handleClose();
@@ -82,16 +88,19 @@ const AddContractNoteModal = ({
           ...content,
           guid: conNoteId,
         };
-        await updateConNote({
+        const response = await updateConNote({
           note,
           contractId: contractsIds?.at(0),
         }).unwrap();
+        setApiResponseMsg(response?.message);
         toggleShowToast();
         reset();
         handleClose();
       }
-    } catch (error) {
+    } catch (error: any) {
       console.log("error", error);
+      setApiResponseMsg(error?.data?.error[0]?.message);
+      toggleShowToast();
     }
   };
 
@@ -163,7 +172,7 @@ const AddContractNoteModal = ({
                   <span className="ps-2">Adding...</span>
                 </>
               ) : (
-                  <span>{isAddMode ? "Add Note" : "Save"}</span>
+                <span>{isAddMode ? "Add Note" : "Save"}</span>
               )}
             </Button>
           </div>
@@ -172,8 +181,8 @@ const AddContractNoteModal = ({
       <ToastNotification
         show={showToast}
         toggleShow={toggleShowToast}
-        title={pageType === 'contracts' ? "Contracts" : "Internal Note"}
-        message={isAdded || isUpdated ? isAdded ? `${pageType === 'contracts' ? contractCount : ''} Notes Added` : "Changes Saved" : "Error Adding"}
+        title={pageType === "contracts" ? "Contracts" : "Internal Note"}
+        message={apiResponseMsg}
         type={isAdded || isUpdated ? "success" : "danger"}
       />
     </>

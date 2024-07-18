@@ -68,7 +68,7 @@ const Page = ({
       <Header />
       <AccessWrapper
         pageName="organization details"
-        featureName="organizations"
+        featureName="Partner Organizations"
       >
         <main className="d-flex">
           <OrgSidebar partnerOrgId={partnerOrgId} />
