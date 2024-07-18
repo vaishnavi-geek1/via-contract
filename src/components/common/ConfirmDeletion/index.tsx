@@ -36,18 +36,22 @@ const ConfirmDeletion = ({
   type,
 }: PropType) => {
   const router = useRouter();
+  const [apiResponseMsg, setApiResponseMsg] = useState<string>("");
   const { register, handleSubmit, reset, setFocus } = useForm();
   const onSubmit = async () => {
     try {
-      await handleDelete(deleteArgs);
+      const response: any = await handleDelete(deleteArgs);
       if (redirectPath) {
         router.push(redirectPath);
       }
       handleClose();
       reset();
+      setApiResponseMsg(response?.message);
       toggleShowToast();
-    } catch (error) {
-      console.log(error);
+    } catch (error: any) {
+      console.log("error", error);
+      setApiResponseMsg(error?.data?.error[0]?.message);
+      toggleShowToast();
     }
   };
   const [deleteMessage, setDeleteMessage] = useState("");
@@ -141,7 +145,9 @@ const ConfirmDeletion = ({
                 />
               </Form.Group>
               {deleteMessage !== "DELETE" && (
-                <Form.Text aria-live="assertive" className={styles.errorLogo}>Required</Form.Text>
+                <Form.Text aria-live="assertive" className={styles.errorLogo}>
+                  Required
+                </Form.Text>
               )}
               <div className="py-4 px-5 d-flex align-items-center justify-content-center gap-5">
                 <Button
@@ -180,7 +186,7 @@ const ConfirmDeletion = ({
         show={showToast}
         toggleShow={toggleShowToast}
         title={title}
-        message={isSuccess ? `${message}` : "Error Deleting"}
+        message={isSuccess ? `${message}` : apiResponseMsg}
         type={isSuccess ? "success" : "danger"}
       />
     </>

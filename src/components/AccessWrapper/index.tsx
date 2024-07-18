@@ -32,39 +32,6 @@ const AccessWrapper = ({ children, featureName, pageName }: PropType) => {
   const router = useRouter();
   const { data: features, isLoading } = useGetProductFeaturesQuery({});
 
-  // const findPageName = (pageName: string) => {
-  //   let isUserAuthorized;
-  //   features?.data?.featureList?.some((feature: IFeature) => {
-  //     const featureObject = feature?.featureName === pageName;
-  //     if (featureObject) {
-  //       featureObject.isUserAuthorised;
-  //       return true;
-  //     }
-  //     const menu = feature?.menus?.find(
-  //       (menu: IMenu) => menu?.menu === pageName
-  //     );
-  //     if (menu) {
-  //       isUserAuthorized = menu.isUserAuthorised;
-  //       return true;
-  //     }
-  //     feature?.subFeatures?.some((subFeature: IFeature) => {
-  //       const subMenu = subFeature?.menus?.find(
-  //         (menu) => menu?.menu === pageName
-  //       );
-  //       if (subMenu) {
-  //         isUserAuthorized = subMenu.isUserAuthorised;
-  //         return true;
-  //       }
-  //       return false;
-  //     });
-  //     return false;
-  //   });
-
-  //   return isUserAuthorized;
-  // };
-
-  // const isUserAuthorized = findPageName(pageName);
-
   if (isLoading) {
     return <div className={styles.fetch__message}>Loading. Please wait...</div>;
   }
@@ -80,7 +47,7 @@ const AccessWrapper = ({ children, featureName, pageName }: PropType) => {
           className={`${styles.no__access_container} bg-light d-flex flex-column justify-content-center align-items-center`}
         >
           <NoAccessSticker />
-          <p className={`${nunito.className} pt-4`}>
+          <p className={`${nunito.className} text-center pt-4`}>
             Your role does not have permission to access {pageName}
           </p>
           <Button

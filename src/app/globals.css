@@ -319,7 +319,7 @@ p {
 }
 
 [data-collapse="false"] {
-  width: 4%;
+  width: 66px;
 }
 
 #dropdown-toggle::after {

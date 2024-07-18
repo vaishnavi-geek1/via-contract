@@ -22,6 +22,8 @@ import { PartnerOrg } from "../../../types/document";
 type UpdateOrgSchema = z.infer<typeof UpdateOrgSchema>;
 
 const OrganizationDetails = ({ partnerOrgId }: { partnerOrgId: string }) => {
+  const [apiResponseMsg, setApiResponseMsg] = useState<string>("");
+
   const { data: partnerOrg, isLoading } =
     useGetPartnerOrgDetailsQuery(partnerOrgId);
   const { data: assignees, isLoading: isLoadingAssignees } =
@@ -145,10 +147,12 @@ const OrganizationDetails = ({ partnerOrgId }: { partnerOrgId: string }) => {
     };
     try {
       const response = await updateOrgDetails(partnerOrgData).unwrap();
+      setApiResponseMsg(response?.message);
       toggleShowToast();
-    } catch (error) {
-      toggleShowToast();
+    } catch (error: any) {
       console.log(error);
+      setApiResponseMsg(error?.data?.error[0]?.message);
+      toggleShowToast();
     }
   };
 
@@ -160,7 +164,10 @@ const OrganizationDetails = ({ partnerOrgId }: { partnerOrgId: string }) => {
             <Col md>
               <Form.Group className="mb-4 mx-4">
                 <div className="d-flex">
-                  <Form.Label htmlFor="partner-organization-detail" className="required-field">
+                  <Form.Label
+                    htmlFor="partner-organization-detail"
+                    className="required-field"
+                  >
                     Partner Organization Name
                   </Form.Label>
                   <TooltipOverlay
@@ -186,7 +193,10 @@ const OrganizationDetails = ({ partnerOrgId }: { partnerOrgId: string }) => {
                   <Form.Label htmlFor="assignedTo-detail">
                     Assigned To
                   </Form.Label>
-                  <TooltipOverlay placement="top" content="Select the internal team member responsible for overseeing this organization." />
+                  <TooltipOverlay
+                    placement="top"
+                    content="Select the internal team member responsible for overseeing this organization."
+                  />
                 </div>
                 <Controller
                   name="assignedTo"
@@ -207,8 +217,8 @@ const OrganizationDetails = ({ partnerOrgId }: { partnerOrgId: string }) => {
                         ...theme,
                         colors: {
                           ...theme.colors,
-                          primary25: '#DEE2E6',
-                          primary: '#446372',
+                          primary25: "#DEE2E6",
+                          primary: "#446372",
                         },
                       })}
                     />
@@ -225,7 +235,10 @@ const OrganizationDetails = ({ partnerOrgId }: { partnerOrgId: string }) => {
               <Form.Group className="mb-4 mx-4">
                 <div className="d-flex">
                   <Form.Label htmlFor="website-detail">Website URL</Form.Label>
-                  <TooltipOverlay placement="top" content="Provide the official website link of the organization." />
+                  <TooltipOverlay
+                    placement="top"
+                    content="Provide the official website link of the organization."
+                  />
                 </div>
                 <Form.Control
                   id="website-detail"
@@ -243,7 +256,10 @@ const OrganizationDetails = ({ partnerOrgId }: { partnerOrgId: string }) => {
               <Form.Group className="mb-4 mx-4">
                 <div className="d-flex">
                   <Form.Label htmlFor="address1-detail">Address 1</Form.Label>
-                  <TooltipOverlay placement="top" content="Input the primary street address of the organization" />
+                  <TooltipOverlay
+                    placement="top"
+                    content="Input the primary street address of the organization"
+                  />
                 </div>
                 <Form.Control
                   id="address1-detail"
@@ -277,7 +293,10 @@ const OrganizationDetails = ({ partnerOrgId }: { partnerOrgId: string }) => {
               <Form.Group className="mb-4 mx-4">
                 <div className="d-flex">
                   <Form.Label htmlFor="city-detail">City</Form.Label>
-                  <TooltipOverlay placement="top" content="Specify the city where the organization is located." />
+                  <TooltipOverlay
+                    placement="top"
+                    content="Specify the city where the organization is located."
+                  />
                 </div>
                 <Form.Control
                   id="city-detail"
@@ -297,7 +316,10 @@ const OrganizationDetails = ({ partnerOrgId }: { partnerOrgId: string }) => {
               <Form.Group className="mb-4 mx-4">
                 <div className="d-flex">
                   <Form.Label htmlFor="state-detail">State/Region</Form.Label>
-                  <TooltipOverlay placement="top" content="Indicate the state or region for the organization's address." />
+                  <TooltipOverlay
+                    placement="top"
+                    content="Indicate the state or region for the organization's address."
+                  />
                 </div>
                 <Form.Control
                   id="state-detail"
@@ -315,7 +337,10 @@ const OrganizationDetails = ({ partnerOrgId }: { partnerOrgId: string }) => {
               <Form.Group className="mb-4 mx-4">
                 <div className="d-flex">
                   <Form.Label htmlFor="country-detail">Country</Form.Label>
-                  <TooltipOverlay placement="top" content="Select the country where the organization is based." />
+                  <TooltipOverlay
+                    placement="top"
+                    content="Select the country where the organization is based."
+                  />
                 </div>
                 <Form.Control
                   id="country-detail"
@@ -334,8 +359,13 @@ const OrganizationDetails = ({ partnerOrgId }: { partnerOrgId: string }) => {
             <Col md={6}>
               <Form.Group className="mb-4 mx-4">
                 <div className="d-flex">
-                  <Form.Label htmlFor="tags-detail">Organization Tags</Form.Label>
-                  <TooltipOverlay placement="top" content="Categorize the organization for internal sorting and reference." />
+                  <Form.Label htmlFor="tags-detail">
+                    Organization Tags
+                  </Form.Label>
+                  <TooltipOverlay
+                    placement="top"
+                    content="Categorize the organization for internal sorting and reference."
+                  />
                 </div>
                 <TagsMultiSelect
                   name="tagRequestDTOS"
@@ -353,10 +383,16 @@ const OrganizationDetails = ({ partnerOrgId }: { partnerOrgId: string }) => {
             <Col md={6}>
               <Form.Group className="mb-4 mx-4">
                 <div className="d-flex">
-                  <Form.Label htmlFor="primary-contact-detail" className="required-field">
+                  <Form.Label
+                    htmlFor="primary-contact-detail"
+                    className="required-field"
+                  >
                     Primary Contact
                   </Form.Label>
-                  <TooltipOverlay placement="top" content="Primary contact for this organization." />
+                  <TooltipOverlay
+                    placement="top"
+                    content="Primary contact for this organization."
+                  />
                 </div>
                 <Controller
                   name="primaryContact"
@@ -377,18 +413,19 @@ const OrganizationDetails = ({ partnerOrgId }: { partnerOrgId: string }) => {
                         ...theme,
                         colors: {
                           ...theme.colors,
-                          primary25: '#DEE2E6',
-                          primary: '#446372',
+                          primary25: "#DEE2E6",
+                          primary: "#446372",
                         },
                       })}
                     />
                   )}
                 />
 
-                {errors.primaryContact &&
+                {errors.primaryContact && (
                   <Form.Text aria-live="assertive" className="text-danger">
                     Primary contact must be selected
-                  </Form.Text>}
+                  </Form.Text>
+                )}
               </Form.Group>
             </Col>
           </Row>
@@ -441,7 +478,7 @@ const OrganizationDetails = ({ partnerOrgId }: { partnerOrgId: string }) => {
         show={showToast}
         toggleShow={toggleShowToast}
         title="Organization Details"
-        message={isSuccessUpdate ? "Changes Saved" : "Error updating"}
+        message={apiResponseMsg}
         type={isSuccessUpdate ? "success" : "danger"}
       />
     </div>

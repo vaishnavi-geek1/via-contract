@@ -203,7 +203,10 @@ const Page = () => {
       <Header />
       <main className="d-flex">
         <Sidebar />
-        <AccessWrapper pageName="organizations" featureName="Organizations">
+        <AccessWrapper
+          pageName="organizations"
+          featureName="Partner Organizations"
+        >
           <div className="container-fluid px-4 w-100 bg-light">
             <Breadcrumb className="pt-3">
               <Breadcrumb.Item href="/">Home</Breadcrumb.Item>

@@ -8,7 +8,10 @@ import "react-datepicker/dist/react-datepicker.css";
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import Image from "next/image";
-import { useAddStudentsBulkFilesMutation, useGetConDetailsQuery } from "@/store/features/api/apiSlice";
+import {
+  useAddStudentsBulkFilesMutation,
+  useGetConDetailsQuery,
+} from "@/store/features/api/apiSlice";
 import ToastNotification from "@/components/common/ToastNotification";
 import Header from "@/components/Header";
 import FileUpload from "@/components/FileUpload";
@@ -16,11 +19,7 @@ import Link from "next/link";
 import ReviewCSV from "./_components/ReviewCSV";
 import Instructions from "./_components/Instructions";
 
-const Page = ({
-  params
-}: {
-  params: { contractId: string };
-}) => {
+const Page = ({ params }: { params: { contractId: string } }) => {
   const { contractId } = params;
   const router = useRouter();
   const [position, setPosition] = useState<string | any>("");
@@ -30,13 +29,14 @@ const Page = ({
   const [uploadErr, setUploadErr] = useState<string | any>("");
   const [uploadFileArr, setUploadFileArr] = useState<string | any>([]);
   const [studentList, setConStudentsList] = useState<string | any>([]);
-  const [apiError, setApiError] = useState<string | any>("");
+  const [apiResponseMsg, setApiResponseMsg] = useState<string>("");
+
   const [uploadbulkStudents, { isLoading, isSuccess }] =
-  useAddStudentsBulkFilesMutation();
+    useAddStudentsBulkFilesMutation();
   const { data: contractData } = useGetConDetailsQuery(contractId);
   const handleCloseBulkCon = () => setShowBulkCon(false);
   const handleShowBulkCon = () => setShowBulkCon(true);
- 
+
   useEffect(() => {
     if (window?.innerWidth < 640) {
       setPosition("bottom");
@@ -64,7 +64,6 @@ const Page = ({
     }
 
     try {
-      setApiError("");
       setConStudentsList("");
       let uploadData: any = uploadFileArr;
       let formData = new FormData();
@@ -76,15 +75,15 @@ const Page = ({
       }).unwrap();
 
       if (!response?.data?.areAllStudentsCreated) {
-        setApiError('There was an error while importing a file');
         setActiveStep(activeStep + 1);
       } else {
         setActiveStep(3);
       }
       setConStudentsList(response?.data?.uploadBulkStudentResponse);
+      setApiResponseMsg(response?.message);
       toggleShowToast();
     } catch (error: any) {
-      setApiError('There was an error while importing a file');
+      setApiResponseMsg(error?.data?.error[0]?.message);
       toggleShowToast();
     }
   };
@@ -204,7 +203,9 @@ const Page = ({
         <div className="container-fluid px-4 bg-light">
           <Breadcrumb className="pt-3">
             <Breadcrumb.Item href="/">Home</Breadcrumb.Item>
-            <Breadcrumb.Item href={`/contracts/${contractId}`}>{contractData?.data?.contractName}</Breadcrumb.Item>
+            <Breadcrumb.Item href={`/contracts/${contractId}`}>
+              {contractData?.data?.contractName}
+            </Breadcrumb.Item>
             <Breadcrumb.Item href="#" active>
               Bulk Add Students
             </Breadcrumb.Item>
@@ -216,12 +217,12 @@ const Page = ({
               </h1>
               <span className="d-flex">
                 Bulk upload students using a CSV.{"  "}
-              <div onClick={() => handleShowBulkCon()}>
-                <Link href="#" className="fw-bold mx-1">
-                  Learn more about bulk adding students.
-                </Link>
-              </div>
-            </span>
+                <div onClick={() => handleShowBulkCon()}>
+                  <Link href="#" className="fw-bold mx-1">
+                    Learn more about bulk adding students.
+                  </Link>
+                </div>
+              </span>
             </div>
           </div>
 
@@ -240,7 +241,7 @@ const Page = ({
                       </div>
                     )
                   )}
-                  
+
                   <span>Upload CSV</span>
                 </div>
                 <div className={`${styles.stepperBar}`}></div>
@@ -258,7 +259,11 @@ const Page = ({
                         className={`${styles.button}`}
                       >
                         <span className="fw-bold">
-                          <span aria-hidden="true" className="bi bi-chevron-left pe-1"></span>Back
+                          <span
+                            aria-hidden="true"
+                            className="bi bi-chevron-left pe-1"
+                          ></span>
+                          Back
                         </span>
                       </Button>
                     </div>
@@ -311,20 +316,11 @@ const Page = ({
           show={showToast}
           toggleShow={toggleShowToast}
           title="Upload Bulk Student"
-          message={
-            isSuccess && !apiError
-              ? "Template uploaded."
-              : apiError
-              ? apiError
-              : "Error Creating"
-          }
-          type={isSuccess && !apiError ? "success" : "danger"}
+          message={apiResponseMsg}
+          type={isSuccess ? "success" : "danger"}
         />
 
-        <Instructions 
-          show={showBulkCon}
-          handleClose={handleCloseBulkCon}
-        />
+        <Instructions show={showBulkCon} handleClose={handleCloseBulkCon} />
       </main>
     </>
   );

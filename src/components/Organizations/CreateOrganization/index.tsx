@@ -42,6 +42,8 @@ const CreateOrganization = ({ show, handleClose }: PropType) => {
       message: "",
     },
   });
+
+  const [apiResponseMsg, setApiResponseMsg] = useState<string>("");
   const [showToast, setShowToast] = useState(false);
   const toggleShowToast = () => {
     setShowToast(!showToast);
@@ -64,13 +66,15 @@ const CreateOrganization = ({ show, handleClose }: PropType) => {
       const tags = getValues("tags");
       data.tags = tags;
       const response = await addOrg(data).unwrap();
+      setApiResponseMsg(response?.message);
       toggleShowToast();
       setOrgResponse(response?.data);
       reset();
       handleClose();
     } catch (error) {
-      toggleShowToast();
       console.log("error", error);
+      setApiResponseMsg(error?.data?.error[0]?.message);
+      toggleShowToast();
     }
   };
 
@@ -112,7 +116,7 @@ const CreateOrganization = ({ show, handleClose }: PropType) => {
                 {...register("orgName")}
                 maxLength={50}
               />
-              <Form.Text  aria-live="assertive" className="text-danger">
+              <Form.Text aria-live="assertive" className="text-danger">
                 {errors.orgName?.message}
               </Form.Text>
             </Form.Group>
@@ -142,14 +146,14 @@ const CreateOrganization = ({ show, handleClose }: PropType) => {
                       ...theme,
                       colors: {
                         ...theme.colors,
-                        primary25: '#DEE2E6',
-                        primary: '#446372',
+                        primary25: "#DEE2E6",
+                        primary: "#446372",
                       },
                     })}
                   />
                 )}
               />
-              <Form.Text  aria-live="assertive" className="text-danger">
+              <Form.Text aria-live="assertive" className="text-danger">
                 {errors.assignedTo?.message}
               </Form.Text>
             </Form.Group>
@@ -165,7 +169,7 @@ const CreateOrganization = ({ show, handleClose }: PropType) => {
                 {...register("website")}
                 maxLength={255}
               />
-              <Form.Text  aria-live="assertive" className="text-danger">
+              <Form.Text aria-live="assertive" className="text-danger">
                 {errors.website?.message}
               </Form.Text>
             </Form.Group>
@@ -194,7 +198,7 @@ const CreateOrganization = ({ show, handleClose }: PropType) => {
                 {...register("addressDTO.address1")}
                 maxLength={100}
               />
-              <Form.Text  aria-live="assertive" className="text-danger">
+              <Form.Text aria-live="assertive" className="text-danger">
                 {errors.addressDTO?.address1?.message}
               </Form.Text>
             </Form.Group>
@@ -206,7 +210,7 @@ const CreateOrganization = ({ show, handleClose }: PropType) => {
                 {...register("addressDTO.address2")}
                 maxLength={100}
               />
-              <Form.Text  aria-live="assertive" className="text-danger">
+              <Form.Text aria-live="assertive" className="text-danger">
                 {errors.addressDTO?.address2?.message}
               </Form.Text>
             </Form.Group>
@@ -222,7 +226,7 @@ const CreateOrganization = ({ show, handleClose }: PropType) => {
                 {...register("addressDTO.city")}
                 maxLength={50}
               />
-              <Form.Text  aria-live="assertive" className="text-danger">
+              <Form.Text aria-live="assertive" className="text-danger">
                 {errors.addressDTO?.city?.message}
               </Form.Text>
             </Form.Group>
@@ -238,7 +242,7 @@ const CreateOrganization = ({ show, handleClose }: PropType) => {
                 {...register("addressDTO.state")}
                 maxLength={50}
               />
-              <Form.Text  aria-live="assertive" className="text-danger">
+              <Form.Text aria-live="assertive" className="text-danger">
                 {errors.addressDTO?.state?.message}
               </Form.Text>
             </Form.Group>
@@ -254,7 +258,7 @@ const CreateOrganization = ({ show, handleClose }: PropType) => {
                 {...register("addressDTO.country")}
                 maxLength={50}
               />
-              <Form.Text  aria-live="assertive" className="text-danger">
+              <Form.Text aria-live="assertive" className="text-danger">
                 {errors.addressDTO?.country?.message}
               </Form.Text>
             </Form.Group>
@@ -272,7 +276,7 @@ const CreateOrganization = ({ show, handleClose }: PropType) => {
                 {...register("primaryContactDTO.firstName")}
                 maxLength={50}
               />
-              <Form.Text  aria-live="assertive" className="text-danger">
+              <Form.Text aria-live="assertive" className="text-danger">
                 {errors.primaryContactDTO?.firstName?.message}
               </Form.Text>
             </Form.Group>
@@ -287,7 +291,7 @@ const CreateOrganization = ({ show, handleClose }: PropType) => {
                 {...register("primaryContactDTO.lastName")}
                 maxLength={50}
               />
-              <Form.Text  aria-live="assertive" className="text-danger">
+              <Form.Text aria-live="assertive" className="text-danger">
                 {errors.primaryContactDTO?.lastName?.message}
               </Form.Text>
             </Form.Group>
@@ -302,7 +306,7 @@ const CreateOrganization = ({ show, handleClose }: PropType) => {
                 {...register("primaryContactDTO.email")}
                 maxLength={100}
               />
-              <Form.Text  aria-live="assertive" className="text-danger">
+              <Form.Text aria-live="assertive" className="text-danger">
                 {errors.primaryContactDTO?.email?.message}
               </Form.Text>
             </Form.Group>
@@ -315,7 +319,7 @@ const CreateOrganization = ({ show, handleClose }: PropType) => {
                 {...register("primaryContactDTO.contactNumber")}
                 maxLength={20}
               />
-              <Form.Text  aria-live="assertive" className="text-danger">
+              <Form.Text aria-live="assertive" className="text-danger">
                 {errors.primaryContactDTO?.contactNumber?.message}
               </Form.Text>
             </Form.Group>
@@ -340,7 +344,7 @@ const CreateOrganization = ({ show, handleClose }: PropType) => {
                 control={control}
                 isLoading={isLoading}
               />
-              <Form.Text  aria-live="assertive" className="text-danger">
+              <Form.Text aria-live="assertive" className="text-danger">
                 {errors.tags?.message}
               </Form.Text>
             </Form.Group>
@@ -357,7 +361,7 @@ const CreateOrganization = ({ show, handleClose }: PropType) => {
                 placeholder="Enter Internal Note"
                 {...register("internalNote.content")}
               />
-              <Form.Text  aria-live="assertive" className="text-danger">
+              <Form.Text aria-live="assertive" className="text-danger">
                 {errors.internalNote?.content?.message}
               </Form.Text>
             </Form.Group>
@@ -393,7 +397,7 @@ const CreateOrganization = ({ show, handleClose }: PropType) => {
         show={showToast}
         toggleShow={toggleShowToast}
         title="Partner Organization"
-        message={isSuccess ? "Organization Created" : "Error Creating"}
+        message={apiResponseMsg}
         type={isSuccess ? "success" : "danger"}
       />
     </>

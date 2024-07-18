@@ -42,6 +42,7 @@ type ContractSchema = z.infer<typeof ContractSchema>;
 
 const Page = () => {
   const router = useRouter();
+  const [apiResponseMsg, setApiResponseMsg] = useState<string>("");
   const [position, setPosition] = useState<string | any>("");
   const inputRef = useRef<HTMLInputElement>(null);
   const [showCreateOrg, setShowCreateOrg] = useState(false);
@@ -278,8 +279,11 @@ const Page = () => {
           setAddConRes(response);
           setActiveStep(activeStep + 1);
           resetForm();
+          setApiResponseMsg(response?.message);
           toggleShowToast();
-        } catch (error) {
+        } catch (error: any) {
+          console.log("error", error);
+          setApiResponseMsg(error?.data?.error[0]?.message);
           toggleShowToast();
         }
       }

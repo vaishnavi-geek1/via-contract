@@ -19,6 +19,7 @@ import FileUpload from "@/components/FileUpload";
 import Link from "next/link";
 import ReviewCSV from "./_components/ReviewCSV";
 import Instructions from "./_components/Instructions";
+import AccessWrapper from "@/components/AccessWrapper";
 
 type PropType = {
   show: boolean;
@@ -38,7 +39,7 @@ const Page = () => {
   const [uploadErr, setUploadErr] = useState<string | any>("");
   const [uploadFileArr, setUploadFileArr] = useState<string | any>([]);
   const [conDocumentList, setConDocumentsList] = useState<string | any>([]);
-  const [apiError, setApiError] = useState<string | any>("");
+  const [error, setError] = useState<string>("");
   const [uploadbulkDocuments, { isLoading, isSuccess }] =
     useAddConBulkFilesMutation();
   const handleCloseBulkCon = () => setShowBulkCon(false);
@@ -79,7 +80,6 @@ const Page = () => {
     }
 
     try {
-      setApiError("");
       setConDocumentsList("");
       let uploadData: any = uploadFileArr;
       let formData = new FormData();
@@ -91,15 +91,16 @@ const Page = () => {
       }).unwrap();
 
       if (!response?.data?.areAllContractsCreated) {
-        setApiError('There was an error while importing a file');
         setActiveStep(activeStep + 1);
       } else {
         setActiveStep(3);
       }
       setConDocumentsList(response?.data?.uploadBulkContractResponse);
+      setError(response?.message);
       toggleShowToast();
     } catch (error: any) {
-      setApiError('There was an error while importing a file');
+      setError(error?.data?.error[0]?.message);
+
       toggleShowToast();
     }
   };
@@ -220,152 +221,157 @@ const Page = () => {
       <Header />
       <main className="d-flex">
         <Sidebar />
-        <div className="container-fluid px-4 bg-light">
-          <Breadcrumb className="pt-3">
-            <Breadcrumb.Item href="/">Home</Breadcrumb.Item>
-            <Breadcrumb.Item href="/contracts">Contracts</Breadcrumb.Item>
-            <Breadcrumb.Item href="#" active>
-              Bulk Add Contracts
-            </Breadcrumb.Item>
-          </Breadcrumb>
-          <div className="d-xl-flex d-lg-flex d-sm-flex justify-content-between">
-            <div>
-              <h1 className={`${nunito.className} ${styles.page__title}`}>
+        <AccessWrapper pageName="bulk add contracts" featureName="Contracts">
+          <div className="container-fluid px-4 bg-light">
+            <Breadcrumb className="pt-3">
+              <Breadcrumb.Item href="/">Home</Breadcrumb.Item>
+              <Breadcrumb.Item href="/contracts">Contracts</Breadcrumb.Item>
+              <Breadcrumb.Item href="#" active>
                 Bulk Add Contracts
-              </h1>
-              <span className="d-flex">
-                Bulk upload contracts using a CSV.{"  "}
-              <div onClick={() => handleShowBulkCon()}>
-                <Link href="#" className="fw-bold mx-1">
-                  Learn more about bulk adding contracts.
-                </Link>
+              </Breadcrumb.Item>
+            </Breadcrumb>
+            <div className="d-xl-flex d-lg-flex d-sm-flex justify-content-between">
+              <div>
+                <h1 className={`${nunito.className} ${styles.page__title}`}>
+                  Bulk Add Contracts
+                </h1>
+                <span className="d-flex">
+                  Bulk upload contracts using a CSV.{"  "}
+                  <div onClick={() => handleShowBulkCon()}>
+                    <Link href="#" className="fw-bold mx-1">
+                      Learn more about bulk adding contracts.
+                    </Link>
+                  </div>
+                </span>
               </div>
-            </span>
             </div>
-          </div>
 
-          <div className="d-xl-flex d-lg-flex d-sm-flex justify-content-between">
-            <div className={`mt-5 w-100 ${styles.create_contract_con}`}>
-              <div className="d-xl-flex d-lg-flex d-sm-flex">
-                <div className="d-flex">
-                  {activeStep === 1 ? (
-                    <div className={`${styles.count} ${styles.activeCount}`}>
-                      1
-                    </div>
-                  ) : (
-                    (activeStep === 2 || activeStep === 3) && (
-                      <div className={`${styles.count} ${styles.succesCount}`}>
-                        <span aria-hidden="true" className="bi bi-check"></span>
+            <div className="d-xl-flex d-lg-flex d-sm-flex justify-content-between">
+              <div className={`mt-5 w-100 ${styles.create_contract_con}`}>
+                <div className="d-xl-flex d-lg-flex d-sm-flex">
+                  <div className="d-flex">
+                    {activeStep === 1 ? (
+                      <div className={`${styles.count} ${styles.activeCount}`}>
+                        1
                       </div>
-                    )
-                  )}
-                  {activeStep === 1 || activeStep === 2 ? (
-                    <span>Upload CSV</span>
-                  ) : (
-                    <span>Contract Information</span>
-                  )}
+                    ) : (
+                      (activeStep === 2 || activeStep === 3) && (
+                        <div
+                          className={`${styles.count} ${styles.succesCount}`}
+                        >
+                          <span
+                            aria-hidden="true"
+                            className="bi bi-check"
+                          ></span>
+                        </div>
+                      )
+                    )}
+                    {activeStep === 1 || activeStep === 2 ? (
+                      <span>Upload CSV</span>
+                    ) : (
+                      <span>Contract Information</span>
+                    )}
+                  </div>
+                  <div className={`${styles.stepperBar}`}></div>
+                  <div className="d-flex">{renderStepper()}</div>
                 </div>
-                <div className={`${styles.stepperBar}`}></div>
-                <div className="d-flex">{renderStepper()}</div>
-              </div>
-              <hr></hr>
+                <hr></hr>
 
-              <Row>
-                <Col lg={12} className="mx-auto">
-                  {activeStep !== 3 && (
-                    <div className={`${styles.conBtn}`}>
-                      <Button
-                        variant="outline-secondary"
-                        onClick={onBackClick}
-                        className={`mt-3 ${styles.button}`}
-                      >
-                        <span className="fw-bold">
-                          <span aria-hidden="true" className="bi bi-chevron-left pe-1"></span>Back
-                        </span>
-                      </Button>
-                    </div>
-                  )}
-
-                  {activeStep === 1 ? (
-                    renderStepOne()
-                  ) : activeStep === 2 ? (
-                    <Col lg={12} className="mx-auto">
-                      <ReviewCSV conList={conDocumentList} />
-                    </Col>
-                  ) : (
-                    renderFinalStep()
-                  )}
-
-                  {activeStep !== 3 && (
-                    <div
-                      className={`d-flex justify-content-end gap-4 ${styles.conBtn}`}
-                    >
-                      <Button
-                        variant="outline-secondary"
-                        onClick={() => onRedirect()}
-                      >
-                        <span className="fw-bold">Cancel</span>
-                      </Button>
-                      {activeStep === 1 ? (
-                        <Button 
-                          onClick={() => uploadDocuments()}
-                          disabled={isLoading}
-                        > 
-                          {isLoading ? (
-                            <>
-                              <Spinner
-                                as="span"
-                                animation="border"
-                                size="sm"
-                                role="status"
-                                aria-hidden="true"
-                                className={styles.nextLoader}
-                              />
-                              <span>
-                                Next... <i className="bi bi-chevron-right"></i>
-                              </span>
-                            </>
-                          ) : (
-                            <span>
-                              Next <i className="bi bi-chevron-right"></i>
-                            </span>
-                          )}
+                <Row>
+                  <Col lg={12} className="mx-auto">
+                    {activeStep !== 3 && (
+                      <div className={`${styles.conBtn}`}>
+                        <Button
+                          variant="outline-secondary"
+                          onClick={onBackClick}
+                          className={`mt-3 ${styles.button}`}
+                        >
+                          <span className="fw-bold">
+                            <span
+                              aria-hidden="true"
+                              className="bi bi-chevron-left pe-1"
+                            ></span>
+                            Back
+                          </span>
                         </Button>
-                      ) : (
-                        activeStep !== 2 && (
-                          <Button onClick={() => setActiveStep(activeStep + 1)}>
-                            <span>
-                              Next <i className="bi bi-chevron-right"></i>
-                            </span>
+                      </div>
+                    )}
+
+                    {activeStep === 1 ? (
+                      renderStepOne()
+                    ) : activeStep === 2 ? (
+                      <Col lg={12} className="mx-auto">
+                        <ReviewCSV conList={conDocumentList} />
+                      </Col>
+                    ) : (
+                      renderFinalStep()
+                    )}
+
+                    {activeStep !== 3 && (
+                      <div
+                        className={`d-flex justify-content-end gap-4 ${styles.conBtn}`}
+                      >
+                        <Button
+                          variant="outline-secondary"
+                          onClick={() => onRedirect()}
+                        >
+                          <span className="fw-bold">Cancel</span>
+                        </Button>
+                        {activeStep === 1 ? (
+                          <Button
+                            onClick={() => uploadDocuments()}
+                            disabled={isLoading}
+                          >
+                            {isLoading ? (
+                              <>
+                                <Spinner
+                                  as="span"
+                                  animation="border"
+                                  size="sm"
+                                  role="status"
+                                  aria-hidden="true"
+                                  className={styles.nextLoader}
+                                />
+                                <span>
+                                  Next...{" "}
+                                  <i className="bi bi-chevron-right"></i>
+                                </span>
+                              </>
+                            ) : (
+                              <span>
+                                Next <i className="bi bi-chevron-right"></i>
+                              </span>
+                            )}
                           </Button>
-                        )
-                      )}
-                    </div>
-                  )}
-                </Col>
-              </Row>
+                        ) : (
+                          activeStep !== 2 && (
+                            <Button
+                              onClick={() => setActiveStep(activeStep + 1)}
+                            >
+                              <span>
+                                Next <i className="bi bi-chevron-right"></i>
+                              </span>
+                            </Button>
+                          )
+                        )}
+                      </div>
+                    )}
+                  </Col>
+                </Row>
+              </div>
             </div>
           </div>
-        </div>
+        </AccessWrapper>
 
         <ToastNotification
           show={showToast}
           toggleShow={toggleShowToast}
           title="Upload Bulk Contract"
-          message={
-            isSuccess && !apiError
-              ? "Template uploaded."
-              : apiError
-              ? apiError
-              : "Error Creating"
-          }
-          type={isSuccess && !apiError ? "success" : "danger"}
+          message={error}
+          type={isSuccess ? "success" : "danger"}
         />
 
-        <Instructions 
-          show={showBulkCon}
-          handleClose={handleCloseBulkCon}
-        />
+        <Instructions show={showBulkCon} handleClose={handleCloseBulkCon} />
       </main>
     </>
   );

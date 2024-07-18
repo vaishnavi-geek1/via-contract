@@ -51,6 +51,7 @@ const ManageTagsOffcanvas = ({ show, handleClose, handleShow }: PropType) => {
   const [availableTagList, setAvailableTagList] = useState([]);
   const [deleteArgs, setDeleteArgs] = useState({});
   const [showDelete, setShowDelete] = useState(false);
+  const [apiResponseMsg, setApiResponseMsg] = useState<string>("");
   const [showToast, setShowToast] = useState(false);
   const toggleShowToast = () => {
     setShowToast(!showToast);
@@ -61,13 +62,13 @@ const ManageTagsOffcanvas = ({ show, handleClose, handleShow }: PropType) => {
     setShowDelete(true);
   };
 
-  const [skip, setSkip] = useState(true)
+  const [skip, setSkip] = useState(true);
 
   useEffect(() => {
     if (tagID) {
-      setSkip(false)
+      setSkip(false);
     }
-  }, [tagID])
+  }, [tagID]);
 
   const { data: tag } = useGetTagQuery(tagID, { skip: skip });
   const [updateTag, { isLoading: isUpdating, isSuccess: isUpdated }] =
@@ -105,6 +106,7 @@ const ManageTagsOffcanvas = ({ show, handleClose, handleShow }: PropType) => {
           setTagID("");
           setShowCreateForm(false);
         }
+        setApiResponseMsg(response?.message);
       } else {
         const response = await addTag(tag).unwrap();
         if (response) {
@@ -114,11 +116,14 @@ const ManageTagsOffcanvas = ({ show, handleClose, handleShow }: PropType) => {
           setSelectedEmojis("");
           setSubmissionTagColor(defaultTagColor);
         }
+        setApiResponseMsg(response?.message);
       }
+
       toggleShowToast();
-    } catch (error) {
-      toggleShowToast();
+    } catch (error: any) {
       console.log(error);
+      setApiResponseMsg(error?.data?.error[0]?.message);
+      toggleShowToast();
     }
   };
 
@@ -226,11 +231,16 @@ const ManageTagsOffcanvas = ({ show, handleClose, handleShow }: PropType) => {
 
       return (
         <div className="color-input-check" key={color.orderId}>
-          <label onKeyUp={(e) => {
-            if (e && e.key == 'Enter') {
-              setSubmissionTagColor(color.guid)
-            }
-          }} tabIndex={0} style={labelStyle} aria-label="Select tag color">
+          <label
+            onKeyUp={(e) => {
+              if (e && e.key == "Enter") {
+                setSubmissionTagColor(color.guid);
+              }
+            }}
+            tabIndex={0}
+            style={labelStyle}
+            aria-label="Select tag color"
+          >
             <Controller
               control={control}
               name="colorId"
@@ -244,7 +254,7 @@ const ManageTagsOffcanvas = ({ show, handleClose, handleShow }: PropType) => {
               )}
             />
           </label>
-        </div >
+        </div>
       );
     }
   );
@@ -345,7 +355,10 @@ const ManageTagsOffcanvas = ({ show, handleClose, handleShow }: PropType) => {
                   onClick={() => handleShowDelete(tagID)}
                 >
                   <span>
-                    <span aria-hidden="true" className="bi bi-trash-fill pe-2"></span>
+                    <span
+                      aria-hidden="true"
+                      className="bi bi-trash-fill pe-2"
+                    ></span>
                     Delete Tag
                   </span>
                 </Button>
@@ -353,9 +366,7 @@ const ManageTagsOffcanvas = ({ show, handleClose, handleShow }: PropType) => {
             </div>
             <div className="p-2">
               <Form.Group className="mb-3">
-                <Form.Label
-                  className={`${nunito.className} required-field`}
-                >
+                <Form.Label className={`${nunito.className} required-field`}>
                   Organization Tag Name
                 </Form.Label>
                 <Controller
@@ -425,9 +436,7 @@ const ManageTagsOffcanvas = ({ show, handleClose, handleShow }: PropType) => {
                 </div>
               )}
               <Form.Group className="mb-3">
-                <Form.Label
-                  className={`${nunito.className}`}
-                >
+                <Form.Label className={`${nunito.className}`}>
                   Tag Description
                 </Form.Label>
                 <Controller
@@ -458,9 +467,7 @@ const ManageTagsOffcanvas = ({ show, handleClose, handleShow }: PropType) => {
                 </Form.Text>
               </Form.Group>
               <Form.Group className="mb-3">
-                <Form.Label
-                  className={`${nunito.className} mb-2`}
-                >
+                <Form.Label className={`${nunito.className} mb-2`}>
                   Tag Color
                 </Form.Label>
                 <div className={styles.color__container}>{colorInput}</div>
@@ -469,10 +476,7 @@ const ManageTagsOffcanvas = ({ show, handleClose, handleShow }: PropType) => {
                 </Form.Text>
               </Form.Group>
               <div className="d-flex justify-content-end gap-3">
-                <Button
-                  variant="outline-primary"
-                  onClick={onClose}
-                >
+                <Button variant="outline-primary" onClick={onClose}>
                   <span>Cancel</span>
                 </Button>
                 <Button
@@ -503,13 +507,7 @@ const ManageTagsOffcanvas = ({ show, handleClose, handleShow }: PropType) => {
           show={showToast}
           toggleShow={toggleShowToast}
           title="Organization Tags"
-          message={
-            isAdded || isUpdated
-              ? isAdded
-                ? "Tag Added"
-                : "Changes Saved"
-              : "Error Adding"
-          }
+          message={apiResponseMsg}
           type={isAdded || isUpdated ? "success" : "danger"}
         />
         <ConfirmDeletion

@@ -34,20 +34,24 @@ const AddContact = ({
 
   // API won't be called untill the params are available.
 
-  const [skip, setSkip] = useState(true)
+  const [skip, setSkip] = useState(true);
 
   useEffect(() => {
     if (partnerOrgId && contactId) {
-      setSkip(false)
+      setSkip(false);
     }
-  }, [partnerOrgId, contactId])
+  }, [partnerOrgId, contactId]);
 
-
-  const { data: contact, isLoading: isContactLoading, isFetching: isContactFetching } = useGetContactQuery({ partnerOrgId, contactId }, { skip: skip });
+  const {
+    data: contact,
+    isLoading: isContactLoading,
+    isFetching: isContactFetching,
+  } = useGetContactQuery({ partnerOrgId, contactId }, { skip: skip });
 
   const [updateContact, { isLoading: isUpdating, isSuccess: isUpdated }] =
     useUpdateContactMutation();
 
+  const [apiResponseMsg, setApiResponseMsg] = useState<string>("");
   const [showToast, setShowToast] = useState(false);
   const toggleShowToast = () => {
     setShowToast(!showToast);
@@ -77,7 +81,8 @@ const AddContact = ({
         let contact = {
           ...data,
         };
-        await addContact({ partnerOrgId, contact }).unwrap();
+        const response = await addContact({ partnerOrgId, contact }).unwrap();
+        setApiResponseMsg(response?.message);
         toggleShowToast();
         reset();
         handleClose();
@@ -86,13 +91,19 @@ const AddContact = ({
           ...data,
           guid: contactId,
         };
-        await updateContact({ partnerOrgId, contact }).unwrap();
+        const response = await updateContact({
+          partnerOrgId,
+          contact,
+        }).unwrap();
+        setApiResponseMsg(response?.message);
         toggleShowToast();
         reset();
         handleClose();
       }
-    } catch (error) {
+    } catch (error: any) {
       console.log("error", error);
+      setApiResponseMsg(error?.data?.error[0]?.message);
+      toggleShowToast();
     }
   };
 
@@ -123,98 +134,104 @@ const AddContact = ({
               Loading...
             </div>
           ) : (
-              <Form>
-                <Form.Group className="mb-3">
-                  <div className="d-flex">
-                    <Form.Label htmlFor="firstName" className="required-field">First Name</Form.Label>
-                  </div>
-                  <Form.Control
-                    id="firstName"
-                    className="mb-1"
-                    placeholder="Enter First Name"
-                    {...register("firstName")}
-                    maxLength={255}
-                  />
-                  <Form.Text aria-live="assertive" className="text-danger">
-                    {errors.firstName?.message}
-                  </Form.Text>
-                </Form.Group>
-                <Form.Group className="mb-3">
-                  <div className="d-flex">
-                    <Form.Label htmlFor="lastName" className="required-field">Last Name</Form.Label>
-                  </div>
-                  <Form.Control
-                    id="lastName"
-                    className="mb-1"
-                    placeholder="Enter Last Name"
-                    {...register("lastName")}
-                    maxLength={255}
-                  />
-                  <Form.Text aria-live="assertive" className="text-danger">
-                    {errors.lastName?.message}
-                  </Form.Text>
-                </Form.Group>
-                <Form.Group className="mb-3">
-                  <Form.Label htmlFor="email" className="required-field">Email</Form.Label>
-                  <Form.Control
-                    id="email"
-                    className="mb-1"
-                    placeholder="Enter Email Address"
-                    {...register("email")}
-                    maxLength={255}
-                  />
-                  <Form.Text aria-live="assertive" className="text-danger">
-                    {errors.email?.message}
-                  </Form.Text>
-                </Form.Group>
-                <Form.Group className="mb-3">
-                  <div className="d-flex">
-                    <Form.Label htmlFor="jobTitle">Job Title</Form.Label>
-                    <TooltipOverlay content="Specify the job title or role of the primary contact." />
-                  </div>
-                  <Form.Control
-                    id="jobTitle"
-                    className="mb-1"
-                    placeholder="Enter Job Title"
-                    {...register("jobTitle")}
-                    maxLength={50}
-                  />
-                  <Form.Text aria-live="assertive" className="text-danger">
-                    {errors.jobTitle?.message}
-                  </Form.Text>
-                </Form.Group>
-                <Form.Group className="mb-3">
-                  <div className="d-flex">
-                    <Form.Label htmlFor="phoneNumber">Phone Number</Form.Label>
-                    <TooltipOverlay content="Specify the phone number of the primary contact." />
-                  </div>
-                  <Form.Control
-                    id="phoneNumber"
-                    className="mb-1"
-                    placeholder="Enter Phone Number"
-                    {...register("contactNumber")}
-                    maxLength={20}
-                  />
-                  <Form.Text aria-live="assertive" className="text-danger">
-                    {errors.contactNumber?.message}
-                  </Form.Text>
-                </Form.Group>
-                <Form.Group className="mb-3">
-                  <div className="d-flex">
-                    <Form.Label htmlFor="department">Department</Form.Label>
-                    <TooltipOverlay content="The department linked with the primary contact for this organization" />
-                  </div>
+            <Form>
+              <Form.Group className="mb-3">
+                <div className="d-flex">
+                  <Form.Label htmlFor="firstName" className="required-field">
+                    First Name
+                  </Form.Label>
+                </div>
+                <Form.Control
+                  id="firstName"
+                  className="mb-1"
+                  placeholder="Enter First Name"
+                  {...register("firstName")}
+                  maxLength={255}
+                />
+                <Form.Text aria-live="assertive" className="text-danger">
+                  {errors.firstName?.message}
+                </Form.Text>
+              </Form.Group>
+              <Form.Group className="mb-3">
+                <div className="d-flex">
+                  <Form.Label htmlFor="lastName" className="required-field">
+                    Last Name
+                  </Form.Label>
+                </div>
+                <Form.Control
+                  id="lastName"
+                  className="mb-1"
+                  placeholder="Enter Last Name"
+                  {...register("lastName")}
+                  maxLength={255}
+                />
+                <Form.Text aria-live="assertive" className="text-danger">
+                  {errors.lastName?.message}
+                </Form.Text>
+              </Form.Group>
+              <Form.Group className="mb-3">
+                <Form.Label htmlFor="email" className="required-field">
+                  Email
+                </Form.Label>
+                <Form.Control
+                  id="email"
+                  className="mb-1"
+                  placeholder="Enter Email Address"
+                  {...register("email")}
+                  maxLength={255}
+                />
+                <Form.Text aria-live="assertive" className="text-danger">
+                  {errors.email?.message}
+                </Form.Text>
+              </Form.Group>
+              <Form.Group className="mb-3">
+                <div className="d-flex">
+                  <Form.Label htmlFor="jobTitle">Job Title</Form.Label>
+                  <TooltipOverlay content="Specify the job title or role of the primary contact." />
+                </div>
+                <Form.Control
+                  id="jobTitle"
+                  className="mb-1"
+                  placeholder="Enter Job Title"
+                  {...register("jobTitle")}
+                  maxLength={50}
+                />
+                <Form.Text aria-live="assertive" className="text-danger">
+                  {errors.jobTitle?.message}
+                </Form.Text>
+              </Form.Group>
+              <Form.Group className="mb-3">
+                <div className="d-flex">
+                  <Form.Label htmlFor="phoneNumber">Phone Number</Form.Label>
+                  <TooltipOverlay content="Specify the phone number of the primary contact." />
+                </div>
+                <Form.Control
+                  id="phoneNumber"
+                  className="mb-1"
+                  placeholder="Enter Phone Number"
+                  {...register("contactNumber")}
+                  maxLength={20}
+                />
+                <Form.Text aria-live="assertive" className="text-danger">
+                  {errors.contactNumber?.message}
+                </Form.Text>
+              </Form.Group>
+              <Form.Group className="mb-3">
+                <div className="d-flex">
+                  <Form.Label htmlFor="department">Department</Form.Label>
+                  <TooltipOverlay content="The department linked with the primary contact for this organization" />
+                </div>
 
-                  <Form.Control
-                    id="department"
-                    placeholder="Enter Department"
-                    {...register("department")}
-                    maxLength={50}
-                  />
-                  <Form.Text aria-live="assertive" className="text-danger">
-                    {errors.department?.message}
-                  </Form.Text>
-                </Form.Group>
+                <Form.Control
+                  id="department"
+                  placeholder="Enter Department"
+                  {...register("department")}
+                  maxLength={50}
+                />
+                <Form.Text aria-live="assertive" className="text-danger">
+                  {errors.department?.message}
+                </Form.Text>
+              </Form.Group>
             </Form>
           )}
           <div className="d-flex align-items-center gap-3 justify-content-md-end justify-content-between">
@@ -250,13 +267,7 @@ const AddContact = ({
         show={showToast}
         toggleShow={toggleShowToast}
         title="Contacts"
-        message={
-          isAdded || isUpdated
-            ? isAdded
-              ? "Contact Added"
-              : "Changes Saved"
-            : "Error Adding"
-        }
+        message={apiResponseMsg}
         type={isAdded || isUpdated ? "success" : "danger"}
       />
     </>
