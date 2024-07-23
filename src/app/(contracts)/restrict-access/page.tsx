@@ -13,7 +13,7 @@ import { useGetUserDetailsQuery } from "@/store/features/api/apiSlice";
 
 const Page = () => {
   const products = ClientFeatureList();
-  const { data: user_detail } = useGetUserDetailsQuery(null);
+  const { data: user } = useGetUserDetailsQuery(null);
 
   const { subdomain } = cookie;
 
@@ -23,62 +23,75 @@ const Page = () => {
     : "#";
 
   // Check if user role id is 3
-  const isRestrictedUser = user_detail?.data?.userRole?.id === 3;
+  const isRestrictedUser = user?.data?.userRole?.id === 3;
 
   return (
     <>
       <title>Restrict Access</title>
       <Header />
       <div className={styles.bg__page}>
-        <div className="p-5 d-flex align-items-center justify-content-center mb-5">
-          <Container className={`${styles.feature__container} mb-4`}>
+        <div
+          className="p-5 d-flex align-items-center justify-content-center"
+          style={{
+            minHeight: "75vh",
+          }}
+        >
+          <Container className={`${styles.feature__container} `}>
             <h5 className="text-center mb-4">
               You entered restricted area. This module is not assigned to you.
               Please select a module from below screen.
             </h5>
 
-            {!isRestrictedUser && (
-              <div className="px-4 py-2 d-lg-flex justify-content-end">
+            {user?.data?.userRole?.id !== 3 && (
+              <div className="px-3 py-2 d-lg-flex justify-content-end">
                 <Link
+                  id="main-content"
                   target="_blank"
-                  href={settingsUrl}
-                  className="d-flex justify-content-center align-items-center bg-body rounded-3 px-3 py-1 mb-4 text-decoration-none text-dark"
+                  href={`https://${subdomain}.${process.env
+                    .NEXT_PUBLIC_SETTINGS_URL!}`}
+                  className={`${styles.org__setting__btn} d-flex justify-content-center align-items-center bg-body rounded-3 px-3 py-1 mb-4 text-decoration-none text-dark`}
                 >
-                  <span aria-hidden="true" className="bi bi-gear-fill"></span>
+                  <span className="bi bi-gear-fill" />
+
                   <span className={`${nunito.className} ps-2`}>
                     Organization Settings
                   </span>
                 </Link>
               </div>
             )}
-            <Row className="">
+
+            <Row>
               {products?.map((product: any) => {
-                // Hide contract product for restricted user
                 if (
-                  isRestrictedUser &&
-                  product.label.toLowerCase() === "contract"
+                  product.allocated &&
+                  product.status == "ACTIVE" &&
+                  product.name !== "SETTINGS" &&
+                  product.name !== "COURSES" &&
+                  product.name !== "TRAVEL"
                 ) {
-                  return null;
-                }
-
-                const productLink = product?.productLink || "#";
-                const unblockAccessUrl =
-                  process.env.NEXT_PUBLIC_UNBLOCK_ACCESS_URL || "#";
-
-                if (product?.allocated) {
                   return (
                     <Col key={product.label} md={6} lg={4}>
                       <Link
                         target="_blank"
-                        href={productLink}
+                        href={product.productLink!}
                         className="text-decoration-none text-dark"
                       >
                         <div
-                          className={`${styles.feature__icon} bg-body p-4 mb-5 text-decoration-none rounded-4 shadow`}
+                          className={`${
+                            user?.data?.allocatedProducts?.find(
+                              (item: any) => item.name === product.productName
+                            ).selected
+                              ? styles.feature__icon
+                              : styles.feature__icon__disabled
+                          } bg-body p-4 mb-5 text-decoration-none rounded-4`}
                         >
-                          {product.icon}
+                          {user?.data?.allocatedProducts?.find(
+                            (item: any) => product.name === item.productName
+                          ).selected
+                            ? product.icon
+                            : product.iconDisabled}
                           <span
-                            className={`${nunito.className} ${styles.label} pt-3`}
+                            className={`${nunito.className} ${styles.label} pt-3 pb-2`}
                           >
                             {product.label}
                           </span>
@@ -90,37 +103,14 @@ const Page = () => {
                     </Col>
                   );
                 } else {
-                  return (
-                    <Col key={product.label} md={6} lg={4}>
-                      <Link
-                        target="_blank"
-                        href={unblockAccessUrl}
-                        className="text-decoration-none text-dark"
-                      >
-                        <div
-                          className={`${styles.feature__icon} bg-light p-4 mb-5 text-decoration-none rounded-4 shadow`}
-                        >
-                          <Blocked width="40" height="40" />
-                          <span
-                            className={`${nunito.className} ${styles.label} text-muted pt-3`}
-                          >
-                            {product.label}
-                          </span>
-                          <span className={`${styles.desc} text-muted`}>
-                            {product.description}
-                          </span>
-                        </div>
-                      </Link>
-                    </Col>
-                  );
+                  return false;
                 }
               })}
             </Row>
           </Container>
         </div>
-        <div className={`${styles.footer} d-none d-lg-flex pt-5 mt-5`}>
+        <div className={`${styles.footer} d-none d-lg-flex`}>
           <FooterArtwork />
-          <div className={styles.footer__bar}></div>
         </div>
       </div>
     </>

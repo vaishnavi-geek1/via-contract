@@ -17,3 +17,11 @@
     font-size: 12px;
   }
 }
+
+.app__launcher__link__disabled span {
+  color: #999999
+}
+
+.app__launcher__link__disabled a:hover {
+  cursor: not-allowed;
+}
