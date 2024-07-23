@@ -7,6 +7,12 @@
 .feature__label {
   border-radius: 5px;
   background: var(--tertiary-dark);
+  display: flex;
+  width: fit-content;
+  padding-inline: 15px;
+  justify-content: center;
+  padding-block: 4px;
+  margin-left: 15px;
 }
 
 .feature__label span {

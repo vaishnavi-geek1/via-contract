@@ -10,10 +10,9 @@ import { useGetOrgDetailsQuery } from "@/store/features/api/apiSlice";
 
 const Header = () => {
   const { data: org } = useGetOrgDetailsQuery(null);
-  const timestamp = new Date().getTime();
   const logoUrl = `${process.env.NEXT_PUBLIC_API_BASEURL}${
     org?.data?.organizationProducts?.find(
-      (feature: any) => feature.name === "CONTRACT"
+      (feature: any) => feature.name === "CONTRACTS"
     )?.logoURI
   }`;
   const orglogo = `${process.env.NEXT_PUBLIC_API_BASEURL}${org?.data?.branding?.logoURI}`;
@@ -21,10 +20,21 @@ const Header = () => {
   return (
     <header>
       <Navbar
-        className={`${styles.header} ps-2 pe-4 d-flex justify-content-between`}
+        style={{
+          backgroundColor: org?.data?.branding?.primaryColor || "#446372",
+          height: 79,
+        }}
+        className="ps-2 pe-4 d-flex justify-content-between"
       >
         <div className="d-none d-md-block">
-          <AppLauncher />
+          {org?.data?.organizationProducts?.filter(
+            (product: any) =>
+              product.allocated &&
+              product.status == "ACTIVE" &&
+              product.name !== "SETTINGS" &&
+              product.name !== "COURSES" &&
+              product.name !== "TRAVEL"
+          ).length > 1 && <AppLauncher />}
         </div>
         <div className="d-block d-md-none">
           <MobileMenu />
@@ -32,25 +42,21 @@ const Header = () => {
         <div className="d-block d-md-none">
           <div className="avatar">
             {org?.data?.organizationProducts?.find(
-              (feature: any) => feature.name === "CONTRACTS"
+              (feature: any) => feature.name === "INBOUND"
             )?.logoURI ? (
               <Image
-                priority
-                fill
-                src={`${process.env.NEXT_PUBLIC_API_BASEURL}${
-                  org?.data?.organizationProducts?.find(
-                    (feature: any) => feature.name === "CONTRACTS"
-                  )?.logoURI
-                }?${timestamp}`}
+                src={logoUrl}
                 alt="organization logo"
+                width={50}
+                height={50}
+                className="rounded-circle"
               />
             ) : org?.data?.branding?.logoURI ? (
               <Image
                 fill
-                src={`${orglogo}?${timestamp}`}
+                src={orglogo}
                 alt="organization logo"
-                priority={true}
-                unoptimized={true}
+                className="rounded-circle"
               />
             ) : null}
           </div>

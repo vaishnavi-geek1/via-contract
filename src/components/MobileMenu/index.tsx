@@ -6,16 +6,23 @@ import { SideNavData } from "../Sidebar/SideNavData";
 import { usePathname } from "next/navigation";
 import ClientFeatureList from "@/components/AppLauncher/ClientFeatureList";
 import cookie from "@/lib/cookie";
+import { useGetUserDetailsQuery } from "@/store/features/api/apiSlice";
 
 const MobileMenu = () => {
   const currentPath = usePathname();
   const featureList = ClientFeatureList();
+  const { data: user } = useGetUserDetailsQuery(null);
+
   const d = new Date();
   let currentYear = d.getFullYear();
   const { subdomain } = cookie;
   return (
     <Dropdown>
-      <Dropdown.Toggle variant="link" id="dropdown-toggle" aria-label="app launcher">
+      <Dropdown.Toggle
+        variant="link"
+        id="dropdown-toggle"
+        aria-label="app launcher"
+      >
         <div
           role="button"
           aria-label="app launcher"
@@ -53,34 +60,50 @@ const MobileMenu = () => {
 
         <Stack gap={2}>
           {featureList?.map((item: any) => {
-            if (item.status=="ACTIVE" && item.name!="SETTINGS") {
+            if (
+              item.allocated &&
+              item.status == "ACTIVE" &&
+              item.name !== "SETTINGS" &&
+              item.name !== "COURSES" &&
+              item.name !== "TRAVEL"
+            ) {
               return (
                 <Dropdown.Item
                   key={item.label}
-                  className="bg-body px-4"
+                  className={`${
+                    user?.data?.allocatedProducts?.find(
+                      (product: any) => item.name === product.productName
+                    ).selected
+                      ? ""
+                      : styles.app__launcher__link__disabled
+                  } bg-body px-4`}
                 >
                   <Link
                     className="text-decoration-none text-dark "
                     href={`https://${item.subDomain}`}
                   >
-                    {item.iconsmall}
+                    {user?.data?.allocatedProducts?.find(
+                      (product: any) => item.name === product.productName
+                    ).selected
+                      ? item.iconsmall
+                      : item.iconSmallDisabled}
 
                     <span className="ps-2">{item.label}</span>
-                    <span className={`d-flex ps-4 ms-2 ${styles.description}`}>{item.description}</span>
-
-
+                    <span className={`d-flex ps-4 ms-2 ${styles.description}`}>
+                      {item.description}
+                    </span>
                   </Link>
                 </Dropdown.Item>
               );
-            }
-            else {
+            } else {
               return false;
             }
           })}
         </Stack>
         <div className="d-flex justify-content-center align-items-center bg-body py-4 border-top">
           <Link
-            href={`https://${subdomain}.${process.env.NEXT_PUBLIC_SETTINGS_URL!}`}
+            href={`https://${subdomain}.${process.env
+              .NEXT_PUBLIC_SETTINGS_URL!}`}
             className="d-flex justify-content-center align-items-center border border-dark rounded-3 p-2 flex-grow-1 mx-3 text-decoration-none text-dark"
           >
             <span aria-hidden="true" className="bi bi-gear-fill"></span>
@@ -90,9 +113,7 @@ const MobileMenu = () => {
           </Link>
         </div>
         <div className="pt-2 d-flex bg-body justify-content-center">
-          <p
-            className={`${styles.copyright__text}`}
-          >
+          <p className={`${styles.copyright__text}`}>
             Copyright © {currentYear} Project Travel. All rights reserverd.
           </p>
         </div>

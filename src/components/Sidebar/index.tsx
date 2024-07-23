@@ -13,9 +13,10 @@ import {
   useGetOrgDetailsQuery,
   useGetProductFeaturesQuery,
 } from "@/store/features/api/apiSlice";
+import UserDefault from "@/svg/UserDefault";
 
 const SidebarNav = () => {
-  const { data: org } = useGetOrgDetailsQuery(null);
+  const { data: org, isLoading } = useGetOrgDetailsQuery(null);
   const { isOpen, toggleIsOpen } = useSidebarContext();
   const currentPath = usePathname();
 
@@ -69,29 +70,32 @@ const SidebarNav = () => {
                 />
               ) : org?.data?.branding?.logoURI ? (
                 <Image
+                  priority
                   fill
                   src={`${orglogo}?${timestamp}`}
                   alt="organization logo"
-                  priority={true}
-                  unoptimized={true}
                 />
-              ) : null}
+              ) : (
+                <UserDefault />
+              )}
             </div>
             <span
               className={`${nunito.className} ${styles.uni__name} ps-3 pt-3 mb-2`}
             >
-              {org?.data?.name}
+              {isLoading ? "Loading..." : org?.data?.name}
             </span>
-            <div className="ms-3 d-flex">
-              <div className={`${styles.feature__label} px-3 py-1`}>
+            <div className={`${styles.feature__label} me-3`}>
+              {isLoading ? (
+                <span className="px-5 py-2"></span>
+              ) : (
                 <span>
                   {
                     org?.data?.organizationProducts?.find(
-                      (feature: any) => feature.name === "CONTRACTS"
+                      (feature: any) => feature.name === "INBOUND"
                     )?.label
                   }
                 </span>
-              </div>
+              )}
             </div>
           </div>
           <ul
