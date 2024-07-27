@@ -7,13 +7,12 @@ import { nunito } from "@/app/fonts";
 import ClientFeatureList from "@/components/AppLauncher/ClientFeatureList";
 import { FooterArtwork } from "@/components/svgs";
 import Header from "@/components/Header";
-import Blocked from "@/svg/blocked";
 import cookie from "@/lib/cookie";
-import { useGetUserDetailsQuery } from "@/store/features/api/apiSlice";
+import { useGetOrgDetailsQuery } from "@/store/features/api/apiSlice";
 
 const Page = () => {
   const products = ClientFeatureList();
-  const { data: user } = useGetUserDetailsQuery(null);
+  const { data: org } = useGetOrgDetailsQuery(null);
 
   const { subdomain } = cookie;
 
@@ -21,9 +20,6 @@ const Page = () => {
   const settingsUrl = subdomain
     ? `https://${subdomain}.${process.env.NEXT_PUBLIC_SETTINGS_URL}`
     : "#";
-
-  // Check if user role id is 3
-  const isRestrictedUser = user?.data?.userRole?.id === 3;
 
   return (
     <>
@@ -42,7 +38,9 @@ const Page = () => {
               Please select a module from below screen.
             </h5>
 
-            {user?.data?.userRole?.id !== 3 && (
+            {org?.data?.organizationProducts?.find(
+              (item: any) => "SETTINGS" === item.name
+            )?.authorized && (
               <div className="px-3 py-2 d-lg-flex justify-content-end">
                 <Link
                   id="main-content"
@@ -78,16 +76,16 @@ const Page = () => {
                       >
                         <div
                           className={`${
-                            user?.data?.allocatedProducts?.find(
-                              (item: any) => item.name === product.productName
-                            ).selected
+                            org?.data?.organizationProducts?.find(
+                              (item: any) => product.name === item.name
+                            )?.authorized
                               ? styles.feature__icon
                               : styles.feature__icon__disabled
                           } bg-body p-4 mb-5 text-decoration-none rounded-4`}
                         >
-                          {user?.data?.allocatedProducts?.find(
-                            (item: any) => product.name === item.productName
-                          ).selected
+                          {org?.data?.organizationProducts?.find(
+                            (item: any) => product.name === item.name
+                          )?.authorized
                             ? product.icon
                             : product.iconDisabled}
                           <span

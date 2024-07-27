@@ -13,7 +13,6 @@ import {
 
 const AppLauncher = () => {
   const { data: org } = useGetOrgDetailsQuery(null);
-  const { data: user } = useGetUserDetailsQuery(null);
   const featureList = ClientFeatureList();
   const { subdomain } = cookie;
 
@@ -47,9 +46,9 @@ const AppLauncher = () => {
                     key={item.label}
                     md={6}
                     className={`${
-                      user?.data?.allocatedProducts?.find(
-                        (product: any) => item.name === product.productName
-                      ).selected
+                      org?.data?.organizationProducts?.find(
+                        (product: any) => item.name === product.name
+                      )?.authorized
                         ? styles.app__launcher__link
                         : styles.app__launcher__link__disabled
                     } rounded-4`}
@@ -60,9 +59,9 @@ const AppLauncher = () => {
                       className="d-flex flex-column py-3 text-decoration-none"
                       aria-label={item.label}
                     >
-                      {user?.data?.allocatedProducts?.find(
-                        (product: any) => item.name === product.productName
-                      ).selected
+                      {org?.data?.organizationProducts?.find(
+                        (product: any) => item.name === product.name
+                      )?.authorized
                         ? item.iconlarge
                         : item.iconLargeDisabled}
                       <span
@@ -84,9 +83,9 @@ const AppLauncher = () => {
             })}
           </Row>
         </Container>
-        {org?.data?.organizationProducts?.map(
-          (feature: any) => feature.name === "SETTINGS"
-        ) ? (
+        {org?.data?.organizationProducts?.find(
+          (item: any) => "SETTINGS" === item.name
+        )?.authorized ? (
           <div className="border-top d-flex justify-content-end p-xxl-4 p-xl-3">
             <Link
               target="_blank"
