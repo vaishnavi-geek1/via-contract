@@ -6,12 +6,13 @@ import { SideNavData } from "../Sidebar/SideNavData";
 import { usePathname } from "next/navigation";
 import ClientFeatureList from "@/components/AppLauncher/ClientFeatureList";
 import cookie from "@/lib/cookie";
-import { useGetUserDetailsQuery } from "@/store/features/api/apiSlice";
+import { useGetOrgDetailsQuery, useGetUserDetailsQuery } from "@/store/features/api/apiSlice";
 
 const MobileMenu = () => {
   const currentPath = usePathname();
   const featureList = ClientFeatureList();
-  const { data: user } = useGetUserDetailsQuery(null);
+  
+  const { data: org } = useGetOrgDetailsQuery(null);
 
   const d = new Date();
   let currentYear = d.getFullYear();
@@ -71,9 +72,9 @@ const MobileMenu = () => {
                 <Dropdown.Item
                   key={item.label}
                   className={`${
-                    user?.data?.allocatedProducts?.find(
-                      (product: any) => item.name === product.productName
-                    ).selected
+                    org?.data?.organizationProducts?.find(
+                      (product: any) => item.name === product.name
+                    )?.authorized
                       ? ""
                       : styles.app__launcher__link__disabled
                   } bg-body px-4`}
@@ -82,9 +83,9 @@ const MobileMenu = () => {
                     className="text-decoration-none text-dark "
                     href={`https://${item.subDomain}`}
                   >
-                    {user?.data?.allocatedProducts?.find(
-                      (product: any) => item.name === product.productName
-                    ).selected
+                    {org?.data?.organizationProducts?.find(
+                      (product: any) => item.name === product.name
+                    )?.authorized
                       ? item.iconsmall
                       : item.iconSmallDisabled}
 
