@@ -19,7 +19,7 @@ export async function middleware(request: NextRequest) {
         },
       }
     );
-
+    
     const auth = await apiResponse.json();
 
     if (auth.status === "Success") {
@@ -40,10 +40,7 @@ export async function middleware(request: NextRequest) {
 
       const userDetails = await userResponse.json();
       try {
-        // if (userDetails?.data?.userRole?.id==1 && request.nextUrl.pathname.startsWith("/intl")) {
-        //   return NextResponse.redirect(new URL("/restrict-access", request.url));
-        // }
-        if (userDetails?.data?.userRole?.id==3 && request.nextUrl.pathname.startsWith("/")) {
+        if (userDetails?.data?.userRole?.id == 3 && !request.nextUrl.pathname.startsWith("/restrict-access")) {
           return NextResponse.redirect(new URL("/restrict-access", request.url));
         }
       } catch (error) {
@@ -114,13 +111,15 @@ export async function middleware(request: NextRequest) {
   return response;
 }
 
-// export const config = {
-//   matcher: [
-//     "/dashboard/",
-//     "/dashboard/(.*)",
-//     "/contracts",
-//     "/contracts/(.*)",
-//     "/organizations",
-//     "/organizations/(.*)",
-//   ],
-// };
+export const config = {
+  matcher: [
+    "/",
+    "/(.*)",
+    "/dashboard/",
+    "/dashboard/(.*)",
+    "/contracts",
+    "/contracts/(.*)",
+    "/organizations",
+    "/organizations/(.*)",
+  ],
+};
