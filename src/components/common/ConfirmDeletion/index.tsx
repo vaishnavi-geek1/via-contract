@@ -41,12 +41,13 @@ const ConfirmDeletion = ({
   const onSubmit = async () => {
     try {
       const response: any = await handleDelete(deleteArgs);
-      if (redirectPath) {
+      console.log(response, "deltete response");
+      if (redirectPath && isSuccess) {
         router.push(redirectPath);
       }
       handleClose();
       reset();
-      setApiResponseMsg(response?.message);
+      setApiResponseMsg(response?.error?.data?.error[0]?.message);
       toggleShowToast();
     } catch (error: any) {
       console.log("error", error);

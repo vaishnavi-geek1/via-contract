@@ -392,6 +392,13 @@ const CreateOrganization = ({ show, handleClose }: PropType) => {
             </div>
           </Form>
         </Offcanvas.Body>
+        <ToastNotification
+          show={showToast}
+          toggleShow={toggleShowToast}
+          title="Partner Organization"
+          message={apiResponseMsg}
+          type={isSuccess ? "success" : "danger"}
+        />
       </Offcanvas>
       <ToastNotification
         show={showToast}

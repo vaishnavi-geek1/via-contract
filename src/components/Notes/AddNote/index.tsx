@@ -182,6 +182,13 @@ const AddNote = ({ show, handleClose, partnerOrgIds, orgNoteId }: PropType) => {
             </Button>
           </div>
         </Offcanvas.Body>
+        <ToastNotification
+          show={showToast}
+          toggleShow={toggleShowToast}
+          title="Internal Note"
+          message={apiResponseMsg}
+          type={isAdded || isUpdated ? "success" : "danger"}
+        />
       </Offcanvas>
       <ToastNotification
         show={showToast}

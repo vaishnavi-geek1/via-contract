@@ -262,6 +262,13 @@ const AddContact = ({
             </Button>
           </div>
         </Offcanvas.Body>
+        <ToastNotification
+          show={showToast}
+          toggleShow={toggleShowToast}
+          title="Contacts"
+          message={apiResponseMsg}
+          type={isAdded || isUpdated ? "success" : "danger"}
+        />
       </Offcanvas>
       <ToastNotification
         show={showToast}
