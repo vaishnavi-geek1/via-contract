@@ -59,7 +59,7 @@ const Page = () => {
   const [associateValueError, setAssociateValueError] = useState("");
   const [contactValueError, setContactValueError] = useState("");
   const [primaryContacts, setPrimaryContacts] = useState([]);
-  const [addContract, { isLoading: isAddingLoad, isSuccess }] =
+  const [addContract, { isLoading: isAddingLoad, isSuccess, isError }] =
     useAddContractsMutation();
   const [addConRes, setAddConRes] = useState("");
   const { data: orgs } = useGetPartnerOrgsQuery(null);
@@ -227,6 +227,7 @@ const Page = () => {
 
   let checkContractType = watch("contractType");
   const onSubmit: SubmitHandler<ContractSchema> = async (data) => {
+    setApiResponseMsg('')
     let partnerOrgGuid = orgs?.data?.filter(
       (item: any) => item?.orgName === associateValue
     );
@@ -283,7 +284,9 @@ const Page = () => {
           toggleShowToast();
         } catch (error: any) {
           console.log("error", error);
-          setApiResponseMsg(error?.data?.error[0]?.message);
+          if(error?.data?.error[0]?.message === 'Access is denied'){
+            setApiResponseMsg(error?.data?.error[0]?.message);
+          }
           toggleShowToast();
         }
       }
@@ -1041,7 +1044,7 @@ const Page = () => {
           show={showToast}
           toggleShow={toggleShowToast}
           title="Create Contract"
-          message={isSuccess ? "Contract Created" : "Error Creating"}
+          message={isSuccess ? "Contract Created" : apiResponseMsg ? apiResponseMsg : "Error Creating"}
           type={isSuccess ? "success" : "danger"}
         />
       </main>
