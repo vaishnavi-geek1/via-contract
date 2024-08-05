@@ -6,13 +6,17 @@ import { SideNavData } from "../Sidebar/SideNavData";
 import { usePathname } from "next/navigation";
 import ClientFeatureList from "@/components/AppLauncher/ClientFeatureList";
 import cookie from "@/lib/cookie";
-import { useGetOrgDetailsQuery, useGetUserDetailsQuery } from "@/store/features/api/apiSlice";
+import {
+  useGetOrgDetailsQuery,
+  useGetUserDetailsQuery,
+} from "@/store/features/api/apiSlice";
 
 const MobileMenu = () => {
   const currentPath = usePathname();
   const featureList = ClientFeatureList();
-  
+
   const { data: org } = useGetOrgDetailsQuery(null);
+  const { data: user } = useGetUserDetailsQuery(null);
 
   const d = new Date();
   let currentYear = d.getFullYear();
@@ -62,11 +66,18 @@ const MobileMenu = () => {
         <Stack gap={2}>
           {featureList?.map((item: any) => {
             if (
-              item.allocated &&
-              item.status == "ACTIVE" &&
-              item.name !== "SETTINGS" &&
-              item.name !== "COURSES" &&
-              item.name !== "TRAVEL"
+              user?.data?.userRole?.id === 3
+                ? item.allocated &&
+                  item.status == "ACTIVE" &&
+                  item.name !== "SETTINGS" &&
+                  item.name !== "COURSES" &&
+                  item.name !== "TRAVEL" &&
+                  item.name !== "CONTRACTS"
+                : item.allocated &&
+                  item.status == "ACTIVE" &&
+                  item.name !== "SETTINGS" &&
+                  item.name !== "COURSES" &&
+                  item.name !== "TRAVEL"
             ) {
               return (
                 <Dropdown.Item

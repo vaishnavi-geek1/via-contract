@@ -8,11 +8,15 @@ import ClientFeatureList from "@/components/AppLauncher/ClientFeatureList";
 import { FooterArtwork } from "@/components/svgs";
 import Header from "@/components/Header";
 import cookie from "@/lib/cookie";
-import { useGetOrgDetailsQuery } from "@/store/features/api/apiSlice";
+import {
+  useGetOrgDetailsQuery,
+  useGetUserDetailsQuery,
+} from "@/store/features/api/apiSlice";
 
 const Page = () => {
   const products = ClientFeatureList();
   const { data: org } = useGetOrgDetailsQuery(null);
+  const { data: user } = useGetUserDetailsQuery(null);
 
   const { subdomain } = cookie;
 
@@ -61,11 +65,18 @@ const Page = () => {
             <Row>
               {products?.map((product: any) => {
                 if (
-                  product.allocated &&
-                  product.status == "ACTIVE" &&
-                  product.name !== "SETTINGS" &&
-                  product.name !== "COURSES" &&
-                  product.name !== "TRAVEL"
+                  user?.data?.userRole?.id === 3
+                    ? product.allocated &&
+                      product.status == "ACTIVE" &&
+                      product.name !== "SETTINGS" &&
+                      product.name !== "COURSES" &&
+                      product.name !== "TRAVEL" &&
+                      product.name !== "CONTRACTS"
+                    : product.allocated &&
+                      product.status == "ACTIVE" &&
+                      product.name !== "SETTINGS" &&
+                      product.name !== "COURSES" &&
+                      product.name !== "TRAVEL"
                 ) {
                   return (
                     <Col key={product.label} md={6} lg={4}>
