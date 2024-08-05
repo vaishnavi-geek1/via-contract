@@ -38,6 +38,12 @@ export async function middleware(request: NextRequest) {
         }
       );
 
+      const user = await userResponse.json();
+
+      if (user?.data?.userRole?.id == 3) {
+        return NextResponse.redirect(new URL("/restrict-access", request.url));
+      }
+
       const orgResponse = await fetch(
         `${process.env.NEXT_PUBLIC_API_BASEURL}/orgs/settings/v1/orgs/org-details`,
         {
@@ -79,23 +85,23 @@ export async function middleware(request: NextRequest) {
         console.error("Error setting dateFormat:", error);
       }
 
-      const userDetails = await userResponse.json();
+      if (
+        !org?.data?.organizationProducts?.find(
+          (product: any) => product?.name === "CONTRACTS"
+        ).allocated
+      ) {
+        return NextResponse.redirect(new URL("/restrict-access", request.url));
+      }
 
       if (
         !org?.data?.organizationProducts?.find(
           (product: any) => product?.name === "CONTRACTS"
-        ).allocated ||
-        userDetails?.data?.userRole?.id == 3
+        ).authorized
       ) {
         return NextResponse.redirect(new URL("/restrict-access", request.url));
       }
     } else {
-      return NextResponse.redirect(
-        new URL(
-          `https://www.${process.env.NEXT_PUBLIC_LOGIN_URL!}`,
-          request.url
-        )
-      );
+      return NextResponse.redirect(new URL("/restrict-access", request.url));
     }
   } else {
     return NextResponse.redirect(
