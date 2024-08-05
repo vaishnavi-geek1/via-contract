@@ -19,7 +19,7 @@ export async function middleware(request: NextRequest) {
         },
       }
     );
-    
+
     const auth = await apiResponse.json();
 
     if (auth.status === "Success") {
@@ -37,15 +37,6 @@ export async function middleware(request: NextRequest) {
           },
         }
       );
-
-      const userDetails = await userResponse.json();
-      try {
-        if (userDetails?.data?.userRole?.id == 3 && !request.nextUrl.pathname.startsWith("/restrict-access")) {
-          return NextResponse.redirect(new URL("/restrict-access", request.url));
-        }
-      } catch (error) {
-        console.error("userDetails",error);
-      }
 
       const orgResponse = await fetch(
         `${process.env.NEXT_PUBLIC_API_BASEURL}/orgs/settings/v1/orgs/org-details`,
@@ -76,22 +67,25 @@ export async function middleware(request: NextRequest) {
         console.error("Error setting productId:", error);
       }
 
-       try {
-         response.cookies.set(
-           "dateFormat",
-           org?.data?.dateFormat?.dateFormatValue,
-           {
-             path: "/",
-           }
-         );
-       } catch (error) {
-         console.error("Error setting dateFormat:", error);
-       }
+      try {
+        response.cookies.set(
+          "dateFormat",
+          org?.data?.dateFormat?.dateFormatValue,
+          {
+            path: "/",
+          }
+        );
+      } catch (error) {
+        console.error("Error setting dateFormat:", error);
+      }
+
+      const userDetails = await userResponse.json();
 
       if (
         !org?.data?.organizationProducts?.find(
           (product: any) => product?.name === "CONTRACTS"
-        ).allocated
+        ).allocated ||
+        userDetails?.data?.userRole?.id == 3
       ) {
         return NextResponse.redirect(new URL("/restrict-access", request.url));
       }
@@ -104,9 +98,9 @@ export async function middleware(request: NextRequest) {
       );
     }
   } else {
-    // return NextResponse.redirect(
-    //   new URL(`https://www.${process.env.NEXT_PUBLIC_LOGIN_URL!}`, request.url)
-    // );
+    return NextResponse.redirect(
+      new URL(`https://www.${process.env.NEXT_PUBLIC_LOGIN_URL!}`, request.url)
+    );
   }
   return response;
 }
@@ -115,7 +109,6 @@ export const config = {
   matcher: [
     "/",
     "/dashboard/",
-    "/dashboard/(.*)",
     "/contracts",
     "/contracts/(.*)",
     "/organizations",

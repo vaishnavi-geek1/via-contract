@@ -13,6 +13,7 @@ import {
 
 const AppLauncher = () => {
   const { data: org } = useGetOrgDetailsQuery(null);
+  const { data: user } = useGetUserDetailsQuery(null);
   const featureList = ClientFeatureList();
   const { subdomain } = cookie;
 
@@ -35,11 +36,18 @@ const AppLauncher = () => {
           <Row className="p-xxl-4 p-xl-2">
             {featureList?.map((item: any) => {
               if (
-                item.allocated &&
-                item.status == "ACTIVE" &&
-                item.name !== "SETTINGS" &&
-                item.name !== "COURSES" &&
-                item.name !== "TRAVEL"
+                user?.data?.userRole?.id === 3
+                  ? item.allocated &&
+                    item.status == "ACTIVE" &&
+                    item.name !== "SETTINGS" &&
+                    item.name !== "COURSES" &&
+                    item.name !== "TRAVEL" &&
+                    item.name !== "CONTRACTS"
+                  : item.allocated &&
+                    item.status == "ACTIVE" &&
+                    item.name !== "SETTINGS" &&
+                    item.name !== "COURSES" &&
+                    item.name !== "TRAVEL"
               ) {
                 return (
                   <Col
