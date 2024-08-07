@@ -29,21 +29,6 @@ export async function middleware(request: NextRequest) {
         console.error("Error setting jwtToken:", error);
       }
 
-      const userResponse = await fetch(
-        `${process.env.NEXT_PUBLIC_API_BASEURL}/orgs/settings/v1/orgs/user-details`,
-        {
-          headers: {
-            Authorization: `Bearer ${auth?.data?.jwtToken}`,
-          },
-        }
-      );
-
-      // const user = await userResponse.json();
-
-      // if (user?.data?.userRole?.id == 3) {
-      //   return NextResponse.redirect(new URL("/restrict-access", request.url));
-      // }
-
       const orgResponse = await fetch(
         `${process.env.NEXT_PUBLIC_API_BASEURL}/orgs/settings/v1/orgs/org-details`,
         {
@@ -85,6 +70,23 @@ export async function middleware(request: NextRequest) {
         console.error("Error setting dateFormat:", error);
       }
 
+      const userResponse = await fetch(
+        `${process.env.NEXT_PUBLIC_API_BASEURL}/orgs/settings/v1/orgs/user-details`,
+        {
+          headers: {
+            Authorization: `Bearer ${auth?.data?.jwtToken}`,
+          },
+        }
+      );
+
+      const user = await userResponse.json();
+
+      if (user?.data?.userRole?.id == 3) {
+        console.log("test");
+
+        return NextResponse.redirect(new URL("/restrict-access", request.url));
+      }
+
       if (
         !org?.data?.organizationProducts?.find(
           (product: any) => product?.name === "CONTRACTS"
@@ -98,6 +100,8 @@ export async function middleware(request: NextRequest) {
           (product: any) => product?.name === "CONTRACTS"
         ).authorized
       ) {
+        console.log("hello world");
+
         return NextResponse.redirect(new URL("/restrict-access", request.url));
       }
     } else {
