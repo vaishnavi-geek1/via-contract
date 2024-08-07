@@ -49,6 +49,7 @@ const BalanceTracker = () => {
             },
             angleKey: "noOfStudents",
             innerRadiusRatio: 0.7,
+            fills: ['#DDAF64', '#6DA6C2'],
             innerLabels: [
               {
                 text: "Students",
@@ -73,6 +74,7 @@ const BalanceTracker = () => {
       setOptions(initialOptions);
     }
   }, [balanceTracker]);
+  
   const total = options?.data?.[0]?.noOfStudents + options?.data?.[1]?.noOfStudents
   const incomingPercent = ((options?.data?.[0]?.noOfStudents / total) * 100).toFixed(2)
   const outgoingPercent = ((options?.data?.[1]?.noOfStudents / total) * 100).toFixed(2)
