@@ -38,11 +38,11 @@ export async function middleware(request: NextRequest) {
         }
       );
 
-      const user = await userResponse.json();
+      // const user = await userResponse.json();
 
-      if (user?.data?.userRole?.id == 3) {
-        return NextResponse.redirect(new URL("/restrict-access", request.url));
-      }
+      // if (user?.data?.userRole?.id == 3) {
+      //   return NextResponse.redirect(new URL("/restrict-access", request.url));
+      // }
 
       const orgResponse = await fetch(
         `${process.env.NEXT_PUBLIC_API_BASEURL}/orgs/settings/v1/orgs/org-details`,
