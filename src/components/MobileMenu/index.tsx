@@ -79,26 +79,22 @@ const MobileMenu = () => {
                   item.name !== "COURSES" &&
                   item.name !== "TRAVEL"
             ) {
+              const isAuthorized = org?.data?.organizationProducts?.find(
+                (product: any) => item.name === product.name
+              )?.authorized;
               return (
                 <Dropdown.Item
                   key={item.label}
                   className={`${
-                    org?.data?.organizationProducts?.find(
-                      (product: any) => item.name === product.name
-                    )?.authorized
-                      ? ""
-                      : styles.app__launcher__link__disabled
+                    isAuthorized ? "" : styles.app__launcher__link__disabled
                   } bg-body px-4`}
                 >
                   <Link
                     className="text-decoration-none text-dark "
                     href={`https://${item.subDomain}`}
+                    onClick={(event) => !isAuthorized && event.preventDefault()}
                   >
-                    {org?.data?.organizationProducts?.find(
-                      (product: any) => item.name === product.name
-                    )?.authorized
-                      ? item.iconsmall
-                      : item.iconSmallDisabled}
+                    {isAuthorized ? item.iconsmall : item.iconSmallDisabled}
 
                     <span className="ps-2">{item.label}</span>
                     <span className={`d-flex ps-4 ms-2 ${styles.description}`}>

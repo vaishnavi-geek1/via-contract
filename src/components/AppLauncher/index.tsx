@@ -49,29 +49,34 @@ const AppLauncher = () => {
                     item.name !== "COURSES" &&
                     item.name !== "TRAVEL"
               ) {
+                const isAuthorized = org?.data?.organizationProducts?.find(
+                  (product: any) => item.name === product.name
+                )?.authorized;
                 return (
                   <Col
                     key={item.label}
                     md={6}
                     className={`${
-                      org?.data?.organizationProducts?.find(
-                        (product: any) => item.name === product.name
-                      )?.authorized
+                      isAuthorized
                         ? styles.app__launcher__link
                         : styles.app__launcher__link__disabled
                     } rounded-4`}
                   >
                     <Link
                       target="_blank"
+                      title={
+                        isAuthorized
+                          ? `Go to ${item.label}`
+                          : `You are not authorized to access ${item.label}`
+                      }
                       href={`${item.productLink}`}
+                      onClick={(event) =>
+                        !isAuthorized && event.preventDefault()
+                      }
                       className="d-flex flex-column py-3 text-decoration-none"
                       aria-label={item.label}
                     >
-                      {org?.data?.organizationProducts?.find(
-                        (product: any) => item.name === product.name
-                      )?.authorized
-                        ? item.iconlarge
-                        : item.iconLargeDisabled}
+                      {isAuthorized ? item.iconlarge : item.iconLargeDisabled}
                       <span
                         className={` mt-xxl-2 mt-xl-1 ${styles.iconlabel} ${nunito.className}`}
                       >

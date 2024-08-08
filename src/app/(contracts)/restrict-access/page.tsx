@@ -78,27 +78,32 @@ const Page = () => {
                       product.name !== "COURSES" &&
                       product.name !== "TRAVEL"
                 ) {
+                  const isAuthorized = org?.data?.organizationProducts?.find(
+                    (item: any) => product.name === item.name
+                  )?.authorized;
                   return (
                     <Col key={product.label} md={6} lg={4}>
                       <Link
                         target="_blank"
+                        title={
+                          isAuthorized
+                            ? `Go to ${product.label}`
+                            : `You are not authorized to access ${product.label}`
+                        }
                         href={product.productLink!}
+                        onClick={(event) =>
+                          !isAuthorized && event.preventDefault()
+                        }
                         className="text-decoration-none text-dark"
                       >
                         <div
                           className={`${
-                            org?.data?.organizationProducts?.find(
-                              (item: any) => product.name === item.name
-                            )?.authorized
+                            isAuthorized
                               ? styles.feature__icon
                               : styles.feature__icon__disabled
                           } bg-body p-4 mb-5 text-decoration-none rounded-4`}
                         >
-                          {org?.data?.organizationProducts?.find(
-                            (item: any) => product.name === item.name
-                          )?.authorized
-                            ? product.icon
-                            : product.iconDisabled}
+                          {isAuthorized ? product.icon : product.iconDisabled}
                           <span
                             className={`${nunito.className} ${styles.label} pt-3 pb-2`}
                           >
