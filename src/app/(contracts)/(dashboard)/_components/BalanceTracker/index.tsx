@@ -76,8 +76,9 @@ const BalanceTracker = () => {
   }, [balanceTracker]);
   
   const total = options?.data?.[0]?.noOfStudents + options?.data?.[1]?.noOfStudents
-  const incomingPercent = ((options?.data?.[0]?.noOfStudents / total) * 100).toFixed(2)
-  const outgoingPercent = ((options?.data?.[1]?.noOfStudents / total) * 100).toFixed(2)
+
+  const incomingPercent:any = options?.data?.[0]?.noOfStudents > 0 ? ((options?.data?.[0]?.noOfStudents / total) * 100).toFixed(2) : 0
+  const outgoingPercent:any = options?.data?.[1]?.noOfStudents > 0 ? ((options?.data?.[1]?.noOfStudents / total) * 100).toFixed(2) : 0
 
   return (
     <div className="bg-body rounded-4 shadow mt-4">
@@ -112,14 +113,26 @@ const BalanceTracker = () => {
                   <div className={styles.legend__incoming}></div>
                   <div className={styles.legend__wrapper}>
                     <span>Incoming</span>
-                    <span>{`${incomingPercent}% • ${options?.data?.[0]?.noOfStudents}`}</span>
+                    <span>
+                      {incomingPercent > 0 ?
+                        `${incomingPercent}% • ${options?.data?.[0]?.noOfStudents}`
+                      :
+                        `0 • ${options?.data?.[0]?.noOfStudents}`
+                      }
+                    </span>
                   </div>
                 </div>
                 <div className="d-flex gap-3">
                   <div className={styles.legend__outgoing}></div>
                   <div className={styles.legend__wrapper}>
                     <span>Outgoing</span>
-                    <span>{`${outgoingPercent}% • ${options?.data?.[1]?.noOfStudents}`}</span>
+                    <span>
+                      {outgoingPercent > 0 ?
+                        `${outgoingPercent}% • ${options?.data?.[1]?.noOfStudents}`
+                      :
+                        `0 • ${options?.data?.[1]?.noOfStudents}`
+                      }
+                    </span>
                   </div>
                 </div>
               </div>
