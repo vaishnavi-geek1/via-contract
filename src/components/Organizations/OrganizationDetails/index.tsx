@@ -126,7 +126,6 @@ const OrganizationDetails = ({ partnerOrgId }: { partnerOrgId: string }) => {
   };
 
   const onSubmit = async (data: any) => {
-    console.log("partnerOrgId", partnerOrgId);
     const partnerOrgData = {
       guid: partnerOrgId,
       orgName: data.orgName,

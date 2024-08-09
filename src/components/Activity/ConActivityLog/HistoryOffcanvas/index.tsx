@@ -20,7 +20,6 @@ const HistoryOffcanvas = ({ itemName, show, url, handleClose }: PropType) => {
     isLoading,
     isFetching,
   } = useGetDocumentLogDetailQuery(url) as any;
-  console.log(history);
 
   const _mapHistory = (data: any) => {
     let createDate = `${data?.createDate} @${data?.createTime}`;

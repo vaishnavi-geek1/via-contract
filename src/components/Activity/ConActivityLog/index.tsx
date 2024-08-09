@@ -104,7 +104,6 @@ const ConActivityLog = ({ contractId }: { contractId: string }) => {
         }
       },
       valueGetter: (params: any) => (
-        console.log(params),
         {
           url: params?.data?.url,
           itemName: params?.data?.itemName,

@@ -284,7 +284,6 @@ const ContractsDetails = ({ contractId }: { contractId: string }) => {
     return dateObj;
   };
 
-  console.log(uniqueId, "uniqueId");
   return (
     <div className="bg-body p-4 border-start border-end border-bottom rounded shadow">
       <Form>

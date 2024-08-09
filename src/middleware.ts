@@ -82,8 +82,6 @@ export async function middleware(request: NextRequest) {
       }
 
       if (user?.data?.userRole?.id == 3) {
-        console.log("test");
-
         return NextResponse.redirect(new URL("/restrict-access", request.url));
       }
 
@@ -100,8 +98,6 @@ export async function middleware(request: NextRequest) {
           (product: any) => product?.name === "CONTRACTS"
         ).authorized
       ) {
-        console.log("hello world");
-
         return NextResponse.redirect(new URL("/restrict-access", request.url));
       }
     } else {

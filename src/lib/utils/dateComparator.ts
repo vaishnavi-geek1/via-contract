@@ -23,8 +23,6 @@ export const dateComparator = (
 
   const cellDate = new Date(year, month, day);
 
-  console.log(cellDate, "cellDate");
-
   if (cellDate < filterLocalDateAtMidnight) {
     return -1;
   } else if (cellDate > filterLocalDateAtMidnight) {
