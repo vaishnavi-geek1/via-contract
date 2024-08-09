@@ -29,6 +29,17 @@ export async function middleware(request: NextRequest) {
         console.error("Error setting jwtToken:", error);
       }
 
+      const userResponse = await fetch(
+        `${process.env.NEXT_PUBLIC_API_BASEURL}/orgs/settings/v1/orgs/user-details`,
+        {
+          headers: {
+            Authorization: `Bearer ${auth?.data?.jwtToken}`,
+          },
+        }
+      );
+
+      const user = await userResponse.json();
+
       const orgResponse = await fetch(
         `${process.env.NEXT_PUBLIC_API_BASEURL}/orgs/settings/v1/orgs/org-details`,
         {
@@ -70,17 +81,6 @@ export async function middleware(request: NextRequest) {
         console.error("Error setting dateFormat:", error);
       }
 
-      const userResponse = await fetch(
-        `${process.env.NEXT_PUBLIC_API_BASEURL}/orgs/settings/v1/orgs/user-details`,
-        {
-          headers: {
-            Authorization: `Bearer ${auth?.data?.jwtToken}`,
-          },
-        }
-      );
-
-      const user = await userResponse.json();
-
       if (user?.data?.userRole?.id == 3) {
         console.log("test");
 
@@ -115,13 +115,13 @@ export async function middleware(request: NextRequest) {
   return response;
 }
 
-export const config = {
-  matcher: [
-    "/",
-    "/dashboard/",
-    "/contracts",
-    "/contracts/(.*)",
-    "/organizations",
-    "/organizations/(.*)",
-  ],
-};
+// export const config = {
+//   matcher: [
+//     "/",
+//     "/dashboard/",
+//     "/contracts",
+//     "/contracts/(.*)",
+//     "/organizations",
+//     "/organizations/(.*)",
+//   ],
+// };
