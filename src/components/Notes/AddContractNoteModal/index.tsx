@@ -101,6 +101,7 @@ const AddContractNoteModal = ({
       console.log("error", error);
       setApiResponseMsg(error?.data?.error[0]?.message);
       toggleShowToast();
+      onCancel()
     }
   };
 
