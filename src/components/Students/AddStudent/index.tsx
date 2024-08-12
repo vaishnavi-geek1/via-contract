@@ -165,6 +165,7 @@ const AddStudent = ({ show, handleClose, contractId, studentId }: PropType) => {
       console.log("error", error);
       setApiResponseMsg(error?.data?.error[0]?.message);
       toggleShowToast();
+      handleClose();
     }
   };
 
