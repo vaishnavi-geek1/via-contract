@@ -357,7 +357,7 @@ const Page = () => {
                   Contracts
                 </h1>
                 <p className="mx-1">
-                  {conInsights?.data?.newContracts} Total Contracts
+                  {conInsights?.data?.newContracts + conInsights?.data?.expiringContracts} Total Contracts
                 </p>
               </div>
 
