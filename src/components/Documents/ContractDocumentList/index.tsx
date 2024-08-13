@@ -2,7 +2,7 @@ import React, { useEffect, useMemo, useRef, useState } from "react";
 import styles from "./styles.module.css";
 import Search from "@/components/common/Forms/Search";
 import {
-  useDeleteOrgDocumentMutation,
+  useDeleteConDocumentMutation,
   useGetConDocumentsQuery,
 } from "@/store/features/api/apiSlice";
 import { Button, Col, Dropdown, ListGroup, OverlayTrigger, Row, Tooltip } from "react-bootstrap";
@@ -25,7 +25,7 @@ const ContractDocumentList = ({ contractId }: { contractId: string }) => {
   const [selectedDocument, setSelectedDocument] = useState<string | any>("");
   const [selectedDocumentRecord, setSelectedDocumentRecord] = useState<string | any>("");
   const [deleteDocument, { isLoading: isDeleting, isSuccess: isDeleted }] =
-    useDeleteOrgDocumentMutation();
+    useDeleteConDocumentMutation();
   const [searchResults, setSearchResults] = useState([]);
   const [deleteArgs, setDeleteArgs] = useState({});
   const [showDelete, setShowDelete] = useState(false);
@@ -252,7 +252,7 @@ const ContractDocumentList = ({ contractId }: { contractId: string }) => {
         };
 
         fetch(
-          `${process.env.NEXT_PUBLIC_API_BASEURL}/cms/contracts/v1/admin-orgs/${orgId}/partner-orgs/${partnerOrgId}/documents/bulk-download`,
+          `${process.env.NEXT_PUBLIC_API_BASEURL}/cms/contracts/v1/admin-orgs/${orgId}/partner-orgs/${partnerOrgId}/contract-documents/bulk-download`,
           {
             method: "POST",
             headers: {
