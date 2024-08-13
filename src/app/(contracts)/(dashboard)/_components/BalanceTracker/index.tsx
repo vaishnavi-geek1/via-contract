@@ -1,6 +1,6 @@
 import { nunito } from "@/app/fonts";
 import styles from "./styles.module.css";
-import { AgChartsReact } from "ag-charts-react";
+import { AgCharts } from 'ag-charts-react';
 import { useEffect, useMemo, useState } from "react";
 import { Team } from "@/components/svgs";
 import { useGetBalanceTrackerQuery } from "@/store/features/api/apiSlice";
@@ -42,7 +42,7 @@ const BalanceTracker = () => {
         },
         series: [
           {
-            type: "pie",
+            type: "donut",
             calloutLabelKey: "type",
             calloutLabel: {
               enabled: false,
@@ -105,7 +105,7 @@ const BalanceTracker = () => {
         ) : (
           <Row className="d-flex align-items-center justify-content-center pb-2">
             <Col className={styles.pie__chart}>
-              <AgChartsReact options={options} />
+              <AgCharts options={options} />
             </Col>
             <Col className={styles.legend_container}>
               <div>

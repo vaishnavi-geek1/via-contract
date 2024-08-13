@@ -2,7 +2,7 @@ import { nunito } from "@/app/fonts";
 import styles from "./styles.module.css";
 import { ExpContracts } from "@/components/svgs";
 import React, { useEffect, useState } from "react";
-import { AgChartsReact } from "ag-charts-react";
+import { AgCharts } from 'ag-charts-react';
 import { useGetActiveContractsQuery } from "@/store/features/api/apiSlice";
 
 const ActiveContracts = () => {
@@ -58,8 +58,8 @@ const ActiveContracts = () => {
               maxLength: 25,
             },
             marker: {
-              size: 16,
-              shape: "",
+              size: 25,
+              shape: "square",
             },
           },
         },
@@ -86,7 +86,7 @@ const ActiveContracts = () => {
             Error fetching contracts. Please try again later.
           </div>
         ) : (
-          <AgChartsReact options={options} />
+          <AgCharts options={options} />
         )}
       </div>
     </div>

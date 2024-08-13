@@ -118,7 +118,7 @@ const ExpiringContracts = () => {
           />
         </div>
       </div>
-      <div className="px-3 py-2 ag-theme-alpine" style={{ height: 235 }}>
+      <div className="px-3 py-2 ag-theme-alpine" style={{ height: 275 }}>
         {isError ? (
           <div className="d-flex justify-content-center align-items-center h-100">
             Error fetching contracts. Please try again later.
