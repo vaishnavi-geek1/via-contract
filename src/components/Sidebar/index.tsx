@@ -25,6 +25,7 @@ const SidebarNav = () => {
   const d = new Date();
   let currentYear = d.getFullYear();
   const { subdomain } = cookie;
+
   return (
     <aside className={`sidebar d-none d-md-block`} data-collapse={isOpen}>
       <nav className="h-100 d-flex flex-column justify-content-between">
@@ -91,8 +92,8 @@ const SidebarNav = () => {
                 <span>
                   {
                     org?.data?.organizationProducts?.find(
-                      (feature: any) => feature.name === "INBOUND"
-                    )?.label
+                      (feature: any) => feature.name === "CONTRACTS"
+                    )?.description
                   }
                 </span>
               )}
