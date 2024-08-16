@@ -29,6 +29,10 @@ const HistoryOffcanvas = ({ itemName, show, url, handleClose }: PropType) => {
     let effectiveDate = data?.fieldCurrentState?.effectiveDate;
     let expiryDate = data?.fieldCurrentState?.expiryDate;
     let contractType = data?.fieldCurrentState?.contractType;
+    let formattedEffectiveDate = effectiveDate
+      ? effectiveDate.split(",")[0]
+      : null;
+    let formattedExpiryDate = expiryDate ? expiryDate.split(",")[0] : null;
     let totalValue = data?.fieldCurrentState?.totalValue;
     let trackBalances = data?.fieldCurrentState?.trackBalances;
     let trackBy = data?.fieldCurrentState?.trackBy;
@@ -78,6 +82,8 @@ const HistoryOffcanvas = ({ itemName, show, url, handleClose }: PropType) => {
       message,
       noteContent,
       DocName,
+      formattedEffectiveDate,
+      formattedExpiryDate,
     };
 
     return historyObj;
@@ -90,6 +96,8 @@ const HistoryOffcanvas = ({ itemName, show, url, handleClose }: PropType) => {
   }, [history]);
 
   const modifiedArray = getFieldHistory(arrayOfObjects);
+
+  console.log(modifiedArray);
 
   return (
     <>
@@ -136,8 +144,9 @@ const HistoryOffcanvas = ({ itemName, show, url, handleClose }: PropType) => {
                     </Card.Header>
                     <Card.Body>
                       {item?.message?.value !== "A Note added ." &&
-                        item?.message?.value !== "Document uploaded." && item?.message?.value !==
-                        "A note is updated for a contract."&& (
+                        item?.message?.value !== "Document uploaded." &&
+                        item?.message?.value !==
+                          "A note is updated for a contract." && (
                           <>
                             {!item?.isStudent?.value && (
                               <>
@@ -181,7 +190,7 @@ const HistoryOffcanvas = ({ itemName, show, url, handleClose }: PropType) => {
                                   </span>
                                   <div
                                     className={`px-2 rounded ${
-                                      item?.effectiveDate?.changed
+                                      item?.formattedEffectiveDate?.changed
                                         ? "bg-warning ms-1"
                                         : ""
                                     }`}
@@ -197,7 +206,7 @@ const HistoryOffcanvas = ({ itemName, show, url, handleClose }: PropType) => {
                                   </span>
                                   <div
                                     className={`px-2 rounded ${
-                                      item?.expiryDate?.changed
+                                      item?.formattedExpiryDate?.changed
                                         ? "bg-warning ms-1"
                                         : ""
                                     }`}
