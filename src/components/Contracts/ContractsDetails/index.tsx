@@ -169,7 +169,7 @@ const ContractsDetails = ({ contractId }: { contractId: string }) => {
           partnerOrgId: associateValue,
           primaryContactPersonId: contact,
         },
-        trackBalances: onTrackCheck,
+        trackBalances: checkContractType?.label === "General" ? false : onTrackCheck,
         balance: {
           incomingBalance: data?.inComingBalance,
           outgoingBalance: data?.outGoingBalance,
