@@ -61,7 +61,7 @@ const Page = () => {
 
   const contractName = (params: any) => {
     const { contractName, guid } = params.data;
-    return <a href={`/contracts/${guid}`}>{contractName}</a>;
+    return <Link href={`/contracts/${guid}`}>{contractName}</Link>;
   };
 
   const defaultColDef = useMemo(
@@ -344,8 +344,8 @@ const Page = () => {
         <AccessWrapper pageName="contracts" featureName="Contracts">
           <div className="container-fluid px-4 bg-light">
             <Breadcrumb className="pt-3">
-              <Breadcrumb.Item aria-label="Contract Home" href="/">
-                Home
+              <Breadcrumb.Item aria-label="Contract Home">
+                <Link href="/">Home</Link>
               </Breadcrumb.Item>
               <Breadcrumb.Item active>Contracts</Breadcrumb.Item>
             </Breadcrumb>
@@ -357,9 +357,11 @@ const Page = () => {
                   Contracts
                 </h1>
                 <p className="mx-1">
-                  {
-                  (conInsights?.data?.newContracts || conInsights?.data?.expiringContracts) &&
-                   conInsights?.data?.newContracts + conInsights?.data?.expiringContracts} Total Contracts
+                  {(conInsights?.data?.newContracts ||
+                    conInsights?.data?.expiringContracts) &&
+                    conInsights?.data?.newContracts +
+                      conInsights?.data?.expiringContracts}{" "}
+                  Total Contracts
                 </p>
               </div>
 

@@ -9,7 +9,7 @@ import Link from "next/link";
 import ContractsList from "@/components/Contracts/ContractsList";
 import OrganizationDetails from "@/components/Organizations/OrganizationDetails";
 import { useGetPartnerOrgDetailsQuery } from "@/store/features/api/apiSlice";
-import { usePathname, useSearchParams } from "next/navigation";
+import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import OrgInfoMobile from "../../_components/OrgInfoMobile";
 import ContactList from "../../_components/ContactList";
 import DocumentList from "@/components/Documents/DocumentList";
@@ -23,6 +23,7 @@ const Page = ({
   params: { partnerOrgId: string; orgName: string };
 }) => {
   const searchParams = useSearchParams();
+  const router = useRouter();
 
   const selectedTab = searchParams.get("tab") || "contracts";
   const { partnerOrgId } = params;
@@ -75,11 +76,13 @@ const Page = ({
           <div className="container-fluid px-4 w-100  bg-light">
             <OrgInfoMobile partnerOrgId={partnerOrgId} />
             <Breadcrumb className="pt-3 d-none d-sm-block">
-              <Breadcrumb.Item href="/">Home</Breadcrumb.Item>
-              <Breadcrumb.Item href="/organizations">
-                Partner Organizations
+              <Breadcrumb.Item>
+                <Link href="/">Home</Link>
               </Breadcrumb.Item>
-              <Breadcrumb.Item href="#" active>
+              <Breadcrumb.Item>
+                <Link href="/organizations">Partner Organizations</Link>
+              </Breadcrumb.Item>
+              <Breadcrumb.Item active>
                 {partnerOrg?.data.orgName}
               </Breadcrumb.Item>
             </Breadcrumb>
@@ -170,7 +173,10 @@ const Page = ({
         </main>
       </AccessWrapper>
       <div className="d-block d-lg-none p-4 bg-body shadow border-top d-flex align-items-center justify-content-center sticky-bottom">
-        <Button variant="outline-primary" href="/organizations">
+        <Button
+          variant="outline-primary"
+          onClick={() => router.push("/organizations")}
+        >
           <i className="bi bi-chevron-left pe-2"></i>
 
           <span>All Organizations</span>

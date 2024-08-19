@@ -14,13 +14,16 @@ import ExportGridButton from "@/components/common/ExportGridButton";
 import Header from "@/components/Header";
 import { dateComparator } from "@/lib/utils/dateComparator";
 import AccessWrapper from "@/components/AccessWrapper";
+import Link from "next/link";
+import { useRouter } from "next/navigation";
 
 const PartnerOrganization = (params: any) => {
   const { orgId, orgName } = params.data;
-  return <a href={`/organizations/${orgId}`}>{orgName}</a>;
+  return <Link href={`/organizations/${orgId}`}>{orgName}</Link>;
 };
 
 const Page = () => {
+  const router = useRouter();
   const {
     data: orgs,
     isLoading,
@@ -209,7 +212,9 @@ const Page = () => {
         >
           <div className="container-fluid px-4 w-100 bg-light">
             <Breadcrumb className="pt-3">
-              <Breadcrumb.Item href="/">Home</Breadcrumb.Item>
+              <Breadcrumb.Item>
+                <Link href="/">Home</Link>
+              </Breadcrumb.Item>
               <Breadcrumb.Item active>Partner Organizations</Breadcrumb.Item>
             </Breadcrumb>
             <div className="mt-4">
@@ -310,7 +315,7 @@ const Page = () => {
                         </Dropdown.Item>
                         <Dropdown.Item
                           className="text-dark"
-                          href="/organizations/bulk-add"
+                          onClick={() => router.push("/organizations/bulk-add")}
                         >
                           Bulk Add
                         </Dropdown.Item>
