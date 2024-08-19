@@ -98,12 +98,17 @@ const Page = () => {
       <Header />
       <main className="d-flex">
         <Sidebar />
-        <AccessWrapper pageName="bulk add organizations" featureName="Partner Organizations">
+        <AccessWrapper
+          pageName="bulk add organizations"
+          featureName="Partner Organizations"
+        >
           <div className="container-fluid px-4 w-100 bg-light">
             <Breadcrumb className="pt-3">
-              <Breadcrumb.Item href="/">Home</Breadcrumb.Item>
-              <Breadcrumb.Item href="/organizations">
-                Partner Organizations
+              <Breadcrumb.Item>
+                <Link href="/">Home</Link>
+              </Breadcrumb.Item>
+              <Breadcrumb.Item>
+                <Link href="/organizations">Partner Organizations</Link>
               </Breadcrumb.Item>
               <Breadcrumb.Item active>Bulk Add Organizations</Breadcrumb.Item>
             </Breadcrumb>
@@ -229,7 +234,7 @@ const Page = () => {
                         >
                           <Button
                             variant="outline-primary"
-                            href="/organizations"
+                            onClick={() => router.push("/organizations")}
                           >
                             <span>Go Back to Organizations</span>
                           </Button>

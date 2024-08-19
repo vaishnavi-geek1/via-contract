@@ -9,8 +9,10 @@ import { useCallback, useMemo, useRef, useState } from "react";
 import { useGetRecentOrgsQuery } from "@/store/features/api/apiSlice";
 import { ProcessCellForExportParams } from "ag-grid-enterprise";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 
 const RecentOrgs = () => {
+  const router = useRouter();
   const { data: recentOrgs, isLoading, isError } = useGetRecentOrgsQuery([]);
 
   const gridRef = useRef<AgGridReact>(null);
@@ -26,14 +28,15 @@ const RecentOrgs = () => {
   const [rowData, setRowData] = useState([{}]);
 
   const _mapOrgs = (data: any) => {
-    let assignedTo = data?.assignedTo &&
+    let assignedTo =
+      data?.assignedTo &&
       data?.assignedTo?.firstName + " " + data?.assignedTo?.lastName;
     let recentOrg = {
       orgName: data?.orgName,
       activeContractTypes: data?.contractType,
       assignedTo,
       activeContracts: data?.numberOfActiveContracts,
-      guid: data?.guid
+      guid: data?.guid,
     };
 
     return recentOrg;
@@ -58,7 +61,7 @@ const RecentOrgs = () => {
       headerName: "Partner Organization",
       minWidth: 400,
       cellRenderer: renderOrgName,
-      getQuickFilterText: (params: any) => params.data?.orgName
+      getQuickFilterText: (params: any) => params.data?.orgName,
     },
     {
       field: "activeContracts",
@@ -146,9 +149,17 @@ const RecentOrgs = () => {
       </div>
       <div>
         {(!isError || rowData?.length !== 0) && (
-          <Button href="/organizations" variant="link" className="px-4 pb-2">
+          <Button
+            onClick={() => router.push("/organizations")}
+            variant="link"
+            className="px-4 pb-2"
+          >
             <span className={nunito.className}>
-              View All<span aria-hidden="true" className="bi bi-chevron-right ps-2"></span>
+              View All
+              <span
+                aria-hidden="true"
+                className="bi bi-chevron-right ps-2"
+              ></span>
             </span>
           </Button>
         )}

@@ -12,12 +12,14 @@ import TagComponent from "@/components/Tags/TagComponent";
 import { Tag } from "@/types/tag";
 import { useState } from "react";
 import ManageTagsOffcanvas from "@/components/Tags/ManageTagsOffcanvas";
+import { useRouter } from "next/navigation";
 
 type PropType = {
   partnerOrgId: string;
 };
 
 const OrgSidebar = ({ partnerOrgId }: PropType) => {
+  const router = useRouter();
   const { data: partnerOrg } = useGetPartnerOrgDetailsQuery(partnerOrgId);
   const [showManageTags, setShowManageTags] = useState(false);
   const handleShowManageTags = (val: boolean) => {
@@ -28,7 +30,10 @@ const OrgSidebar = ({ partnerOrgId }: PropType) => {
     <aside className={`${styles.sidebar} d-none d-lg-block mb-4 h-100`}>
       <div className="h-100">
         <div className="p-4">
-          <Button variant="outline-primary" href="/organizations">
+          <Button
+            variant="outline-primary"
+            onClick={() => router.push("/organizations")}
+          >
             <span aria-hidden="true" className="bi bi-chevron-left pe-1"></span>
             <span className="fw-bold">Back to Organizations</span>
           </Button>
@@ -44,7 +49,10 @@ const OrgSidebar = ({ partnerOrgId }: PropType) => {
                     query: { tab: "org-details" },
                   }}
                 >
-                  <span aria-hidden="true" className="bi bi-pencil-fill pe-2"></span>
+                  <span
+                    aria-hidden="true"
+                    className="bi bi-pencil-fill pe-2"
+                  ></span>
                   <span>Edit Details</span>
                 </Link>
               </div>
@@ -59,14 +67,20 @@ const OrgSidebar = ({ partnerOrgId }: PropType) => {
                       Website
                     </span>
                     <span>
-                      <span aria-hidden="true" className="bi bi-link pe-2"></span>
+                      <span
+                        aria-hidden="true"
+                        className="bi bi-link pe-2"
+                      ></span>
                       <Link
                         target="_blank"
                         href={`${partnerOrg?.data.website}`}
                       >
                         {partnerOrg?.data.website}
                       </Link>
-                      <span aria-hidden="true" className="bi bi-box-arrow-up-right ps-2"></span>
+                      <span
+                        aria-hidden="true"
+                        className="bi bi-box-arrow-up-right ps-2"
+                      ></span>
                     </span>
                   </div>
                 )}
@@ -76,7 +90,10 @@ const OrgSidebar = ({ partnerOrgId }: PropType) => {
                       Organization Primary Contact
                     </span>
                     <div className="d-flex align-items-start">
-                      <span aria-hidden="true" className="bi bi-person-circle pe-2"></span>
+                      <span
+                        aria-hidden="true"
+                        className="bi bi-person-circle pe-2"
+                      ></span>
                       <div
                         className={`${styles.contact__name} ${styles.text__wrap} d-flex flex-column`}
                       >
@@ -141,9 +158,11 @@ const OrgSidebar = ({ partnerOrgId }: PropType) => {
             </div>
             <span>
               {partnerOrg?.data?.assignedTo ? (
-                partnerOrg?.data?.assignedTo?.firstName.length > 1
-                  ? `${partnerOrg?.data?.assignedTo?.email} (${partnerOrg?.data?.assignedTo?.firstName} ${partnerOrg?.data?.assignedTo?.lastName})`
-                  : `${partnerOrg?.data?.assignedTo?.email}`
+                partnerOrg?.data?.assignedTo?.firstName.length > 1 ? (
+                  `${partnerOrg?.data?.assignedTo?.email} (${partnerOrg?.data?.assignedTo?.firstName} ${partnerOrg?.data?.assignedTo?.lastName})`
+                ) : (
+                  `${partnerOrg?.data?.assignedTo?.email}`
+                )
               ) : (
                 <span>NA</span>
               )}
@@ -153,29 +172,29 @@ const OrgSidebar = ({ partnerOrgId }: PropType) => {
         <div className="p-4">
           {partnerOrg?.data.selectedTagResponseList.tagResponseDTOList.length >
             0 && (
-              <div className="mb-3">
-                <div className="mb-2">
-                  <span>Organization Tags</span>
-                </div>
-                <Row>
-                  {partnerOrg?.data?.selectedTagResponseList.tagResponseDTOList.map(
-                    (tag: Tag) => {
-                      return (
-                        <Col md="auto" key={tag.guid} className="m-1">
-                          <TagComponent
-                            name={tag.name}
-                            emoji={tag.tagEmoji}
-                            bgHexCode={tag.tagColor.bgHexCode}
-                            fontHexCode={tag.tagColor.fontHexCode}
-                          />
-                          {/* <div className={styles.tag__desc}>{tag.description}</div> */}
-                        </Col>
-                      );
-                    }
-                  )}
-                </Row>
+            <div className="mb-3">
+              <div className="mb-2">
+                <span>Organization Tags</span>
               </div>
-            )}
+              <Row>
+                {partnerOrg?.data?.selectedTagResponseList.tagResponseDTOList.map(
+                  (tag: Tag) => {
+                    return (
+                      <Col md="auto" key={tag.guid} className="m-1">
+                        <TagComponent
+                          name={tag.name}
+                          emoji={tag.tagEmoji}
+                          bgHexCode={tag.tagColor.bgHexCode}
+                          fontHexCode={tag.tagColor.fontHexCode}
+                        />
+                        {/* <div className={styles.tag__desc}>{tag.description}</div> */}
+                      </Col>
+                    );
+                  }
+                )}
+              </Row>
+            </div>
+          )}
           <div className="border rounded d-flex justify-content-center mb-3">
             <Button variant="link" onClick={() => handleShowManageTags(true)}>
               <span>Manage Tags</span>
@@ -188,10 +207,10 @@ const OrgSidebar = ({ partnerOrgId }: PropType) => {
               </span>
               <div className="d-flex flex-column">
                 {partnerOrg?.data.addressResponseDTO.address1 ||
-                  partnerOrg?.data.addressResponseDTO.address2 ||
-                  partnerOrg?.data.addressResponseDTO.city ||
-                  partnerOrg?.data.addressResponseDTO.state ||
-                  partnerOrg?.data.addressResponseDTO.country ? (
+                partnerOrg?.data.addressResponseDTO.address2 ||
+                partnerOrg?.data.addressResponseDTO.city ||
+                partnerOrg?.data.addressResponseDTO.state ||
+                partnerOrg?.data.addressResponseDTO.country ? (
                   <>
                     <span>{partnerOrg?.data.addressResponseDTO.address1}</span>
                     <span>{partnerOrg?.data.addressResponseDTO.address2}</span>
