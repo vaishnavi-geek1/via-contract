@@ -30,6 +30,7 @@ import CreateOrganization from "@/components/Organizations/CreateOrganization";
 import Header from "@/components/Header";
 import FileUpload from "@/components/FileUpload";
 import AccessWrapper from "@/components/AccessWrapper";
+import Link from "next/link";
 
 type PropType = {
   show: boolean;
@@ -227,7 +228,7 @@ const Page = () => {
 
   let checkContractType = watch("contractType");
   const onSubmit: SubmitHandler<ContractSchema> = async (data) => {
-    setApiResponseMsg('')
+    setApiResponseMsg("");
     let partnerOrgGuid = orgs?.data?.filter(
       (item: any) => item?.orgName === associateValue
     );
@@ -284,7 +285,7 @@ const Page = () => {
           toggleShowToast();
         } catch (error: any) {
           console.log("error", error);
-          if(error?.data?.error[0]?.message === 'Access is denied'){
+          if (error?.data?.error[0]?.message === "Access is denied") {
             setApiResponseMsg(error?.data?.error[0]?.message);
           }
           toggleShowToast();
@@ -876,11 +877,13 @@ const Page = () => {
         <AccessWrapper pageName="new contract" featureName="Contracts">
           <div className="container-fluid px-4 bg-light">
             <Breadcrumb className="pt-3">
-              <Breadcrumb.Item href="/">Home</Breadcrumb.Item>
-              <Breadcrumb.Item href="/contracts">Contracts</Breadcrumb.Item>
-              <Breadcrumb.Item href="#" active>
-                New Contract
+              <Breadcrumb.Item>
+                <Link href="/">Home</Link>
               </Breadcrumb.Item>
+              <Breadcrumb.Item>
+                <Link href="/contracts">Contracts</Link>
+              </Breadcrumb.Item>
+              <Breadcrumb.Item active>New Contract</Breadcrumb.Item>
             </Breadcrumb>
             <div className="d-xl-flex d-lg-flex d-sm-flex justify-content-between">
               <div>
@@ -1044,7 +1047,13 @@ const Page = () => {
           show={showToast}
           toggleShow={toggleShowToast}
           title="Create Contract"
-          message={isSuccess ? "Contract Created" : apiResponseMsg ? apiResponseMsg : "Error Creating"}
+          message={
+            isSuccess
+              ? "Contract Created"
+              : apiResponseMsg
+              ? apiResponseMsg
+              : "Error Creating"
+          }
           type={isSuccess ? "success" : "danger"}
         />
       </main>

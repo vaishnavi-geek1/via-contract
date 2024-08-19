@@ -68,8 +68,12 @@ const AdminAvatar = () => {
           <span className="pb-2">{user?.data?.permissionGroup?.name}</span>
           <Button
             variant="link"
-            href={`https://${subdomain}.${process.env
-              .NEXT_PUBLIC_ACCOUNT_SETTINGS_URL!}`}
+            onClick={() =>
+              router.push(
+                `https://${subdomain}.${process.env
+                  .NEXT_PUBLIC_ACCOUNT_SETTINGS_URL!}`
+              )
+            }
             className="my-2 py-1 px-3 d-flex align-items-center bg-body text-decoration-none text-dark"
           >
             <span aria-hidden="true" className="bi bi-gear-fill"></span>

@@ -202,13 +202,15 @@ const Page = ({ params }: { params: { contractId: string } }) => {
         <Sidebar />
         <div className="container-fluid px-4 bg-light">
           <Breadcrumb className="pt-3">
-            <Breadcrumb.Item href="/">Home</Breadcrumb.Item>
-            <Breadcrumb.Item href={`/contracts/${contractId}`}>
-              {contractData?.data?.contractName}
+            <Breadcrumb.Item>
+              <Link href="/">Home</Link>
             </Breadcrumb.Item>
-            <Breadcrumb.Item href="#" active>
-              Bulk Add Students
+            <Breadcrumb.Item>
+              <Link href={`/contracts/${contractId}`}>
+                {contractData?.data?.contractName}
+              </Link>
             </Breadcrumb.Item>
+            <Breadcrumb.Item active>Bulk Add Students</Breadcrumb.Item>
           </Breadcrumb>
           <div className="d-xl-flex d-lg-flex d-sm-flex justify-content-between">
             <div>

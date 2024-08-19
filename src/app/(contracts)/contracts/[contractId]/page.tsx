@@ -24,6 +24,7 @@ import Header from "@/components/Header";
 import ContractInfoMobile from "../_components/ContractInfoMobile";
 import ConActivityLog from "@/components/Activity/ConActivityLog";
 import AccessWrapper from "@/components/AccessWrapper";
+import { useRouter } from "next/navigation";
 
 const Page = ({
   params,
@@ -32,6 +33,7 @@ const Page = ({
   params: { contractId: string; name: string };
   searchParams: { [key: string]: string };
 }) => {
+  const router = useRouter();
   const { contractId } = params;
   const { data: contractData } = useGetConDetailsQuery(contractId);
   const selectedTab = searchParams.tab
@@ -197,9 +199,13 @@ const Page = ({
             <div className="mt-2 d-xl-flex d-lg-flex d-md-block justify-content-between">
               <div>
                 <Breadcrumb className="pt-3 d-none d-sm-block">
-                  <Breadcrumb.Item href="/">Home</Breadcrumb.Item>
-                  <Breadcrumb.Item href="/contracts">Contracts</Breadcrumb.Item>
-                  <Breadcrumb.Item href="#" active>
+                  <Breadcrumb.Item>
+                    <Link href="/">Home</Link>
+                  </Breadcrumb.Item>
+                  <Breadcrumb.Item>
+                    <Link href="/contracts">Contracts</Link>
+                  </Breadcrumb.Item>
+                  <Breadcrumb.Item active>
                     {contractData?.data?.contractName}
                   </Breadcrumb.Item>
                 </Breadcrumb>
@@ -297,7 +303,10 @@ const Page = ({
         </main>
       </AccessWrapper>
       <div className="d-block d-lg-none p-4 bg-body shadow border-top d-flex align-items-center justify-content-center sticky-bottom">
-        <Button variant="outline-primary" href="/contracts">
+        <Button
+          variant="outline-primary"
+          onClick={() => router.push("/contracts")}
+        >
           <i className="bi bi-chevron-left pe-2"></i>
           <span>All Contracts</span>
         </Button>
