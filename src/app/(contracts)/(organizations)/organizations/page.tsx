@@ -136,6 +136,13 @@ const Page = () => {
       filterParams: {
         comparator: dateComparator,
       },
+      comparator: (valueA: string, valueB: string) => {
+
+        const dateA = new Date(valueA);
+        const dateB = new Date(valueB);
+
+        return dateA.getTime() - dateB.getTime();
+      },
     },
   ]);
 
