@@ -45,12 +45,18 @@ const ExpiringContracts = () => {
       field: "contractName",
       headerName: "Contract Name",
       cellRenderer: renderContractName,
-      getQuickFilterText: (params: any) => params.data?.contractName
+      getQuickFilterText: (params: any) => params.data?.contractName,
     },
     {
       field: "expiryDate",
       headerName: "Expiry Date",
       cellStyle: { textAlign: "center" },
+      comparator: (valueA: string, valueB: string) => {
+        const dateA = new Date(valueA);
+        const dateB = new Date(valueB);
+
+        return dateA.getTime() - dateB.getTime();
+      },
     },
     {
       field: "contractType",
@@ -69,7 +75,7 @@ const ExpiringContracts = () => {
             contractName: contract.contractName,
             expiryDate: contract.expiryDate,
             contractType: contract.contractType.name,
-            guid: contract?.guid
+            guid: contract?.guid,
           };
         })
       );
@@ -141,7 +147,11 @@ const ExpiringContracts = () => {
         {(!isError || rowData?.length !== 0) && (
           <Button href="/contracts" variant="link" className="px-4 pb-2">
             <span className={nunito.className}>
-              View All<span aria-hidden="true" className="bi bi-chevron-right ps-2"></span>
+              View All
+              <span
+                aria-hidden="true"
+                className="bi bi-chevron-right ps-2"
+              ></span>
             </span>
           </Button>
         )}
