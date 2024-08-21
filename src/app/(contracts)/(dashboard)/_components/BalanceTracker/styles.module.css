@@ -23,9 +23,14 @@
   font-size: 14px;
 }
 
-.pie__chart {
+/* .pie__chart {
   width: 250px;
   height: 290px;
+} */
+
+.pie__chart {
+  height: 290px; /* Increase the height */
+  padding: 0px; /* Add padding if needed */
 }
 
 .legend_container {
