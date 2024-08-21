@@ -36,9 +36,10 @@ const BalanceTracker = () => {
           enabled: true,
         },
         title: {
-          text: "Exchange Balances",
+          text: "Active Exchange Tracking",
           fontSize: 14,
           fontWeight: 600,
+          // margin: 20
         },
         series: [
           {
