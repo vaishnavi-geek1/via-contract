@@ -25,6 +25,9 @@ const SidebarNav = () => {
   const d = new Date();
   let currentYear = d.getFullYear();
   const { subdomain } = cookie;
+  const description = org?.data?.organizationProducts?.find(
+    (feature: any) => feature.name === "CONTRACTS"
+  )?.description
 
   return (
     <aside className={`sidebar d-none d-md-block`} data-collapse={isOpen}>
@@ -85,19 +88,15 @@ const SidebarNav = () => {
             >
               {isLoading ? "Loading..." : org?.data?.name}
             </span>
-            <div className={`${styles.feature__label} me-3`}>
+            {description && <div className={`${styles.feature__label} me-3`}>
               {isLoading ? (
                 <span className="px-5 py-2"></span>
               ) : (
                 <span>
-                  {
-                    org?.data?.organizationProducts?.find(
-                      (feature: any) => feature.name === "CONTRACTS"
-                    )?.description
-                  }
+                  {description}
                 </span>
               )}
-            </div>
+            </div>}
           </div>
           <ul
             className={`${
