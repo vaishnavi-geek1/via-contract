@@ -6,12 +6,11 @@ import Sidebar from "@/components/Sidebar";
 import { Col, Row, Form, Button, Breadcrumb } from "react-bootstrap";
 import "react-datepicker/dist/react-datepicker.css";
 import { useEffect, useState } from "react";
-import { redirect, useRouter } from "next/navigation";
+import { useRouter } from "next/navigation";
 import Image from "next/image";
 import {
   useAddStudentsBulkFilesMutation,
   useGetConDetailsQuery,
-  useGetUserDetailsQuery,
 } from "@/store/features/api/apiSlice";
 import ToastNotification from "@/components/common/ToastNotification";
 import Header from "@/components/Header";
@@ -21,11 +20,6 @@ import ReviewCSV from "./_components/ReviewCSV";
 import Instructions from "./_components/Instructions";
 
 const Page = ({ params }: { params: { contractId: string } }) => {
-  const { data: user } = useGetUserDetailsQuery(null);
-
-  if (user?.data?.userRole?.id === 3) {
-    redirect("/restrict-access");
-  }
   const { contractId } = params;
   const router = useRouter();
   const [position, setPosition] = useState<string | any>("");
