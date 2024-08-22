@@ -27,6 +27,7 @@ import ConActivityLog from "@/components/Activity/ConActivityLog";
 import AccessWrapper from "@/components/AccessWrapper";
 import { useRouter, redirect } from "next/navigation";
 
+
 const Page = ({
   params,
   searchParams,
@@ -34,12 +35,13 @@ const Page = ({
   params: { contractId: string; name: string };
   searchParams: { [key: string]: string };
 }) => {
-  const router = useRouter();
   const { data: user } = useGetUserDetailsQuery(null);
 
   if (user?.data?.userRole?.id === 3) {
     redirect("/restrict-access");
   }
+  
+  const router = useRouter();
   const { contractId } = params;
   const { data: contractData } = useGetConDetailsQuery(contractId);
   const selectedTab = searchParams.tab

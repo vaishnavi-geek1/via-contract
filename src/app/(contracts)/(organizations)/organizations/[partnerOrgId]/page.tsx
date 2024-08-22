@@ -12,7 +12,8 @@ import {
   useGetPartnerOrgDetailsQuery,
   useGetUserDetailsQuery,
 } from "@/store/features/api/apiSlice";
-import { redirect, usePathname, useRouter, useSearchParams } from "next/navigation";
+
+import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import OrgInfoMobile from "../../_components/OrgInfoMobile";
 import ContactList from "../../_components/ContactList";
 import DocumentList from "@/components/Documents/DocumentList";

@@ -20,6 +20,7 @@ import AccessWrapper from "@/components/AccessWrapper";
 import Link from "next/link";
 import { useRouter, redirect } from "next/navigation";
 
+
 const PartnerOrganization = (params: any) => {
   const { data: user } = useGetUserDetailsQuery(null);
 
