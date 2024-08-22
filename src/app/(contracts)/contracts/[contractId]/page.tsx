@@ -18,13 +18,14 @@ import ContractsDetails from "@/components/Contracts/ContractsDetails";
 import {
   useGetConDetailsQuery,
   useGetExchangeBalanceQuery,
+  useGetUserDetailsQuery,
 } from "@/store/features/api/apiSlice";
 import ContractDocumentList from "@/components/Documents/ContractDocumentList";
 import Header from "@/components/Header";
 import ContractInfoMobile from "../_components/ContractInfoMobile";
 import ConActivityLog from "@/components/Activity/ConActivityLog";
 import AccessWrapper from "@/components/AccessWrapper";
-import { useRouter } from "next/navigation";
+import { useRouter, redirect } from "next/navigation";
 
 const Page = ({
   params,
@@ -34,6 +35,11 @@ const Page = ({
   searchParams: { [key: string]: string };
 }) => {
   const router = useRouter();
+  const { data: user } = useGetUserDetailsQuery(null);
+
+  if (user?.data?.userRole?.id === 3) {
+    redirect("/restrict-access");
+  }
   const { contractId } = params;
   const { data: contractData } = useGetConDetailsQuery(contractId);
   const selectedTab = searchParams.tab

@@ -11,11 +11,20 @@ import ActiveContracts from "../_components/ActiveContracts";
 import RecentContracts from "../_components/RecentContracts";
 import RecentOrgs from "../_components/RecentOrgs";
 import Header from "@/components/Header";
-import { useGetContractsOrgsCountQuery } from "@/store/features/api/apiSlice";
+import {
+  useGetContractsOrgsCountQuery,
+  useGetUserDetailsQuery,
+} from "@/store/features/api/apiSlice";
 import AccessWrapper from "@/components/AccessWrapper";
+import { redirect } from "next/navigation";
 
 const Page = () => {
   const { data: totalCount } = useGetContractsOrgsCountQuery({});
+  const { data: user } = useGetUserDetailsQuery(null);
+
+  if (user?.data?.userRole?.id === 3) {
+    redirect("/restrict-access");
+  }
   return (
     <>
       <title>Dashboard</title>

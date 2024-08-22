@@ -9,14 +9,22 @@ import Image from "next/image";
 import React, { useState } from "react";
 import { Breadcrumb, Button, Col } from "react-bootstrap";
 import ReviewCSV from "./_components/ReviewCSV";
-import { useAddOrgBulkFilesMutation } from "@/store/features/api/apiSlice";
+import {
+  useAddOrgBulkFilesMutation,
+  useGetUserDetailsQuery,
+} from "@/store/features/api/apiSlice";
 import FileUpload from "@/components/FileUpload";
 import ToastNotification from "@/components/common/ToastNotification";
-import { useRouter } from "next/navigation";
+import { redirect, useRouter } from "next/navigation";
 import Instructions from "./_components/Instructions";
 import AccessWrapper from "@/components/AccessWrapper";
 
 const Page = () => {
+  const { data: user } = useGetUserDetailsQuery(null);
+
+  if (user?.data?.userRole?.id === 3) {
+    redirect("/restrict-access");
+  }
   const [activeStep, setActiveStep] = useState(1);
   const [uploadErr, setUploadErr] = useState<string | any>("");
   const [showBulkOrg, setShowBulkOrg] = useState(false);

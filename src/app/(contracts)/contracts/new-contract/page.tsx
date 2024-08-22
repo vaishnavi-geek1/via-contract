@@ -7,7 +7,7 @@ import { Col, Row, Form, Button, Breadcrumb, Spinner } from "react-bootstrap";
 import DatePicker from "react-datepicker";
 import "react-datepicker/dist/react-datepicker.css";
 import { useEffect, useRef, useState } from "react";
-import { useRouter } from "next/navigation";
+import { redirect, useRouter } from "next/navigation";
 import Image from "next/image";
 import TooltipOverlay from "@/components/common/TooltipOverlay";
 import {
@@ -16,6 +16,7 @@ import {
   useGetContractsTypesQuery,
   useGetPartnerOrgDetailsQuery,
   useGetPartnerOrgsQuery,
+  useGetUserDetailsQuery,
   useLazyGetPrimaryContractsQuery,
   useUploadConDocumentsMutation,
 } from "@/store/features/api/apiSlice";
@@ -42,6 +43,11 @@ type PropType = {
 type ContractSchema = z.infer<typeof ContractSchema>;
 
 const Page = () => {
+  const { data: user } = useGetUserDetailsQuery(null);
+
+  if (user?.data?.userRole?.id === 3) {
+    redirect("/restrict-access");
+  }
   const router = useRouter();
   const [apiResponseMsg, setApiResponseMsg] = useState<string>("");
   const [position, setPosition] = useState<string | any>("");
