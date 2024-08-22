@@ -6,12 +6,9 @@ import Sidebar from "@/components/Sidebar";
 import { Col, Row, Form, Button, Breadcrumb, Spinner } from "react-bootstrap";
 import "react-datepicker/dist/react-datepicker.css";
 import { useEffect, useState } from "react";
-import { redirect, useRouter } from "next/navigation";
+import { useRouter } from "next/navigation";
 import Image from "next/image";
-import {
-  useAddConBulkFilesMutation,
-  useGetUserDetailsQuery,
-} from "@/store/features/api/apiSlice";
+import { useAddConBulkFilesMutation } from "@/store/features/api/apiSlice";
 import { SubmitHandler, useForm, Controller } from "react-hook-form";
 import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -34,11 +31,6 @@ type PropType = {
 type ContractSchema = z.infer<typeof ContractSchema>;
 
 const Page = () => {
-  const { data: user } = useGetUserDetailsQuery(null);
-
-  if (user?.data?.userRole?.id === 3) {
-    redirect("/restrict-access");
-  }
   const router = useRouter();
   const [position, setPosition] = useState<string | any>("");
   const [activeStep, setActiveStep] = useState(1);

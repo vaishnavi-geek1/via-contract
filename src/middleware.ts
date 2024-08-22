@@ -81,36 +81,27 @@ export async function middleware(request: NextRequest) {
         console.error("Error setting dateFormat:", error);
       }
 
-      // if (
-      //   !org?.data?.organizationProducts?.find(
-      //     (product: any) => product?.name === "CONTRACTS"
-      //   ).allocated
-      // ) {
-      //   return NextResponse.redirect(new URL("/restrict-access", request.url));
-      // }
+      if (user?.data?.userRole?.id == 3) {
+        return NextResponse.redirect(new URL("/restrict-access", request.url));
+      }
 
-      // if (
-      //   !org?.data?.organizationProducts?.find(
-      //     (product: any) => product?.name === "CONTRACTS"
-      //   ).authorized
-      // ) {
-      //   return NextResponse.redirect(
-      //     new URL("/restrict-access", request.url)
-      //   );
-      // }
+      if (
+        !org?.data?.organizationProducts?.find(
+          (product: any) => product?.name === "CONTRACTS"
+        ).allocated
+      ) {
+        return NextResponse.redirect(new URL("/restrict-access", request.url));
+      }
 
-      // if (user?.data?.userRole?.id === 3) {
-      //   return NextResponse.redirect(
-      //     new URL("/restrict-access", request.url)
-      //   );
-      // }
+      if (
+        !org?.data?.organizationProducts?.find(
+          (product: any) => product?.name === "CONTRACTS"
+        ).authorized
+      ) {
+        return NextResponse.redirect(new URL("/restrict-access", request.url));
+      }
     } else {
-      return NextResponse.redirect(
-        new URL(
-          `https://www.${process.env.NEXT_PUBLIC_LOGIN_URL!}`,
-          request.url
-        )
-      );
+      return NextResponse.redirect(new URL("/restrict-access", request.url));
     }
   } else {
     return NextResponse.redirect(

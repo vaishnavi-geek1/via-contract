@@ -7,10 +7,7 @@ import { useCallback, useMemo, useRef, useState } from "react";
 import Sidebar from "@/components/Sidebar";
 import CreateOrganization from "@/components/Organizations/CreateOrganization";
 import AddNoteModal from "@/components/Notes/AddNote";
-import {
-  useGetPartnerOrgsQuery,
-  useGetUserDetailsQuery,
-} from "@/store/features/api/apiSlice";
+import { useGetPartnerOrgsQuery } from "@/store/features/api/apiSlice";
 import Search from "@/components/common/Forms/Search";
 import { AgGridReact } from "ag-grid-react";
 import ExportGridButton from "@/components/common/ExportGridButton";
@@ -18,15 +15,9 @@ import Header from "@/components/Header";
 import { dateComparator } from "@/lib/utils/dateComparator";
 import AccessWrapper from "@/components/AccessWrapper";
 import Link from "next/link";
-import { useRouter, redirect } from "next/navigation";
-
+import { useRouter } from "next/navigation";
 
 const PartnerOrganization = (params: any) => {
-  const { data: user } = useGetUserDetailsQuery(null);
-
-  if (user?.data?.userRole?.id === 3) {
-    redirect("/restrict-access");
-  }
   const { orgId, orgName } = params.data;
   return <Link href={`/organizations/${orgId}`}>{orgName}</Link>;
 };
