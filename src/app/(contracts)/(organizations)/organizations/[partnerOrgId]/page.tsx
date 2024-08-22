@@ -8,7 +8,11 @@ import { nunito } from "@/app/fonts";
 import Link from "next/link";
 import ContractsList from "@/components/Contracts/ContractsList";
 import OrganizationDetails from "@/components/Organizations/OrganizationDetails";
-import { useGetPartnerOrgDetailsQuery } from "@/store/features/api/apiSlice";
+import {
+  useGetPartnerOrgDetailsQuery,
+  useGetUserDetailsQuery,
+} from "@/store/features/api/apiSlice";
+
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import OrgInfoMobile from "../../_components/OrgInfoMobile";
 import ContactList from "../../_components/ContactList";
@@ -22,6 +26,11 @@ const Page = ({
 }: {
   params: { partnerOrgId: string; orgName: string };
 }) => {
+  const { data: user } = useGetUserDetailsQuery(null);
+
+  if (user?.data?.userRole?.id === 3) {
+    redirect("/restrict-access");
+  }
   const searchParams = useSearchParams();
   const router = useRouter();
 

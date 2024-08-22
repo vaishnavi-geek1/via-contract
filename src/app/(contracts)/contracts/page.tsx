@@ -15,11 +15,12 @@ import AgGrid from "@/components/common/AgGrid";
 import { useCallback, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import Sidebar from "@/components/Sidebar";
-import { useRouter } from "next/navigation";
+import { redirect, useRouter } from "next/navigation";
 import AddNoteModal from "@/components/Notes/AddNote";
 import {
   useGetContractsQuery,
   useGetContractsInsightsQuery,
+  useGetUserDetailsQuery,
 } from "@/store/features/api/apiSlice";
 import AddContractNoteModal from "@/components/Notes/AddContractNoteModal";
 import { AgGridReact } from "ag-grid-react";
@@ -48,6 +49,11 @@ const StatusName = (params: any) => {
 };
 
 const Page = () => {
+  const { data: user } = useGetUserDetailsQuery(null);
+
+  if (user?.data?.userRole?.id === 3) {
+    redirect("/restrict-access");
+  }
   const router = useRouter();
   const [showAddNoteModal, setShowAddNoteModal] = useState(false);
   const handleCloseAddNoteModal = () => setShowAddNoteModal(false);
