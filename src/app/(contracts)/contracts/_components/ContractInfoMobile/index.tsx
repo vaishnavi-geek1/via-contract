@@ -20,7 +20,7 @@ const ContractInfoMobile = ({ contractId }: { contractId: string }) => {
           <div>
             <div className="d-flex justify-content-between">
               <div className={`${nunito.className} mb-2`}>
-                <h4 className="mx-0 px-0">{contractData?.data?.contractName}</h4>
+                <h4 className={`mx-0 px-0 ${styles.longText}`}>{contractData?.data?.contractName}</h4>
                 <div className="mb-3 d-flex justify-content-between">
                   <Badge className={styles.type__exchange}>
                     {contractData?.data?.contractType?.name}

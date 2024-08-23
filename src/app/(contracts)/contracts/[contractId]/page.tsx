@@ -205,7 +205,7 @@ const Page = ({
                   <Breadcrumb.Item>
                     <Link href="/contracts">Contracts</Link>
                   </Breadcrumb.Item>
-                  <Breadcrumb.Item active>
+                  <Breadcrumb.Item active className={styles.longContent}>
                     {contractData?.data?.contractName}
                   </Breadcrumb.Item>
                 </Breadcrumb>

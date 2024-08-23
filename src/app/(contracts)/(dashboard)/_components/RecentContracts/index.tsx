@@ -37,7 +37,7 @@ const RecentContracts = () => {
                   key={contract.guid}
                   className="d-flex justify-content-between border-bottom pb-2 pt-3"
                 >
-                  <span>{contract.name}</span>
+                  <span className={styles.content}>{contract.name}</span>
                   <Badge
                     className={
                       contract.contractType.contractTypeId === 1

@@ -51,6 +51,11 @@
     height:70px
 }
 
+.longContent{
+    word-break: break-word;
+    max-width: 100%;
+}
+
 @media (max-width:640px){
     .balanceCount, .totalCount{
         margin-top: 20px !important;

@@ -27,10 +27,16 @@
   border-radius: 10px;
   background-color: #9F614A !important;
   height: 22px;
+  margin-left: 10px;
 }
 
 .type__general {
   border-radius: 10px;
   background-color: #446372 !important;
   height: 22px;
+  margin-left: 10px;
+}
+
+.content{
+  word-break: break-all;
 }
