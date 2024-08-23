@@ -4,6 +4,7 @@ import { NextRequest } from "next/server";
 export async function middleware(request: NextRequest) {
   const response = NextResponse.next();
 
+
   if (request.cookies.has("token")) {
     const token = request.cookies.get("token");
     const parsedToken = JSON.parse(token?.value as unknown as string);
@@ -39,6 +40,7 @@ export async function middleware(request: NextRequest) {
       );
 
       const user = await userResponse.json();
+
 
       const orgResponse = await fetch(
         `${process.env.NEXT_PUBLIC_API_BASEURL}/orgs/settings/v1/orgs/org-details`,
@@ -82,7 +84,11 @@ export async function middleware(request: NextRequest) {
       }
 
       if (user?.data?.userRole?.id == 3) {
-        return NextResponse.redirect(new URL("/restrict-access", request.url));
+        if (request.nextUrl.pathname !== "/restrict-access") {
+          return NextResponse.redirect(new URL("/restrict-access", request.url));
+        }else{
+          return response;
+        }
       }
 
       if (
@@ -119,5 +125,6 @@ export const config = {
     "/contracts/(.*)",
     "/organizations",
     "/organizations/(.*)",
+    "/restrict-access",
   ],
 };
