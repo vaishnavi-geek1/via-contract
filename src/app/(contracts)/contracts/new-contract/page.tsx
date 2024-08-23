@@ -74,7 +74,9 @@ const Page = () => {
     uploadConDocuments,
     { isLoading: isUploading, isSuccess: isUploaded },
   ] = useUploadConDocumentsMutation();
-  let activeNewContractType = window?.location?.href?.split("?")?.[1];
+
+  let activeNewContractType =
+    typeof window !== "undefined" && window?.location?.href?.split("?")?.[1];
 
   let partnerOrgId =
     typeof window !== "undefined" && window?.location?.href?.split("=")?.[1];
