@@ -58,3 +58,8 @@
 .text__wrap {
   word-break: break-all;
 }
+
+.longText{
+  word-break: break-word;
+  max-width: 100%;
+}
