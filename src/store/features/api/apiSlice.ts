@@ -473,6 +473,7 @@ export const apiSlice = createApi({
 
 export const {
   useGetOrgDetailsQuery,
+  useLazyGetOrgDetailsQuery,
   useGetProductFeaturesQuery,
   useGetUserDetailsQuery,
   useGetPartnerOrgsQuery,

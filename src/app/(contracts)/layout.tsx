@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import { useGetOrgDetailsQuery } from "@/store/features/api/apiSlice";
+import { useGetOrgDetailsQuery, useLazyGetOrgDetailsQuery } from "@/store/features/api/apiSlice";
 import { useEffect } from "react";
 import { Nunito, Open_Sans } from "next/font/google";
 import { NextFont } from "next/dist/compiled/@next/font";
@@ -17,7 +17,11 @@ const nunito: NextFont = Nunito({
 });
 
 const ContractsLayout = ({ children }: { children: React.ReactNode }) => {
-  const { data: org, isLoading } = useGetOrgDetailsQuery(null);
+  const [getOrgDetail, {isLoading, data: org}] = useLazyGetOrgDetailsQuery();
+
+  useEffect(() => {
+    getOrgDetail(null)
+  }, [])
   useEffect(() => {
     if (org) {
       document.documentElement.style.setProperty(
