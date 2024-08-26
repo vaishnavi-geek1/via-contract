@@ -1,5 +1,6 @@
 .recent__contracts__container {
   height: 320px;
+  overflow: auto;
 }
 
 .icon__container {
