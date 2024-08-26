@@ -63,9 +63,9 @@ const Page = () => {
 
   const _mapOrgs = (data: any) => {
     let contractTypeSet = new Set();
-    data?.partnerOrganizationContractResponseDTO?.listOfPartnerOrganizationContracts.map(
+    data?.partnerOrganizationContractResponseDTO?.listOfPartnerOrganizationContracts?.map(
       (contract: any) => {
-        contractTypeSet.add(contract.contractType.name);
+        contractTypeSet.add(contract?.contractType?.name);
       }
     );
     let activeContractTypes = Array.from(contractTypeSet).join(", ");
