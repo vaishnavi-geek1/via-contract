@@ -35,7 +35,13 @@ const RecentContracts = () => {
               return (
                 <div
                   key={contract.guid}
-                  className="d-flex justify-content-between border-bottom pb-2 pt-3"
+                  style={{
+                    height: 46,
+                    overflow: "hidden",
+                    textOverflow: "ellipsis",
+                    wordBreak: "break-all",
+                  }}
+                  className="d-flex justify-content-between border-bottom pt-3 pb-2"
                 >
                   <span className={styles.content}>{contract.name}</span>
                   <Badge
