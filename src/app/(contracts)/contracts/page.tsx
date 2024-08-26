@@ -264,6 +264,7 @@ const Page = () => {
     }
   }, [conInsights, contracts?.data?.contractsList]);
 
+
   const handleAddContract = (params: any) => {
     router.push("/contracts/new-contract");
   };
@@ -371,10 +372,11 @@ const Page = () => {
                   Contracts
                 </h1>
                 <p className="mx-1">
-                  {(conInsights?.data?.newContracts ||
+                  {/* {(conInsights?.data?.newContracts ||
                     conInsights?.data?.expiringContracts) &&
                     conInsights?.data?.newContracts +
-                      conInsights?.data?.expiringContracts}{" "}
+                      conInsights?.data?.expiringContracts}{" "} */}
+                  {rowData?.length}{" "}
                   Total Contracts
                 </p>
               </div>
