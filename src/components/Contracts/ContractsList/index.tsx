@@ -56,17 +56,17 @@ const ContractsList = ({ partnerOrgId }: { partnerOrgId: string }) => {
   useEffect(() => {
     if (contracts && status === "all") {
       return setFilteredResult(
-        contracts?.data.listOfPartnerOrganizationContracts
+        contracts?.data?.listOfPartnerOrganizationContracts
       );
     } else if (status === "active") {
       return setFilteredResult(
-        contracts?.data.listOfPartnerOrganizationContracts.filter(
+        contracts?.data?.listOfPartnerOrganizationContracts.filter(
           (contract: any) => contract.contractStatusDTO.id === 1
         )
       );
     } else if (status === "expired") {
       return setFilteredResult(
-        contracts?.data.listOfPartnerOrganizationContracts.filter(
+        contracts?.data?.listOfPartnerOrganizationContracts.filter(
           (contract: any) => contract.contractStatusDTO.id === 2
         )
       );
@@ -76,9 +76,9 @@ const ContractsList = ({ partnerOrgId }: { partnerOrgId: string }) => {
   const handleSearchChange = (e: any) => {
     if (!e.target.value)
       return setFilteredResult(
-        contracts?.data.listOfPartnerOrganizationContracts
+        contracts?.data?.listOfPartnerOrganizationContracts
       );
-    const result = contracts?.data.listOfPartnerOrganizationContracts.filter(
+    const result = contracts?.data?.listOfPartnerOrganizationContracts.filter(
       (contract: any) =>
         contract.contractName
           .toLowerCase()
@@ -90,17 +90,17 @@ const ContractsList = ({ partnerOrgId }: { partnerOrgId: string }) => {
   useEffect(() => {
     if (contracts && type === "all") {
       return setFilteredResult(
-        contracts?.data.listOfPartnerOrganizationContracts
+        contracts?.data?.listOfPartnerOrganizationContracts
       );
     } else if (type === "general") {
       return setFilteredResult(
-        contracts?.data.listOfPartnerOrganizationContracts.filter(
+        contracts?.data?.listOfPartnerOrganizationContracts.filter(
           (contract: any) => contract.contractType.id === 1
         )
       );
     } else if (type === "exchange") {
       return setFilteredResult(
-        contracts?.data.listOfPartnerOrganizationContracts.filter(
+        contracts?.data?.listOfPartnerOrganizationContracts.filter(
           (contract: any) => contract.contractType.id === 2
         )
       );
