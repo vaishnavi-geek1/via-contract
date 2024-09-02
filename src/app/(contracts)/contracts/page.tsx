@@ -303,7 +303,7 @@ const Page = () => {
         "outgoingTotal",
         "createdDate",
       ],
-      fileName: "contacts.csv",
+      fileName: "contracts.csv",
       processCellCallback: (params: any) => {
         const { value } = params;
         return value === undefined || null ? "" : value;
@@ -331,7 +331,7 @@ const Page = () => {
         "outgoingTotal",
         "createdDate",
       ],
-      fileName: "contacts.xlsx",
+      fileName: "contracts.xlsx",
       processCellCallback: (params: any) => {
         const { value } = params;
         return value === undefined || null ? "" : value;
