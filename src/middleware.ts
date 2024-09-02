@@ -16,30 +16,30 @@ export async function middleware(request: NextRequest) {
           "X-User-Email": parsedToken["X-User-Email"],
           "X-User-Token": parsedToken["X-User-Token"],
           "Content-Type": "application/json",
-          Accept: "application/json",
+          "Accept": "application/json",
         },
       }
     );
 
     const auth = await apiResponse.json();
 
-    if (auth.status === "Success") {
+    // if (auth.status === "Success") {
       try {
         response.cookies.set("jwt-token", auth?.data?.jwtToken, { path: "/" });
       } catch (error) {
         console.error("Error setting jwtToken:", error);
       }
 
-      const userResponse = await fetch(
-        `${process.env.NEXT_PUBLIC_API_BASEURL}/orgs/settings/v1/orgs/user-details`,
-        {
-          headers: {
-            Authorization: `Bearer ${auth?.data?.jwtToken}`,
-          },
-        }
-      );
+      // const userResponse = await fetch(
+      //   `${process.env.NEXT_PUBLIC_API_BASEURL}/orgs/settings/v1/orgs/user-details`,
+      //   {
+      //     headers: {
+      //       Authorization: `Bearer ${auth?.data?.jwtToken}`,
+      //     },
+      //   }
+      // );
 
-      const user = await userResponse.json();
+      // const user = await userResponse.json();
 
 
       const orgResponse = await fetch(
@@ -83,32 +83,32 @@ export async function middleware(request: NextRequest) {
         console.error("Error setting dateFormat:", error);
       }
 
-      if (user?.data?.userRole?.id == 3) {
-        if (request.nextUrl.pathname !== "/restrict-access") {
-          return NextResponse.redirect(new URL("/restrict-access", request.url));
-        }else{
-          return response;
-        }
-      }
+      // if (user?.data?.userRole?.id == 3) {
+      //   if (request.nextUrl.pathname !== "/restrict-access") {
+      //     return NextResponse.redirect(new URL("/restrict-access", request.url));
+      //   }else{
+      //     return response;
+      //   }
+      // }
 
-      if (
-        !org?.data?.organizationProducts?.find(
-          (product: any) => product?.name === "CONTRACTS"
-        ).allocated
-      ) {
-        return NextResponse.redirect(new URL("/restrict-access", request.url));
-      }
+      // if (
+      //   !org?.data?.organizationProducts?.find(
+      //     (product: any) => product?.name === "CONTRACTS"
+      //   ).allocated
+      // ) {
+      //   return NextResponse.redirect(new URL("/restrict-access", request.url));
+      // }
 
-      if (
-        !org?.data?.organizationProducts?.find(
-          (product: any) => product?.name === "CONTRACTS"
-        ).authorized
-      ) {
-        return NextResponse.redirect(new URL("/restrict-access", request.url));
-      }
-    } else {
-      return NextResponse.redirect(new URL("/restrict-access", request.url));
-    }
+      // if (
+      //   !org?.data?.organizationProducts?.find(
+      //     (product: any) => product?.name === "CONTRACTS"
+      //   ).authorized
+      // ) {
+      //   return NextResponse.redirect(new URL("/restrict-access", request.url));
+      // }
+    // } else {
+    //   return NextResponse.redirect(new URL("/restrict-access", request.url));
+    // }
   } else {
     return NextResponse.redirect(
       new URL(`https://www.${process.env.NEXT_PUBLIC_LOGIN_URL!}`, request.url)
