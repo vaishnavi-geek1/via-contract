@@ -519,7 +519,7 @@ const Page = () => {
                   </div>
                 </div>
               </div>
-              <div>
+              {/* <div>
                 {isLoading ? (
                   <div className={styles.fetch__message}>
                     Loading. Please wait...
@@ -552,7 +552,7 @@ const Page = () => {
                   contractsIds={contractsIds}
                   pageType="contracts"
                 />
-              </div>
+              </div> */}
             </div>
           </div>
         </AccessWrapper>
