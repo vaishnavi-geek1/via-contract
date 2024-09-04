@@ -346,7 +346,7 @@ const Page = () => {
                     No organizations found.
                   </div>
                 ) : ( */}
-                  <AgGrid
+                  {/* <AgGrid
                     gridRef={gridRef}
                     columnDefs={columnDefs}
                     defaultColDef={defaultColDef}
@@ -355,7 +355,7 @@ const Page = () => {
                     onSelectionChanged={onSelectionChanged}
                     paginationPageSize={20}
                     quickFilterText={searchText}
-                  />
+                  /> */}
                 {/* )} */}
               </div>
               <AddNoteModal
