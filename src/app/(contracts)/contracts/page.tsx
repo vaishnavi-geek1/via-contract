@@ -535,7 +535,7 @@ const Page = () => {
                     No Contracts found.
                   </div>
                 ) : ( */}
-                  <AgGrid
+                  {/* <AgGrid
                     gridRef={gridRef}
                     columnDefs={columnDefs}
                     defaultColDef={defaultColDef}
@@ -546,7 +546,7 @@ const Page = () => {
                     onSelectionChanged={onSelectionChanged}
                     quickFilterText={searchText}
                     onCellKeyDown={onCellKeyDown}
-                  />
+                  /> */}
                 {/* )} */}
                 <AddContractNoteModal
                   show={showAddNoteModal}
