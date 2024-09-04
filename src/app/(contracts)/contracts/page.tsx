@@ -351,214 +351,215 @@ const Page = () => {
   }, []);
 
   return (
-    // <>
-    //   <title>Contract</title>
-    //   <Header />
-    //   <main className="d-flex">
-    //     <Sidebar />
-    //     <AccessWrapper pageName="contracts" featureName="Contracts">
-    //       <div className="container-fluid px-4 bg-light">
-    //         <Breadcrumb className="pt-3">
-    //           <Breadcrumb.Item aria-label="Contract Home">
-    //             <Link href="/">Home</Link>
-    //           </Breadcrumb.Item>
-    //           <Breadcrumb.Item active>Contracts</Breadcrumb.Item>
-    //         </Breadcrumb>
-    //         <div className="d-xl-flex d-lg-flex justify-content-between">
-    //           <div>
-    //             <h1
-    //               className={`mb-0 ${nunito.className} ${styles.page__title}`}
-    //             >
-    //               Contracts
-    //             </h1>
-    //             <p className="mx-1">
-    //               {/* {(conInsights?.data?.newContracts ||
-    //                 conInsights?.data?.expiringContracts) &&
-    //                 conInsights?.data?.newContracts +
-    //                   conInsights?.data?.expiringContracts}{" "} */}
-    //               {rowData?.length}{" "}
-    //               Total Contracts
-    //             </p>
-    //           </div>
+    <>
+      <title>Contract</title>
+      <Header />
+      <main className="d-flex">
+        <Sidebar />
+        <AccessWrapper pageName="contracts" featureName="Contracts">
+          <div className="container-fluid px-4 bg-light">
+            <Breadcrumb className="pt-3">
+              <Breadcrumb.Item aria-label="Contract Home">
+                <Link href="/">Home</Link>
+              </Breadcrumb.Item>
+              <Breadcrumb.Item active>Contracts</Breadcrumb.Item>
+            </Breadcrumb>
+            <div className="d-xl-flex d-lg-flex justify-content-between">
+              <div>
+                <h1
+                  className={`mb-0 ${nunito.className} ${styles.page__title}`}
+                >
+                  Contracts
+                </h1>
+                <p className="mx-1">
+                  {/* {(conInsights?.data?.newContracts ||
+                    conInsights?.data?.expiringContracts) &&
+                    conInsights?.data?.newContracts +
+                      conInsights?.data?.expiringContracts}{" "} */}
+                  {rowData?.length}{" "}
+                  Total Contracts
+                </p>
+              </div>
 
-    //           {conInsights && (
-    //             <div className="d-xl-flex d-lg-flex d-sm-flex">
-    //               <div className={`mx-2 ${styles.expire_contract}`}>
-    //                 {/* remove h6 replaced with div */}
-    //                 <div className="mb-0">
-    //                   Expiring Contracts
-    //                   <p className="mb-0">Next 90 Days</p>
-    //                 </div>
-    //                 <div className="d-xl-flex d-lg-flex justify-content-between align-items-center">
-    //                   <div className="px-0">
-    //                     <span
-    //                       aria-hidden="true"
-    //                       className="bi bi-graph-up-arrow"
-    //                     ></span>
-    //                   </div>
-    //                   <span className={`${styles.con_txt}`}>
-    //                     {conInsights?.data?.expiringContracts}
-    //                   </span>
-    //                 </div>
-    //               </div>
-    //               <div className={`mx-2 ${styles.new_contract}`}>
-    //                 {/* h6 replaced with div */}
-    //                 <div className="mb-0">
-    //                   New Contracts
-    //                   <p className="mb-0">Last 30 Days</p>
-    //                 </div>
+              {/* {conInsights && ( */}
+                <div className="d-xl-flex d-lg-flex d-sm-flex">
+                  <div className={`mx-2 ${styles.expire_contract}`}>
+                    {/* remove h6 replaced with div */}
+                    <div className="mb-0">
+                      Expiring Contracts
+                      <p className="mb-0">Next 90 Days</p>
+                    </div>
+                    <div className="d-xl-flex d-lg-flex justify-content-between align-items-center">
+                      <div className="px-0">
+                        <span
+                          aria-hidden="true"
+                          className="bi bi-graph-up-arrow"
+                        ></span>
+                      </div>
+                      <span className={`${styles.con_txt}`}>
+                      {/* {conInsights?.data?.expiringContracts} */}
+                      0
+                      </span>
+                    </div>
+                  </div>
+                  <div className={`mx-2 ${styles.new_contract}`}>
+                    {/* h6 replaced with div */}
+                    <div className="mb-0">
+                      New Contracts
+                      <p className="mb-0">Last 30 Days</p>
+                    </div>
 
-    //                 <div className="d-xl-flex d-lg-flex justify-content-between align-items-center">
-    //                   <div className="px-0">
-    //                     <span
-    //                       aria-hidden="true"
-    //                       className="bi bi-graph-up-arrow"
-    //                     ></span>
-    //                   </div>
-    //                   <span className={`${styles.con_txt}`}>
-    //                     {conInsights?.data?.newContracts}
-    //                   </span>
-    //                 </div>
-    //               </div>
-    //             </div>
-    //           )}
-    //         </div>
+                    <div className="d-xl-flex d-lg-flex justify-content-between align-items-center">
+                      <div className="px-0">
+                        <span
+                          aria-hidden="true"
+                          className="bi bi-graph-up-arrow"
+                        ></span>
+                      </div>
+                      <span className={`${styles.con_txt}`}>
+                      {/* {conInsights?.data?.newContracts} */}
+                      0
+                      </span>
+                    </div>
+                  </div>
+                </div>
+              {/* )} */}
+            </div>
 
-    //         <div className="mt-5">
-    //           <div className="d-xl-flex d-lg-flex  justify-content-between">
-    //             <Search
-    //               placeholder="Search Contracts"
-    //               handleSearchChange={handleSearchChange}
-    //             />
-    //             <div className="d-xl-flex d-lg-flex justify-content-between flex-grow-1 align-items-center">
-    //               <div>
-    //                 {/* <span className="fw-bold">
-    //               <i className="bi bi-plus"></i> Save View
-    //             </span> */}
-    //               </div>
-    //               <ExportGridButton
-    //                 onCSVExport={onCSVExport}
-    //                 onExcelExport={onExcelExport}
-    //               />
-    //             </div>
-    //             <div className="d-xl-flex d-lg-flex align-items-center justify-content-evenly">
-    //               <div className={`mx-2 ${styles.actionsCon}`}>
-    //                 <Dropdown className="mb-2 mb-sm-0 mb-xxl-0">
-    //                   <Dropdown.Toggle
-    //                     variant="outline-primary"
-    //                     id="dropdown-toggle"
-    //                   >
-    //                     <span className="fw-bold mx-4">
-    //                       Actions
-    //                       <span
-    //                         aria-hidden="true"
-    //                         className="bi bi-chevron-down ps-2"
-    //                       ></span>
-    //                     </span>
-    //                   </Dropdown.Toggle>
+            <div className="mt-5">
+              <div className="d-xl-flex d-lg-flex  justify-content-between">
+                <Search
+                  placeholder="Search Contracts"
+                  handleSearchChange={handleSearchChange}
+                />
+                <div className="d-xl-flex d-lg-flex justify-content-between flex-grow-1 align-items-center">
+                  <div>
+                    {/* <span className="fw-bold">
+                  <i className="bi bi-plus"></i> Save View
+                </span> */}
+                  </div>
+                  <ExportGridButton
+                    onCSVExport={onCSVExport}
+                    onExcelExport={onExcelExport}
+                  />
+                </div>
+                <div className="d-xl-flex d-lg-flex align-items-center justify-content-evenly">
+                  <div className={`mx-2 ${styles.actionsCon}`}>
+                    <Dropdown className="mb-2 mb-sm-0 mb-xxl-0">
+                      <Dropdown.Toggle
+                        variant="outline-primary"
+                        id="dropdown-toggle"
+                      >
+                        <span className="fw-bold mx-4">
+                          Actions
+                          <span
+                            aria-hidden="true"
+                            className="bi bi-chevron-down ps-2"
+                          ></span>
+                        </span>
+                      </Dropdown.Toggle>
 
-    //                   <Dropdown.Menu className="w-100">
-    //                     {contractsIds?.length! > 0 ? (
-    //                       <Dropdown.Item
-    //                         className={`text-dark ${styles.menuItem}`}
-    //                         onClick={handleShowAddNoteModal}
-    //                         disabled={contractsIds?.length! === 0}
-    //                       >
-    //                         <span>
-    //                           <i className="bi bi-file-text pe-2"></i>Add Note
-    //                         </span>
-    //                       </Dropdown.Item>
-    //                     ) : (
-    //                       <OverlayTrigger
-    //                         placement={"auto"}
-    //                         delay={{ show: 250, hide: 400 }}
-    //                         overlay={
-    //                           <Tooltip>Select at least one contract</Tooltip>
-    //                         }
-    //                       >
-    //                         <div>
-    //                           <Dropdown.Item
-    //                             className={`text-dark ${styles.menuItem}`}
-    //                             disabled
-    //                           >
-    //                             <i className="bi bi-file-text pe-2"></i>Add Note
-    //                           </Dropdown.Item>
-    //                         </div>
-    //                       </OverlayTrigger>
-    //                     )}
-    //                   </Dropdown.Menu>
-    //                 </Dropdown>
-    //               </div>
+                      <Dropdown.Menu className="w-100">
+                        {contractsIds?.length! > 0 ? (
+                          <Dropdown.Item
+                            className={`text-dark ${styles.menuItem}`}
+                            onClick={handleShowAddNoteModal}
+                            disabled={contractsIds?.length! === 0}
+                          >
+                            <span>
+                              <i className="bi bi-file-text pe-2"></i>Add Note
+                            </span>
+                          </Dropdown.Item>
+                        ) : (
+                          <OverlayTrigger
+                            placement={"auto"}
+                            delay={{ show: 250, hide: 400 }}
+                            overlay={
+                              <Tooltip>Select at least one contract</Tooltip>
+                            }
+                          >
+                            <div>
+                              <Dropdown.Item
+                                className={`text-dark ${styles.menuItem}`}
+                                disabled
+                              >
+                                <i className="bi bi-file-text pe-2"></i>Add Note
+                              </Dropdown.Item>
+                            </div>
+                          </OverlayTrigger>
+                        )}
+                      </Dropdown.Menu>
+                    </Dropdown>
+                  </div>
 
-    //               <div className="mx-2">
-    //                 <Dropdown>
-    //                   <Dropdown.Toggle variant="primary" id="dropdown-toggle">
-    //                     <span className="fw-bold">
-    //                       <span
-    //                         aria-hidden="true"
-    //                         className="bi bi-plus pe-2"
-    //                       ></span>
-    //                       Add Contracts
-    //                     </span>
-    //                   </Dropdown.Toggle>
-    //                   <Dropdown.Menu className="w-100">
-    //                     <Dropdown.Item
-    //                       className={`text-dark ${styles.menuItem}`}
-    //                       onClick={handleAddContract}
-    //                     >
-    //                       <span>Add Contracts</span>
-    //                     </Dropdown.Item>
-    //                     <Dropdown.Item
-    //                       className={`text-dark ${styles.menuItem}`}
-    //                       onClick={handleBulkAddContract}
-    //                     >
-    //                       <span>Bulk Add</span>
-    //                     </Dropdown.Item>
-    //                   </Dropdown.Menu>
-    //                 </Dropdown>
-    //               </div>
-    //             </div>
-    //           </div>
-    //           <div>
-    //             {isLoading ? (
-    //               <div className={styles.fetch__message}>
-    //                 Loading. Please wait...
-    //               </div>
-    //             ) : isError ? (
-    //               <div className={styles.fetch__message}>
-    //                 Error fetching contracts. Please try again later.
-    //               </div>
-    //             ) : contracts?.data.length === 0 ? (
-    //               <div className={styles.fetch__message}>
-    //                 No Contracts found.
-    //               </div>
-    //             ) : (
-    //               <AgGrid
-    //                 gridRef={gridRef}
-    //                 columnDefs={columnDefs}
-    //                 defaultColDef={defaultColDef}
-    //                 rowData={rowData}
-    //                 gridHeight={754}
-    //                 enableRangeSelection={true}
-    //                 paginationPageSize={20}
-    //                 onSelectionChanged={onSelectionChanged}
-    //                 quickFilterText={searchText}
-    //                 onCellKeyDown={onCellKeyDown}
-    //               />
-    //             )}
-    //             <AddContractNoteModal
-    //               show={showAddNoteModal}
-    //               handleClose={handleCloseAddNoteModal}
-    //               contractsIds={contractsIds}
-    //               pageType="contracts"
-    //             />
-    //           </div>
-    //         </div>
-    //       </div>
-    //     </AccessWrapper>
-    //   </main>
-    // </>
-    <div>contracts</div>
+                  <div className="mx-2">
+                    <Dropdown>
+                      <Dropdown.Toggle variant="primary" id="dropdown-toggle">
+                        <span className="fw-bold">
+                          <span
+                            aria-hidden="true"
+                            className="bi bi-plus pe-2"
+                          ></span>
+                          Add Contracts
+                        </span>
+                      </Dropdown.Toggle>
+                      <Dropdown.Menu className="w-100">
+                        <Dropdown.Item
+                          className={`text-dark ${styles.menuItem}`}
+                          onClick={handleAddContract}
+                        >
+                          <span>Add Contracts</span>
+                        </Dropdown.Item>
+                        <Dropdown.Item
+                          className={`text-dark ${styles.menuItem}`}
+                          onClick={handleBulkAddContract}
+                        >
+                          <span>Bulk Add</span>
+                        </Dropdown.Item>
+                      </Dropdown.Menu>
+                    </Dropdown>
+                  </div>
+                </div>
+              </div>
+              <div>
+                {/* {isLoading ? (
+                  <div className={styles.fetch__message}>
+                    Loading. Please wait...
+                  </div>
+                ) : isError ? (
+                  <div className={styles.fetch__message}>
+                    Error fetching contracts. Please try again later.
+                  </div>
+                ) : contracts?.data.length === 0 ? (
+                  <div className={styles.fetch__message}>
+                    No Contracts found.
+                  </div>
+                ) : ( */}
+                  <AgGrid
+                    gridRef={gridRef}
+                    columnDefs={columnDefs}
+                    defaultColDef={defaultColDef}
+                    rowData={rowData}
+                    gridHeight={754}
+                    enableRangeSelection={true}
+                    paginationPageSize={20}
+                    onSelectionChanged={onSelectionChanged}
+                    quickFilterText={searchText}
+                    onCellKeyDown={onCellKeyDown}
+                  />
+                {/* )} */}
+                <AddContractNoteModal
+                  show={showAddNoteModal}
+                  handleClose={handleCloseAddNoteModal}
+                  contractsIds={contractsIds}
+                  pageType="contracts"
+                />
+              </div>
+            </div>
+          </div>
+        </AccessWrapper>
+      </main>
+    </>
   );
 };
 

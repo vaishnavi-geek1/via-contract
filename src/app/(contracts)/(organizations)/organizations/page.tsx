@@ -208,166 +208,166 @@ const Page = () => {
   // }, [orgs]);
 
   return (
-    // <>
-    //   <title>Partner Organizations</title>
-    //   <Header />
-    //   <main className="d-flex">
-    //     <Sidebar />
-    //     <AccessWrapper
-    //       pageName="organizations"
-    //       featureName="Partner Organizations"
-    //     >
-    //       <div className="container-fluid px-4 w-100 bg-light">
-    //         <Breadcrumb className="pt-3">
-    //           <Breadcrumb.Item>
-    //             <Link href="/">Home</Link>
-    //           </Breadcrumb.Item>
-    //           <Breadcrumb.Item active>Partner Organizations</Breadcrumb.Item>
-    //         </Breadcrumb>
-    //         <div className="mt-4">
-    //           <h1 className={`${nunito.className} page-title`}>
-    //             Partner Organizations
-    //           </h1>
-    //           <span className="">
-    //             {orgs?.data.length} Total Partner Organizations
-    //           </span>
-    //         </div>
-    //         <div className="my-3">
-    //           <div className="d-xl-flex d-lg-flex align-items-end justify-content-between">
-    //             <div className="d-xl-flex d-lg-flex d-sm-flex align-items-center justify-content-between mb-md-0 mb-3">
-    //               <Search
-    //                 placeholder="Search Organizations"
-    //                 handleSearchChange={handleSearchChange}
-    //               />
-    //             </div>
-    //             <div className="d-xl-flex d-lg-flex d-sm-flex align-items-center justify-content-between">
-    //               <div>
-    //                 <ExportGridButton
-    //                   onCSVExport={onCSVExport}
-    //                   onExcelExport={onExcelExport}
-    //                 />
-    //               </div>
-    //               <div className="mx-2">
-    //                 <Dropdown className="mb-2 mb-sm-0 mb-xxl-0">
-    //                   <Dropdown.Toggle
-    //                     variant="outline-primary"
-    //                     id="dropdown-toggle"
-    //                   >
-    //                     <span className="fw-bold mx-4">
-    //                       Actions
-    //                       <span
-    //                         aria-hidden="true"
-    //                         className="bi bi-chevron-down ps-2"
-    //                       ></span>
-    //                     </span>
-    //                   </Dropdown.Toggle>
-    //                   <Dropdown.Menu className="w-100">
-    //                     {partnerOrgIds?.length! > 0 ? (
-    //                       <Dropdown.Item
-    //                         className="text-dark"
-    //                         onClick={handleShowAddNoteModal}
-    //                         disabled={partnerOrgIds?.length! === 0}
-    //                       >
-    //                         <i className="bi bi-file-text pe-2"></i>Add Note
-    //                       </Dropdown.Item>
-    //                     ) : (
-    //                       <OverlayTrigger
-    //                         delay={{ show: 250, hide: 400 }}
-    //                         overlay={
-    //                           <Tooltip>
-    //                             Select at least one organization
-    //                           </Tooltip>
-    //                         }
-    //                       >
-    //                         <div>
-    //                           <Dropdown.Item disabled className="text-dark">
-    //                             <i className="bi bi-file-text pe-2"></i>Add Note
-    //                           </Dropdown.Item>
-    //                         </div>
-    //                       </OverlayTrigger>
-    //                     )}
-    //                     {/* <Dropdown.Item
-    //                   className="text-danger"
-    //                   onClick={handleShowConfirmDeletion}
-    //                 >
-    //                   <i className="bi bi-trash-fill pe-2"></i>Delete
-    //                   Organization
-    //                 </Dropdown.Item> */}
-    //                   </Dropdown.Menu>
-    //                 </Dropdown>
-    //               </div>
+    <>
+      <title>Partner Organizations</title>
+      <Header />
+      <main className="d-flex">
+        <Sidebar />
+        <AccessWrapper
+          pageName="organizations"
+          featureName="Partner Organizations"
+        >
+          <div className="container-fluid px-4 w-100 bg-light">
+            <Breadcrumb className="pt-3">
+              <Breadcrumb.Item>
+                <Link href="/">Home</Link>
+              </Breadcrumb.Item>
+              <Breadcrumb.Item active>Partner Organizations</Breadcrumb.Item>
+            </Breadcrumb>
+            <div className="mt-4">
+              <h1 className={`${nunito.className} page-title`}>
+                Partner Organizations
+              </h1>
+              <span className="">
+                {/* {orgs?.data.length} Total Partner Organizations */}
+                0 Total Partner Organizations
+              </span>
+            </div>
+            <div className="my-3">
+              <div className="d-xl-flex d-lg-flex align-items-end justify-content-between">
+                <div className="d-xl-flex d-lg-flex d-sm-flex align-items-center justify-content-between mb-md-0 mb-3">
+                  <Search
+                    placeholder="Search Organizations"
+                    handleSearchChange={handleSearchChange}
+                  />
+                </div>
+                <div className="d-xl-flex d-lg-flex d-sm-flex align-items-center justify-content-between">
+                  <div>
+                    <ExportGridButton
+                      onCSVExport={onCSVExport}
+                      onExcelExport={onExcelExport}
+                    />
+                  </div>
+                  <div className="mx-2">
+                    <Dropdown className="mb-2 mb-sm-0 mb-xxl-0">
+                      <Dropdown.Toggle
+                        variant="outline-primary"
+                        id="dropdown-toggle"
+                      >
+                        <span className="fw-bold mx-4">
+                          Actions
+                          <span
+                            aria-hidden="true"
+                            className="bi bi-chevron-down ps-2"
+                          ></span>
+                        </span>
+                      </Dropdown.Toggle>
+                      <Dropdown.Menu className="w-100">
+                        {partnerOrgIds?.length! > 0 ? (
+                          <Dropdown.Item
+                            className="text-dark"
+                            onClick={handleShowAddNoteModal}
+                            disabled={partnerOrgIds?.length! === 0}
+                          >
+                            <i className="bi bi-file-text pe-2"></i>Add Note
+                          </Dropdown.Item>
+                        ) : (
+                          <OverlayTrigger
+                            delay={{ show: 250, hide: 400 }}
+                            overlay={
+                              <Tooltip>
+                                Select at least one organization
+                              </Tooltip>
+                            }
+                          >
+                            <div>
+                              <Dropdown.Item disabled className="text-dark">
+                                <i className="bi bi-file-text pe-2"></i>Add Note
+                              </Dropdown.Item>
+                            </div>
+                          </OverlayTrigger>
+                        )}
+                        {/* <Dropdown.Item
+                      className="text-danger"
+                      onClick={handleShowConfirmDeletion}
+                    >
+                      <i className="bi bi-trash-fill pe-2"></i>Delete
+                      Organization
+                    </Dropdown.Item> */}
+                      </Dropdown.Menu>
+                    </Dropdown>
+                  </div>
 
-    //               <CreateOrganization
-    //                 show={showCreateOrg}
-    //                 handleClose={handleCloseCreateOrg}
-    //               />
+                  <CreateOrganization
+                    show={showCreateOrg}
+                    handleClose={handleCloseCreateOrg}
+                  />
 
-    //               <div className="mx-2">
-    //                 <Dropdown>
-    //                   <Dropdown.Toggle variant="primary" id="dropdown-toggle">
-    //                     <span className="fw-bold">
-    //                       <span
-    //                         aria-hidden="true"
-    //                         className="bi bi-plus pe-2"
-    //                       ></span>
-    //                       Add Organization
-    //                     </span>
-    //                   </Dropdown.Toggle>
-    //                   <Dropdown.Menu className="w-100">
-    //                     <Dropdown.Item
-    //                       className="text-dark"
-    //                       onClick={() => handleShowCreateOrg()}
-    //                     >
-    //                       Add Organization
-    //                     </Dropdown.Item>
-    //                     <Dropdown.Item
-    //                       className="text-dark"
-    //                       onClick={() => router.push("/organizations/bulk-add")}
-    //                     >
-    //                       Bulk Add
-    //                     </Dropdown.Item>
-    //                   </Dropdown.Menu>
-    //                 </Dropdown>
-    //               </div>
-    //             </div>
-    //           </div>
-    //           <div>
-    //             {isLoading ? (
-    //               <div className={styles.fetch__message}>
-    //                 Loading. Please wait...
-    //               </div>
-    //             ) : isError ? (
-    //               <div className={styles.fetch__message}>
-    //                 Error fetching organizations. Please try again later.
-    //               </div>
-    //             ) : orgs?.data.length === 0 ? (
-    //               <div className={styles.fetch__message}>
-    //                 No organizations found.
-    //               </div>
-    //             ) : (
-    //               <AgGrid
-    //                 gridRef={gridRef}
-    //                 columnDefs={columnDefs}
-    //                 defaultColDef={defaultColDef}
-    //                 rowData={rowData}
-    //                 gridHeight={802}
-    //                 onSelectionChanged={onSelectionChanged}
-    //                 paginationPageSize={20}
-    //                 quickFilterText={searchText}
-    //               />
-    //             )}
-    //           </div>
-    //           <AddNoteModal
-    //             show={showAddNoteModal}
-    //             handleClose={handleCloseAddNoteModal}
-    //             partnerOrgIds={partnerOrgIds}
-    //           />
-    //         </div>
-    //       </div>
-    //     </AccessWrapper>
-    //   </main>
-    // </>
-    <div>organizations</div>
+                  <div className="mx-2">
+                    <Dropdown>
+                      <Dropdown.Toggle variant="primary" id="dropdown-toggle">
+                        <span className="fw-bold">
+                          <span
+                            aria-hidden="true"
+                            className="bi bi-plus pe-2"
+                          ></span>
+                          Add Organization
+                        </span>
+                      </Dropdown.Toggle>
+                      <Dropdown.Menu className="w-100">
+                        <Dropdown.Item
+                          className="text-dark"
+                          onClick={() => handleShowCreateOrg()}
+                        >
+                          Add Organization
+                        </Dropdown.Item>
+                        <Dropdown.Item
+                          className="text-dark"
+                          onClick={() => router.push("/organizations/bulk-add")}
+                        >
+                          Bulk Add
+                        </Dropdown.Item>
+                      </Dropdown.Menu>
+                    </Dropdown>
+                  </div>
+                </div>
+              </div>
+              <div>
+                {/* {isLoading ? (
+                  <div className={styles.fetch__message}>
+                    Loading. Please wait...
+                  </div>
+                ) : isError ? (
+                  <div className={styles.fetch__message}>
+                    Error fetching organizations. Please try again later.
+                  </div>
+                ) : orgs?.data.length === 0 ? (
+                  <div className={styles.fetch__message}>
+                    No organizations found.
+                  </div>
+                ) : ( */}
+                  <AgGrid
+                    gridRef={gridRef}
+                    columnDefs={columnDefs}
+                    defaultColDef={defaultColDef}
+                    rowData={rowData}
+                    gridHeight={802}
+                    onSelectionChanged={onSelectionChanged}
+                    paginationPageSize={20}
+                    quickFilterText={searchText}
+                  />
+                {/* )} */}
+              </div>
+              <AddNoteModal
+                show={showAddNoteModal}
+                handleClose={handleCloseAddNoteModal}
+                partnerOrgIds={partnerOrgIds}
+              />
+            </div>
+          </div>
+        </AccessWrapper>
+      </main>
+    </>
   );
 };
 
