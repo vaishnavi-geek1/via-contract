@@ -97,8 +97,6 @@ const HistoryOffcanvas = ({ itemName, show, url, handleClose }: PropType) => {
 
   const modifiedArray = getFieldHistory(arrayOfObjects);
 
-  console.log(modifiedArray);
-
   return (
     <>
       <Offcanvas
