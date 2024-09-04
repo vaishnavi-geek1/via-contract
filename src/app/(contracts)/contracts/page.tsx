@@ -52,8 +52,8 @@ const Page = () => {
   const [showAddNoteModal, setShowAddNoteModal] = useState(false);
   const handleCloseAddNoteModal = () => setShowAddNoteModal(false);
   const handleShowAddNoteModal = () => setShowAddNoteModal(true);
-  // const { data: contracts, isLoading, isError } = useGetContractsQuery(null);
-  // const { data: conInsights } = useGetContractsInsightsQuery(null);
+  const { data: contracts, isLoading, isError } = useGetContractsQuery(null);
+  const { data: conInsights } = useGetContractsInsightsQuery(null);
   const [contractsIds, setContractsIds] = useState<string[]>();
   const [searchText, setSearchText] = useState("");
   const [rowData, setRowData] = useState([{}]);
@@ -256,13 +256,13 @@ const Page = () => {
     },
   ]);
 
-  // useMemo(() => {
-  //   if (conInsights) {
-  //     setRowData(
-  //       contracts?.data?.contractsList.map((data: any) => _mapOrgs(data))
-  //     );
-  //   }
-  // }, [conInsights, contracts?.data?.contractsList]);
+  useMemo(() => {
+    if (conInsights) {
+      setRowData(
+        contracts?.data?.contractsList.map((data: any) => _mapOrgs(data))
+      );
+    }
+  }, [conInsights, contracts?.data?.contractsList]);
 
 
   const handleAddContract = (params: any) => {
@@ -381,7 +381,7 @@ const Page = () => {
                 </p>
               </div>
 
-              {/* {conInsights && ( */}
+              {conInsights && (
                 <div className="d-xl-flex d-lg-flex d-sm-flex">
                   <div className={`mx-2 ${styles.expire_contract}`}>
                     {/* remove h6 replaced with div */}
@@ -397,8 +397,7 @@ const Page = () => {
                         ></span>
                       </div>
                       <span className={`${styles.con_txt}`}>
-                      {/* {conInsights?.data?.expiringContracts} */}
-                      0
+                        {conInsights?.data?.expiringContracts}
                       </span>
                     </div>
                   </div>
@@ -417,13 +416,12 @@ const Page = () => {
                         ></span>
                       </div>
                       <span className={`${styles.con_txt}`}>
-                      {/* {conInsights?.data?.newContracts} */}
-                      0
+                        {conInsights?.data?.newContracts}
                       </span>
                     </div>
                   </div>
                 </div>
-              {/* )} */}
+              )}
             </div>
 
             <div className="mt-5">
@@ -522,7 +520,7 @@ const Page = () => {
                 </div>
               </div>
               <div>
-                {/* {isLoading ? (
+                {isLoading ? (
                   <div className={styles.fetch__message}>
                     Loading. Please wait...
                   </div>
@@ -534,8 +532,8 @@ const Page = () => {
                   <div className={styles.fetch__message}>
                     No Contracts found.
                   </div>
-                ) : ( */}
-                  {/* <AgGrid
+                ) : (
+                  <AgGrid
                     gridRef={gridRef}
                     columnDefs={columnDefs}
                     defaultColDef={defaultColDef}
@@ -546,8 +544,8 @@ const Page = () => {
                     onSelectionChanged={onSelectionChanged}
                     quickFilterText={searchText}
                     onCellKeyDown={onCellKeyDown}
-                  /> */}
-                {/* )} */}
+                  />
+                )}
                 <AddContractNoteModal
                   show={showAddNoteModal}
                   handleClose={handleCloseAddNoteModal}

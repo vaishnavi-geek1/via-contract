@@ -24,12 +24,12 @@ const PartnerOrganization = (params: any) => {
 
 const Page = () => {
   const router = useRouter();
-  // const {
-  //   data: orgs,
-  //   isLoading,
-  //   isError,
-  //   error,
-  // } = useGetPartnerOrgsQuery(null);
+  const {
+    data: orgs,
+    isLoading,
+    isError,
+    error,
+  } = useGetPartnerOrgsQuery(null);
 
   const [partnerOrgIds, setPartnerOrgIds] = useState<string[]>();
 
@@ -201,11 +201,11 @@ const Page = () => {
     gridRef.current!.api.exportDataAsExcel(params);
   }, []);
 
-  // useMemo(() => {
-  //   if (orgs) {
-  //     setRowData(orgs?.data.map((data: any) => _mapOrgs(data)));
-  //   }
-  // }, [orgs]);
+  useMemo(() => {
+    if (orgs) {
+      setRowData(orgs?.data.map((data: any) => _mapOrgs(data)));
+    }
+  }, [orgs]);
 
   return (
     <>
@@ -229,8 +229,7 @@ const Page = () => {
                 Partner Organizations
               </h1>
               <span className="">
-                {/* {orgs?.data.length} Total Partner Organizations */}
-                0 Total Partner Organizations
+                {orgs?.data.length} Total Partner Organizations
               </span>
             </div>
             <div className="my-3">
@@ -333,7 +332,7 @@ const Page = () => {
                 </div>
               </div>
               <div>
-                {/* {isLoading ? (
+                {isLoading ? (
                   <div className={styles.fetch__message}>
                     Loading. Please wait...
                   </div>
@@ -345,8 +344,8 @@ const Page = () => {
                   <div className={styles.fetch__message}>
                     No organizations found.
                   </div>
-                ) : ( */}
-                  {/* <AgGrid
+                ) : (
+                  <AgGrid
                     gridRef={gridRef}
                     columnDefs={columnDefs}
                     defaultColDef={defaultColDef}
@@ -355,8 +354,8 @@ const Page = () => {
                     onSelectionChanged={onSelectionChanged}
                     paginationPageSize={20}
                     quickFilterText={searchText}
-                  /> */}
-                {/* )} */}
+                  />
+                )}
               </div>
               <AddNoteModal
                 show={showAddNoteModal}

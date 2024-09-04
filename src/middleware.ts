@@ -4,7 +4,6 @@ import { NextRequest } from "next/server";
 export async function middleware(request: NextRequest) {
   const response = NextResponse.next();
 
-
   if (request.cookies.has("token")) {
     const token = request.cookies.get("token");
     const parsedToken = JSON.parse(token?.value as unknown as string);
@@ -30,17 +29,16 @@ export async function middleware(request: NextRequest) {
         console.error("Error setting jwtToken:", error);
       }
 
-      // const userResponse = await fetch(
-      //   `${process.env.NEXT_PUBLIC_API_BASEURL}/orgs/settings/v1/orgs/user-details`,
-      //   {
-      //     headers: {
-      //       Authorization: `Bearer ${auth?.data?.jwtToken}`,
-      //     },
-      //   }
-      // );
+      const userResponse = await fetch(
+        `${process.env.NEXT_PUBLIC_API_BASEURL}/orgs/settings/v1/orgs/user-details`,
+        {
+          headers: {
+            Authorization: `Bearer ${auth?.data?.jwtToken}`,
+          },
+        }
+      );
 
-      // const user = await userResponse.json();
-
+      const user = await userResponse.json();
 
       const orgResponse = await fetch(
         `${process.env.NEXT_PUBLIC_API_BASEURL}/orgs/settings/v1/orgs/org-details`,
@@ -83,13 +81,15 @@ export async function middleware(request: NextRequest) {
         console.error("Error setting dateFormat:", error);
       }
 
-      // if (user?.data?.userRole?.id == 3) {
-      //   if (request.nextUrl.pathname !== "/restrict-access") {
-      //     return NextResponse.redirect(new URL("/restrict-access", request.url));
-      //   }else{
-      //     return response;
-      //   }
-      // }
+      if (user?.data?.userRole?.id == 3) {
+        if (request.nextUrl.pathname !== "/restrict-access") {
+          return NextResponse.redirect(
+            new URL("/restrict-access", request.url)
+          );
+        } else {
+          return response;
+        }
+      }
 
       if (
         !org?.data?.organizationProducts?.find(
