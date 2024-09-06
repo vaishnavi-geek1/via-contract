@@ -41,7 +41,7 @@ const ConfirmDeletion = ({
   const onSubmit = async () => {
     try {
       const response: any = await handleDelete(deleteArgs);
-      if (redirectPath && isSuccess) {
+      if (redirectPath) {
         router.push(redirectPath);
       }
       handleClose();
