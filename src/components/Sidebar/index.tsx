@@ -115,7 +115,7 @@ const SidebarNav = () => {
                     isOpen ? "" : "justify-content-center"
                   } d-flex align-items-center px-3 py-md-2 py-xxl-3`}
                 >
-                  <Link
+                  <a
                     className={`${
                       currentPath.startsWith(item.route)
                         ? "text-light"
@@ -129,7 +129,7 @@ const SidebarNav = () => {
                     <span className={`ps-2 ${isOpen ? "d-inline" : "d-none"}`}>
                       {item.label}
                     </span>
-                  </Link>
+                  </a>
                 </li>
               );
             })}
@@ -137,7 +137,7 @@ const SidebarNav = () => {
         </div>
         <div className="p-3 d-flex justify-content-center">
           <div>
-            <Link
+            <a
               target="_blank"
               href={`https://${subdomain}.${process.env
                 .NEXT_PUBLIC_SETTINGS_URL!}`}
@@ -151,7 +151,7 @@ const SidebarNav = () => {
               >
                 Organization Settings
               </span>
-            </Link>
+            </a>
             <div className="pt-2 d-flex justify-content-center">
               <p
                 className={`${styles.copyright__text} ${

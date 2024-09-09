@@ -46,7 +46,7 @@ const Page = () => {
               (item: any) => "SETTINGS" === item.name
             )?.authorized && (
               <div className="px-3 py-2 d-lg-flex justify-content-end">
-                <Link
+                <a
                   id="main-content"
                   target="_blank"
                   href={`https://${subdomain}.${process.env
@@ -58,7 +58,7 @@ const Page = () => {
                   <span className={`${nunito.className} ps-2`}>
                     Organization Settings
                   </span>
-                </Link>
+                </a>
               </div>
             )}
 
@@ -83,7 +83,7 @@ const Page = () => {
                   )?.authorized;
                   return (
                     <Col key={product.label} md={6} lg={4}>
-                      <Link
+                      <a
                         target="_blank"
                         title={
                           isAuthorized
@@ -113,7 +113,7 @@ const Page = () => {
                             {product.description}
                           </span>
                         </div>
-                      </Link>
+                      </a>
                     </Col>
                   );
                 } else {

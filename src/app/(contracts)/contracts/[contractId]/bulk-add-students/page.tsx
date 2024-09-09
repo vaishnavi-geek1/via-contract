@@ -117,12 +117,12 @@ const Page = ({ params }: { params: { contractId: string } }) => {
         </h6>
         <p className={`${nunito.className} mb-0`}>
           Select your student CSV document and upload.
-          <Link
+          <a
             href={`${process.env.NEXT_PUBLIC_API_BASEURL}/via-files/public/templates/import-students.csv`}
             className={`${nunito.className} ${styles.subtitle} fw-bold mx-1`}
           >
             Download CSV template
-          </Link>
+          </a>
         </p>
         <div className="my-4">
           <FileUpload
@@ -203,12 +203,12 @@ const Page = ({ params }: { params: { contractId: string } }) => {
         <div className="container-fluid px-4 bg-light">
           <Breadcrumb className="pt-3">
             <Breadcrumb.Item>
-              <Link href="/">Home</Link>
+              <a href="/">Home</a>
             </Breadcrumb.Item>
             <Breadcrumb.Item>
-              <Link href={`/contracts/${contractId}`}>
+              <a href={`/contracts/${contractId}`}>
                 {contractData?.data?.contractName}
-              </Link>
+              </a>
             </Breadcrumb.Item>
             <Breadcrumb.Item active>Bulk Add Students</Breadcrumb.Item>
           </Breadcrumb>
@@ -220,9 +220,9 @@ const Page = ({ params }: { params: { contractId: string } }) => {
               <span className="d-flex">
                 Bulk upload students using a CSV.{"  "}
                 <div onClick={() => handleShowBulkCon()}>
-                  <Link href="#" className="fw-bold mx-1">
+                  <a href="#" className="fw-bold mx-1">
                     Learn more about bulk adding students.
-                  </Link>
+                  </a>
                 </div>
               </span>
             </div>

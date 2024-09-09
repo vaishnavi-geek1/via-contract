@@ -29,15 +29,7 @@ const ExpiringContracts = () => {
 
   const renderContractName = (params: any) => {
     const { contractName, guid } = params.data;
-    return (
-      <Link
-        href={{
-          pathname: `/contracts/${guid}`,
-        }}
-      >
-        {contractName}
-      </Link>
-    );
+    return <a href={`/contracts/${guid}`}>{contractName}</a>;
   };
 
   const [columnDefs, setColumnDefs] = useState([

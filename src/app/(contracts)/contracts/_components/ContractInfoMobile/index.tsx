@@ -51,9 +51,9 @@ const ContractInfoMobile = ({ contractId }: { contractId: string }) => {
                   </span>
                   <span className={`${styles.link}`}>
                     <span aria-hidden="true" className={`bi bi-link pe-2`}></span>
-                    <Link target="_blank" href={`/organizations/${contractData?.data?.partnerOrg?.guid}`}>
+                    <a target="_blank" href={`/organizations/${contractData?.data?.partnerOrg?.guid}`}>
                       {contractData?.data?.partnerOrg?.name}
-                    </Link>
+                    </a>
                     <span aria-hidden="true" className="bi bi-box-arrow-up-right ps-2"></span>
                   </span>
                 </div>
@@ -73,7 +73,7 @@ const ContractInfoMobile = ({ contractId }: { contractId: string }) => {
                       {contractData?.data?.primaryContactResponse?.firstName && <span aria-hidden="true" className="bi bi-person-circle pe-2"></span>}
                       <div className={`d-flex flex-column ${styles.link}`}>
                         <span className={`${styles.text__wrap}`}>{contractData?.data?.primaryContactResponse?.firstName + ' ' + contractData?.data?.primaryContactResponse?.lastName}</span>
-                        <Link href="#" className={`${styles.text__wrap}`}>{contractData?.data?.primaryContactResponse?.email}</Link>
+                        <a href="#" className={`${styles.text__wrap}`}>{contractData?.data?.primaryContactResponse?.email}</a>
                         <span className="mb-3">{contractData?.data?.primaryContactResponse?.contactNumber}</span>
                       </div>
                     </div>

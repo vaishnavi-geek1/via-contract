@@ -79,22 +79,22 @@ const AdminAvatar = () => {
             <span aria-hidden="true" className="bi bi-gear-fill"></span>
             <span className="ps-2">Account Settings</span>
           </Button>
-          <Link
+          <a
             target="_blank"
             href={`${process.env.NEXT_PUBLIC_VIA_SPARKS_URL!}`}
             className="pt-1 text-dark"
           >
             <span className="px-3">ViaSparks</span>
             <i className="bi bi-box-arrow-up-right"></i>
-          </Link>
-          <Link
+          </a>
+          <a
             target="_blank"
             href={`${process.env.NEXT_PUBLIC_KNOWLEDGE_BASE_URL!}`}
             className="pt-1 text-dark"
           >
             <span className="px-3">Knowledge Base</span>
             <i className="bi bi-box-arrow-up-right"></i>
-          </Link>
+          </a>
           <Button
             variant="link"
             onClick={handleSignOut}

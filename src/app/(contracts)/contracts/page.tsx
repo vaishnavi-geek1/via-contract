@@ -61,7 +61,7 @@ const Page = () => {
 
   const contractName = (params: any) => {
     const { contractName, guid } = params.data;
-    return <Link href={`/contracts/${guid}`}>{contractName}</Link>;
+    return <a href={`/contracts/${guid}`}>{contractName}</a>;
   };
 
   const defaultColDef = useMemo(
@@ -360,7 +360,7 @@ const Page = () => {
           <div className="container-fluid px-4 bg-light">
             <Breadcrumb className="pt-3">
               <Breadcrumb.Item aria-label="Contract Home">
-                <Link href="/">Home</Link>
+                <a href="/">Home</a>
               </Breadcrumb.Item>
               <Breadcrumb.Item active>Contracts</Breadcrumb.Item>
             </Breadcrumb>

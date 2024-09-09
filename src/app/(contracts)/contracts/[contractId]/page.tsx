@@ -200,10 +200,10 @@ const Page = ({
               <div>
                 <Breadcrumb className="pt-3 d-none d-sm-block">
                   <Breadcrumb.Item>
-                    <Link href="/">Home</Link>
+                    <a href="/">Home</a>
                   </Breadcrumb.Item>
                   <Breadcrumb.Item>
-                    <Link href="/contracts">Contracts</Link>
+                    <a href="/contracts">Contracts</a>
                   </Breadcrumb.Item>
                   <Breadcrumb.Item active className={styles.longContent}>
                     {contractData?.data?.contractName}
