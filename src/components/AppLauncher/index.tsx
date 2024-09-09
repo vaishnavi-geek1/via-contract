@@ -62,7 +62,7 @@ const AppLauncher = () => {
                         : styles.app__launcher__link__disabled
                     } rounded-4`}
                   >
-                    <Link
+                    <a
                       target="_blank"
                       title={
                         isAuthorized
@@ -87,7 +87,7 @@ const AppLauncher = () => {
                       >
                         {item.description}
                       </span>
-                    </Link>
+                    </a>
                   </Col>
                 );
               } else {
@@ -100,7 +100,7 @@ const AppLauncher = () => {
           (item: any) => "SETTINGS" === item.name
         )?.authorized ? (
           <div className="border-top d-flex justify-content-end p-xxl-4 p-xl-3">
-            <Link
+            <a
               target="_blank"
               href={`https://${subdomain}.${process.env
                 .NEXT_PUBLIC_SETTINGS_URL!}`}
@@ -117,7 +117,7 @@ const AppLauncher = () => {
               >
                 Organization Settings
               </span>
-            </Link>
+            </a>
           </div>
         ) : (
           ""

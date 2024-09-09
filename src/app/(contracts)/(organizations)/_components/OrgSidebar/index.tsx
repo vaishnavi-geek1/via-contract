@@ -71,12 +71,9 @@ const OrgSidebar = ({ partnerOrgId }: PropType) => {
                         aria-hidden="true"
                         className="bi bi-link pe-2"
                       ></span>
-                      <Link
-                        target="_blank"
-                        href={`${partnerOrg?.data.website}`}
-                      >
+                      <a target="_blank" href={`${partnerOrg?.data.website}`}>
                         {partnerOrg?.data.website}
-                      </Link>
+                      </a>
                       <span
                         aria-hidden="true"
                         className="bi bi-box-arrow-up-right ps-2"
@@ -113,7 +110,7 @@ const OrgSidebar = ({ partnerOrgId }: PropType) => {
                               .jobTitle
                           }
                         </span>
-                        <Link
+                        <a
                           target="_blank"
                           href={`mailto:${partnerOrg?.data.selectedPrimaryContactResponse.email}`}
                         >
@@ -123,7 +120,7 @@ const OrgSidebar = ({ partnerOrgId }: PropType) => {
                                 .email
                             }
                           </span>
-                        </Link>
+                        </a>
                         <span className="mb-3">
                           {
                             partnerOrg?.data.selectedPrimaryContactResponse
