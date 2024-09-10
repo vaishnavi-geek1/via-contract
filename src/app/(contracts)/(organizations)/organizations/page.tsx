@@ -357,11 +357,13 @@ const Page = () => {
                   />
                 )}
               </div>
-              <AddNoteModal
-                show={showAddNoteModal}
-                handleClose={handleCloseAddNoteModal}
-                partnerOrgIds={partnerOrgIds}
-              />
+              {showAddNoteModal && (
+                <AddNoteModal
+                  show={showAddNoteModal}
+                  handleClose={handleCloseAddNoteModal}
+                  partnerOrgIds={partnerOrgIds}
+                />
+              )}
             </div>
           </div>
         </AccessWrapper>

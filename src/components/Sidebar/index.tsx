@@ -59,7 +59,7 @@ const SidebarNav = () => {
           </div>
           <div className={` pb-3 ${isOpen ? "d-block" : "d-none"}`}>
             <div className="ms-3 org-logo">
-              {org?.data?.organizationProducts?.find(
+              {/* {org?.data?.organizationProducts?.find(
                 (feature: any) => feature.name === "CONTRACTS"
               )?.logoURI ? (
                 <Image
@@ -79,9 +79,9 @@ const SidebarNav = () => {
                   src={`${orglogo}?${timestamp}`}
                   alt="organization logo"
                 />
-              ) : (
+              ) : ( */}
                 <UserDefault />
-              )}
+              {/* )} */}
             </div>
             <span
               className={`${nunito.className} ${styles.uni__name} ps-3 pt-3 mb-2`}

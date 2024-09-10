@@ -1045,19 +1045,21 @@ const Page = () => {
           </div>
         </AccessWrapper>
 
-        <ToastNotification
-          show={showToast}
-          toggleShow={toggleShowToast}
-          title="Create Contract"
-          message={
-            isSuccess
-              ? "Contract Created"
-              : apiResponseMsg
-              ? apiResponseMsg
-              : "Error Creating"
-          }
-          type={isSuccess ? "success" : "danger"}
-        />
+        {showToast && (
+          <ToastNotification
+            show={showToast}
+            toggleShow={toggleShowToast}
+            title="Create Contract"
+            message={
+              isSuccess
+                ? "Contract Created"
+                : apiResponseMsg
+                ? apiResponseMsg
+                : "Error Creating"
+            }
+            type={isSuccess ? "success" : "danger"}
+          />
+        )}
       </main>
     </>
   );
