@@ -20,14 +20,13 @@ const SidebarNav = () => {
   const { isOpen, toggleIsOpen } = useSidebarContext();
   const currentPath = usePathname();
 
-  const timestamp = new Date().getTime();
   const orglogo = `${process.env.NEXT_PUBLIC_API_BASEURL}${org?.data?.branding?.logoURI}`;
   const d = new Date();
   let currentYear = d.getFullYear();
   const { subdomain } = cookie;
   const description = org?.data?.organizationProducts?.find(
     (feature: any) => feature.name === "CONTRACTS"
-  )?.description
+  )?.description;
 
   return (
     <aside className={`sidebar d-none d-md-block`} data-collapse={isOpen}>
@@ -59,7 +58,7 @@ const SidebarNav = () => {
           </div>
           <div className={` pb-3 ${isOpen ? "d-block" : "d-none"}`}>
             <div className="ms-3 org-logo">
-              {/* {org?.data?.organizationProducts?.find(
+              {org?.data?.organizationProducts?.find(
                 (feature: any) => feature.name === "CONTRACTS"
               )?.logoURI ? (
                 <Image
@@ -69,34 +68,29 @@ const SidebarNav = () => {
                     org?.data?.organizationProducts?.find(
                       (feature: any) => feature.name === "CONTRACTS"
                     )?.logoURI
-                  }?${timestamp}`}
+                  }`}
                   alt="organization logo"
                 />
               ) : org?.data?.branding?.logoURI ? (
-                <Image
-                  priority
-                  fill
-                  src={`${orglogo}?${timestamp}`}
-                  alt="organization logo"
-                />
-              ) : ( */}
+                <Image priority fill src={orglogo} alt="organization logo" />
+              ) : (
                 <UserDefault />
-              {/* )} */}
+              )}
             </div>
             <span
               className={`${nunito.className} ${styles.uni__name} ps-3 pt-3 mb-2`}
             >
               {isLoading ? "Loading..." : org?.data?.name}
             </span>
-            {description && <div className={`${styles.feature__label} me-3`}>
-              {isLoading ? (
-                <span className="px-5 py-2"></span>
-              ) : (
-                <span>
-                  {description}
-                </span>
-              )}
-            </div>}
+            {description && (
+              <div className={`${styles.feature__label} me-3`}>
+                {isLoading ? (
+                  <span className="px-5 py-2"></span>
+                ) : (
+                  <span>{description}</span>
+                )}
+              </div>
+            )}
           </div>
           <ul
             className={`${
@@ -115,7 +109,7 @@ const SidebarNav = () => {
                     isOpen ? "" : "justify-content-center"
                   } d-flex align-items-center px-3 py-md-2 py-xxl-3`}
                 >
-                  <a
+                  <Link
                     className={`${
                       currentPath.startsWith(item.route)
                         ? "text-light"
@@ -129,7 +123,7 @@ const SidebarNav = () => {
                     <span className={`ps-2 ${isOpen ? "d-inline" : "d-none"}`}>
                       {item.label}
                     </span>
-                  </a>
+                  </Link>
                 </li>
               );
             })}
@@ -137,7 +131,7 @@ const SidebarNav = () => {
         </div>
         <div className="p-3 d-flex justify-content-center">
           <div>
-            <a
+            <Link
               target="_blank"
               href={`https://${subdomain}.${process.env
                 .NEXT_PUBLIC_SETTINGS_URL!}`}
@@ -151,7 +145,7 @@ const SidebarNav = () => {
               >
                 Organization Settings
               </span>
-            </a>
+            </Link>
             <div className="pt-2 d-flex justify-content-center">
               <p
                 className={`${styles.copyright__text} ${

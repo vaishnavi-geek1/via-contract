@@ -90,12 +90,12 @@ const ContractSidebar = ({ contractId }: { contractId: string }) => {
                       aria-hidden="true"
                       className={`bi bi-link pe-2`}
                     ></span>
-                    <a
+                    <Link
                       target="_blank"
                       href={`/organizations/${contractData?.data?.partnerOrg?.guid}`}
                     >
                       {contractData?.data?.partnerOrg?.name}
-                    </a>
+                    </Link>
                     <span
                       aria-hidden="true"
                       className="bi bi-box-arrow-up-right ps-2"
@@ -138,9 +138,9 @@ const ContractSidebar = ({ contractId }: { contractId: string }) => {
                             contractData?.data?.primaryContactResponse
                               ?.lastName}
                         </span>
-                        <a href="#" className={`${styles.text__wrap}`}>
+                        <Link href="#" className={`${styles.text__wrap}`}>
                           {contractData?.data?.primaryContactResponse?.email}
-                        </a>
+                        </Link>
                         <span className="mb-3">
                           {
                             contractData?.data?.primaryContactResponse

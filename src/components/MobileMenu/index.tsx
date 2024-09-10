@@ -49,7 +49,7 @@ const MobileMenu = () => {
                     : "bg-body"
                 } d-flex align-items-center py-3 px-4 `}
               >
-                <a
+                <Link
                   className={`${
                     currentPath === item.route ? "text-light" : "text-dark"
                   } text-decoration-none`}
@@ -57,7 +57,7 @@ const MobileMenu = () => {
                 >
                   <i className={item.icon}></i>
                   <span className="ps-2">{item.label}</span>
-                </a>
+                </Link>
               </Dropdown.Item>
             );
           })}
@@ -89,7 +89,7 @@ const MobileMenu = () => {
                     isAuthorized ? "" : styles.app__launcher__link__disabled
                   } bg-body px-4`}
                 >
-                  <a
+                  <Link
                     className="text-decoration-none text-dark "
                     href={`https://${item.subDomain}`}
                     onClick={(event) => !isAuthorized && event.preventDefault()}
@@ -100,7 +100,7 @@ const MobileMenu = () => {
                     <span className={`d-flex ps-4 ms-2 ${styles.description}`}>
                       {item.description}
                     </span>
-                  </a>
+                  </Link>
                 </Dropdown.Item>
               );
             } else {
@@ -109,7 +109,7 @@ const MobileMenu = () => {
           })}
         </Stack>
         <div className="d-flex justify-content-center align-items-center bg-body py-4 border-top">
-          <a
+          <Link
             href={`https://${subdomain}.${process.env
               .NEXT_PUBLIC_SETTINGS_URL!}`}
             className="d-flex justify-content-center align-items-center border border-dark rounded-3 p-2 flex-grow-1 mx-3 text-decoration-none text-dark"
@@ -118,7 +118,7 @@ const MobileMenu = () => {
             <span className={`${nunito.className} ps-2`}>
               Organization Settings
             </span>
-          </a>
+          </Link>
         </div>
         <div className="pt-2 d-flex bg-body justify-content-center">
           <p className={`${styles.copyright__text}`}>

@@ -77,10 +77,10 @@ const Page = ({
             <OrgInfoMobile partnerOrgId={partnerOrgId} />
             <Breadcrumb className="pt-3 d-none d-sm-block">
               <Breadcrumb.Item>
-                <a href="/">Home</a>
+                <Link href="/">Home</Link>
               </Breadcrumb.Item>
               <Breadcrumb.Item>
-                <a href="/organizations">Partner Organizations</a>
+                <Link href="/organizations">Partner Organizations</Link>
               </Breadcrumb.Item>
               <Breadcrumb.Item active>
                 {partnerOrg?.data.orgName}

@@ -880,10 +880,10 @@ const Page = () => {
           <div className="container-fluid px-4 bg-light">
             <Breadcrumb className="pt-3">
               <Breadcrumb.Item>
-                <a href="/">Home</a>
+                <Link href="/">Home</Link>
               </Breadcrumb.Item>
               <Breadcrumb.Item>
-                <a href="/contracts">Contracts</a>
+                <Link href="/contracts">Contracts</Link>
               </Breadcrumb.Item>
               <Breadcrumb.Item active>New Contract</Breadcrumb.Item>
             </Breadcrumb>

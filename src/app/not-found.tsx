@@ -11,7 +11,7 @@ export default function NotFound() {
         <div className="not-found-sub">
           This page went on a journey of its own and no longer lives here. Try a
           different path or navigate
-          <a className="text-decoration-none" href="/dashboard"> dashboard</a>.
+          <Link className="text-decoration-none" href="/dashboard"> dashboard</Link>.
         </div>
         <div className="travel-bag">
           <TravelBag />
