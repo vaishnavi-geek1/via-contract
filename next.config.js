@@ -24,6 +24,14 @@ module.exports = {
       },
     ],
   },
+  onError: (err, req, res, next) => {
+    if (err) {
+      console.error("Error:", err);
+      res.status(500).send("Internal Server Error " + JSON.stringify(err));
+    } else {
+      next(err); // Pass the error to the next handler
+    }
+  },
   webpack(config) {
     config.module.rules.push({
       test: /\.svg$/,

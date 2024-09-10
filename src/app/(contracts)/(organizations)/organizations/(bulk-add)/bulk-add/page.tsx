@@ -279,13 +279,15 @@ const Page = () => {
             </div>
           </div>
         </AccessWrapper>
-        <ToastNotification
-          show={showToast}
-          toggleShow={toggleShowToast}
-          title="Upload Bulk Organization"
-          message={apiResponseMsg}
-          type={isSuccess ? "success" : "danger"}
-        />
+        {showToast && (
+          <ToastNotification
+            show={showToast}
+            toggleShow={toggleShowToast}
+            title="Upload Bulk Organization"
+            message={apiResponseMsg}
+            type={isSuccess ? "success" : "danger"}
+          />
+        )}
 
         <Instructions show={showBulkOrg} handleClose={handleCloseBulkOrg} />
       </main>

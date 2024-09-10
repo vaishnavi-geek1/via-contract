@@ -230,9 +230,7 @@ const Page = () => {
               <Breadcrumb.Item>
                 <a href="/contracts">Contracts</a>
               </Breadcrumb.Item>
-              <Breadcrumb.Item active>
-                Bulk Add Contracts
-              </Breadcrumb.Item>
+              <Breadcrumb.Item active>Bulk Add Contracts</Breadcrumb.Item>
             </Breadcrumb>
             <div className="d-xl-flex d-lg-flex d-sm-flex justify-content-between">
               <div>
@@ -367,13 +365,15 @@ const Page = () => {
           </div>
         </AccessWrapper>
 
-        <ToastNotification
-          show={showToast}
-          toggleShow={toggleShowToast}
-          title="Upload Bulk Contract"
-          message={error}
-          type={isSuccess ? "success" : "danger"}
-        />
+        {showToast && (
+          <ToastNotification
+            show={showToast}
+            toggleShow={toggleShowToast}
+            title="Upload Bulk Contract"
+            message={error}
+            type={isSuccess ? "success" : "danger"}
+          />
+        )}
 
         <Instructions show={showBulkCon} handleClose={handleCloseBulkCon} />
       </main>

@@ -3,10 +3,7 @@
 import { nunito } from "@/app/fonts";
 import styles from "./styles.module.css";
 import {
-  Button,
   Dropdown,
-  Form,
-  InputGroup,
   Breadcrumb,
   OverlayTrigger,
   Tooltip,
@@ -16,7 +13,6 @@ import { useCallback, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import Sidebar from "@/components/Sidebar";
 import { useRouter } from "next/navigation";
-import AddNoteModal from "@/components/Notes/AddNote";
 import {
   useGetContractsQuery,
   useGetContractsInsightsQuery,
@@ -182,7 +178,6 @@ const Page = () => {
         comparator: dateComparator,
       },
       comparator: (valueA: string, valueB: string) => {
-
         const dateA = new Date(valueA);
         const dateB = new Date(valueB);
 
@@ -200,7 +195,6 @@ const Page = () => {
         comparator: dateComparator,
       },
       comparator: (valueA: string, valueB: string) => {
-
         const dateA = new Date(valueA);
         const dateB = new Date(valueB);
 
@@ -263,7 +257,6 @@ const Page = () => {
       );
     }
   }, [conInsights, contracts?.data?.contractsList]);
-
 
   const handleAddContract = (params: any) => {
     router.push("/contracts/new-contract");
@@ -376,8 +369,7 @@ const Page = () => {
                     conInsights?.data?.expiringContracts) &&
                     conInsights?.data?.newContracts +
                       conInsights?.data?.expiringContracts}{" "} */}
-                  {rowData?.length}{" "}
-                  Total Contracts
+                  {rowData?.length} Total Contracts
                 </p>
               </div>
 
@@ -546,12 +538,14 @@ const Page = () => {
                     onCellKeyDown={onCellKeyDown}
                   />
                 )}
-                <AddContractNoteModal
-                  show={showAddNoteModal}
-                  handleClose={handleCloseAddNoteModal}
-                  contractsIds={contractsIds}
-                  pageType="contracts"
-                />
+                {showAddNoteModal && (
+                  <AddContractNoteModal
+                    show={showAddNoteModal}
+                    handleClose={handleCloseAddNoteModal}
+                    contractsIds={contractsIds}
+                    pageType="contracts"
+                  />
+                )}
               </div>
             </div>
           </div>
