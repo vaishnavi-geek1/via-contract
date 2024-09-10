@@ -44,7 +44,7 @@ const RecentOrgs = () => {
 
   const renderOrgName = (params: any) => {
     const { orgName, guid } = params.data;
-    return <a href={`/organizations/${guid}`}>{orgName}</a>;
+    return <Link href={`/organizations/${guid}`}>{orgName}</Link>;
   };
 
   const [columnDefs, setColumnDefs] = useState([

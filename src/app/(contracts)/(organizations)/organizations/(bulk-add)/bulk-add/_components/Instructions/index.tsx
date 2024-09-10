@@ -33,7 +33,7 @@ const Instructions = ({ show, handleClose }: PropType) => {
                     <li>Cras pellentesque lacus a massa ultricies consequat. </li>
                     <li>Integer tempor in mauris vehicula accumsan.</li>
                 </ul>
-                Click on <a href="https://help.viatrm.com/" target="_blank">https://help.viatrm.com/</a> to see more details.
+                Click on <Link href="https://help.viatrm.com/" target="_blank">https://help.viatrm.com/</Link> to see more details.
                 
             </Offcanvas.Body>
         </Offcanvas>

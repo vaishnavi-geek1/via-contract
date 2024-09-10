@@ -19,7 +19,7 @@ import { useRouter } from "next/navigation";
 
 const PartnerOrganization = (params: any) => {
   const { orgId, orgName } = params.data;
-  return <a href={`/organizations/${orgId}`}>{orgName}</a>;
+  return <Link href={`/organizations/${orgId}`}>{orgName}</Link>;
 };
 
 const Page = () => {
@@ -220,7 +220,7 @@ const Page = () => {
           <div className="container-fluid px-4 w-100 bg-light">
             <Breadcrumb className="pt-3">
               <Breadcrumb.Item>
-                <a href="/">Home</a>
+                <Link href="/">Home</Link>
               </Breadcrumb.Item>
               <Breadcrumb.Item active>Partner Organizations</Breadcrumb.Item>
             </Breadcrumb>

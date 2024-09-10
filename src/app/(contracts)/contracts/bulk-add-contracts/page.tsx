@@ -138,12 +138,12 @@ const Page = () => {
         </h6>
         <p className={`${nunito.className} mb-0`}>
           Select your contract CSV document and upload.
-          <a
+          <Link
             href={`${process.env.NEXT_PUBLIC_API_BASEURL}/via-files/public/templates/import-contracts.csv`}
             className={`${nunito.className} ${styles.subtitle} fw-bold mx-1`}
           >
             Download CSV template
-          </a>
+          </Link>
         </p>
         <div className="my-4">
           <FileUpload
@@ -225,10 +225,10 @@ const Page = () => {
           <div className="container-fluid px-4 bg-light">
             <Breadcrumb className="pt-3">
               <Breadcrumb.Item>
-                <a href="/">Home</a>
+                <Link href="/">Home</Link>
               </Breadcrumb.Item>
               <Breadcrumb.Item>
-                <a href="/contracts">Contracts</a>
+                <Link href="/contracts">Contracts</Link>
               </Breadcrumb.Item>
               <Breadcrumb.Item active>Bulk Add Contracts</Breadcrumb.Item>
             </Breadcrumb>
@@ -240,9 +240,9 @@ const Page = () => {
                 <span className="d-flex">
                   Bulk upload contracts using a CSV.{"  "}
                   <div onClick={() => handleShowBulkCon()}>
-                    <a href="#" className="fw-bold mx-1">
+                    <Link href="#" className="fw-bold mx-1">
                       Learn more about bulk adding contracts.
-                    </a>
+                    </Link>
                   </div>
                 </span>
               </div>
