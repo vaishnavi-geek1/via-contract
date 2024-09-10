@@ -34,7 +34,7 @@ const HistoryOffcanvas = ({ itemName, show, url, handleClose }: PropType) => {
       : null;
     let formattedExpiryDate = expiryDate ? expiryDate.split(",")[0] : null;
     let totalValue = data?.fieldCurrentState?.totalValue;
-    let trackBalances = data?.fieldCurrentState?.trackBalances;
+    let trackBalances = data?.fieldCurrentState?.trackBalance;
     let trackBy = data?.fieldCurrentState?.trackBy;
     let isStudent;
     let balanceType = data?.fieldCurrentState?.balanceType;
@@ -50,6 +50,8 @@ const HistoryOffcanvas = ({ itemName, show, url, handleClose }: PropType) => {
     let message = data?.fieldCurrentState?.message;
     let noteContent = data?.fieldCurrentState?.content;
     let DocName = data?.fieldCurrentState?.name;
+    let incomingBalance = data?.fieldCurrentState?.balance?.incomingBalance;
+    let outgoingBalance = data?.fieldCurrentState?.balance?.outgoingBalance;
 
     if (data && data.fieldCurrentState && data.fieldCurrentState.studentInfo) {
       isStudent = true;
@@ -84,6 +86,8 @@ const HistoryOffcanvas = ({ itemName, show, url, handleClose }: PropType) => {
       DocName,
       formattedEffectiveDate,
       formattedExpiryDate,
+      incomingBalance,
+      outgoingBalance,
     };
 
     return historyObj;
@@ -246,6 +250,42 @@ const HistoryOffcanvas = ({ itemName, show, url, handleClose }: PropType) => {
                                       : "FALSE"}
                                   </div>
                                 </div>
+                                {item?.trackBalances?.value === true && (
+                                  <>
+                                    <div className="d-flex">
+                                      <span
+                                        className={`${nunito.className} ${styles.title}`}
+                                      >
+                                        Incoming Balance:
+                                      </span>
+                                      <div
+                                        className={`px-2 rounded ${
+                                          item?.incomingBalance?.changed
+                                            ? "bg-warning ms-1"
+                                            : ""
+                                        }`}
+                                      >
+                                        {item?.incomingBalance?.value}
+                                      </div>
+                                    </div>{" "}
+                                    <div className="d-flex">
+                                      <span
+                                        className={`${nunito.className} ${styles.title}`}
+                                      >
+                                        Outgoing Balance:
+                                      </span>
+                                      <div
+                                        className={`px-2 rounded ${
+                                          item?.outgoingBalance?.changed
+                                            ? "bg-warning ms-1"
+                                            : ""
+                                        }`}
+                                      >
+                                        {item?.outgoingBalance?.value}
+                                      </div>
+                                    </div>
+                                  </>
+                                )}
                                 <div className="d-flex">
                                   <span
                                     className={`${nunito.className} ${styles.title}`}
