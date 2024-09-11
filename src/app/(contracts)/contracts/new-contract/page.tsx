@@ -264,7 +264,7 @@ const Page = () => {
         expiryDate: expiryDateFormat,
         contractType: data?.contractType,
         totalValue: data?.totalValue,
-        trackBalance: checkContractType === "General" ? false : true,
+        trackBalance: checkContractType === "General" ? false : trackBalance === "yes" ? true : false,
         balance: {
           incomingBalance: data?.inComingBalance,
           outgoingBalance: data?.outGoingBalance,
