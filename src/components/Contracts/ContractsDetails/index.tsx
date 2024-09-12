@@ -137,6 +137,7 @@ const ContractsDetails = ({ contractId }: { contractId: string }) => {
   };
 
   const onSubmit = async (data: any) => {
+    console.log(checkContractType?.label === "General" ? false : onTrackCheck, checkContractType)
     let modifyEffectiveDate = moment(effectiveDate).format("YYYY-MM-DD");
     let modifyExpiryDate = moment(expiryDate).format("YYYY-MM-DD");
     let modifyConEffectiveDate = moment(contractData?.data?.startDate).format(
@@ -169,7 +170,7 @@ const ContractsDetails = ({ contractId }: { contractId: string }) => {
           partnerOrgId: associateValue,
           primaryContactPersonId: contact,
         },
-        trackBalances: checkContractType?.label === "General" ? false : onTrackCheck,
+        trackBalance: checkContractType?.label === "General" ? false : onTrackCheck,
         balance: {
           incomingBalance: data?.inComingBalance,
           outgoingBalance: data?.outGoingBalance,
@@ -258,11 +259,10 @@ const ContractsDetails = ({ contractId }: { contractId: string }) => {
       setTrackTime(e.target.value);
     }
   };
-
+  
   const inboundToggle = () => {
     setOnTrackCheck(!onTrackCheck);
   };
-
   const onChangeAssociate = (e: any) => {
     let filterContactList = orgs?.data?.filter(
       (item: any) => item?.guid === e.target.value
