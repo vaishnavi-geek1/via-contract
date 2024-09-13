@@ -437,6 +437,8 @@ const ContractsDetails = ({ contractId }: { contractId: string }) => {
                   />
                 </div>
                 <Form.Control
+                  type="number"
+                  min="0"
                   id={`contractValue ${uniqueId}`}
                   className="mb-1"
                   placeholder="Enter Contract Value"
