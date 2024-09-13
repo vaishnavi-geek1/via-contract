@@ -545,16 +545,15 @@ p {
   font-size: 18px;
 }
 .custom-tooltip {
+  display: flex;
+  flex-direction: column;
   padding: 5px;
   color: #fff;
   border-radius: 5px;
   background-color: #312f2f;
 }
-.custom-tooltip p {
-  margin: 5px;
-  white-space: nowrap;
-}
-.custom-tooltip p:first-of-type {
+
+.custom-tooltip span:first-of-type {
   font-weight: 200;
 }
 

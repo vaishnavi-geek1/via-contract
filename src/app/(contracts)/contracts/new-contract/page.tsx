@@ -182,8 +182,9 @@ const Page = () => {
   const onBackClick = () => {
     if (activeStep <= 1) {
       router.push("/contracts");
+    } else {
+      setActiveStep(activeStep - 1);
     }
-    setActiveStep(activeStep - 1);
     resetForm();
   };
 
@@ -207,6 +208,8 @@ const Page = () => {
     register,
     reset,
     watch,
+    setError,
+    setFocus
   } = useForm<ContractSchema>({
     resolver: zodResolver(ContractSchema),
   });
@@ -250,6 +253,11 @@ const Page = () => {
     if (!associateValue || associateValue === null) {
       setAssociateValueError("Associated partner organization is required");
     }
+    if (/^\s*$/.test(data?.contractName)) {
+      setError("contractName", { message: "Contract Name must be entered" });
+      setFocus("contractName")
+      return false;
+    }
     if (!contact || contact === null) {
       setContactValueError("Contract primary contact is required");
     } else {
@@ -264,7 +272,12 @@ const Page = () => {
         expiryDate: expiryDateFormat,
         contractType: data?.contractType,
         totalValue: data?.totalValue,
-        trackBalance: checkContractType === "General" ? false : trackBalance === "yes" ? true : false,
+        trackBalance:
+          checkContractType === "General"
+            ? false
+            : trackBalance === "yes"
+            ? true
+            : false,
         balance: {
           incomingBalance: data?.inComingBalance,
           outgoingBalance: data?.outGoingBalance,
@@ -575,6 +588,7 @@ const Page = () => {
               </Form.Label>
               <div className={`${styles.input__view}`}>
                 <Form.Control
+                  type="number"
                   id="totalValue"
                   className="mb-1"
                   placeholder="Enter Total Value"
@@ -993,9 +1007,7 @@ const Page = () => {
                                   role="status"
                                   aria-hidden="true"
                                 />
-                                <span className="ps-2">
-                                  Next <i className="bi bi-chevron-right"></i>
-                                </span>
+                                <span className="ps-2">Creating...</span>
                               </>
                             ) : (
                               <span>

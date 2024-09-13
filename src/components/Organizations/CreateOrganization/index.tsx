@@ -57,20 +57,29 @@ const CreateOrganization = ({ show, handleClose }: PropType) => {
     register,
     reset,
     watch,
+    setError,
+    setFocus
   } = useForm<OrganizationSchema>({
     resolver: zodResolver(OrganizationSchema),
   });
 
   const onSubmit: SubmitHandler<OrganizationSchema> = async (data) => {
     try {
-      const tags = getValues("tags");
-      data.tags = tags;
-      const response = await addOrg(data).unwrap();
-      setApiResponseMsg(response?.message);
-      toggleShowToast();
-      setOrgResponse(response?.data);
-      reset();
-      handleClose();
+      if (/^\s*$/.test(data?.orgName)) {
+        setError("orgName", {
+          message: "Partner Organization Name must be entered",
+        });
+        setFocus("orgName")
+      } else {
+        const tags = getValues("tags");
+        data.tags = tags;
+        const response = await addOrg(data).unwrap();
+        setApiResponseMsg(response?.message);
+        toggleShowToast();
+        setOrgResponse(response?.data);
+        reset();
+        handleClose();
+      }
     } catch (error: any) {
       console.log("error", error);
       setApiResponseMsg(error?.data?.error[0]?.message);

@@ -42,7 +42,7 @@ const Header = () => {
         <div className="d-block d-md-none">
           <div className="avatar">
             {org?.data?.organizationProducts?.find(
-              (feature: any) => feature.name === "INBOUND"
+              (feature: any) => feature.name === "CONTRACTS"
             )?.logoURI ? (
               <Image
                 src={logoUrl}

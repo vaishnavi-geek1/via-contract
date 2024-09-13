@@ -3,7 +3,7 @@
 import { nunito } from "@/app/fonts";
 import styles from "./styles.module.css";
 import Sidebar from "@/components/Sidebar";
-import { Col, Row, Form, Button, Breadcrumb } from "react-bootstrap";
+import { Col, Row, Form, Button, Breadcrumb, Spinner } from "react-bootstrap";
 import "react-datepicker/dist/react-datepicker.css";
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
@@ -52,8 +52,9 @@ const Page = ({ params }: { params: { contractId: string } }) => {
   const onBackClick = () => {
     if (activeStep <= 1) {
       router.push(`/contracts/${contractId}`);
+    } else {
+      setActiveStep(activeStep - 1);
     }
-    setActiveStep(activeStep - 1);
     setUploadFileArr([]);
   };
 
@@ -292,10 +293,26 @@ const Page = ({ params }: { params: { contractId: string } }) => {
                         <span className="fw-bold">Cancel</span>
                       </Button>
                       {activeStep === 1 ? (
-                        <Button onClick={() => uploadDocuments()}>
-                          <span>
-                            Next <i className="bi bi-chevron-right"></i>
-                          </span>
+                        <Button
+                          disabled={isLoading}
+                          onClick={() => uploadDocuments()}
+                        >
+                          {isLoading ? (
+                            <>
+                              <Spinner
+                                as="span"
+                                animation="border"
+                                size="sm"
+                                role="status"
+                                aria-hidden="true"
+                              />
+                              <span className="ps-2">Uploading...</span>
+                            </>
+                          ) : (
+                            <span>
+                              Next <i className="bi bi-chevron-right"></i>
+                            </span>
+                          )}
                         </Button>
                       ) : (
                         activeStep !== 2 && (

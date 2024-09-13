@@ -67,6 +67,8 @@ const AddNote = ({ show, handleClose, partnerOrgIds, orgNoteId }: PropType) => {
     handleSubmit,
     register,
     reset,
+    setError,
+    setFocus
   } = useForm<NoteSchema>({
     values: {
       content: !isAddMode ? note?.data.content : "",
@@ -76,25 +78,33 @@ const AddNote = ({ show, handleClose, partnerOrgIds, orgNoteId }: PropType) => {
 
   const onSubmit: SubmitHandler<NoteSchema> = async (content) => {
     try {
-      if (isAddMode) {
-        const response = await addNote({ ...content, partnerOrgIds }).unwrap();
-        setApiResponseMsg(response?.message);
-        toggleShowToast();
-        reset();
-        handleClose();
+      if (/^\s*$/.test(content.content)) {
+        setError("content", { message: "Note cannot be empty" });
+        setFocus("content")
       } else {
-        let note = {
-          ...content,
-          guid: orgNoteId,
-        };
-        const response = await updateNote({
-          note,
-          partnerOrgId: partnerOrgIds?.at(0),
-        }).unwrap();
-        setApiResponseMsg(response?.message);
-        toggleShowToast();
-        reset();
-        handleClose();
+        if (isAddMode) {
+          const response = await addNote({
+            ...content,
+            partnerOrgIds,
+          }).unwrap();
+          setApiResponseMsg(response?.message);
+          toggleShowToast();
+          reset();
+          handleClose();
+        } else {
+          let note = {
+            ...content,
+            guid: orgNoteId,
+          };
+          const response = await updateNote({
+            note,
+            partnerOrgId: partnerOrgIds?.at(0),
+          }).unwrap();
+          setApiResponseMsg(response?.message);
+          toggleShowToast();
+          reset();
+          handleClose();
+        }
       }
     } catch (error: any) {
       console.log("error", error);

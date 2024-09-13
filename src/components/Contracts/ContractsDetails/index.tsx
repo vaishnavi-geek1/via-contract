@@ -32,6 +32,7 @@ const ContractsDetails = ({ contractId }: { contractId: string }) => {
   const [trackTime, setTrackTime] = useState("All Time");
   const [contactId, setContactId] = useState(null);
   let [contact, setContact] = useState<string | any>("");
+  const [effectiveDateError, setEffectiveDateError] = useState("");
   const [expiryDateError, setExpiryDateError] = useState("");
   const [associateValue, setAssociateValue] = useState<string | any>("");
   const [contractNameError, setContractNameError] = useState("");
@@ -115,6 +116,7 @@ const ContractsDetails = ({ contractId }: { contractId: string }) => {
     setValue,
     watch,
   } = useForm();
+
   let checkContractType = watch("contractType");
   const [showDelete, setShowDelete] = useState(false);
   const handleCloseDelete = () => setShowDelete(false);
@@ -136,8 +138,16 @@ const ContractsDetails = ({ contractId }: { contractId: string }) => {
     setExpiryDateError("");
   };
 
+  useEffect(() => {
+    if (!effectiveDate) {
+      setEffectiveDateError("Contract effective date is required");
+    }
+    if (!expiryDate) {
+      setExpiryDateError("Contract expiry date is required");
+    }
+  }, [effectiveDate, expiryDate]);
+
   const onSubmit = async (data: any) => {
-    console.log(checkContractType?.label === "General" ? false : onTrackCheck, checkContractType)
     let modifyEffectiveDate = moment(effectiveDate).format("YYYY-MM-DD");
     let modifyExpiryDate = moment(expiryDate).format("YYYY-MM-DD");
     let modifyConEffectiveDate = moment(contractData?.data?.startDate).format(
@@ -152,7 +162,15 @@ const ContractsDetails = ({ contractId }: { contractId: string }) => {
       datePickerRef.current && datePickerRef.current.setFocus();
       return;
     }
-    if (!data?.contractName) {
+    if (!effectiveDate || effectiveDate === null) {
+      setEffectiveDateError("Contract effective date is required");
+      return false;
+    }
+    if (!expiryDate || expiryDate === null) {
+      setExpiryDateError("Contract expiry date is required");
+      return false;
+    }
+    if (!data?.contractName || /^\s*$/.test(data?.contractName)) {
       setContractNameError("Contract Name must be entered");
     } else if (!contact || contact === "") {
       setPrimaryContactError("Please select associate primary contact");
@@ -170,7 +188,8 @@ const ContractsDetails = ({ contractId }: { contractId: string }) => {
           partnerOrgId: associateValue,
           primaryContactPersonId: contact,
         },
-        trackBalance: checkContractType?.label === "General" ? false : onTrackCheck,
+        trackBalance:
+          checkContractType?.label === "General" ? false : onTrackCheck,
         balance: {
           incomingBalance: data?.inComingBalance,
           outgoingBalance: data?.outGoingBalance,
@@ -259,7 +278,7 @@ const ContractsDetails = ({ contractId }: { contractId: string }) => {
       setTrackTime(e.target.value);
     }
   };
-  
+
   const inboundToggle = () => {
     setOnTrackCheck(!onTrackCheck);
   };
@@ -451,6 +470,11 @@ const ContractsDetails = ({ contractId }: { contractId: string }) => {
                     className="border rounded"
                     showIcon
                   />
+                  {!effectiveDate && (
+                    <Form.Text aria-live="assertive" className="text-danger">
+                      {effectiveDateError}
+                    </Form.Text>
+                  )}
                 </div>
               </Form.Group>
             </Col>
@@ -482,9 +506,11 @@ const ContractsDetails = ({ contractId }: { contractId: string }) => {
                     className="border rounded"
                     showIcon
                   />
-                  <Form.Text aria-live="assertive" className="text-danger">
-                    {expiryDateError}
-                  </Form.Text>
+                  {!expiryDate && (
+                    <Form.Text aria-live="assertive" className="text-danger">
+                      {expiryDateError}
+                    </Form.Text>
+                  )}
                 </div>
               </Form.Group>
             </Col>

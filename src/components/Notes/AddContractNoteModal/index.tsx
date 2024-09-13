@@ -71,37 +71,44 @@ const AddContractNoteModal = ({
     register,
     reset,
     setValue,
+    setError,
+    setFocus
   } = useForm<NoteSchema>({
     resolver: zodResolver(NoteSchema),
   });
 
   const onSubmit: SubmitHandler<NoteSchema> = async (content) => {
     try {
-      if (isAddMode) {
-        const response = await addNote({ ...content, contractsIds }).unwrap();
-        setApiResponseMsg(response?.message);
-        toggleShowToast();
-        reset();
-        handleClose();
+      if (/^\s*$/.test(content.content)) {
+        setError("content", { message: "Note cannot be empty" });
+        setFocus("content")
       } else {
-        let note = {
-          ...content,
-          guid: conNoteId,
-        };
-        const response = await updateConNote({
-          note,
-          contractId: contractsIds?.at(0),
-        }).unwrap();
-        setApiResponseMsg(response?.message);
-        toggleShowToast();
-        reset();
-        handleClose();
+        if (isAddMode) {
+          const response = await addNote({ ...content, contractsIds }).unwrap();
+          setApiResponseMsg(response?.message);
+          toggleShowToast();
+          reset();
+          handleClose();
+        } else {
+          let note = {
+            ...content,
+            guid: conNoteId,
+          };
+          const response = await updateConNote({
+            note,
+            contractId: contractsIds?.at(0),
+          }).unwrap();
+          setApiResponseMsg(response?.message);
+          toggleShowToast();
+          reset();
+          handleClose();
+        }
       }
     } catch (error: any) {
       console.log("error", error);
       setApiResponseMsg(error?.data?.error[0]?.message);
       toggleShowToast();
-      onCancel()
+      onCancel();
     }
   };
 

@@ -7,7 +7,7 @@ import Sidebar from "@/components/Sidebar";
 import Link from "next/link";
 import Image from "next/image";
 import React, { useState } from "react";
-import { Breadcrumb, Button, Col } from "react-bootstrap";
+import { Breadcrumb, Button, Col, Spinner } from "react-bootstrap";
 import ReviewCSV from "./_components/ReviewCSV";
 import { useAddOrgBulkFilesMutation } from "@/store/features/api/apiSlice";
 import FileUpload from "@/components/FileUpload";
@@ -87,8 +87,9 @@ const Page = () => {
   const onBackClick = () => {
     if (activeStep <= 1) {
       router.push("/organizations");
+    } else {
+      setActiveStep(activeStep - 1);
     }
-    setActiveStep(activeStep - 1);
     setUploadFileArr([]);
   };
 
@@ -253,11 +254,29 @@ const Page = () => {
                             <span>Cancel</span>
                           </Button>
                           {activeStep === 1 ? (
-                            <Button onClick={() => uploadDocuments()}>
-                              <span>
-                                Next{" "}
-                                <i className="bi bi-chevron-right pe-1"></i>
-                              </span>
+                            <Button
+                              disabled={isLoading}
+                              onClick={() => uploadDocuments()}
+                            >
+                              {isLoading ? (
+                                <>
+                                  <Spinner
+                                    as="span"
+                                    animation="border"
+                                    size="sm"
+                                    role="status"
+                                    aria-hidden="true"
+                                  />
+                                  <span className="ps-2">
+                                    Uploading...
+                                  </span>
+                                </>
+                              ) : (
+                                <span>
+                                  Next{" "}
+                                  <i className="bi bi-chevron-right pe-1"></i>
+                                </span>
+                              )}
                             </Button>
                           ) : (
                             activeStep !== 2 && (

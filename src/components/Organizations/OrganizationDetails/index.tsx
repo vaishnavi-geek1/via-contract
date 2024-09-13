@@ -94,6 +94,7 @@ const OrganizationDetails = ({ partnerOrgId }: { partnerOrgId: string }) => {
     setFocus,
     setValue,
     watch,
+    setError,
   } = useForm<UpdateOrgSchema>({
     values: {
       guid: partnerOrg?.data?.guid,
@@ -126,32 +127,39 @@ const OrganizationDetails = ({ partnerOrgId }: { partnerOrgId: string }) => {
   };
 
   const onSubmit = async (data: any) => {
-    const partnerOrgData = {
-      guid: partnerOrgId,
-      orgName: data.orgName,
-      website: data.website,
-      primaryContact: {
-        guid: data?.primaryContact?.value,
-      },
-      tagRequestDTOS: data.tagRequestDTOS,
-      address: {
-        guid: partnerOrg?.data?.addressResponseDTO?.guid,
-        address1: data.address.address1,
-        address2: data.address.address2,
-        city: data.address.city,
-        state: data.address.state,
-        country: data.address.country,
-      },
-      assignedTo: data?.assignedTo?.value,
-    };
-    try {
-      const response = await updateOrgDetails(partnerOrgData).unwrap();
-      setApiResponseMsg(response?.message);
-      toggleShowToast();
-    } catch (error: any) {
-      console.log(error);
-      setApiResponseMsg(error?.data?.error[0]?.message);
-      toggleShowToast();
+    if (/^\s*$/.test(data.orgName)) {
+      setError("orgName", {
+        message: "Partner Organization Name must be entered",
+      });
+      setFocus("orgName")
+    } else {
+      const partnerOrgData = {
+        guid: partnerOrgId,
+        orgName: data.orgName,
+        website: data.website,
+        primaryContact: {
+          guid: data?.primaryContact?.value,
+        },
+        tagRequestDTOS: data.tagRequestDTOS,
+        address: {
+          guid: partnerOrg?.data?.addressResponseDTO?.guid,
+          address1: data.address.address1,
+          address2: data.address.address2,
+          city: data.address.city,
+          state: data.address.state,
+          country: data.address.country,
+        },
+        assignedTo: data?.assignedTo?.value,
+      };
+      try {
+        const response = await updateOrgDetails(partnerOrgData).unwrap();
+        setApiResponseMsg(response?.message);
+        toggleShowToast();
+      } catch (error: any) {
+        console.log(error);
+        setApiResponseMsg(error?.data?.error[0]?.message);
+        toggleShowToast();
+      }
     }
   };
 
