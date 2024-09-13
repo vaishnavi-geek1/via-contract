@@ -660,6 +660,7 @@ const Page = () => {
                               id="incoming-balance"
                               className="mb-1"
                               placeholder="2"
+                              min="0"
                               {...register("inComingBalance")}
                               maxLength={999999999}
                               type="number"
@@ -687,6 +688,7 @@ const Page = () => {
                             <Form.Control
                               id="outgoing-balance"
                               placeholder="3"
+                              min="0"
                               className="form-control"
                               {...register("outGoingBalance")}
                               maxLength={999999999}
