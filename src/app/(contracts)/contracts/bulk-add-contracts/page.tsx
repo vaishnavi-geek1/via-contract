@@ -60,8 +60,9 @@ const Page = () => {
   const onBackClick = () => {
     if (activeStep <= 1) {
       router.push("/contracts");
+    } else {
+      setActiveStep(activeStep - 1);
     }
-    setActiveStep(activeStep - 1);
     setUploadFileArr([]);
     resetForm();
   };
@@ -334,9 +335,8 @@ const Page = () => {
                                   aria-hidden="true"
                                   className={styles.nextLoader}
                                 />
-                                <span>
-                                  Next...{" "}
-                                  <i className="bi bi-chevron-right"></i>
+                                <span className="ps-2">
+                                  Uploading...
                                 </span>
                               </>
                             ) : (

@@ -1,16 +1,15 @@
-import React, { useMemo } from 'react';
+import React, { useMemo } from "react";
 
-export default (props:any) => {
+export default (props: any) => {
   const data = useMemo(
     () => props.api.getDisplayedRowAtIndex(props.rowIndex).data,
     []
   );
-
   return (
     <div className="custom-tooltip">
-        <p>
-            <span>{data?.errors}</span>
-        </p>
+      {data?.errors?.map((error: any, i: number) => {
+        return <span key={i}>{error}</span>;
+      })}
     </div>
   );
 };
