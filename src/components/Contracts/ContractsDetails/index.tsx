@@ -706,6 +706,7 @@ const ContractsDetails = ({ contractId }: { contractId: string }) => {
                           placeholder="2"
                           {...register("inComingBalance")}
                           maxLength={999999999}
+                          min={0}
                         />
                       </div>
                     </Col>
@@ -728,6 +729,7 @@ const ContractsDetails = ({ contractId }: { contractId: string }) => {
                           className="form-control"
                           {...register("outGoingBalance")}
                           maxLength={999999999}
+                          min={0}
                         />
                       </div>
                     </Col>
