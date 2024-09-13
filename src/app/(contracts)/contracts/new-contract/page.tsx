@@ -209,7 +209,7 @@ const Page = () => {
     reset,
     watch,
     setError,
-    setFocus
+    setFocus,
   } = useForm<ContractSchema>({
     resolver: zodResolver(ContractSchema),
   });
@@ -255,7 +255,7 @@ const Page = () => {
     }
     if (/^\s*$/.test(data?.contractName)) {
       setError("contractName", { message: "Contract Name must be entered" });
-      setFocus("contractName")
+      setFocus("contractName");
       return false;
     }
     if (!contact || contact === null) {
@@ -589,6 +589,7 @@ const Page = () => {
               <div className={`${styles.input__view}`}>
                 <Form.Control
                   type="number"
+                  min="0"
                   id="totalValue"
                   className="mb-1"
                   placeholder="Enter Total Value"
