@@ -586,3 +586,7 @@ p {
 .select-placeholder-text{
   color: #666666 !important
 }
+
+.bg-history {
+  background-color: #d2e4ed !important;
+}

@@ -157,7 +157,7 @@ const HistoryOffcanvas = ({ itemName, show, url, handleClose }: PropType) => {
                             </span>
                             <div
                               className={`px-2 rounded ${
-                                item?.orgName?.changed ? "bg-warning ms-1" : ""
+                                item?.orgName?.changed ? "bg-history ms-1" : ""
                               }`}
                             >
                               {item?.orgName?.value}
@@ -171,7 +171,7 @@ const HistoryOffcanvas = ({ itemName, show, url, handleClose }: PropType) => {
                             </span>
                             <div
                               className={`px-2 rounded ${
-                                item?.website?.changed ? "bg-warning ms-1" : ""
+                                item?.website?.changed ? "bg-history ms-1" : ""
                               }`}
                             >
                               {item?.website?.value}
@@ -192,7 +192,7 @@ const HistoryOffcanvas = ({ itemName, show, url, handleClose }: PropType) => {
                               <div
                                 className={`px-2 rounded ${
                                   item?.firstName?.changed
-                                    ? "bg-warning ms-1"
+                                    ? "bg-history ms-1"
                                     : ""
                                 }`}
                               >
@@ -208,7 +208,7 @@ const HistoryOffcanvas = ({ itemName, show, url, handleClose }: PropType) => {
                               <div
                                 className={`px-2 rounded ${
                                   item?.lastName?.changed
-                                    ? "bg-warning ms-1"
+                                    ? "bg-history ms-1"
                                     : ""
                                 }`}
                               >
@@ -223,7 +223,7 @@ const HistoryOffcanvas = ({ itemName, show, url, handleClose }: PropType) => {
                               </span>
                               <div
                                 className={`px-2 rounded ${
-                                  item?.email?.changed ? "bg-warning ms-1" : ""
+                                  item?.email?.changed ? "bg-history ms-1" : ""
                                 }`}
                               >
                                 {item?.email?.value}
@@ -238,7 +238,7 @@ const HistoryOffcanvas = ({ itemName, show, url, handleClose }: PropType) => {
                               <div
                                 className={`px-2 rounded ${
                                   item?.contactNumber?.changed
-                                    ? "bg-warning ms-1"
+                                    ? "bg-history ms-1"
                                     : ""
                                 }`}
                               >
@@ -254,7 +254,7 @@ const HistoryOffcanvas = ({ itemName, show, url, handleClose }: PropType) => {
                               <div
                                 className={`px-2 rounded ${
                                   item?.jobTitle?.changed
-                                    ? "bg-warning ms-1"
+                                    ? "bg-history ms-1"
                                     : ""
                                 }`}
                               >
@@ -263,83 +263,92 @@ const HistoryOffcanvas = ({ itemName, show, url, handleClose }: PropType) => {
                             </div>
                           </div>
 
-                          <div className={`${nunito.className} ${styles.title} mb-1`}>Address:</div>
+                          <div
+                            className={`${nunito.className} ${styles.title} mb-1`}
+                          >
+                            Address:
+                          </div>
                           <div className="ps-4">
-
-                          <div className="d-flex mb-1">
-                            <span
-                              className={`${nunito.className} ${styles.title}`}
-                            >
-                              Address 1:
-                            </span>
-                            <div
-                              className={`px-2 rounded ${
-                                item?.address1?.changed ? "bg-warning ms-1" : ""
-                              }`}
-                            >
-                              {item?.address1?.value}
+                            <div className="d-flex mb-1">
+                              <span
+                                className={`${nunito.className} ${styles.title}`}
+                              >
+                                Address 1:
+                              </span>
+                              <div
+                                className={`px-2 rounded ${
+                                  item?.address1?.changed
+                                    ? "bg-history ms-1"
+                                    : ""
+                                }`}
+                              >
+                                {item?.address1?.value}
+                              </div>
                             </div>
-                          </div>
 
-                          <div className="d-flex mb-1">
-                            <span
-                              className={`${nunito.className} ${styles.title}`}
-                            >
-                              Address 2:
-                            </span>
-                            <div
-                              className={`px-2 rounded ${
-                                item?.address2?.changed ? "bg-warning ms-1" : ""
-                              }`}
-                            >
-                              {item?.address2?.value}
+                            <div className="d-flex mb-1">
+                              <span
+                                className={`${nunito.className} ${styles.title}`}
+                              >
+                                Address 2:
+                              </span>
+                              <div
+                                className={`px-2 rounded ${
+                                  item?.address2?.changed
+                                    ? "bg-history ms-1"
+                                    : ""
+                                }`}
+                              >
+                                {item?.address2?.value}
+                              </div>
                             </div>
-                          </div>
 
-                          <div className="d-flex mb-1">
-                            <span
-                              className={`${nunito.className} ${styles.title}`}
-                            >
-                              City:
-                            </span>
-                            <div
-                              className={`px-2 rounded ${
-                                item?.city?.changed ? "bg-warning ms-1" : ""
-                              }`}
-                            >
-                              {item?.city?.value}
+                            <div className="d-flex mb-1">
+                              <span
+                                className={`${nunito.className} ${styles.title}`}
+                              >
+                                City:
+                              </span>
+                              <div
+                                className={`px-2 rounded ${
+                                  item?.city?.changed ? "bg-history ms-1" : ""
+                                }`}
+                              >
+                                {item?.city?.value}
+                              </div>
                             </div>
-                          </div>
 
-                          <div className="d-flex mb-1">
-                            <span
-                              className={`${nunito.className} ${styles.title}`}
-                            >
-                              State:
-                            </span>
-                            <div
-                              className={`px-2 rounded ${
-                                item?.state?.changed ? "bg-warning ms-1" : ""
-                              }`}
-                            >
-                              {item?.state?.value}
+                            <div className="d-flex mb-1">
+                              <span
+                                className={`${nunito.className} ${styles.title}`}
+                              >
+                                State:
+                              </span>
+                              <div
+                                className={`px-2 rounded ${
+                                  item?.state?.changed ? "bg-history ms-1" : ""
+                                }`}
+                              >
+                                {item?.state?.value}
+                              </div>
                             </div>
-                          </div>
 
-                          <div className="d-flex mb-1">
-                            <span
-                              className={`${nunito.className} ${styles.title}`}
-                            >
-                              Country:
-                            </span>
-                            <div
-                              className={`px-2 rounded ${
-                                item?.country?.changed ? "bg-warning ms-1" : ""
-                              }`}
-                            >
-                              {item?.country?.value}
+                            <div className="d-flex mb-1">
+                              <span
+                                className={`${nunito.className} ${styles.title}`}
+                              >
+                                Country:
+                              </span>
+                              <div
+                                className={`px-2 rounded ${
+                                  item?.country?.changed
+                                    ? "bg-history ms-1"
+                                    : ""
+                                }`}
+                              >
+                                {item?.country?.value}
+                              </div>
                             </div>
-                          </div>
                           </div>
                         </>
                       )}
@@ -357,7 +366,7 @@ const HistoryOffcanvas = ({ itemName, show, url, handleClose }: PropType) => {
                             <div
                               className={`px-2 rounded ${
                                 item?.noteContent?.changed
-                                  ? "bg-warning ms-1"
+                                  ? "bg-history ms-1"
                                   : ""
                               }`}
                             >
@@ -379,7 +388,7 @@ const HistoryOffcanvas = ({ itemName, show, url, handleClose }: PropType) => {
                             <div
                               className={`px-2 rounded ${
                                 item?.contactPersonName?.changed
-                                  ? "bg-warning ms-1"
+                                  ? "bg-history ms-1"
                                   : ""
                               }`}
                             >
@@ -395,7 +404,7 @@ const HistoryOffcanvas = ({ itemName, show, url, handleClose }: PropType) => {
                             <div
                               className={`px-2 rounded ${
                                 item?.contactType?.changed
-                                  ? "bg-warning ms-1"
+                                  ? "bg-history ms-1"
                                   : ""
                               }`}
                             >
@@ -411,7 +420,7 @@ const HistoryOffcanvas = ({ itemName, show, url, handleClose }: PropType) => {
                             <div
                               className={`px-2 rounded ${
                                 item?.contactEmail?.changed
-                                  ? "bg-warning ms-1"
+                                  ? "bg-history ms-1"
                                   : ""
                               }`}
                             >
@@ -427,7 +436,7 @@ const HistoryOffcanvas = ({ itemName, show, url, handleClose }: PropType) => {
                             <div
                               className={`px-2 rounded ${
                                 item?.contact_Number?.changed
-                                  ? "bg-warning ms-1"
+                                  ? "bg-history ms-1"
                                   : ""
                               }`}
                             >
@@ -443,7 +452,7 @@ const HistoryOffcanvas = ({ itemName, show, url, handleClose }: PropType) => {
                             <div
                               className={`px-2 rounded ${
                                 item?.job_Title?.changed
-                                  ? "bg-warning ms-1"
+                                  ? "bg-history ms-1"
                                   : ""
                               }`}
                             >
@@ -459,7 +468,7 @@ const HistoryOffcanvas = ({ itemName, show, url, handleClose }: PropType) => {
                             <div
                               className={`px-2 rounded ${
                                 item?.department?.changed
-                                  ? "bg-warning ms-1"
+                                  ? "bg-history ms-1"
                                   : ""
                               }`}
                             >
@@ -480,7 +489,7 @@ const HistoryOffcanvas = ({ itemName, show, url, handleClose }: PropType) => {
                             <div
                               className={`px-2 rounded ${
                                 item?.contractType?.changed
-                                  ? "bg-warning ms-1"
+                                  ? "bg-history ms-1"
                                   : ""
                               }`}
                             >
@@ -496,7 +505,7 @@ const HistoryOffcanvas = ({ itemName, show, url, handleClose }: PropType) => {
                             <div
                               className={`px-2 rounded ${
                                 item?.effectiveDate?.changed
-                                  ? "bg-warning ms-1"
+                                  ? "bg-history ms-1"
                                   : ""
                               }`}
                             >
@@ -512,7 +521,7 @@ const HistoryOffcanvas = ({ itemName, show, url, handleClose }: PropType) => {
                             <div
                               className={`px-2 rounded ${
                                 item?.expiryDate?.changed
-                                  ? "bg-warning ms-1"
+                                  ? "bg-history ms-1"
                                   : ""
                               }`}
                             >
@@ -528,7 +537,7 @@ const HistoryOffcanvas = ({ itemName, show, url, handleClose }: PropType) => {
                             <div
                               className={`px-2 rounded ${
                                 item?.totalValue?.changed
-                                  ? "bg-warning ms-1"
+                                  ? "bg-history ms-1"
                                   : ""
                               }`}
                             >
@@ -544,7 +553,7 @@ const HistoryOffcanvas = ({ itemName, show, url, handleClose }: PropType) => {
                             <div
                               className={`px-2 rounded ${
                                 item?.trackBalances?.changed
-                                  ? "bg-warning ms-1"
+                                  ? "bg-history ms-1"
                                   : ""
                               }`}
                             >
