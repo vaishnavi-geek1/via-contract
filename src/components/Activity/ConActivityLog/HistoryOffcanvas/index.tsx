@@ -161,7 +161,7 @@ const HistoryOffcanvas = ({ itemName, show, url, handleClose }: PropType) => {
                                   <div
                                     className={`px-2 rounded ${
                                       item?.name?.changed
-                                        ? "bg-warning ms-1"
+                                        ? "bg-history ms-1"
                                         : ""
                                     }`}
                                   >
@@ -177,7 +177,7 @@ const HistoryOffcanvas = ({ itemName, show, url, handleClose }: PropType) => {
                                   <div
                                     className={`px-2 rounded ${
                                       item?.contractType?.changed
-                                        ? "bg-warning ms-1"
+                                        ? "bg-history ms-1"
                                         : ""
                                     }`}
                                   >
@@ -193,7 +193,7 @@ const HistoryOffcanvas = ({ itemName, show, url, handleClose }: PropType) => {
                                   <div
                                     className={`px-2 rounded ${
                                       item?.formattedEffectiveDate?.changed
-                                        ? "bg-warning ms-1"
+                                        ? "bg-history ms-1"
                                         : ""
                                     }`}
                                   >
@@ -209,7 +209,7 @@ const HistoryOffcanvas = ({ itemName, show, url, handleClose }: PropType) => {
                                   <div
                                     className={`px-2 rounded ${
                                       item?.formattedExpiryDate?.changed
-                                        ? "bg-warning ms-1"
+                                        ? "bg-history ms-1"
                                         : ""
                                     }`}
                                   >
@@ -225,7 +225,7 @@ const HistoryOffcanvas = ({ itemName, show, url, handleClose }: PropType) => {
                                   <div
                                     className={`px-2 rounded ${
                                       item?.totalValue?.changed
-                                        ? "bg-warning ms-1"
+                                        ? "bg-history ms-1"
                                         : ""
                                     }`}
                                   >
@@ -241,7 +241,7 @@ const HistoryOffcanvas = ({ itemName, show, url, handleClose }: PropType) => {
                                   <div
                                     className={`px-2 rounded ${
                                       item?.trackBalances?.changed
-                                        ? "bg-warning ms-1"
+                                        ? "bg-history ms-1"
                                         : ""
                                     }`}
                                   >
@@ -261,7 +261,7 @@ const HistoryOffcanvas = ({ itemName, show, url, handleClose }: PropType) => {
                                       <div
                                         className={`px-2 rounded ${
                                           item?.incomingBalance?.changed
-                                            ? "bg-warning ms-1"
+                                            ? "bg-history ms-1"
                                             : ""
                                         }`}
                                       >
@@ -277,7 +277,7 @@ const HistoryOffcanvas = ({ itemName, show, url, handleClose }: PropType) => {
                                       <div
                                         className={`px-2 rounded ${
                                           item?.outgoingBalance?.changed
-                                            ? "bg-warning ms-1"
+                                            ? "bg-history ms-1"
                                             : ""
                                         }`}
                                       >
@@ -295,7 +295,7 @@ const HistoryOffcanvas = ({ itemName, show, url, handleClose }: PropType) => {
                                   <div
                                     className={`px-2 rounded ${
                                       item?.trackBy?.changed
-                                        ? "bg-warning ms-1"
+                                        ? "bg-history ms-1"
                                         : ""
                                     }`}
                                   >
@@ -315,7 +315,7 @@ const HistoryOffcanvas = ({ itemName, show, url, handleClose }: PropType) => {
                                   <div
                                     className={`px-2 rounded ${
                                       item?.balanceType?.changed
-                                        ? "bg-warning ms-1"
+                                        ? "bg-history ms-1"
                                         : ""
                                     }`}
                                   >
@@ -331,7 +331,7 @@ const HistoryOffcanvas = ({ itemName, show, url, handleClose }: PropType) => {
                                   <div
                                     className={`px-2 rounded ${
                                       item?.balanceValue?.changed
-                                        ? "bg-warning ms-1"
+                                        ? "bg-history ms-1"
                                         : ""
                                     }`}
                                   >
@@ -353,7 +353,7 @@ const HistoryOffcanvas = ({ itemName, show, url, handleClose }: PropType) => {
                                     <div
                                       className={`px-2 rounded ${
                                         item?.firstName?.changed
-                                          ? "bg-warning ms-1"
+                                          ? "bg-history ms-1"
                                           : ""
                                       }`}
                                     >
@@ -369,7 +369,7 @@ const HistoryOffcanvas = ({ itemName, show, url, handleClose }: PropType) => {
                                     <div
                                       className={`px-2 rounded ${
                                         item?.lastName?.changed
-                                          ? "bg-warning ms-1"
+                                          ? "bg-history ms-1"
                                           : ""
                                       }`}
                                     >
@@ -385,7 +385,7 @@ const HistoryOffcanvas = ({ itemName, show, url, handleClose }: PropType) => {
                                     <div
                                       className={`px-2 rounded ${
                                         item?.email?.changed
-                                          ? "bg-warning ms-1"
+                                          ? "bg-history ms-1"
                                           : ""
                                       }`}
                                     >
@@ -401,7 +401,7 @@ const HistoryOffcanvas = ({ itemName, show, url, handleClose }: PropType) => {
                                     <div
                                       className={`px-2 rounded ${
                                         item?.studentId?.changed
-                                          ? "bg-warning ms-1"
+                                          ? "bg-history ms-1"
                                           : ""
                                       }`}
                                     >
@@ -417,7 +417,7 @@ const HistoryOffcanvas = ({ itemName, show, url, handleClose }: PropType) => {
                                     <div
                                       className={`px-2 rounded ${
                                         item?.primaryMajor?.changed
-                                          ? "bg-warning ms-1"
+                                          ? "bg-history ms-1"
                                           : ""
                                       }`}
                                     >
@@ -433,7 +433,7 @@ const HistoryOffcanvas = ({ itemName, show, url, handleClose }: PropType) => {
                                     <div
                                       className={`px-2 rounded ${
                                         item?.primaryMinor?.changed
-                                          ? "bg-warning ms-1"
+                                          ? "bg-history ms-1"
                                           : ""
                                       }`}
                                     >
@@ -449,7 +449,7 @@ const HistoryOffcanvas = ({ itemName, show, url, handleClose }: PropType) => {
                                     <div
                                       className={`px-2 rounded ${
                                         item?.gpa?.changed
-                                          ? "bg-warning ms-1"
+                                          ? "bg-history ms-1"
                                           : ""
                                       }`}
                                     >
@@ -465,7 +465,7 @@ const HistoryOffcanvas = ({ itemName, show, url, handleClose }: PropType) => {
                                     <div
                                       className={`px-2 rounded ${
                                         item?.homeCampus?.changed
-                                          ? "bg-warning ms-1"
+                                          ? "bg-history ms-1"
                                           : ""
                                       }`}
                                     >
@@ -498,7 +498,7 @@ const HistoryOffcanvas = ({ itemName, show, url, handleClose }: PropType) => {
                             <div
                               className={`px-2 rounded ${
                                 item?.noteContent?.changed
-                                  ? "bg-warning ms-1"
+                                  ? "bg-history ms-1"
                                   : ""
                               }`}
                             >
@@ -526,7 +526,7 @@ const HistoryOffcanvas = ({ itemName, show, url, handleClose }: PropType) => {
                             <div
                               className={`px-2 rounded ${
                                 item?.noteContent?.changed
-                                  ? "bg-warning ms-1"
+                                  ? "bg-history ms-1"
                                   : ""
                               }`}
                             >
