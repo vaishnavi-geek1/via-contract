@@ -205,9 +205,9 @@ const ExchangeBalance = ({ contractId }: { contractId: string }) => {
   }, []);
 
   const onExcelExport = useCallback(() => {
-    const documentName = "Your Document Name";
     const params = {
-      fileName: `${documentName}.xlsx`,
+      fileName: `students.xlsx`,
+      sheetName: 'students.xlsx',
       columnKeys: ["studentName", "studentId", "guid", "primaryMajor", "primaryMinor", "gpa", "homeCampus", "email", "balanceType", "balanceValue", "date","addedBy"],
     };
     gridRef.current!.api.exportDataAsExcel(params);
