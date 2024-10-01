@@ -87,6 +87,7 @@ const ExpiringContracts = () => {
   const onExcelExport = useCallback(() => {
     const params = {
       fileName: "expiring-contracts.xlsx",
+      sheetName: "expiring-contracts",
       processCellCallback: (params: any) => {
         return params.value;
       },

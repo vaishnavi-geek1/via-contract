@@ -193,6 +193,7 @@ const Page = () => {
         "createdDate",
       ],
       fileName: "organizations.xlsx",
+      sheetName: "organizations",
       processCellCallback: (params: any) => {
         const { value } = params;
         return value === undefined || null ? "" : value;
