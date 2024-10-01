@@ -114,10 +114,10 @@ const Page = ({ params }: { params: { contractId: string } }) => {
     return (
       <Col lg={12} className="mx-auto">
         <h6 className={`mt-5 ${nunito.className} ${styles.title}`}>
-          Upload Record CSV
+          Upload Student CSV
         </h6>
         <p className={`${nunito.className} mb-0`}>
-          Select your completed CSV document and upload. 
+          Select your student CSV document and upload.
           <Link
             href={`${process.env.NEXT_PUBLIC_API_BASEURL}/via-files/public/templates/import-students.csv`}
             className={`${nunito.className} ${styles.subtitle} fw-bold mx-1`}
@@ -197,7 +197,7 @@ const Page = ({ params }: { params: { contractId: string } }) => {
 
   return (
     <>
-      <title>Bulk Add Records</title>
+      <title>Bulk Add Students</title>
       <Header />
       <main className="d-flex">
         <Sidebar />
@@ -211,22 +211,21 @@ const Page = ({ params }: { params: { contractId: string } }) => {
                 {contractData?.data?.contractName}
               </Link>
             </Breadcrumb.Item>
-            <Breadcrumb.Item active>Bulk Add Records</Breadcrumb.Item>
+            <Breadcrumb.Item active>Bulk Add Students</Breadcrumb.Item>
           </Breadcrumb>
           <div className="d-xl-flex d-lg-flex d-sm-flex justify-content-between">
             <div>
               <h1 className={`${nunito.className} ${styles.page__title}`}>
-                Bulk Add Records
+                Bulk Add Students
               </h1>
               <span className="d-flex">
-                Bulk add Student and Scholar records by first{"  "}
+                Bulk upload students using a CSV.{"  "}
                 <div onClick={() => handleShowBulkCon()}>
-                  <Link href="https://ms-api.via-trm-staging.com/via-files/public/templates/student-onboard-import-template.csv" className="fw-bold mx-1">
-                   downloading and filling out the required CSV template
+                  <Link href="#" className="fw-bold mx-1">
+                    Learn more about bulk adding students.
                   </Link>
                 </div>
               </span>
-              with required information. Once your CSV file is complete you may upload your edited file below.
             </div>
           </div>
 
