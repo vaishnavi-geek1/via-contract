@@ -133,6 +133,7 @@ const ContactList = ({ partnerOrgId }: { partnerOrgId: string }) => {
     const params = {
       columnKeys: ["firstName", "lastName", "email", "jobTitle", "department"],
       fileName: "contacts.xlsx",
+      sheetName: "contacts",
     };
     gridRef.current!.api.exportDataAsExcel(params);
   }, []);

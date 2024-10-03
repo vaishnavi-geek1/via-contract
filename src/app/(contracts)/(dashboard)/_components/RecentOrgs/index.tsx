@@ -93,6 +93,7 @@ const RecentOrgs = () => {
   const onExcelExport = useCallback(() => {
     const params = {
       fileName: "recent-orgs",
+      sheetName: "recent-orgs",
       processCellCallback: (params: any) => {
         return params.value;
       },
