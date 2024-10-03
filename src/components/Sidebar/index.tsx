@@ -101,6 +101,7 @@ const SidebarNav = () => {
               return (
                 <li
                   key={item.label}
+                  title={item.label} aria-label={item.label}
                   className={`${
                     currentPath.startsWith(item.route)
                       ? `${styles.active__link}`
