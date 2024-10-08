@@ -36,6 +36,7 @@ const ContractsDetails = ({ contractId }: { contractId: string }) => {
   const [expiryDateError, setExpiryDateError] = useState("");
   const [associateValue, setAssociateValue] = useState<string | any>("");
   const [contractNameError, setContractNameError] = useState("");
+  const [contractTotalValueError, setContractTotalValueError] = useState("");
   const [primaryContactError, setPrimaryContactError] = useState("");
   const { data: contractData } = useGetConDetailsQuery(contractId);
   const { data: contractTypes } = useGetContractsTypesQuery([]);
@@ -170,6 +171,10 @@ const ContractsDetails = ({ contractId }: { contractId: string }) => {
       setExpiryDateError("Contract expiry date is required");
       return false;
     }
+    if(data?.totalValue < 0){
+      setContractTotalValueError("Contract total value must be greater than 0");
+      return false;
+    }
     if (!data?.contractName || /^\s*$/.test(data?.contractName)) {
       setContractNameError("Contract Name must be entered");
     } else if (!contact || contact === "") {
@@ -216,6 +221,7 @@ const ContractsDetails = ({ contractId }: { contractId: string }) => {
   const resetErrors = () => {
     setContractNameError("");
     setPrimaryContactError("");
+    setContractTotalValueError("")
   };
 
   useEffect(() => {
@@ -444,6 +450,9 @@ const ContractsDetails = ({ contractId }: { contractId: string }) => {
                   placeholder="Enter Contract Value"
                   {...register("totalValue")}
                 />
+                 <Form.Text aria-live="assertive" className="text-danger">
+                  {contractTotalValueError}
+                </Form.Text>
               </Form.Group>
             </Col>
           </Row>
