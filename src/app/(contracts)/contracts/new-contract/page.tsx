@@ -246,12 +246,15 @@ const Page = () => {
     }
     if (!effectiveDate || effectiveDate === null) {
       setEffectiveDateError("Contract effective date is required");
+      return;
     }
     if (!expiryDate || expiryDate === null) {
       setExpiryDateError("Contract expiry date is required");
+      return;
     }
     if (!associateValue || associateValue === null) {
       setAssociateValueError("Associated partner organization is required");
+      return;
     }
     if (/^\s*$/.test(data?.contractName)) {
       setError("contractName", { message: "Contract Name must be entered" });
@@ -797,7 +800,7 @@ const Page = () => {
                 <span className={`${styles.star_Icon}`}>*</span>
                 <TooltipOverlay
                   placement={position}
-                  content="Specify the date when this contract will expire."
+                  content="Select contract primary contact"
                 />
               </Form.Label>
               <div className={`${styles.input__view}`}>
