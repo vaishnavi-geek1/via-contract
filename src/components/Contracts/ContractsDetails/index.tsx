@@ -36,6 +36,7 @@ const ContractsDetails = ({ contractId }: { contractId: string }) => {
   const [expiryDateError, setExpiryDateError] = useState("");
   const [associateValue, setAssociateValue] = useState<string | any>("");
   const [contractNameError, setContractNameError] = useState("");
+  const [contractTotalValueError, setContractTotalValueError] = useState("");
   const [primaryContactError, setPrimaryContactError] = useState("");
   const { data: contractData } = useGetConDetailsQuery(contractId);
   const { data: contractTypes } = useGetContractsTypesQuery([]);
@@ -148,6 +149,7 @@ const ContractsDetails = ({ contractId }: { contractId: string }) => {
   }, [effectiveDate, expiryDate]);
 
   const onSubmit = async (data: any) => {
+    console.log(data,'data')
     let modifyEffectiveDate = moment(effectiveDate).format("YYYY-MM-DD");
     let modifyExpiryDate = moment(expiryDate).format("YYYY-MM-DD");
     let modifyConEffectiveDate = moment(contractData?.data?.startDate).format(
@@ -168,6 +170,10 @@ const ContractsDetails = ({ contractId }: { contractId: string }) => {
     }
     if (!expiryDate || expiryDate === null) {
       setExpiryDateError("Contract expiry date is required");
+      return false;
+    }
+    if(data?.totalValue < 0){
+      setContractTotalValueError("Contract total value must be greater than 0");
       return false;
     }
     if (!data?.contractName || /^\s*$/.test(data?.contractName)) {
@@ -216,6 +222,7 @@ const ContractsDetails = ({ contractId }: { contractId: string }) => {
   const resetErrors = () => {
     setContractNameError("");
     setPrimaryContactError("");
+    setContractTotalValueError("")
   };
 
   useEffect(() => {
@@ -444,6 +451,9 @@ const ContractsDetails = ({ contractId }: { contractId: string }) => {
                   placeholder="Enter Contract Value"
                   {...register("totalValue")}
                 />
+                 <Form.Text aria-live="assertive" className="text-danger">
+                  {contractTotalValueError}
+                </Form.Text>
               </Form.Group>
             </Col>
           </Row>
