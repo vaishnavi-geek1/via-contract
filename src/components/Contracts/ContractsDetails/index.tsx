@@ -149,7 +149,6 @@ const ContractsDetails = ({ contractId }: { contractId: string }) => {
   }, [effectiveDate, expiryDate]);
 
   const onSubmit = async (data: any) => {
-    console.log(data,'data')
     let modifyEffectiveDate = moment(effectiveDate).format("YYYY-MM-DD");
     let modifyExpiryDate = moment(expiryDate).format("YYYY-MM-DD");
     let modifyConEffectiveDate = moment(contractData?.data?.startDate).format(
