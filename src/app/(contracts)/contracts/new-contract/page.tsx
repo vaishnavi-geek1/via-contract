@@ -240,8 +240,13 @@ const Page = () => {
     let effectiveDateFormat = moment(effectiveDate).toISOString();
     let expiryDateFormat = moment(expiryDate).toISOString();
     let isPassExpiry: any = expiryDateFormat < effectiveDateFormat;
+    let isGreaterEffective: any = effectiveDateFormat > expiryDateFormat;
     if (isPassExpiry !== undefined && isPassExpiry) {
       setExpiryDateError("Expiry date should be greater than effective date");
+      return;
+    }
+    if(isGreaterEffective !== undefined && isGreaterEffective){
+      setEffectiveDateError("Effective date should not be greater than expiry date");
       return;
     }
     if (!effectiveDate || effectiveDate === null) {
@@ -431,6 +436,7 @@ const Page = () => {
               placeholder="Enter Contract Name"
               {...register("contractName")}
               maxLength={1000}
+              autoFocus
             />
             <Form.Text aria-live="assertive" className="text-danger">
               {errors.contractName?.message}
@@ -800,7 +806,7 @@ const Page = () => {
                 <span className={`${styles.star_Icon}`}>*</span>
                 <TooltipOverlay
                   placement={position}
-                  content="Select contract primary contact"
+                  content="Select the main contact for this contract"
                 />
               </Form.Label>
               <div className={`${styles.input__view}`}>

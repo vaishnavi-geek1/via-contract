@@ -124,6 +124,12 @@ const Page = () => {
       field: "activeContracts",
       headerName: "Active Contracts",
       filter: "agNumberColumnFilter",
+      filterParams: {
+        debounceMs: 200, // Optional: Delay for performance
+        suppressAndOrCondition: true, // Optional: Only one condition
+      },
+      valueFormatter: (params: any) => params.value || 0, // Ensures value is never null or undefined
+      getQuickFilterText: (params: any) => params.value?.toString() || "0", // Ensure number is converted to string
     },
 
     { field: "state", headerName: "Organization State/Region", hide: true },
