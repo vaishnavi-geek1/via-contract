@@ -335,6 +335,7 @@ const ContractsDetails = ({ contractId }: { contractId: string }) => {
                   placeholder="Enter Contract Name"
                   {...register("contractName")}
                   maxLength={1000}
+                  autoFocus
                 />
                 <Form.Text aria-live="assertive" className="text-danger">
                   {contractNameError}
