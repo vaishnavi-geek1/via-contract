@@ -90,16 +90,27 @@ const MobileMenu = () => {
                   } bg-body px-4`}
                 >
                   <Link
-                    className="text-decoration-none text-dark "
+                    className="text-decoration-none text-dark d-flex align-items-start justify-content-start gap-2"
                     href={`https://${item.subDomain}`}
                     onClick={(event) => !isAuthorized && event.preventDefault()}
                   >
-                    {isAuthorized ? item.iconsmall : item.iconSmallDisabled}
-
-                    <span className="ps-2">{item.label}</span>
-                    <span className={`d-flex ps-4 ms-2 ${styles.description}`}>
-                      {item.description}
-                    </span>
+                    <div>
+                      {isAuthorized ? item.iconsmall : item.iconSmallDisabled}
+                    </div>
+                    <div className="d-flex flex-column align-items-start">
+                      <span
+                        style={{ wordBreak: "break-word" }}
+                        className="text-wrap"
+                      >
+                        {item.label}
+                      </span>
+                      <span
+                        style={{ wordBreak: "break-word" }}
+                        className={`text-wrap ${styles.description}`}
+                      >
+                        {item.description}
+                      </span>
+                    </div>
                   </Link>
                 </Dropdown.Item>
               );

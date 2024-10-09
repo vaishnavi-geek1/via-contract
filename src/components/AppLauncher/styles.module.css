@@ -64,12 +64,14 @@
 }
 
 .iconlabel {
+  word-break: break-word;
   font-size: var(--fs-500);
   font-weight: 600;
   color: var(--gray-dark);
 }
 
 .icon_label_description {
+  word-break: break-word;
   font-size: var(--fs-300);
   color: #666;
   line-height: 18px;
