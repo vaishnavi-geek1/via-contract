@@ -309,6 +309,16 @@ const ContractsDetails = ({ contractId }: { contractId: string }) => {
     return dateObj;
   };
 
+  const preventNegative = (e:any, type:any) => {
+    if (e.target.value < 0) {
+      if(type === 'incomingBal'){
+        e.target.value = ''; // Reset to 0 if a negative value is entered
+      }else{
+        e.target.value = ''; // Reset to 0 if a negative value is entered
+      }
+    }
+  };
+
   return (
     <div className="bg-body p-4 border-start border-end border-bottom rounded shadow">
       <Form>
@@ -717,6 +727,7 @@ const ContractsDetails = ({ contractId }: { contractId: string }) => {
                           {...register("inComingBalance")}
                           maxLength={999999999}
                           min={0}
+                          onInput={(e:any) => preventNegative(e,'incomingBal')}
                         />
                       </div>
                     </Col>
@@ -740,6 +751,7 @@ const ContractsDetails = ({ contractId }: { contractId: string }) => {
                           {...register("outGoingBalance")}
                           maxLength={999999999}
                           min={0}
+                          onInput={(e:any) => preventNegative(e,'outGoingBal')}
                         />
                       </div>
                     </Col>
