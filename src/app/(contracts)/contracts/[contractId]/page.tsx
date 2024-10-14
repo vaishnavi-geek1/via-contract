@@ -154,7 +154,7 @@ const Page = ({
               >
                 <p
                   className={`${styles.totalCount} mb-4 mt-5`}
-                >{` ${totalBalance?.incomingBal} `}</p>
+                >{` ${studentBalance?.incomingBal} `}</p>
                 <p
                   className={`${styles.balanceCount} mb-1 mt-5`}
                 >{`  / ${contractData?.data?.incomingBalance}`}</p>
@@ -172,7 +172,7 @@ const Page = ({
               >
                 <p
                   className={`${styles.totalCount} mb-4 mt-5`}
-                >{` ${totalBalance?.outgoingBal}`}</p>
+                >{` ${studentBalance?.outgoingBal}`}</p>
                 <p
                   className={`${styles.balanceCount} mb-1 mt-5`}
                 >{`  / ${contractData?.data?.outgoingBalance}`}</p>
