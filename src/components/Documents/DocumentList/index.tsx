@@ -305,11 +305,11 @@ const DocumentList = ({ partnerOrgId }: { partnerOrgId: string }) => {
             </Dropdown.Toggle>
 
             <Dropdown.Menu>
-              {documentsIds?.length! > 0 ? (
+              {documentsIds?.length! > 1 ? (
                 <Dropdown.Item
                   className="text-dark"
                   onClick={handleBulkDownload}
-                  disabled={documentsIds?.length! === 0}
+                  disabled={documentsIds?.length! <= 1}
                 >
                   <span aria-hidden="true" className="bi bi-box-arrow-down pe-2"></span>Download
                 </Dropdown.Item>
@@ -317,7 +317,7 @@ const DocumentList = ({ partnerOrgId }: { partnerOrgId: string }) => {
                 <OverlayTrigger
                   delay={{ show: 250, hide: 400 }}
                   overlay={
-                    <Tooltip>Select at least one document</Tooltip>
+                    <Tooltip>Select at least two document</Tooltip>
                   }
                 >
                   <div>
