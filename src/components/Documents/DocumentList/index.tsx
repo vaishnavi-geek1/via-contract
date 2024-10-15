@@ -48,6 +48,12 @@ const DocumentList = ({ partnerOrgId }: { partnerOrgId: string }) => {
   }, [documents]);
 
   useEffect(() => {
+    if(selectedDocument){
+      renderDocDownload(selectedDocument)
+    }
+  }, [selectedDocument]);
+
+  const renderDocDownload = (selectedDocument:any) => {
     const fetchData = async () => {
       if (selectedDocument) {
         fetch(
@@ -68,22 +74,24 @@ const DocumentList = ({ partnerOrgId }: { partnerOrgId: string }) => {
             return response.blob();
           })
           .then((blob) => {
-            let fileType = blob?.type?.split("/");
-            let downloadFileExt = fileType?.[0] + "." + fileType?.[1];
+            const fileType = blob.type.split("/");
+            const downloadFileExt = fileType[1]; // Get the file extension
+            const fileName = selectedDocument.name || `file.${downloadFileExt}`; // Get the file name from selectedDocument
             const url = window.URL.createObjectURL(blob);
             const a = document.createElement("a");
             a.href = url;
-            a.download = downloadFileExt; // specify the filename you want
+            a.download = fileName; // Use the actual file name
             document.body.appendChild(a);
-            window.open(url);
-            a.click();
-            window.URL.revokeObjectURL(url);
-            setSelectedDocument("");
+            a.click(); // Trigger the download
+            document.body.removeChild(a);
+            window.URL.revokeObjectURL(url); // Clean up the object URL
+  
+            setSelectedDocument(""); // Clear the selected document if necessary
           });
       }
     };
     fetchData();
-  }, [selectedDocument]);
+  }
 
   const handleSearchChange = (e: any) => {
     if (!e.target.value) return setSearchResults(documents?.data.documents);
@@ -125,6 +133,10 @@ const DocumentList = ({ partnerOrgId }: { partnerOrgId: string }) => {
     const { fileDownload, fileSize } = params.data;
     let document: any = params?.data?.selectedDocument;
 
+    const downloadDoc = (item:any) => {
+      renderDocDownload(item)
+    }
+
     return (
       <div  className="d-flex align-items-center justify-content-start">
         <div className={`${styles.icon__container} me-2`}>
@@ -137,10 +149,9 @@ const DocumentList = ({ partnerOrgId }: { partnerOrgId: string }) => {
         </div>
         <div className="d-flex flex-column justify-content-center lh-sm">
           <a
-            onClick={() => setSelectedDocument(document)}
+            onClick={() => downloadDoc(document)}
             rel="noreferrer"
             className={`${styles.file__name} me-2 mb-2`}
-            download
           >
             <span className="text-truncate">{fileDownload}</span>
             <span
