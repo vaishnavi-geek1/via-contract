@@ -101,7 +101,8 @@ const SidebarNav = () => {
               return (
                 <li
                   key={item.label}
-                  title={item.label} aria-label={item.label}
+                  title={item.label}
+                  aria-label={item.label}
                   className={`${
                     currentPath.startsWith(item.route)
                       ? `${styles.active__link}`
@@ -133,6 +134,7 @@ const SidebarNav = () => {
         <div className="p-3 d-flex justify-content-center">
           <div>
             <Link
+              title="Organization Settings"
               target="_blank"
               href={`https://${subdomain}.${process.env
                 .NEXT_PUBLIC_SETTINGS_URL!}`}
