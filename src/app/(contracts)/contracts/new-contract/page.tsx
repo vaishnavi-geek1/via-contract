@@ -237,16 +237,31 @@ const Page = () => {
     let partnerOrgGuid = orgs?.data?.filter(
       (item: any) => item?.orgName === associateValue
     );
-    let effectiveDateFormat = moment(effectiveDate).toISOString();
-    let expiryDateFormat = moment(expiryDate).toISOString();
+    const originalEffectiveDate = moment(effectiveDate).utcOffset(
+      "+05:30",
+      true
+    );
+    const utcEffectiveDate = moment.utc(
+      originalEffectiveDate.format("YYYY-MM-DDTHH:mm:ss.SSS")
+    );
+    const effectiveDateFormat = utcEffectiveDate.toISOString();
+
+    const originalExpiryDate = moment(expiryDate).utcOffset("+05:30", true);
+    const utcExpiryDate = moment.utc(
+      originalExpiryDate.format("YYYY-MM-DDTHH:mm:ss.SSS")
+    );
+    const expiryDateFormat = utcExpiryDate.toISOString();
+
     let isPassExpiry: any = expiryDateFormat < effectiveDateFormat;
     let isGreaterEffective: any = effectiveDateFormat > expiryDateFormat;
     if (isPassExpiry !== undefined && isPassExpiry) {
       setExpiryDateError("Expiry date should be greater than effective date");
       return;
     }
-    if(isGreaterEffective !== undefined && isGreaterEffective){
-      setEffectiveDateError("Effective date should not be greater than expiry date");
+    if (isGreaterEffective !== undefined && isGreaterEffective) {
+      setEffectiveDateError(
+        "Effective date should not be greater than expiry date"
+      );
       return;
     }
     if (!effectiveDate || effectiveDate === null) {
