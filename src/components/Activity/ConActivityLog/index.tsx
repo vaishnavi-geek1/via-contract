@@ -83,7 +83,7 @@ const ConActivityLog = ({ contractId }: { contractId: string }) => {
       },
     },
     { field: "area", headerName: "Area" },
-    { field: "description", headerName: "Description" },
+    // { field: "description", headerName: "Description" },
     { field: "userId", headerName: "Administrator" },
     {
       field: "createDate",
@@ -137,14 +137,14 @@ const ConActivityLog = ({ contractId }: { contractId: string }) => {
     const actionText = renderActionText(data);
     let action = actionText;
     let area = data?.action?.areaName;
-    let description = data?.action?.description;
+    // let description = data?.action?.description;
     let userId = data?.userDetails?.email;
     let createDate = data?.createDate;
 
     let conActivity = {
       action,
       area,
-      description,
+      //description,
       userId,
       createDate: createDate,
       url: data?.jsonReferenceId,
