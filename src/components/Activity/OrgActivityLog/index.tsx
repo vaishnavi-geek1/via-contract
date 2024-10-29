@@ -83,7 +83,7 @@ const OrgActivityLog = ({ partnerOrgId }: { partnerOrgId: string }) => {
       },
     },
     { field: "area", headerName: "Area" },
-    { field: "description", headerName: "Description" },
+    // { field: "description", headerName: "Description" },
     { field: "admin", headerName: "Administrator" },
     {
       field: "createDate",
@@ -133,7 +133,7 @@ const OrgActivityLog = ({ partnerOrgId }: { partnerOrgId: string }) => {
     const actionText = renderActionText(data);
     let action = actionText;
     let area = data?.action?.areaName;
-    let description = data?.action?.description;
+    //let description = data?.action?.description;
     let adminName =
       data?.userDetails?.firstName + " " + data?.userDetails?.lastName;
     let admin =
@@ -146,7 +146,7 @@ const OrgActivityLog = ({ partnerOrgId }: { partnerOrgId: string }) => {
     let activity = {
       action,
       area,
-      description,
+      //description,
       admin,
       createDate: data?.createDate,
       url: data?.jsonReferenceId,
