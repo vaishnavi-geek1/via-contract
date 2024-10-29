@@ -164,7 +164,7 @@ const ConActivityLog = ({ contractId }: { contractId: string }) => {
   }, [exportData, columnDefs, gridRef]);
 
   const onExcelExport = useCallback(() => {
-    exportData("activity-log.xlsx", "excel", columnDefs, gridRef);
+    exportData("activity-log.xlsx", "excel", columnDefs, gridRef,"activity-log");
   }, [exportData, columnDefs, gridRef]);
 
   // const onCSVExport = useCallback(() => {
