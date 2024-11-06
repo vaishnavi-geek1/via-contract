@@ -56,7 +56,9 @@ const Page = () => {
                   <span className="bi bi-gear-fill" />
 
                   <span className={`${nunito.className} ps-2`}>
-                    Organization Settings
+                    {user?.data?.userRole?.id === 3
+                      ? "Account Settings"
+                      : "Organization Settings"}
                   </span>
                 </Link>
               </div>
