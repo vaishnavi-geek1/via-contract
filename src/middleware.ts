@@ -29,6 +29,8 @@ export async function middleware(request: NextRequest) {
         console.error("Error setting jwtToken:", error);
       }
 
+      const hasJwtToken = request.cookies.has("jwt-token");
+
       const userResponse = await fetch(
         `${process.env.NEXT_PUBLIC_API_BASEURL}/orgs/settings/v1/orgs/user-details`,
         {
@@ -81,30 +83,32 @@ export async function middleware(request: NextRequest) {
         console.error("Error setting dateFormat:", error);
       }
 
-      if (user?.data?.userRole?.id == 3) {
-        if (request.nextUrl.pathname !== "/restrict-access") {
+      if (hasJwtToken) {
+        if (
+          !org?.data?.organizationProducts?.find(
+            (product: any) => product?.name === "CONTRACTS"
+          ).allocated
+        ) {
           return NextResponse.redirect(
             new URL("/restrict-access", request.url)
           );
-        } else {
-          return response;
         }
-      }
 
-      if (
-        !org?.data?.organizationProducts?.find(
-          (product: any) => product?.name === "CONTRACTS"
-        ).allocated
-      ) {
-        return NextResponse.redirect(new URL("/restrict-access", request.url));
-      }
+        if (
+          !org?.data?.organizationProducts?.find(
+            (product: any) => product?.name === "CONTRACTS"
+          ).authorized
+        ) {
+          return NextResponse.redirect(
+            new URL("/restrict-access", request.url)
+          );
+        }
 
-      if (
-        !org?.data?.organizationProducts?.find(
-          (product: any) => product?.name === "CONTRACTS"
-        ).authorized
-      ) {
-        return NextResponse.redirect(new URL("/restrict-access", request.url));
+        if (user?.data?.userRole?.id == 3) {
+          return NextResponse.redirect(
+            new URL("/restrict-access", request.url)
+          );
+        }
       }
     } else {
       return NextResponse.redirect(new URL("/restrict-access", request.url));
@@ -125,6 +129,5 @@ export const config = {
     "/contracts/(.*)",
     "/organizations",
     "/organizations/(.*)",
-    "/restrict-access",
   ],
 };
