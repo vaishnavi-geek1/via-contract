@@ -59,6 +59,14 @@
   margin-right: 10px;
 }
 
+.menuItem:active{
+  background-color: var(--secondary-darkest) !important;
+}
+
+.menuItem:hover{
+  background-color: var(--secondary-lightest) !important
+}
+
 @media (max-width:480px) {
   .file__name span{
     max-width: 70px;
