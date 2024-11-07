@@ -266,7 +266,7 @@ const Page = () => {
                       <Dropdown.Menu className="w-100">
                         {partnerOrgIds?.length! > 0 ? (
                           <Dropdown.Item
-                            className="text-dark"
+                            className={`text-dark ${styles.menuItem}`}
                             onClick={handleShowAddNoteModal}
                             disabled={partnerOrgIds?.length! === 0}
                           >
@@ -282,7 +282,7 @@ const Page = () => {
                             }
                           >
                             <div>
-                              <Dropdown.Item disabled className="text-dark">
+                              <Dropdown.Item disabled className={`text-dark ${styles.menuItem}`}>
                                 <i className="bi bi-file-text pe-2"></i>Add Note
                               </Dropdown.Item>
                             </div>
@@ -317,13 +317,13 @@ const Page = () => {
                       </Dropdown.Toggle>
                       <Dropdown.Menu className="w-100">
                         <Dropdown.Item
-                          className="text-dark"
+                          className={`text-dark ${styles.menuItem}`}
                           onClick={() => handleShowCreateOrg()}
                         >
                           Add Organization
                         </Dropdown.Item>
                         <Dropdown.Item
-                          className="text-dark"
+                          className={`text-dark ${styles.menuItem}`}
                           onClick={() => router.push("/organizations/bulk-add")}
                         >
                           Bulk Add

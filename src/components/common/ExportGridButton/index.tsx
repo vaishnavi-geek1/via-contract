@@ -6,6 +6,7 @@ import {
   OverlayTrigger,
   Tooltip,
 } from "react-bootstrap";
+import styles from "./styles.module.css";
 
 type ExportGridButtonProps = {
   onCSVExport: () => void;
@@ -43,11 +44,11 @@ const ExportGridButton = ({
       </Dropdown.Toggle>
       
       <Dropdown.Menu className="w-100">
-      <Dropdown.Item className="text-dark" onClick={onCSVExport}>
+      <Dropdown.Item className={`text-dark ${styles.menuItem}`} onClick={onCSVExport}>
         <span aria-hidden="true" className="bi bi-filetype-csv pe-2"></span>
           CSV Export
       </Dropdown.Item>
-      <Dropdown.Item className="text-dark" onClick={onExcelExport}>
+      <Dropdown.Item className={`text-dark ${styles.menuItem}`} onClick={onExcelExport}>
         <span aria-hidden="true" className="bi bi-file-earmark-excel pe-2"></span>
         Excel Export
       </Dropdown.Item>

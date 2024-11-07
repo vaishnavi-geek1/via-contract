@@ -318,7 +318,7 @@ const DocumentList = ({ partnerOrgId }: { partnerOrgId: string }) => {
             <Dropdown.Menu>
               {documentsIds?.length! > 1 ? (
                 <Dropdown.Item
-                  className="text-dark"
+                  className={`text-dark ${styles.menuItem}`}
                   onClick={handleBulkDownload}
                   disabled={documentsIds?.length! <= 1}
                 >
@@ -332,7 +332,7 @@ const DocumentList = ({ partnerOrgId }: { partnerOrgId: string }) => {
                   }
                 >
                   <div>
-                    <Dropdown.Item disabled className="text-dark">
+                    <Dropdown.Item disabled className={`text-dark ${styles.menuItem}`}>
                       <span aria-hidden="true" className="bi bi-box-arrow-down pe-2"></span>Download
                     </Dropdown.Item>
                   </div>

@@ -11,6 +11,13 @@
   height: 64vh;
 }
 
+.menuItem:active{
+  background-color: var(--secondary-darkest) !important;
+}
+.menuItem:hover{
+  background-color: var(--secondary-lightest) !important
+}
+
 /* 
 .input__view {
   width: 400px;
