@@ -7,6 +7,7 @@ import ClientFeatureList from "./ClientFeatureList";
 import { nunito } from "@/app/fonts";
 import cookie from "@/lib/cookie";
 import {
+  useGetLastVisitProductMutation,
   useGetOrgDetailsQuery,
   useGetUserDetailsQuery,
 } from "@/store/features/api/apiSlice";
@@ -14,6 +15,7 @@ import {
 const AppLauncher = () => {
   const { data: org } = useGetOrgDetailsQuery(null);
   const { data: user } = useGetUserDetailsQuery(null);
+  const [addLastVisitProduct] = useGetLastVisitProductMutation();
   const featureList = ClientFeatureList();
   const { subdomain } = cookie;
 
@@ -49,7 +51,7 @@ const AppLauncher = () => {
                     item.name !== "COURSES" &&
                     item.name !== "TRAVEL"
               ) {
-                const isAuthorized = org?.data?.organizationProducts?.find(
+                const isAuthorized:any = org?.data?.organizationProducts?.find(
                   (product: any) => item.name === product.name
                 )?.authorized;
                 return (
@@ -70,9 +72,17 @@ const AppLauncher = () => {
                           : `You are not authorized to access ${item.label}`
                       }
                       href={`${item.productLink}`}
-                      onClick={(event) =>
-                        !isAuthorized && event.preventDefault()
-                      }
+                      onClick={(event) => {
+                        if (!isAuthorized) {
+                          event.preventDefault(); // Prevent default action for unauthorized users
+                        } else {
+                          addLastVisitProduct({
+                            lastVisitedProduct: item.name === "GLOBAL" ? "via_abroad" :
+                                                item.name === "INBOUND" ? "via_international" :
+                                                item.name === "CONTRACTS" ? "via_contracts" : item.name
+                          });
+                        }
+                      }}
                       className="d-flex flex-column py-3 text-decoration-none"
                       aria-label={item.label}
                     >

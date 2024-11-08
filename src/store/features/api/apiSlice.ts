@@ -1,8 +1,8 @@
 import cookie from "@/lib/cookie";
 import { createApi, fetchBaseQuery } from "@reduxjs/toolkit/query/react";
 
-const { jwtToken, orgId, productId } = cookie;
-
+const { jwtToken, orgId, productId, token, userId } = cookie;
+  console.log(jwtToken,'jwtToken',token,'roken',userId)
 export const apiSlice = createApi({
   reducerPath: "api",
   baseQuery: fetchBaseQuery({
@@ -468,6 +468,21 @@ export const apiSlice = createApi({
       }),
       invalidatesTags: ["partnerOrgs"],
     }),
+    getLastVisitProduct: builder.mutation({
+      query: (dataObj) => ({
+        url: `https://api.via-trm-staging.com/api/client/users/62506/update_last_visited_product`,
+        method: "PATCH",
+        body: {
+          user: {
+            last_visited_product: dataObj.lastVisitedProduct,
+          },
+        },
+        headers: {
+          "X-User-Email": "akshaykumar+power@via-trm.com",
+          "X-User-Token": "EmmsRzFdGWy68aCw4EJ8"
+        },
+      }),
+    }),
   }),
 });
 
@@ -542,4 +557,5 @@ export const {
   useGetOrgActivitiesQuery,
   useAddOrgBulkFilesMutation,
   useGetConActivitiesQuery,
+  useGetLastVisitProductMutation
 } = apiSlice;
