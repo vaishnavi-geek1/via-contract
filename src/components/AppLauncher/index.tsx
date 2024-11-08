@@ -17,7 +17,11 @@ const AppLauncher = () => {
   const { data: user } = useGetUserDetailsQuery(null);
   const [addLastVisitProduct] = useGetLastVisitProductMutation();
   const featureList = ClientFeatureList();
-  const { subdomain } = cookie;
+  const { subdomain,token } = cookie;
+  const customHeaders = {
+    xEmail: token?.["X-User-Email"],
+    xToken: token?.["X-User-Token"]
+  }
 
   return (
     <Dropdown>
@@ -77,9 +81,14 @@ const AppLauncher = () => {
                           event.preventDefault(); // Prevent default action for unauthorized users
                         } else {
                           addLastVisitProduct({
-                            lastVisitedProduct: item.name === "GLOBAL" ? "via_abroad" :
-                                                item.name === "INBOUND" ? "via_international" :
-                                                item.name === "CONTRACTS" ? "via_contracts" : item.name
+                            dataObj:{
+                              user: {
+                                last_visited_product: item.name === "GLOBAL" ? "via_abroad" :
+                                item.name === "INBOUND" ? "via_international" :
+                                item.name === "CONTRACTS" ? "via_contracts" : item.name,
+                              }
+                            },
+                            customHeaders
                           });
                         }
                       }}
