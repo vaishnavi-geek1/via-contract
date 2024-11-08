@@ -468,6 +468,17 @@ export const apiSlice = createApi({
       }),
       invalidatesTags: ["partnerOrgs"],
     }),
+    getLastVisitProduct: builder.mutation({
+      query: (data:any) => ({
+        url: `https://api.via-trm-staging.com/api/client/users/62506/update_last_visited_product`,
+        method: "PATCH",
+        body: data?.dataObj,
+        headers: {
+          "X-User-Email": data?.customHeaders?.xEmail,
+          "X-User-Token": data?.customHeaders?.xToken
+        },
+      }),
+    }),
   }),
 });
 
@@ -542,4 +553,5 @@ export const {
   useGetOrgActivitiesQuery,
   useAddOrgBulkFilesMutation,
   useGetConActivitiesQuery,
+  useGetLastVisitProductMutation
 } = apiSlice;
