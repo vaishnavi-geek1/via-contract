@@ -17,10 +17,11 @@ const AppLauncher = () => {
   const { data: user } = useGetUserDetailsQuery(null);
   const [addLastVisitProduct] = useGetLastVisitProductMutation();
   const featureList = ClientFeatureList();
-  const { subdomain,token } = cookie;
+  const { subdomain,token,userId } = cookie;
   const customHeaders = {
     xEmail: token?.["X-User-Email"],
-    xToken: token?.["X-User-Token"]
+    xToken: token?.["X-User-Token"],
+    userId: userId ? userId : 62506
   }
 
   return (
