@@ -470,7 +470,7 @@ export const apiSlice = createApi({
     }),
     getLastVisitProduct: builder.mutation({
       query: (data:any) => ({
-        url: `https://api.via-trm-staging.com/api/client/users/62506/update_last_visited_product`,
+        url: `https://api.via-trm-staging.com/api/client/users/${data?.customHeaders?.userId}/update_last_visited_product`,
         method: "PATCH",
         body: data?.dataObj,
         headers: {
