@@ -5,4 +5,7 @@ COPY package.json .
 RUN npm install
 COPY . .
 RUN npm run build:staging
+
+ENV NEXT_PUBLIC_LAST_ACTIVE_APP_URL=https://api.via-trm-staging.com
+
 CMD ["npm" , "run", "start:staging"]
