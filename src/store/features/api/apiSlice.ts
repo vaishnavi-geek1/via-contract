@@ -468,17 +468,6 @@ export const apiSlice = createApi({
       }),
       invalidatesTags: ["partnerOrgs"],
     }),
-    getLastVisitProduct: builder.mutation({
-      query: (data:any) => ({
-        url: `${process.env.NEXT_PUBLIC_LAST_ACTIVE_APP_URL}/api/client/users/${data?.customHeaders?.userId}/update_last_visited_product`,
-        method: "PATCH",
-        body: data?.dataObj,
-        headers: {
-          "X-User-Email": data?.customHeaders?.xEmail,
-          "X-User-Token": data?.customHeaders?.xToken
-        },
-      }),
-    }),
   }),
 });
 
@@ -552,6 +541,5 @@ export const {
   useGetContractsOrgsCountQuery,
   useGetOrgActivitiesQuery,
   useAddOrgBulkFilesMutation,
-  useGetConActivitiesQuery,
-  useGetLastVisitProductMutation
+  useGetConActivitiesQuery
 } = apiSlice;
