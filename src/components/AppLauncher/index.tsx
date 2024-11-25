@@ -7,7 +7,6 @@ import ClientFeatureList from "./ClientFeatureList";
 import { nunito } from "@/app/fonts";
 import cookie from "@/lib/cookie";
 import {
-  useGetLastVisitProductMutation,
   useGetOrgDetailsQuery,
   useGetUserDetailsQuery,
 } from "@/store/features/api/apiSlice";
@@ -15,7 +14,6 @@ import {
 const AppLauncher = () => {
   const { data: org } = useGetOrgDetailsQuery(null);
   const { data: user } = useGetUserDetailsQuery(null);
-  const [addLastVisitProduct] = useGetLastVisitProductMutation();
   const featureList = ClientFeatureList();
   const { subdomain,token,userId } = cookie;
   const customHeaders = {
@@ -23,6 +21,30 @@ const AppLauncher = () => {
     xToken: token?.["X-User-Token"],
     userId: userId ? userId : 62506
   }
+
+  const updateLastVisitedProduct = async (data:any) => {
+    const url = `${process.env.NEXT_PUBLIC_VIA_TRM_URL}/api/client/users/${data?.customHeaders?.userId}/update_last_visited_product`;
+    try {
+      const response = await fetch(url, {
+        method: "PATCH",
+        headers: {
+          "Content-Type": "application/json",
+          "X-User-Email": data?.customHeaders?.xEmail,
+          "X-User-Token": data?.customHeaders?.xToken,
+        },
+        body: JSON.stringify(data?.dataObj),
+      });
+  
+      if (!response.ok) {
+        throw new Error(`Error: ${response.status} - ${response.statusText}`);
+      }
+  
+      return await response.json(); // Assuming the response is JSON
+    } catch (error) {
+      console.error("Failed to update last visited product:", error);
+      throw error;
+    }
+  };
 
   return (
     <Dropdown>
@@ -81,7 +103,7 @@ const AppLauncher = () => {
                         if (!isAuthorized) {
                           event.preventDefault(); // Prevent default action for unauthorized users
                         } else {
-                          addLastVisitProduct({
+                          const data = {
                             dataObj:{
                               user: {
                                 last_visited_product: item.name === "GLOBAL" ? "via_abroad" :
@@ -90,7 +112,8 @@ const AppLauncher = () => {
                               }
                             },
                             customHeaders
-                          });
+                          }
+                          updateLastVisitedProduct(data)
                         }
                       }}
                       className="d-flex flex-column py-3 text-decoration-none"
