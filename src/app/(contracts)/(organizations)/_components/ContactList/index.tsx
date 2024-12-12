@@ -59,15 +59,17 @@ const ContactList = ({ partnerOrgId }: { partnerOrgId: string }) => {
   };
 
   const gridRef = useRef<AgGridReact>(null);
+  const localStorageKey="CONTACT-LIST"
 
   const defaultColDef = useMemo(
     () => ({
       flex: 1,
       filter: "agTextColumnFilter",
       suppressMenu: true,
-      minWidth: 100,
+      minWidth: 200,
       headerClass: "contractHead",
       resizable: true,
+      autoHeight: true,
       //suppressKeyboardEvent: true,
     }),
     []
@@ -79,30 +81,35 @@ const ContactList = ({ partnerOrgId }: { partnerOrgId: string }) => {
       headerName: "First Name",
       sortable: true,
       floatingFilter: true,
+      filter: 'agMultiColumnFilter',
     },
     {
       field: "lastName",
       headerName: "Last Name",
       sortable: true,
       floatingFilter: true,
+      filter: 'agMultiColumnFilter',
     },
     {
       field: "email",
       headerName: "Email",
       sortable: true,
       floatingFilter: true,
+      filter: 'agMultiColumnFilter',
     },
     {
       field: "jobTitle",
       headerName: "Job Title",
       sortable: true,
       floatingFilter: true,
+      filter: 'agMultiColumnFilter',
     },
     {
       field: "department",
       headerName: "Department",
       sortable: true,
       floatingFilter: true,
+      filter: 'agMultiColumnFilter',
     },
     {
       field: "actions",
@@ -119,6 +126,43 @@ const ContactList = ({ partnerOrgId }: { partnerOrgId: string }) => {
 
   const handleSearchChange = (e: any) => {
     setSearchText(e.target.value);
+  };
+
+  const onColumnMoved = useCallback(() => {
+    const columnState = gridRef.current?.api?.getColumnState();
+    const filterState = gridRef.current?.api?.getFilterModel();
+
+    const combinedState = {
+        columnState,
+        filterState,
+    };
+
+    localStorage.setItem(localStorageKey, JSON.stringify(combinedState));
+  }, []);
+
+  const onGridReady = useCallback((params: any) => {
+    const savedState = localStorage.getItem(localStorageKey);
+    if (savedState) {
+      const { columnState, filterState } = JSON.parse(savedState);
+
+      // Apply column state
+      if (columnState) {
+          params.api.applyColumnState({
+              state: columnState,
+              applyOrder: true, // Ensures column sequence is applied
+          });
+      }
+
+      // Apply filter state
+      if (filterState) {
+          params.api.setFilterModel(filterState);
+      }
+  }
+  }, []);
+
+  const onFilterChanged = () => {
+    onColumnMoved();
+    gridRef?.current?.api?.refreshCells();
   };
 
   const onCSVExport = useCallback(() => {
@@ -217,6 +261,17 @@ const ContactList = ({ partnerOrgId }: { partnerOrgId: string }) => {
             paginationPageSize={20}
             quickFilterText={searchText}
             onCellKeyDown={onCellKeyDown}
+            onGridReady={onGridReady}
+            onSortChanged={onColumnMoved}
+            onColumnVisible={onColumnMoved}
+            onColumnPinned={onColumnMoved}
+            onColumnResized={onColumnMoved}
+            onColumnMoved={onColumnMoved}
+            onColumnRowGroupChanged={onColumnMoved}
+            onColumnValueChanged={onColumnMoved}
+            onColumnPivotChanged={onColumnMoved}
+            onColumnPivotModeChanged={onColumnMoved}
+            onFilterChanged={onFilterChanged}
           />
         )}
       </div>

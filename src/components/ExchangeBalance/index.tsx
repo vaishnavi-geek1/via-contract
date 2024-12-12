@@ -38,6 +38,7 @@ const ExchangeBalance = ({ contractId }: { contractId: string }) => {
   const [searchText, setSearchText] = useState("");
   const gridRef = useRef<AgGridReact>(null);
   const { data: studentsData, isLoading, isError } = useGetStudentsQuery(contractId);
+  const localStorageKey="STUDENT-LIST"
 
   const [
     deleteStudent,
@@ -86,7 +87,8 @@ const ExchangeBalance = ({ contractId }: { contractId: string }) => {
       cellRenderer: 'First Last',
       cellStyle: { textAlign: "start" },
       floatingFilter: true,
-      headerClass: "contractHead"
+      headerClass: "contractHead",
+      filter: 'agMultiColumnFilter'
     },
     { 
       field: "studentId", 
@@ -94,7 +96,8 @@ const ExchangeBalance = ({ contractId }: { contractId: string }) => {
       cellStyle: { textAlign: "start" },
       floatingFilter: true,
       hide: true,
-      headerClass: "contractHead"
+      headerClass: "contractHead",
+      filter: 'agMultiColumnFilter'
     },
     { 
       field: "guid", 
@@ -102,7 +105,8 @@ const ExchangeBalance = ({ contractId }: { contractId: string }) => {
       cellStyle: { textAlign: "start" },
       floatingFilter: true,
       hide: true,
-      headerClass: "contractHead"
+      headerClass: "contractHead",
+      filter: 'agMultiColumnFilter'
     },
     { 
       field: "primaryMajor", 
@@ -110,7 +114,8 @@ const ExchangeBalance = ({ contractId }: { contractId: string }) => {
       cellStyle: { textAlign: "start" },
       floatingFilter: true,
       hide: true,
-      headerClass: "contractHead"
+      headerClass: "contractHead",
+      filter: 'agMultiColumnFilter'
     },
     { 
       field: "primaryMinor", 
@@ -118,7 +123,8 @@ const ExchangeBalance = ({ contractId }: { contractId: string }) => {
       cellStyle: { textAlign: "start" },
       floatingFilter: true,
       hide: true,
-      headerClass: "contractHead"
+      headerClass: "contractHead",
+      filter: 'agMultiColumnFilter'
     },
     { 
       field: "gpa", 
@@ -126,7 +132,8 @@ const ExchangeBalance = ({ contractId }: { contractId: string }) => {
       cellStyle: { textAlign: "start" },
       floatingFilter: true,
       hide: true,
-      headerClass: "contractHead"
+      headerClass: "contractHead",
+      filter: 'agMultiColumnFilter'
     },
     { 
       field: "homeCampus", 
@@ -134,13 +141,14 @@ const ExchangeBalance = ({ contractId }: { contractId: string }) => {
       cellStyle: { textAlign: "start" },
       floatingFilter: true,
       hide: true,
-      headerClass: "contractHead"
+      headerClass: "contractHead",
+      filter: 'agMultiColumnFilter'
     },
-    { field: "email", headerName: "Email",cellStyle: { textAlign: "start" },floatingFilter: true, headerClass: "contractHead"},
-    { field: "balanceType", headerName: "Balance Type" ,cellStyle: { textAlign: "start"},floatingFilter: true, headerClass: "contractHead"},
-    { field: "balanceValue", headerName: "Balance Value" ,cellStyle: { textAlign: "start"},floatingFilter: true, headerClass: "contractHead"},
-    { field: "date", headerName: "Date Added",cellStyle: { textAlign: "start" },floatingFilter: true, headerClass: "contractHead",cellRenderer: 'test'},
-    { field: "addedBy", headerName: "Added By",cellStyle: { textAlign: "start" },floatingFilter: true, headerClass: "contractHead",cellRenderer: 'test1'},
+    { field: "email", headerName: "Email",cellStyle: { textAlign: "start" },floatingFilter: true, headerClass: "contractHead",filter: 'agMultiColumnFilter'},
+    { field: "balanceType", headerName: "Balance Type" ,cellStyle: { textAlign: "start"},floatingFilter: true, headerClass: "contractHead",filter: 'agMultiColumnFilter'},
+    { field: "balanceValue", headerName: "Balance Value" ,cellStyle: { textAlign: "start"},floatingFilter: true, headerClass: "contractHead",filter: 'agMultiColumnFilter'},
+    { field: "date", headerName: "Date Added",cellStyle: { textAlign: "start" },floatingFilter: true, headerClass: "contractHead",cellRenderer: 'test',filter: 'agMultiColumnFilter'},
+    { field: "addedBy", headerName: "Added By",cellStyle: { textAlign: "start" },floatingFilter: true, headerClass: "contractHead",cellRenderer: 'test1',filter: 'agMultiColumnFilter'},
     {
       field: "actions",
       headerName: "Actions",
@@ -154,6 +162,43 @@ const ExchangeBalance = ({ contractId }: { contractId: string }) => {
     },
   ]);
 
+  const onColumnMoved = useCallback(() => {
+    const columnState = gridRef.current?.api?.getColumnState();
+    const filterState = gridRef.current?.api?.getFilterModel();
+
+    const combinedState = {
+        columnState,
+        filterState,
+    };
+
+    localStorage.setItem(localStorageKey, JSON.stringify(combinedState));
+  }, []);
+
+  const onGridReady = useCallback((params: any) => {
+    const savedState = localStorage.getItem(localStorageKey);
+    if (savedState) {
+      const { columnState, filterState } = JSON.parse(savedState);
+
+      // Apply column state
+      if (columnState) {
+          params.api.applyColumnState({
+              state: columnState,
+              applyOrder: true, // Ensures column sequence is applied
+          });
+      }
+
+      // Apply filter state
+      if (filterState) {
+          params.api.setFilterModel(filterState);
+      }
+  }
+  }, []);
+
+  const onFilterChanged = () => {
+    onColumnMoved();
+    gridRef?.current?.api?.refreshCells();
+  };
+
   useMemo(() => {
     if (studentsData?.data) {
       setRowData(studentsData?.data?.exchangeStudentList.map((data: any) => _mapOrgs(data)));
@@ -166,7 +211,8 @@ const ExchangeBalance = ({ contractId }: { contractId: string }) => {
       sortable: true,
       filter: "agTextColumnFilter",
       suppressMenu: true,
-      minWidth: 100,
+      minWidth: 200,
+      autoHeight: true,
       cellStyle: { textAlign: "center" },
       resizable: true
     }),
@@ -277,6 +323,17 @@ const ExchangeBalance = ({ contractId }: { contractId: string }) => {
             enableRangeSelection={true}
             paginationPageSize={20}
             quickFilterText={searchText}
+            onGridReady={onGridReady}
+            onSortChanged={onColumnMoved}
+            onColumnVisible={onColumnMoved}
+            onColumnPinned={onColumnMoved}
+            onColumnResized={onColumnMoved}
+            onColumnMoved={onColumnMoved}
+            onColumnRowGroupChanged={onColumnMoved}
+            onColumnValueChanged={onColumnMoved}
+            onColumnPivotChanged={onColumnMoved}
+            onColumnPivotModeChanged={onColumnMoved}
+            onFilterChanged={onFilterChanged}
           />
         )}
         </div>

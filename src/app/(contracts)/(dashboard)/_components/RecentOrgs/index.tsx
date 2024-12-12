@@ -14,13 +14,14 @@ import { useRouter } from "next/navigation";
 const RecentOrgs = () => {
   const router = useRouter();
   const { data: recentOrgs, isLoading, isError } = useGetRecentOrgsQuery([]);
-
+  const localStorageKey="RECENT-ORGS"
   const gridRef = useRef<AgGridReact>(null);
 
   const defaultColDef = useMemo(
     () => ({
       flex: 1,
-      minWidth: 100,
+      minWidth: 200,
+      autoHeight: true,
     }),
     []
   );
@@ -72,6 +73,43 @@ const RecentOrgs = () => {
     },
   ]);
 
+  const onColumnMoved = useCallback(() => {
+    const columnState = gridRef.current?.api?.getColumnState();
+    const filterState = gridRef.current?.api?.getFilterModel();
+
+    const combinedState = {
+        columnState,
+        filterState,
+    };
+
+    localStorage.setItem(localStorageKey, JSON.stringify(combinedState));
+  }, []);
+
+  const onGridReady = useCallback((params: any) => {
+    const savedState = localStorage.getItem(localStorageKey);
+    if (savedState) {
+      const { columnState, filterState } = JSON.parse(savedState);
+
+      // Apply column state
+      if (columnState) {
+          params.api.applyColumnState({
+              state: columnState,
+              applyOrder: true, // Ensures column sequence is applied
+          });
+      }
+
+      // Apply filter state
+      if (filterState) {
+          params.api.setFilterModel(filterState);
+      }
+  }
+  }, []);
+
+  const onFilterChanged = () => {
+    onColumnMoved();
+    gridRef?.current?.api?.refreshCells();
+  };
+
   useMemo(() => {
     if (recentOrgs) {
       setRowData(
@@ -79,6 +117,7 @@ const RecentOrgs = () => {
       );
     }
   }, [recentOrgs]);
+  
 
   const onCSVExport = useCallback(() => {
     const params = {
@@ -137,6 +176,17 @@ const RecentOrgs = () => {
             defaultColDef={defaultColDef}
             columnDefs={columnDefs}
             animateRows={true}
+            onGridReady={onGridReady}
+            onSortChanged={onColumnMoved}
+            onColumnVisible={onColumnMoved}
+            onColumnPinned={onColumnMoved}
+            onColumnResized={onColumnMoved}
+            onColumnMoved={onColumnMoved}
+            onColumnRowGroupChanged={onColumnMoved}
+            onColumnValueChanged={onColumnMoved}
+            onColumnPivotChanged={onColumnMoved}
+            onColumnPivotModeChanged={onColumnMoved}
+            onFilterChanged={onFilterChanged}
           />
         )}
       </div>

@@ -27,6 +27,18 @@ type GridType = {
   quickFilterText?: string;
   gridType?: string;
   onCellKeyDown?: any;
+  onCellFocused?: any;
+  onColumnMoved?: any;
+  onGridReady?: any;
+  onColumnResized?: any;
+  onSortChanged?: any;
+  onColumnVisible?: any;
+  onColumnRowGroupChanged?: any;
+  onColumnPinned?: any;
+  onColumnValueChanged?: any;
+  onColumnPivotChanged?: any;
+  onColumnPivotModeChanged?: any;
+  onFilterChanged?: any;
 };
 
 const AgGrid = (props: GridType) => {
@@ -42,6 +54,18 @@ const AgGrid = (props: GridType) => {
     quickFilterText,
     gridType,
     onCellKeyDown,
+    onCellFocused,
+    onColumnMoved,
+    onColumnResized,
+    onSortChanged,
+    onColumnVisible,
+    onColumnPinned,
+    onColumnRowGroupChanged,
+    onColumnValueChanged,
+    onColumnPivotChanged,
+    onColumnPivotModeChanged,
+    onFilterChanged,
+    onGridReady
   } = props;
 
   const sideBar = useMemo<
@@ -51,8 +75,8 @@ const AgGrid = (props: GridType) => {
       toolPanels: [
         {
           id: "columns",
-          labelDefault: "Columns",
-          labelKey: "columns",
+          labelDefault: "Add Columns",
+          labelKey: "Add Columns",
           iconKey: "columns",
           toolPanel: "agColumnsToolPanel",
           minWidth: 225,
@@ -61,8 +85,8 @@ const AgGrid = (props: GridType) => {
         },
         {
           id: "filters",
-          labelDefault: "Filters",
-          labelKey: "filters",
+          labelDefault: "Custom Filters",
+          labelKey: "Custom Filters",
           iconKey: "filter",
           toolPanel: "agFiltersToolPanel",
           minWidth: 180,
@@ -94,7 +118,7 @@ const AgGrid = (props: GridType) => {
   
 
   return (
-    <div className="pt-4 mb-4 ag-theme-alpine" style={{ height: gridHeight ? gridHeight : 802 }}>
+    <div className={`pt-4 mb-4 ag-theme-alpine`} style={{ height: gridHeight ? gridHeight : 802 }}>
       <AgGridReact
         ref={gridRef}
         rowData={rowData}
@@ -113,6 +137,17 @@ const AgGrid = (props: GridType) => {
         rowHeight={gridType === "document" ? 80 : 42}
         className={gridType === "document" ? 'documentGrid' : ''}
         onCellKeyDown={onCellKeyDown}
+        onColumnMoved={onColumnMoved}
+        onSortChanged={onSortChanged}
+        onColumnVisible={onColumnVisible}
+        onColumnPinned={onColumnPinned}
+        onColumnResized={onColumnResized}
+        onColumnRowGroupChanged={onColumnRowGroupChanged}
+        onColumnValueChanged={onColumnValueChanged}
+        onColumnPivotChanged={onColumnPivotChanged}
+        onColumnPivotModeChanged={onColumnPivotModeChanged}
+        onFilterChanged={onFilterChanged}
+        onGridReady={onGridReady}
       />
     </div>
   );

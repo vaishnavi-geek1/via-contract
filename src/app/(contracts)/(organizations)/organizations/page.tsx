@@ -46,6 +46,7 @@ const Page = () => {
   const [rowData, setRowData] = useState([{}]);
 
   const gridRef = useRef<AgGridReact>(null);
+  const localStorageKey="ORGANISATION-LIST"
 
   const defaultColDef = useMemo(
     () => ({
@@ -54,7 +55,8 @@ const Page = () => {
       filter: "agTextColumnFilter",
       floatingFilter: true,
       suppressMenu: true,
-      minWidth: 100,
+      minWidth: 200,
+      autoHeight: true,
       cellStyle: { textAlign: "center" },
       resizable: true,
     }),
@@ -107,7 +109,7 @@ const Page = () => {
   };
 
   const [columnDefs, setColumnDefs] = useState([
-    { field: "orgId", headerName: "Associated Organization ID", hide: true },
+    { field: "orgId", headerName: "Associated Organization ID", hide: true, filter: 'agMultiColumnFilter' },
     {
       field: "orgName",
       headerName: "Partner Organization",
@@ -116,19 +118,21 @@ const Page = () => {
       headerCheckboxSelection: true,
       checkboxSelection: true,
       cellStyle: { textAlign: "start", fontWeight: "700" },
+      filter: 'agMultiColumnFilter'
     },
-    { field: "activeContractTypes", headerName: "Active Contract Types" },
-    { field: "primaryContact", headerName: "Primary Contact" },
-    { field: "assignedTo", headerName: "Assigned To" },
+    { field: "activeContractTypes", headerName: "Active Contract Types", filter: 'agMultiColumnFilter' },
+    { field: "primaryContact", headerName: "Primary Contact", filter: 'agMultiColumnFilter' },
+    { field: "assignedTo", headerName: "Assigned To", filter: 'agMultiColumnFilter' },
     {
       field: "activeContracts",
       headerName: "Active Contracts",
       //filter: "agNumberColumnFilter",
       valueFormatter: (params: any) => params.value || 0,
+      filter: 'agMultiColumnFilter'
     },
 
-    { field: "state", headerName: "Organization State/Region", hide: true },
-    { field: "country", headerName: "Organization Country", hide: true },
+    { field: "state", headerName: "Organization State/Region", hide: true, filter: 'agMultiColumnFilter' },
+    { field: "country", headerName: "Organization Country", hide: true, filter: 'agMultiColumnFilter' },
     {
       field: "createdDate",
       headerName: "Created Date",
@@ -202,6 +206,43 @@ const Page = () => {
     };
     gridRef.current!.api.exportDataAsExcel(params);
   }, []);
+
+  const onColumnMoved = useCallback(() => {
+    const columnState = gridRef.current?.api?.getColumnState();
+    const filterState = gridRef.current?.api?.getFilterModel();
+
+    const combinedState = {
+        columnState,
+        filterState,
+    };
+
+    localStorage.setItem(localStorageKey, JSON.stringify(combinedState));
+  }, []);
+
+  const onGridReady = useCallback((params: any) => {
+    const savedState = localStorage.getItem(localStorageKey);
+    if (savedState) {
+      const { columnState, filterState } = JSON.parse(savedState);
+
+      // Apply column state
+      if (columnState) {
+          params.api.applyColumnState({
+              state: columnState,
+              applyOrder: true, // Ensures column sequence is applied
+          });
+      }
+
+      // Apply filter state
+      if (filterState) {
+          params.api.setFilterModel(filterState);
+      }
+  }
+  }, []);
+
+  const onFilterChanged = () => {
+    onColumnMoved();
+    gridRef?.current?.api?.refreshCells();
+  };
 
   useMemo(() => {
     if (orgs) {
@@ -356,6 +397,17 @@ const Page = () => {
                     onSelectionChanged={onSelectionChanged}
                     paginationPageSize={20}
                     quickFilterText={searchText}
+                    onGridReady={onGridReady}
+                    onSortChanged={onColumnMoved}
+                    onColumnVisible={onColumnMoved}
+                    onColumnPinned={onColumnMoved}
+                    onColumnResized={onColumnMoved}
+                    onColumnMoved={onColumnMoved}
+                    onColumnRowGroupChanged={onColumnMoved}
+                    onColumnValueChanged={onColumnMoved}
+                    onColumnPivotChanged={onColumnMoved}
+                    onColumnPivotModeChanged={onColumnMoved}
+                    onFilterChanged={onFilterChanged}
                   />
                 )}
               </div>
