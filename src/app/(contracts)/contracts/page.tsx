@@ -54,6 +54,7 @@ const Page = () => {
   const [searchText, setSearchText] = useState("");
   const [rowData, setRowData] = useState([{}]);
   const gridRef = useRef<AgGridReact>(null);
+  const localStorageKey="CONTRACT-LIST-VIEW"
 
   const contractName = (params: any) => {
     const { contractName, guid } = params.data;
@@ -67,7 +68,8 @@ const Page = () => {
       filter: "agTextColumnFilter",
       floatingFilter: true,
       suppressMenu: true,
-      minWidth: 100,
+      minWidth: 200,
+      autoHeight: true,
       cellStyle: { textAlign: "left" },
       resizable: true,
     }),
@@ -130,13 +132,35 @@ const Page = () => {
       hide: true,
     },
     {
+      headerCheckboxSelection: true,
+      headerCheckboxSelectionFilteredOnly: true,
+      showDisabledCheckboxes: true,
+      checkboxSelection: (params: any) =>
+        params.data.guid,
+      suppressFiltersToolPanel: true,
+      suppressColumnsToolPanel: true,
+      suppressMovable: true,
+      sortable: false,
+      suppressFilter: true,
+      filter: null,
+      floatingFilter: false,
+      pinned: 'left',
+      lockPosition: 'left',
+      minWidth: 55,
+      width: 55,
+      resizable: false,
+      suppressMenu: true,
+      enablePivot: false,
+    },
+    {
       field: "contractName",
       headerName: "Contract Name",
       cellRenderer: contractName,
-      headerCheckboxSelection: true,
-      checkboxSelection: true,
-      cellStyle: { textAlign: "start", fontWeight: "700" },
+      // headerCheckboxSelection: true,
+      // checkboxSelection: true,
+      // cellStyle: { textAlign: "start", fontWeight: "700" },
       headerClass: "contractHead",
+      filter: 'agMultiColumnFilter',
       getQuickFilterText: (params: any) => params.data?.contractName,
     },
     {
@@ -144,27 +168,33 @@ const Page = () => {
       headerName: "Partner Organization",
       headerClass: "contractHead",
       cellStyle: { textAlign: "start" },
+      filter: 'agMultiColumnFilter',
     },
     {
       field: "contractType",
       headerName: "Contract Type",
       headerClass: "contractHead",
+      filter: 'agMultiColumnFilter',
     },
     {
       field: "primaryContact",
       headerName: "Primary Contact",
       headerClass: "contractHead",
+      filter: 'agMultiColumnFilter',
     },
     {
       field: "assignedTo",
       headerName: "Assigned To",
       headerClass: "contractHead",
+      filter: 'agMultiColumnFilter',
+      wrapText: true,
     },
     {
       field: "status",
       headerName: "Contract Status",
       cellRenderer: StatusName,
       headerClass: "contractHead",
+      filter: 'agMultiColumnFilter',
     },
 
     {
@@ -207,6 +237,7 @@ const Page = () => {
       cellStyle: { textAlign: "start" },
       headerClass: "contractHead",
       hide: true,
+      filter: 'agMultiColumnFilter',
     },
     {
       field: "incomingBalance",
@@ -229,6 +260,7 @@ const Page = () => {
       headerName: "Incoming Total",
       cellStyle: { textAlign: "start" },
       headerClass: "contractHead",
+      filter: 'agMultiColumnFilter',
       hide: true,
     },
     {
@@ -236,6 +268,7 @@ const Page = () => {
       headerName: "Outgoing Total",
       cellStyle: { textAlign: "start" },
       headerClass: "contractHead",
+      filter: 'agMultiColumnFilter',
       hide: true,
     },
     {
@@ -250,13 +283,37 @@ const Page = () => {
     },
   ]);
 
-  useMemo(() => {
-    if (conInsights) {
-      setRowData(
-        contracts?.data?.contractsList.map((data: any) => _mapOrgs(data))
-      );
-    }
-  }, [conInsights, contracts?.data?.contractsList]);
+  const onColumnMoved = useCallback(() => {
+    const columnState = gridRef.current?.api?.getColumnState();
+    const filterState = gridRef.current?.api?.getFilterModel();
+
+    const combinedState = {
+        columnState,
+        filterState,
+    };
+
+    localStorage.setItem(localStorageKey, JSON.stringify(combinedState));
+  }, []);
+
+  const onGridReady = useCallback((params: any) => {
+    const savedState = localStorage.getItem(localStorageKey);
+    if (savedState) {
+      const { columnState, filterState } = JSON.parse(savedState);
+
+      // Apply column state
+      if (columnState) {
+          params.api.applyColumnState({
+              state: columnState,
+              applyOrder: true, // Ensures column sequence is applied
+          });
+      }
+
+      // Apply filter state
+      if (filterState) {
+          params.api.setFilterModel(filterState);
+      }
+  }
+  }, []);
 
   const handleAddContract = (params: any) => {
     router.push("/contracts/new-contract");
@@ -304,6 +361,19 @@ const Page = () => {
     };
     gridRef.current!.api.exportDataAsCsv(params);
   }, []);
+
+  const onFilterChanged = () => {
+    onColumnMoved();
+    gridRef?.current?.api?.refreshCells();
+  };
+
+  useMemo(() => {
+    if (conInsights) {
+      setRowData(
+        contracts?.data?.contractsList.map((data: any) => _mapOrgs(data))
+      );
+    }
+  }, [conInsights, contracts?.data?.contractsList]);
 
   const onExcelExport = useCallback(() => {
     const params = {
@@ -537,6 +607,17 @@ const Page = () => {
                     onSelectionChanged={onSelectionChanged}
                     quickFilterText={searchText}
                     onCellKeyDown={onCellKeyDown}
+                    onGridReady={onGridReady}
+                    onSortChanged={onColumnMoved}
+                    onColumnVisible={onColumnMoved}
+                    onColumnPinned={onColumnMoved}
+                    onColumnResized={onColumnMoved}
+                    onColumnMoved={onColumnMoved}
+                    onColumnRowGroupChanged={onColumnMoved}
+                    onColumnValueChanged={onColumnMoved}
+                    onColumnPivotChanged={onColumnMoved}
+                    onColumnPivotModeChanged={onColumnMoved}
+                    onFilterChanged={onFilterChanged}
                   />
                 )}
                 {showAddNoteModal && (

@@ -1,6 +1,6 @@
 import { nunito, open_sans } from "@/app/fonts";
 import styles from "./styles.module.css";
-import React, { useMemo, useRef, useState } from "react";
+import React, { useCallback, useMemo, useRef, useState } from "react";
 import { AgGridReact } from "ag-grid-react";
 import "ag-grid-enterprise";
 import LeftInfoSidebar from "@/svg/leftInfoSidebar";
@@ -12,11 +12,13 @@ import customTooltip from "./customTooltip";
 const ReviewCSV = (studentListing:any) => {
   const gridRef = useRef<AgGridReact>(null);
   const [rowData, setRowData] = useState([{}]);
+  const localStorageKey="STUDENT-REVIEW-CSV"
   const defaultColDef = useMemo(
     () => ({
       flex: 1,
       sortable: true,
-      minWidth: 100,
+      minWidth: 200,
+      autoHeight: true,
       resizable: true,
       cellStyle: { textAlign: "center" },
       tooltipComponent: customTooltip,
@@ -62,6 +64,7 @@ const ReviewCSV = (studentListing:any) => {
       cellStyle: { textAlign: "start" },
       headerClass: "contractHead",
       tooltipField: 'studentName',
+      filter: 'agMultiColumnFilter',
     },
     { 
       field: "studentId", 
@@ -69,6 +72,7 @@ const ReviewCSV = (studentListing:any) => {
       cellStyle: { textAlign: "start" },
       headerClass: "contractHead",
       tooltipField: 'studentId',
+      filter: 'agMultiColumnFilter',
     },
     { 
       field: "contractId", 
@@ -76,6 +80,7 @@ const ReviewCSV = (studentListing:any) => {
       cellStyle: { textAlign: "start" },
       headerClass: "contractHead",
       tooltipField: 'contractId',
+      filter: 'agMultiColumnFilter',
     },
     { 
       field: "primaryMajor", 
@@ -83,6 +88,7 @@ const ReviewCSV = (studentListing:any) => {
       cellStyle: { textAlign: "start" },
       headerClass: "contractHead",
       tooltipField: 'primaryMajor',
+      filter: 'agMultiColumnFilter',
     },
     { 
       field: "primaryMinor", 
@@ -90,6 +96,7 @@ const ReviewCSV = (studentListing:any) => {
       cellStyle: { textAlign: "start" },
       headerClass: "contractHead",
       tooltipField: 'primaryMinor',
+      filter: 'agMultiColumnFilter',
     },
     { 
       field: "gpa", 
@@ -97,18 +104,57 @@ const ReviewCSV = (studentListing:any) => {
       cellStyle: { textAlign: "start" },
       headerClass: "contractHead",
       tooltipField: 'gpa',
+      filter: 'agMultiColumnFilter',
     },
     { 
       field: "homeCampus", 
       headerName: "Home Campus",
       cellStyle: { textAlign: "start" },
       headerClass: "contractHead",
-      tooltipField: 'homeCampus'
+      tooltipField: 'homeCampus',
+      filter: 'agMultiColumnFilter',
     },
-    { field: "email", headerName: "Email",cellStyle: { textAlign: "start" },tooltipField: 'email', headerClass: "contractHead"},
-    { field: "balanceType", headerName: "Balance Type" ,cellStyle: { textAlign: "start"},tooltipField: 'balanceType', headerClass: "contractHead"},
-    { field: "balanceValue", headerName: "Balance Value" ,cellStyle: { textAlign: "start"},tooltipField: 'balanceValue', headerClass: "contractHead"},
+    { field: "email", headerName: "Email",cellStyle: { textAlign: "start" },tooltipField: 'email', headerClass: "contractHead",filter: 'agMultiColumnFilter'},
+    { field: "balanceType", headerName: "Balance Type" ,cellStyle: { textAlign: "start"},tooltipField: 'balanceType', headerClass: "contractHead",filter: 'agMultiColumnFilter'},
+    { field: "balanceValue", headerName: "Balance Value" ,cellStyle: { textAlign: "start"},tooltipField: 'balanceValue', headerClass: "contractHead",filter: 'agMultiColumnFilter'},
   ]);
+
+  const onColumnMoved = useCallback(() => {
+    const columnState = gridRef.current?.api?.getColumnState();
+    const filterState = gridRef.current?.api?.getFilterModel();
+
+    const combinedState = {
+        columnState,
+        filterState,
+    };
+
+    localStorage.setItem(localStorageKey, JSON.stringify(combinedState));
+  }, []);
+
+  const onGridReady = useCallback((params: any) => {
+    const savedState = localStorage.getItem(localStorageKey);
+    if (savedState) {
+      const { columnState, filterState } = JSON.parse(savedState);
+
+      // Apply column state
+      if (columnState) {
+          params.api.applyColumnState({
+              state: columnState,
+              applyOrder: true, // Ensures column sequence is applied
+          });
+      }
+
+      // Apply filter state
+      if (filterState) {
+          params.api.setFilterModel(filterState);
+      }
+  }
+  }, []);
+
+  const onFilterChanged = () => {
+    onColumnMoved();
+    gridRef?.current?.api?.refreshCells();
+  };
 
   useMemo(() => {
     if (studentListing?.studentListing) {
@@ -143,6 +189,17 @@ const ReviewCSV = (studentListing:any) => {
           getRowStyle={getRowStyle}
           tooltipShowDelay={0}
           tooltipHideDelay={4000}
+          onGridReady={onGridReady}
+          onSortChanged={onColumnMoved}
+          onColumnVisible={onColumnMoved}
+          onColumnPinned={onColumnMoved}
+          onColumnResized={onColumnMoved}
+          onColumnMoved={onColumnMoved}
+          onColumnRowGroupChanged={onColumnMoved}
+          onColumnValueChanged={onColumnMoved}
+          onColumnPivotChanged={onColumnMoved}
+          onColumnPivotModeChanged={onColumnMoved}
+          onFilterChanged={onFilterChanged}
         />
         <div className={`my-3 d-flex align-items-center ${styles.BottomSection}`}>
           <LeftInfoSidebar width="24" height="64" />

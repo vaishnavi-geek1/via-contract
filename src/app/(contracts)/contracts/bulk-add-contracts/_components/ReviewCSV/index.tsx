@@ -1,6 +1,6 @@
 import { nunito, open_sans } from "@/app/fonts";
 import styles from "./styles.module.css";
-import React, { useMemo, useRef, useState } from "react";
+import React, { useCallback, useMemo, useRef, useState } from "react";
 import { AgGridReact } from "ag-grid-react";
 import "ag-grid-enterprise";
 import LeftInfoSidebar from "@/svg/leftInfoSidebar";
@@ -12,11 +12,13 @@ import customTooltip from "./customTooltip";
 const ReviewCSV = (conList:any) => {
   const gridRef = useRef<AgGridReact>(null);
   const [rowData, setRowData] = useState([{}]);
+   const localStorageKey="CONTRACT-REVIEW-CSV"
   const defaultColDef = useMemo(
     () => ({
       flex: 1,
       sortable: true,
-      minWidth: 100,
+      minWidth: 200,
+      autoHeight: true,
       resizable: true,
       cellStyle: { textAlign: "center" },
       tooltipComponent: customTooltip,
@@ -66,19 +68,57 @@ const ReviewCSV = (conList:any) => {
       cellStyle: { textAlign: "left" },
       tooltipField: 'conName',
       tooltipComponentParams: { color: '#FFF'},
+      filter: 'agMultiColumnFilter',
     },
-    { field: "contractType", headerName: "Contract Type",tooltipField: 'contractType' },
-    { field: "assignedTo", headerName: "Assigned To",tooltipField: 'assignedTo' },
-    { field: "effectiveDate", headerName: "Effective Date",tooltipField: 'effectiveDate' },
-    { field: "expiryDate", headerName: "Expiry Date",tooltipField: 'expiryDate' },
-    { field: "enableBalanceTrack", headerName: "Enable Balance Tracking",tooltipField: 'enableBalanceTrack' },
-    { field: "incomingBalance", headerName: "Incoming Balance",tooltipField: 'incomingBalance' },
-    { field: "outgoingBalance", headerName: "Outgoing Balance",tooltipField: 'outgoingBalance' },
-    { field: "trackBy", headerName: "Track By",tooltipField: 'trackBy' },
-    { field: "totalValue", headerName: "Total Value",tooltipField: 'totalValue' },
-    { field: "associatedPartnerOrg", headerName: "Associated Partner Organization",tooltipField: 'associatedPartnerOrg' },
-    { field: "contractPrimaryContact", headerName: "Contract Primary Contact",tooltipField: 'contractPrimaryContact' },
+    { field: "contractType", headerName: "Contract Type",tooltipField: 'contractType',filter: 'agMultiColumnFilter' },
+    { field: "assignedTo", headerName: "Assigned To",tooltipField: 'assignedTo',filter: 'agMultiColumnFilter' },
+    { field: "effectiveDate", headerName: "Effective Date",tooltipField: 'effectiveDate',filter: 'agMultiColumnFilter' },
+    { field: "expiryDate", headerName: "Expiry Date",tooltipField: 'expiryDate',filter: 'agMultiColumnFilter' },
+    { field: "enableBalanceTrack", headerName: "Enable Balance Tracking",tooltipField: 'enableBalanceTrack',filter: 'agMultiColumnFilter' },
+    { field: "incomingBalance", headerName: "Incoming Balance",tooltipField: 'incomingBalance',filter: 'agMultiColumnFilter' },
+    { field: "outgoingBalance", headerName: "Outgoing Balance",tooltipField: 'outgoingBalance',filter: 'agMultiColumnFilter' },
+    { field: "trackBy", headerName: "Track By",tooltipField: 'trackBy',filter: 'agMultiColumnFilter' },
+    { field: "totalValue", headerName: "Total Value",tooltipField: 'totalValue',filter: 'agMultiColumnFilter' },
+    { field: "associatedPartnerOrg", headerName: "Associated Partner Organization",tooltipField: 'associatedPartnerOrg',filter: 'agMultiColumnFilter' },
+    { field: "contractPrimaryContact", headerName: "Contract Primary Contact",tooltipField: 'contractPrimaryContact',filter: 'agMultiColumnFilter' },
   ]);
+
+  const onColumnMoved = useCallback(() => {
+    const columnState = gridRef.current?.api?.getColumnState();
+    const filterState = gridRef.current?.api?.getFilterModel();
+
+    const combinedState = {
+        columnState,
+        filterState,
+    };
+
+    localStorage.setItem(localStorageKey, JSON.stringify(combinedState));
+  }, []);
+
+  const onGridReady = useCallback((params: any) => {
+    const savedState = localStorage.getItem(localStorageKey);
+    if (savedState) {
+      const { columnState, filterState } = JSON.parse(savedState);
+
+      // Apply column state
+      if (columnState) {
+          params.api.applyColumnState({
+              state: columnState,
+              applyOrder: true, // Ensures column sequence is applied
+          });
+      }
+
+      // Apply filter state
+      if (filterState) {
+          params.api.setFilterModel(filterState);
+      }
+  }
+  }, []);
+
+  const onFilterChanged = () => {
+    onColumnMoved();
+    gridRef?.current?.api?.refreshCells();
+  };
 
   useMemo(() => {
     if (conList?.conList) {
@@ -113,6 +153,17 @@ const ReviewCSV = (conList:any) => {
           getRowStyle={getRowStyle}
           tooltipShowDelay={0}
           tooltipHideDelay={4000}
+          onGridReady={onGridReady}
+          onSortChanged={onColumnMoved}
+          onColumnVisible={onColumnMoved}
+          onColumnPinned={onColumnMoved}
+          onColumnResized={onColumnMoved}
+          onColumnMoved={onColumnMoved}
+          onColumnRowGroupChanged={onColumnMoved}
+          onColumnValueChanged={onColumnMoved}
+          onColumnPivotChanged={onColumnMoved}
+          onColumnPivotModeChanged={onColumnMoved}
+          onFilterChanged={onFilterChanged}
         />
         <div className={`my-3 d-flex align-items-center ${styles.BottomSection}`}>
           <LeftInfoSidebar width="24" height="64" />

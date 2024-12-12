@@ -1,6 +1,6 @@
 import { nunito, open_sans } from "@/app/fonts";
 import styles from "./styles.module.css";
-import React, { useMemo, useRef, useState } from "react";
+import React, { useCallback, useMemo, useRef, useState } from "react";
 import { AgGridReact } from "ag-grid-react";
 import "ag-grid-enterprise";
 import LeftInfoSidebar from "@/svg/leftInfoSidebar";
@@ -10,15 +10,17 @@ import customTooltip from "./customTooltip";
 const ReviewCSV = (orgList:any) => {
   const gridRef = useRef<AgGridReact>(null);
   const [rowData, setRowData] = useState([{}]);
+  const localStorageKey="ORG-REVIEW"
   
   const defaultColDef = useMemo(
     () => ({
       flex: 1,
       sortable: true,
-      minWidth: 100,
+      minWidth: 200,
       resizable: true,
       cellStyle: { textAlign: "center" },
       tooltipComponent: customTooltip,
+      autoHeight: true,
     }),
     []
   );
@@ -72,23 +74,60 @@ const ReviewCSV = (orgList:any) => {
       cellStyle: { textAlign: "left" },
       tooltipField: 'orgName',
       tooltipComponentParams: { color: '#000'},
+      filter: 'agMultiColumnFilter',
     },
-    { field: "assignedTo", headerName: "Assigned To",tooltipField: 'assignedTo' },
-    { field: "website", headerName: "Website URL",tooltipField: 'website' },
-    { field: "phone", headerName: "Phone number",tooltipField: 'phone' },
-    { field: "address1", headerName: "Address 1",tooltipField: 'address1' },
-    { field: "address2", headerName: "Address 2",tooltipField: 'address2' },
-    { field: "city", headerName: "City",tooltipField: 'city' },
-    { field: "state", headerName: "State/Region",tooltipField: 'state' },
-    { field: "country", headerName: "Country",tooltipField: 'country' },
-    { field: "primaryContactFirstName", headerName: "Primary Contact FirstName",tooltipField: 'primaryContactFirstName' },
-    { field: "primaryContactLastName", headerName: "Primary Contact LastName",tooltipField: 'primaryContactLastName' },
-    { field: "primaryContactEmail", headerName: "Primary Contact Email",tooltipField: 'primaryContactEmail' },
-    { field: "primaryContactPhone", headerName: "Primary Contact Phone",tooltipField: 'primaryContactPhone' },
-    { field: "primaryContactJobTitle", headerName: "Primary Contact Job Title",tooltipField: 'primaryContactJobTitle' },
-    { field: "primaryContactDepartment", headerName: "Primary Contact Department",tooltipField: 'primaryContactDepartment' },
+    { field: "assignedTo", headerName: "Assigned To",tooltipField: 'assignedTo',filter: 'agMultiColumnFilter' },
+    { field: "website", headerName: "Website URL",tooltipField: 'website',filter: 'agMultiColumnFilter' },
+    { field: "phone", headerName: "Phone number",tooltipField: 'phone',filter: 'agMultiColumnFilter' },
+    { field: "address1", headerName: "Address 1",tooltipField: 'address1',filter: 'agMultiColumnFilter' },
+    { field: "address2", headerName: "Address 2",tooltipField: 'address2',filter: 'agMultiColumnFilter' },
+    { field: "city", headerName: "City",tooltipField: 'city',filter: 'agMultiColumnFilter' },
+    { field: "state", headerName: "State/Region",tooltipField: 'state',filter: 'agMultiColumnFilter' },
+    { field: "country", headerName: "Country",tooltipField: 'country',filter: 'agMultiColumnFilter' },
+    { field: "primaryContactFirstName", headerName: "Primary Contact FirstName",tooltipField: 'primaryContactFirstName',filter: 'agMultiColumnFilter' },
+    { field: "primaryContactLastName", headerName: "Primary Contact LastName",tooltipField: 'primaryContactLastName',filter: 'agMultiColumnFilter' },
+    { field: "primaryContactEmail", headerName: "Primary Contact Email",tooltipField: 'primaryContactEmail',filter: 'agMultiColumnFilter' },
+    { field: "primaryContactPhone", headerName: "Primary Contact Phone",tooltipField: 'primaryContactPhone',filter: 'agMultiColumnFilter' },
+    { field: "primaryContactJobTitle", headerName: "Primary Contact Job Title",tooltipField: 'primaryContactJobTitle',filter: 'agMultiColumnFilter' },
+    { field: "primaryContactDepartment", headerName: "Primary Contact Department",tooltipField: 'primaryContactDepartment',filter: 'agMultiColumnFilter' },
   
   ]);
+  const onColumnMoved = useCallback(() => {
+    const columnState = gridRef.current?.api?.getColumnState();
+    const filterState = gridRef.current?.api?.getFilterModel();
+
+    const combinedState = {
+        columnState,
+        filterState,
+    };
+
+    localStorage.setItem(localStorageKey, JSON.stringify(combinedState));
+  }, []);
+
+  const onGridReady = useCallback((params: any) => {
+    const savedState = localStorage.getItem(localStorageKey);
+    if (savedState) {
+      const { columnState, filterState } = JSON.parse(savedState);
+
+      // Apply column state
+      if (columnState) {
+          params.api.applyColumnState({
+              state: columnState,
+              applyOrder: true, // Ensures column sequence is applied
+          });
+      }
+
+      // Apply filter state
+      if (filterState) {
+          params.api.setFilterModel(filterState);
+      }
+  }
+  }, []);
+
+  const onFilterChanged = () => {
+    onColumnMoved();
+    gridRef?.current?.api?.refreshCells();
+  };
 
   useMemo(() => {
     if (orgList?.orgList) {
@@ -124,6 +163,17 @@ const ReviewCSV = (orgList:any) => {
           getRowStyle={getRowStyle}
           tooltipShowDelay={0}
           tooltipHideDelay={4000}
+          onGridReady={onGridReady}
+          onSortChanged={onColumnMoved}
+          onColumnVisible={onColumnMoved}
+          onColumnPinned={onColumnMoved}
+          onColumnResized={onColumnMoved}
+          onColumnMoved={onColumnMoved}
+          onColumnRowGroupChanged={onColumnMoved}
+          onColumnValueChanged={onColumnMoved}
+          onColumnPivotChanged={onColumnMoved}
+          onColumnPivotModeChanged={onColumnMoved}
+          onFilterChanged={onFilterChanged}
         />
         <div className={`my-3 d-flex align-items-center ${styles.BottomSection}`}>
           <LeftInfoSidebar width="24" height="64" />

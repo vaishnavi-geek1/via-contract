@@ -590,3 +590,67 @@ p {
 .bg-history {
   background-color: #d2e4ed !important;
 }
+
+.ag-theme-alpine .ag-side-buttons {
+  background-color: #d2e4ed !important;
+  font-size: 16px !important ;
+  font-weight: 700 !important;
+  color: #446372 !important;
+  width: 50px !important;
+}
+
+.ag-theme-alpine .ag-rtl .ag-side-bar-left .ag-selected .ag-side-button-button,
+.ag-theme-alpine .ag-ltr .ag-side-bar-right .ag-selected .ag-side-button-button {
+  border-left-color: #4E7788 !important;
+  background-color: #4E7788 !important;
+  color: #ffffff !important;
+}
+
+.ag-theme-alpine .ag-status-bar-right {
+  padding-right: 50px !important;
+}
+
+.ag-theme-alpine .ag-root-wrapper {
+  font-family: var(--font-open-sans) !important;
+  font-size: 14px !important;
+}
+
+.ag-theme-alpine .ag-header {
+  font-family: var(--font-nunito) !important;
+  font-size: 14px !important;
+}
+
+.ag-theme-alpine .ag-overlay-wrapper {
+  min-height: 500px !important;
+}
+
+.ag-theme-alpine .ag-header-cell-text {
+  color: var(--black) !important;
+  text-overflow: ellipsis !important;
+  font-family: var(--font-nunito);
+  font-size: 13px !important;
+  font-style: normal !important;
+  font-weight: 700 !important;
+  line-height: normal !important;
+}
+
+.ag-theme-alpine .ag-row {
+  min-height: 55px !important;
+}
+
+.ag-theme-alpine .ag-row .ag-cell {
+  min-height: 55px !important;
+  display: flex !important;
+  justify-content: start !important;
+  /* align-items: center !important; */
+  color: var(--black) !important;
+  overflow-x: hidden !important;
+  /* text-overflow: ellipsis; */
+  font-family: var(--font-open-sans);
+  font-size: 14px !important;
+  line-height: normal;
+}
+
+.ag-theme-alpine .row-updating {
+  background-color: #f0ecd9 !important;
+}

@@ -51,6 +51,7 @@ const OrgActivityLog = ({ partnerOrgId }: { partnerOrgId: string }) => {
   const [itemName, setItemName] = useState("");
   const [url, setUrl] = useState("");
   const [showHistoryOffcanvas, setShowHistoryOffcanvas] = useState(false);
+  const localStorageKey="ORG-ACTIVITY-LOG"
 
   const defaultColDef = useMemo(
     () => ({
@@ -59,7 +60,8 @@ const OrgActivityLog = ({ partnerOrgId }: { partnerOrgId: string }) => {
       filter: "agTextColumnFilter",
       floatingFilter: true,
       suppressMenu: true,
-      minWidth: 100,
+      minWidth: 200,
+      autoHeight: true,
       cellStyle: { textAlign: "left" },
       resizable: true,
     }),
@@ -81,10 +83,11 @@ const OrgActivityLog = ({ partnerOrgId }: { partnerOrgId: string }) => {
           return { color: "#8B1313", fontWeight: "700" };
         }
       },
+      filter: 'agMultiColumnFilter'
     },
-    { field: "area", headerName: "Area" },
+    { field: "area", headerName: "Area",filter: 'agMultiColumnFilter'},
     // { field: "description", headerName: "Description" },
-    { field: "admin", headerName: "Administrator" },
+    { field: "admin", headerName: "Administrator",filter: 'agMultiColumnFilter' },
     {
       field: "createDate",
       headerName: "Date",
@@ -154,6 +157,43 @@ const OrgActivityLog = ({ partnerOrgId }: { partnerOrgId: string }) => {
     };
 
     return activity;
+  };
+
+  const onColumnMoved = useCallback(() => {
+    const columnState = gridRef.current?.api?.getColumnState();
+    const filterState = gridRef.current?.api?.getFilterModel();
+
+    const combinedState = {
+        columnState,
+        filterState,
+    };
+
+    localStorage.setItem(localStorageKey, JSON.stringify(combinedState));
+  }, []);
+
+  const onGridReady = useCallback((params: any) => {
+    const savedState = localStorage.getItem(localStorageKey);
+    if (savedState) {
+      const { columnState, filterState } = JSON.parse(savedState);
+
+      // Apply column state
+      if (columnState) {
+          params.api.applyColumnState({
+              state: columnState,
+              applyOrder: true, // Ensures column sequence is applied
+          });
+      }
+
+      // Apply filter state
+      if (filterState) {
+          params.api.setFilterModel(filterState);
+      }
+  }
+  }, []);
+
+  const onFilterChanged = () => {
+    onColumnMoved();
+    gridRef?.current?.api?.refreshCells();
   };
 
   useMemo(() => {
@@ -240,6 +280,17 @@ const OrgActivityLog = ({ partnerOrgId }: { partnerOrgId: string }) => {
             gridHeight={754}
             paginationPageSize={20}
             quickFilterText={searchText}
+            onGridReady={onGridReady}
+            onSortChanged={onColumnMoved}
+            onColumnVisible={onColumnMoved}
+            onColumnPinned={onColumnMoved}
+            onColumnResized={onColumnMoved}
+            onColumnMoved={onColumnMoved}
+            onColumnRowGroupChanged={onColumnMoved}
+            onColumnValueChanged={onColumnMoved}
+            onColumnPivotChanged={onColumnMoved}
+            onColumnPivotModeChanged={onColumnMoved}
+            onFilterChanged={onFilterChanged}
           />
         )}
       </div>

@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useRef, useState } from "react";
+import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import styles from "./styles.module.css";
 import Search from "@/components/common/Forms/Search";
 import {
@@ -32,6 +32,7 @@ const ContractDocumentList = ({ contractId }: { contractId: string }) => {
   const [showAddDocument, setShowAddDocument] = useState(false);
   const gridRef = useRef<AgGridReact>(null);
   const handleCloseDelete = () => setShowDelete(false);
+  const localStorageKey="CON-DOCUMENT-LIST"
   const handleShowDelete = (
     partnerOrgId: string,
     contractId: string,
@@ -111,11 +112,6 @@ const ContractDocumentList = ({ contractId }: { contractId: string }) => {
     return document;
   };
 
-  useMemo(() => {
-    if (documents?.data.documents) {
-      setRowData(documents?.data.documents.map((data: any) => _mapOrgs(data)));
-    }
-  }, [documents?.data.documents]);
 
   const fileDownload = (params: any) => {
     const { fileDownload, fileSize } = params.data;
@@ -182,16 +178,19 @@ const ContractDocumentList = ({ contractId }: { contractId: string }) => {
       minWidth: 220,
       cellStyle: { justifyContent: "flex-start", fontWeight: "700" },
       getQuickFilterText: (params: any) => params.data.fileDownload,
+      filter: 'agMultiColumnFilter'
     },
     {
       field: "associatedContract",
       headerName: "Associated Contract",
       cellStyle: { justifyContent: "flex-start" },
+      filter: 'agMultiColumnFilter'
     },
     {
       field: "dateUploaded",
       headerName: "Date Uploaded",
       cellStyle: { justifyContent: "flex-start" },
+      filter: 'agMultiColumnFilter'
     },
     {
       field: "actions",
@@ -215,7 +214,8 @@ const ContractDocumentList = ({ contractId }: { contractId: string }) => {
       filter: "agTextColumnFilter",
       floatingFilter: true,
       suppressMenu: true,
-      minWidth: 100,
+      minWidth: 200,
+      autoHeight: true,
       cellStyle: { textAlign: "left" },
       resizable: true,
       headerClass: "contractHead"
@@ -249,6 +249,49 @@ const ContractDocumentList = ({ contractId }: { contractId: string }) => {
   const handleCloseDocumentModal = () => {
     setShowAddDocument(!showAddDocument);
   };
+
+  const onColumnMoved = useCallback(() => {
+    const columnState = gridRef.current?.api?.getColumnState();
+    const filterState = gridRef.current?.api?.getFilterModel();
+
+    const combinedState = {
+        columnState,
+        filterState,
+    };
+
+    localStorage.setItem(localStorageKey, JSON.stringify(combinedState));
+  }, []);
+
+  const onGridReady = useCallback((params: any) => {
+    const savedState = localStorage.getItem(localStorageKey);
+    if (savedState) {
+      const { columnState, filterState } = JSON.parse(savedState);
+
+      // Apply column state
+      if (columnState) {
+          params.api.applyColumnState({
+              state: columnState,
+              applyOrder: true, // Ensures column sequence is applied
+          });
+      }
+
+      // Apply filter state
+      if (filterState) {
+          params.api.setFilterModel(filterState);
+      }
+  }
+  }, []);
+
+  const onFilterChanged = () => {
+    onColumnMoved();
+    gridRef?.current?.api?.refreshCells();
+  };
+
+  useMemo(() => {
+    if (documents?.data.documents) {
+      setRowData(documents?.data.documents.map((data: any) => _mapOrgs(data)));
+    }
+  }, [documents?.data.documents]);
 
   const handleBulkDownload = () => {
     const fetchData = async () => {
@@ -372,6 +415,17 @@ const ContractDocumentList = ({ contractId }: { contractId: string }) => {
             gridType="document"
             onSelectionChanged={onSelectionChanged}
             quickFilterText={searchText}
+            onGridReady={onGridReady}
+            onSortChanged={onColumnMoved}
+            onColumnVisible={onColumnMoved}
+            onColumnPinned={onColumnMoved}
+            onColumnResized={onColumnMoved}
+            onColumnMoved={onColumnMoved}
+            onColumnRowGroupChanged={onColumnMoved}
+            onColumnValueChanged={onColumnMoved}
+            onColumnPivotChanged={onColumnMoved}
+            onColumnPivotModeChanged={onColumnMoved}
+            onFilterChanged={onFilterChanged}
           />
         </>
       )}
