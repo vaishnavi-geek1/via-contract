@@ -65,7 +65,7 @@ const ContactList = ({ partnerOrgId }: { partnerOrgId: string }) => {
     () => ({
       flex: 1,
       filter: "agTextColumnFilter",
-      suppressMenu: true,
+      // suppressMenu: true,
       minWidth: 200,
       headerClass: "contractHead",
       resizable: true,
