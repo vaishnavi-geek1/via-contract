@@ -59,7 +59,7 @@ const OrgActivityLog = ({ partnerOrgId }: { partnerOrgId: string }) => {
       sortable: true,
       filter: "agTextColumnFilter",
       floatingFilter: true,
-      suppressMenu: true,
+      // suppressMenu: true,
       minWidth: 200,
       autoHeight: true,
       cellStyle: { textAlign: "left" },

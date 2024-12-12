@@ -654,3 +654,20 @@ p {
 .ag-theme-alpine .row-updating {
   background-color: #f0ecd9 !important;
 }
+
+.ag-side-buttons .ag-icon-columns,
+.ag-side-buttons .ag-icon-filter {
+  color: var(--theme-primary);
+}
+ 
+.ag-side-buttons .ag-selected .ag-icon-columns,
+.ag-side-buttons .ag-selected .ag-icon-filter {
+  color: white !important;
+}
+ 
+.ag-side-buttons .ag-side-button-button .ag-side-button-label:hover {
+  color: #364f5b !important;
+}
+.ag-side-buttons .ag-selected .ag-side-button-button .ag-side-button-label:hover {
+  color: inherit !important;
+}
