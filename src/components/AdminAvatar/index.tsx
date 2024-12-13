@@ -17,6 +17,7 @@ const AdminAvatar = () => {
 
   const handleSignOut = () => {
     removeCookie("jwt-token", { path: "/" });
+    localStorage.clear();
     router.push(`https://${subdomain}.${process.env.NEXT_PUBLIC_LOGOUT_URL}`);
   };
 
