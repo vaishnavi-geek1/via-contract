@@ -243,6 +243,7 @@ const DocumentList = ({ partnerOrgId }: { partnerOrgId: string }) => {
       resizable: false,
       suppressMenu: true,
       enablePivot: false,
+      cellStyle: { height: "100%" },
     },
     {
       field: "fileDownload",
