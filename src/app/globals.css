@@ -649,6 +649,7 @@ p {
   font-family: var(--font-open-sans);
   font-size: 14px !important;
   line-height: normal;
+  height: auto;
 }
 
 .ag-theme-alpine .row-updating {

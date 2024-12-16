@@ -188,6 +188,7 @@ const ContractDocumentList = ({ contractId }: { contractId: string }) => {
       resizable: false,
       suppressMenu: true,
       enablePivot: false,
+      cellStyle: { height: "100%" },
     },
     {
       field: "fileDownload",

@@ -130,6 +130,7 @@ const Page = () => {
       resizable: false,
       suppressMenu: true,
       enablePivot: false,
+      cellStyle: { height: "100%" },
     },
     {
       field: "orgName",
