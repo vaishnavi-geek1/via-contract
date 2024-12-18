@@ -39,7 +39,6 @@ type GridType = {
   onColumnPivotChanged?: any;
   onColumnPivotModeChanged?: any;
   onFilterChanged?: any;
-  gridOptions?: any;
 };
 
 const AgGrid = (props: GridType) => {
@@ -66,8 +65,7 @@ const AgGrid = (props: GridType) => {
     onColumnPivotChanged,
     onColumnPivotModeChanged,
     onFilterChanged,
-    onGridReady,
-    gridOptions
+    onGridReady
   } = props;
 
   const sideBar = useMemo<
@@ -124,7 +122,6 @@ const AgGrid = (props: GridType) => {
       <AgGridReact
         ref={gridRef}
         rowData={rowData}
-        gridOptions={gridOptions}
         columnDefs={columnDefs}
         animateRows={true}
         rowSelection="multiple"
