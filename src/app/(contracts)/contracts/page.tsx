@@ -123,6 +123,13 @@ const Page = () => {
     return contract;
   };
 
+  const gridOptions = {
+    rowSelection: {
+      headerCheckbox: true, // Enable header checkbox globally
+    },
+    //suppressRowClickSelection: true, // Optional: Allow row selection via checkboxes only
+  };
+
   const [columnDefs, setColumnDefs] = useState([
     {
       field: "guid",
@@ -131,26 +138,36 @@ const Page = () => {
       headerClass: "contractHead",
       hide: true,
     },
+    // {
+    //   // headerCheckboxSelection: true,
+    //   headerCheckboxSelectionFilteredOnly: true,
+    //   showDisabledCheckboxes: true,
+    //   checkboxSelection: (params: any) =>
+    //     params.data.guid,
+    //   suppressFiltersToolPanel: true,
+    //   suppressColumnsToolPanel: true,
+    //   suppressMovable: true,
+    //   sortable: false,
+    //   // suppressFilter: true,
+    //   filter: null,
+    //   floatingFilter: false,
+    //   pinned: 'left',
+    //   lockPosition: 'left',
+    //   minWidth: 55,
+    //   width: 55,
+    //   resizable: false,
+    //   // suppressMenu: true,
+    //   enablePivot: false,
+    //   cellStyle: { height: "100%" },
+    // },
     {
+      checkboxSelection: true,
       headerCheckboxSelection: true,
-      headerCheckboxSelectionFilteredOnly: true,
-      showDisabledCheckboxes: true,
-      checkboxSelection: (params: any) =>
-        params.data.guid,
-      suppressFiltersToolPanel: true,
-      suppressColumnsToolPanel: true,
-      suppressMovable: true,
-      sortable: false,
-      // suppressFilter: true,
       filter: null,
       floatingFilter: false,
-      pinned: 'left',
-      lockPosition: 'left',
-      minWidth: 55,
+      pinned: "left",
       width: 55,
-      resizable: false,
-      // suppressMenu: true,
-      enablePivot: false,
+      minWidth: 55,
       cellStyle: { height: "100%" },
     },
     {
@@ -600,6 +617,7 @@ const Page = () => {
                   <AgGrid
                     gridRef={gridRef}
                     columnDefs={columnDefs}
+                    gridOptions ={gridOptions}
                     defaultColDef={defaultColDef}
                     rowData={rowData}
                     gridHeight={754}
