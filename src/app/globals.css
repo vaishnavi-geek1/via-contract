@@ -643,7 +643,7 @@ p {
   display: flex !important;
   justify-content: start !important;
   /* align-items: center !important; */
-  color: var(--black) !important;
+  color: var(--black);
   overflow-x: hidden !important;
   /* text-overflow: ellipsis; */
   font-family: var(--font-open-sans);
