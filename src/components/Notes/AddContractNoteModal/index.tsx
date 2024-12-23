@@ -39,7 +39,6 @@ const AddContractNoteModal = ({
 
   const [skip, setSkip] = useState(true);
   const [apiResponseMsg, setApiResponseMsg] = useState<string>("");
-
   useEffect(() => {
     if (contractsIds && conNoteId) {
       setSkip(false);
@@ -87,8 +86,7 @@ const AddContractNoteModal = ({
           const response = await addNote({ ...content, contractsIds }).unwrap();
           setApiResponseMsg(response?.message);
           toggleShowToast();
-          reset();
-          handleClose();
+          onCancel()
         } else {
           let note = {
             ...content,
@@ -100,8 +98,7 @@ const AddContractNoteModal = ({
           }).unwrap();
           setApiResponseMsg(response?.message);
           toggleShowToast();
-          reset();
-          handleClose();
+          onCancel();
         }
       }
     } catch (error: any) {
