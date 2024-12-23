@@ -621,14 +621,14 @@ const Page = () => {
                     onFilterChanged={onFilterChanged}
                   />
                 )}
-                {showAddNoteModal && (
+                
                   <AddContractNoteModal
                     show={showAddNoteModal}
                     handleClose={handleCloseAddNoteModal}
                     contractsIds={contractsIds}
                     pageType="contracts"
                   />
-                )}
+                
               </div>
             </div>
           </div>
