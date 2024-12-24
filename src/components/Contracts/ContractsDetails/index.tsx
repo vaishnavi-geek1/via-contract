@@ -131,7 +131,8 @@ const ContractsDetails = ({ contractId }: { contractId: string }) => {
 
   const onChangeEffective = (date: any) => {
     setEffectiveDate(date);
-    setExpiryDateError("");
+    //setExpiryDateError("");
+    setEffectiveDateError("")
   };
 
   const onChangeExpiry = (date: any) => {
@@ -139,14 +140,14 @@ const ContractsDetails = ({ contractId }: { contractId: string }) => {
     setExpiryDateError("");
   };
 
-  useEffect(() => {
-    if (!effectiveDate) {
-      setEffectiveDateError("Contract effective date is required");
-    }
-    if (!expiryDate) {
-      setExpiryDateError("Contract expiry date is required");
-    }
-  }, [effectiveDate, expiryDate]);
+  // useEffect(() => {
+  //   if (!effectiveDate) {
+  //     setEffectiveDateError("Contract effective date is required");
+  //   }
+  //   if (!expiryDate) {
+  //     setExpiryDateError("Contract expiry date is required");
+  //   }
+  // }, [effectiveDate, expiryDate]);
 
   const onSubmit = async (data: any) => {
     let modifyEffectiveDate = moment(effectiveDate).format("YYYY-MM-DD");
@@ -160,9 +161,10 @@ const ContractsDetails = ({ contractId }: { contractId: string }) => {
     let isPassExpiry: any = modifyExpiryDate < modifyEffectiveDate;
     if (isPassExpiry !== undefined && isPassExpiry) {
       setExpiryDateError("Expiry date should be greater than effective date");
-      datePickerRef.current && datePickerRef.current.setFocus();
+      // datePickerRef.current && datePickerRef.current.setFocus();
       return;
     }
+
     if (!effectiveDate || effectiveDate === null) {
       setEffectiveDateError("Contract effective date is required");
       return false;
@@ -492,11 +494,14 @@ const ContractsDetails = ({ contractId }: { contractId: string }) => {
                     className="border rounded"
                     showIcon
                   />
-                  {!effectiveDate && (
+                  {/* {!effectiveDate && (
                     <Form.Text aria-live="assertive" className="text-danger">
                       {effectiveDateError}
                     </Form.Text>
-                  )}
+                  )} */}
+                  <Form.Text aria-live="assertive" className="text-danger">
+                    {effectiveDateError}
+                  </Form.Text>
                 </div>
               </Form.Group>
             </Col>
@@ -528,11 +533,14 @@ const ContractsDetails = ({ contractId }: { contractId: string }) => {
                     className="border rounded"
                     showIcon
                   />
-                  {!expiryDate && (
+                  {/* {!expiryDate && (
                     <Form.Text aria-live="assertive" className="text-danger">
                       {expiryDateError}
                     </Form.Text>
-                  )}
+                  )} */}
+                  <Form.Text aria-live="assertive" className="text-danger">
+                    {expiryDateError}
+                  </Form.Text>
                 </div>
               </Form.Group>
             </Col>
