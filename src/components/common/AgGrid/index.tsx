@@ -7,7 +7,6 @@ import "ag-grid-enterprise";
 import {
   ColDef,
   ColGroupDef,
-  Grid,
   GridOptions,
   GridReadyEvent,
   SideBarDef,
@@ -39,6 +38,8 @@ type GridType = {
   onColumnPivotChanged?: any;
   onColumnPivotModeChanged?: any;
   onFilterChanged?: any;
+  rowSelection?: any;
+  selectionColumnDef?: any;
 };
 
 const AgGrid = (props: GridType) => {
@@ -65,7 +66,9 @@ const AgGrid = (props: GridType) => {
     onColumnPivotChanged,
     onColumnPivotModeChanged,
     onFilterChanged,
-    onGridReady
+    onGridReady,
+    rowSelection,
+    selectionColumnDef
   } = props;
 
   const sideBar = useMemo<
@@ -124,16 +127,16 @@ const AgGrid = (props: GridType) => {
         rowData={rowData}
         columnDefs={columnDefs}
         animateRows={true}
-        rowSelection="multiple"
+        // rowSelection="multiple"
         defaultColDef={defaultColDef}
-        enableRangeSelection={enableRangeSelection}
+        // enableRangeSelection={enableRangeSelection}
         onSelectionChanged={onSelectionChanged}
         pagination={gridType === "document" ? false : true}
         paginationPageSize={paginationPageSize}
         sideBar={gridType === "document" ? false : sideBar}
         statusBar={statusBar}
         quickFilterText={quickFilterText}
-        suppressRowClickSelection={true}
+        // suppressRowClickSelection={true}
         rowHeight={gridType === "document" ? 80 : 42}
         className={gridType === "document" ? 'documentGrid' : ''}
         onCellKeyDown={onCellKeyDown}
@@ -148,6 +151,8 @@ const AgGrid = (props: GridType) => {
         onColumnPivotModeChanged={onColumnPivotModeChanged}
         onFilterChanged={onFilterChanged}
         onGridReady={onGridReady}
+        rowSelection={rowSelection}
+        selectionColumnDef={selectionColumnDef}
       />
     </div>
   );
