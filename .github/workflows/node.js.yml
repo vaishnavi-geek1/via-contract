@@ -5,6 +5,10 @@ on:
     branches:
       - dev
 
+permissions:
+  id-token: write
+  contents: read
+
 jobs:
   build-and-push:
     runs-on: ubuntu-latest
@@ -13,12 +17,15 @@ jobs:
       - name: Checkout Code
         uses: actions/checkout@v2
 
+      - name: Configure AWS credentials (Build and Push)
+        uses: aws-actions/configure-aws-credentials@v3
+        with:
+          role-to-assume: arn:aws:iam::797624372972:role/docker-pushecr-ecr
+          aws-region: us-west-2
+
       - name: Login to AWS ECR (Build and Push)
         run: |
           aws ecr get-login-password --region us-west-2 | docker login --username AWS --password-stdin 797624372972.dkr.ecr.us-west-2.amazonaws.com/contract_react
-        env:
-          AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}
-          AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
 
       - name: Build Docker Image
         run: docker build -t your-image-name -f Dockerfile.staging .
@@ -33,12 +40,16 @@ jobs:
     needs: build-and-push
     runs-on: [self-hosted, ContractsReact_Server]
     steps:
+
+      - name: Configure AWS credentials (Build and Push)
+        uses: aws-actions/configure-aws-credentials@v3
+        with:
+          role-to-assume: arn:aws:iam::797624372972:role/docker-pushecr-ecr
+          aws-region: us-west-2
+    
       - name: Login to AWS ECR (Deploy)
         run: |
           aws ecr get-login-password --region us-west-2 | docker login --username AWS --password-stdin 797624372972.dkr.ecr.us-west-2.amazonaws.com/contract_react
-        env:
-          AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}
-          AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
 
       - name: Pull Docker Image from ECR
         run: |
