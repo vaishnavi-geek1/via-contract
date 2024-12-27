@@ -308,8 +308,8 @@ const Page = () => {
         >
           <div className="container-fluid px-4 w-100 bg-light">
             <Breadcrumb className="pt-3">
-              <Breadcrumb.Item>
-                <Link href="/">Home</Link>
+              <Breadcrumb.Item onClick={() => router.push('/')}>
+                Home
               </Breadcrumb.Item>
               <Breadcrumb.Item active>Partner Organizations</Breadcrumb.Item>
             </Breadcrumb>

@@ -5,13 +5,14 @@ import { Col, Container, Row } from "react-bootstrap";
 import Link from "next/link";
 import { nunito } from "@/app/fonts";
 import ClientFeatureList from "@/components/AppLauncher/ClientFeatureList";
-import { FooterArtwork } from "@/components/svgs";
 import Header from "@/components/Header";
 import cookie from "@/lib/cookie";
 import {
   useGetOrgDetailsQuery,
   useGetUserDetailsQuery,
 } from "@/store/features/api/apiSlice";
+import { Suspense } from "react";
+import FooterArtwork from "@/components/svgs/FooterArtwork";
 
 const Page = () => {
   const products = ClientFeatureList();

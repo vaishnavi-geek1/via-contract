@@ -25,19 +25,18 @@ import ContractInfoMobile from "../_components/ContractInfoMobile";
 import ConActivityLog from "@/components/Activity/ConActivityLog";
 import AccessWrapper from "@/components/AccessWrapper";
 import { useRouter } from "next/navigation";
+import { use } from "react";
 
-const Page = ({
-  params,
-  searchParams,
-}: {
-  params: { contractId: string; name: string };
-  searchParams: { [key: string]: string };
+const Page = ({ params, searchParams}: {
+  params: Promise<{ contractId: string; name: string }>;
+  searchParams: Promise<{ [key: string]: string }>;
 }) => {
   const router = useRouter();
-  const { contractId } = params;
+  const { contractId } = use(params);
   const { data: contractData } = useGetConDetailsQuery(contractId);
-  const selectedTab = searchParams.tab
-    ? searchParams.tab
+  const { tab } = use(searchParams)
+  const selectedTab = tab
+    ? tab
     : contractData?.data?.contractType?.id === 1
     ? "documents"
     : "exchange-balance";
@@ -199,11 +198,11 @@ const Page = ({
             <div className="mt-2 d-xl-flex d-lg-flex d-md-block justify-content-between">
               <div>
                 <Breadcrumb className="pt-3 d-none d-sm-block">
-                  <Breadcrumb.Item>
-                    <Link href="/">Home</Link>
+                  <Breadcrumb.Item onClick={() => router.push('/')}>
+                    Home
                   </Breadcrumb.Item>
-                  <Breadcrumb.Item>
-                    <Link href="/contracts">Contracts</Link>
+                  <Breadcrumb.Item onClick={() => router.push('/contracts')}>
+                    Contracts
                   </Breadcrumb.Item>
                   <Breadcrumb.Item active className={styles.longContent}>
                     {contractData?.data?.contractName}

@@ -1,7 +1,4 @@
 import Link from "next/link";
-import Image from "next/image";
-import NotFoundBG from "@/images/404.jpg";
-import { TravelBag } from "@/components/svgs";
 
 export default function NotFound() {
   return (
@@ -13,9 +10,9 @@ export default function NotFound() {
           different path or navigate
           <Link className="text-decoration-none" href="/dashboard"> dashboard</Link>.
         </div>
-        <div className="travel-bag">
+        {/* <div className="travel-bag">
           <TravelBag />
-        </div>
+        </div> */}
       </div>
     </div>
   );

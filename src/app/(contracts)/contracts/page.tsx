@@ -447,8 +447,8 @@ const Page = () => {
         <AccessWrapper pageName="contracts" featureName="Contracts">
           <div className="container-fluid px-4 bg-light">
             <Breadcrumb className="pt-3">
-              <Breadcrumb.Item aria-label="Contract Home">
-                <Link href="/">Home</Link>
+              <Breadcrumb.Item aria-label="Contract Home" onClick={() => router.push('/')}>
+                Home
               </Breadcrumb.Item>
               <Breadcrumb.Item active>Contracts</Breadcrumb.Item>
             </Breadcrumb>

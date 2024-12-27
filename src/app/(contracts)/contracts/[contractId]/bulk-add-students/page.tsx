@@ -5,7 +5,7 @@ import styles from "./styles.module.css";
 import Sidebar from "@/components/Sidebar";
 import { Col, Row, Form, Button, Breadcrumb, Spinner } from "react-bootstrap";
 import "react-datepicker/dist/react-datepicker.css";
-import { useEffect, useState } from "react";
+import { use, useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import Image from "next/image";
 import {
@@ -19,8 +19,8 @@ import Link from "next/link";
 import ReviewCSV from "./_components/ReviewCSV";
 import Instructions from "./_components/Instructions";
 
-const Page = ({ params }: { params: { contractId: string } }) => {
-  const { contractId } = params;
+const Page = ({ params }: { params: Promise<{ contractId: string }> }) => {
+  const { contractId } = use(params);
   const router = useRouter();
   const [position, setPosition] = useState<string | any>("");
   const [activeStep, setActiveStep] = useState(1);
@@ -203,13 +203,11 @@ const Page = ({ params }: { params: { contractId: string } }) => {
         <Sidebar />
         <div className="container-fluid px-4 bg-light">
           <Breadcrumb className="pt-3">
-            <Breadcrumb.Item>
-              <Link href="/">Home</Link>
+            <Breadcrumb.Item onClick={() => router.push('/')}>
+              Home
             </Breadcrumb.Item>
-            <Breadcrumb.Item>
-              <Link href={`/contracts/${contractId}`}>
-                {contractData?.data?.contractName}
-              </Link>
+            <Breadcrumb.Item onClick={() => router.push(`/contracts/${contractId}`)}>
+              {contractData?.data?.contractName}
             </Breadcrumb.Item>
             <Breadcrumb.Item active>Bulk Add Students</Breadcrumb.Item>
           </Breadcrumb>
