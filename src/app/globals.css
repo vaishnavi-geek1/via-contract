@@ -652,6 +652,10 @@ p {
   height: auto;
 }
 
+.react-datepicker {
+  z-index: 1050 !important;/* Higher than other components */
+}
+
 .ag-theme-alpine .row-updating {
   background-color: #f0ecd9 !important;
 }

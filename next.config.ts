@@ -5,7 +5,7 @@ module.exports = {
     keepAlive: false,
   },
   experimental: {
-    turbo: { rules: { "*.svg": { loaders: ["@svgr/webpack"], as: "*.js" } } },
+    webpackBuildWorker: true,
   },
   images: {
     formats: ["image/avif", "image/webp"],
@@ -23,5 +23,20 @@ module.exports = {
         hostname: "ms-api.via-trm.com",
       },
     ],
+  },
+  onError: ({err, req, res, next}:any) => {
+    if (err) {
+      console.error("Error:", err);
+      res.status(500).send("Internal Server Error " + JSON.stringify(err));
+    } else {
+      next(err); // Pass the error to the next handler
+    }
+  },
+  webpack(config:any) {
+    config.module.rules.push({
+      test: /\.svg$/,
+      use: ["@svgr/webpack"],
+    });
+    return config;
   },
 };
