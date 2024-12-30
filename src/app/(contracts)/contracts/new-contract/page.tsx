@@ -312,7 +312,6 @@ const Page = () => {
         },
         trackBy: trackTime,
       };
-
       if (activeStep === 1) {
         try {
           const response = await addContract(dataObj).unwrap();
