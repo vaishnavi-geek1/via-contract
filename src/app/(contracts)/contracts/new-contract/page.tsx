@@ -467,7 +467,7 @@ const Page = () => {
                   content="Set the start date from which the contract becomes active."
                 />
               </Form.Label>
-              <div className={`${styles.contractDropdown}`}>
+              <div className={`${styles.contractDropdown}`} onClick={(e) => e.stopPropagation()}>
                 <DatePicker
                   id="effectiveDate"
                   selected={effectiveDate}
@@ -793,7 +793,7 @@ const Page = () => {
                   value={associateValue}
                   disabled={associateValue && activeNewContractType && true}
                 >
-                  <option value="" selected disabled>
+                  <option value="" disabled>
                     Select Associated Organization
                   </option>
                   {orgs?.data?.map((item: any, i: any) => {
@@ -831,7 +831,7 @@ const Page = () => {
                   value={contact}
                   onChange={(e) => onChangeContact(e)}
                 >
-                  <option value="" selected disabled>
+                  <option value="" disabled>
                     Select Primary Contact
                   </option>
                   {primaryContacts?.map((item: any, i: any) => {
@@ -922,11 +922,11 @@ const Page = () => {
         <AccessWrapper pageName="new contract" featureName="Contracts">
           <div className="container-fluid px-4 bg-light">
             <Breadcrumb className="pt-3">
-              <Breadcrumb.Item>
-                <Link href="/">Home</Link>
+              <Breadcrumb.Item onClick={() => router.push('/')}>
+                Home
               </Breadcrumb.Item>
-              <Breadcrumb.Item>
-                <Link href="/contracts">Contracts</Link>
+              <Breadcrumb.Item onClick={() => router.push('/contracts')}>
+                Contracts
               </Breadcrumb.Item>
               <Breadcrumb.Item active>New Contract</Breadcrumb.Item>
             </Breadcrumb>

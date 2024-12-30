@@ -20,7 +20,7 @@ import {
 import AddContractNoteModal from "@/components/Notes/AddContractNoteModal";
 import { AgGridReact } from "ag-grid-react";
 import Search from "@/components/common/Forms/Search";
-import { ProcessCellForExportParams } from "ag-grid-community";
+import { RowSelectionOptions } from "ag-grid-community";
 import ExportGridButton from "@/components/common/ExportGridButton";
 import Header from "@/components/Header";
 import { dateComparator } from "@/lib/utils/dateComparator";
@@ -75,6 +75,29 @@ const Page = () => {
     }),
     []
   );
+
+  const rowSelection = useMemo<
+  RowSelectionOptions | "single" | "multiple"
+>(() => {
+  return {
+    mode: "multiRow",
+    enableClickSelection:true,
+  };
+}, []);
+
+  const selectionColumnDef = useMemo(() => {
+    return {
+      sortable: false,
+      resizable: false,
+      minWidth: 55,
+      width: 55,
+      pinned: 'left',
+      lockPinned: true,
+      suppressFiltersToolPanel: true,
+      suppressColumnsToolPanel: true,
+      cellStyle: { height: "100%" }
+    };
+  }, []);
 
   const _mapOrgs = (data: any) => {
     let contractName = data?.contractName;
@@ -131,28 +154,28 @@ const Page = () => {
       headerClass: "contractHead",
       hide: true,
     },
-    {
-      headerCheckboxSelection: true,
-      headerCheckboxSelectionFilteredOnly: true,
-      showDisabledCheckboxes: true,
-      checkboxSelection: (params: any) =>
-        params.data.guid,
-      suppressFiltersToolPanel: true,
-      suppressColumnsToolPanel: true,
-      suppressMovable: true,
-      sortable: false,
-      // suppressFilter: true,
-      filter: null,
-      floatingFilter: false,
-      pinned: 'left',
-      lockPosition: 'left',
-      minWidth: 55,
-      width: 55,
-      resizable: false,
-      // suppressMenu: true,
-      enablePivot: false,
-      cellStyle: { height: "100%" },
-    },
+    // {
+    //   headerCheckboxSelection: true,
+    //   headerCheckboxSelectionFilteredOnly: true,
+    //   showDisabledCheckboxes: true,
+    //   checkboxSelection: (params: any) =>
+    //     params.data.guid,
+    //   suppressFiltersToolPanel: true,
+    //   suppressColumnsToolPanel: true,
+    //   suppressMovable: true,
+    //   sortable: false,
+    //   // suppressFilter: true,
+    //   filter: null,
+    //   floatingFilter: false,
+    //   pinned: 'left',
+    //   lockPosition: 'left',
+    //   minWidth: 55,
+    //   width: 55,
+    //   resizable: false,
+    //   // suppressMenu: true,
+    //   enablePivot: false,
+    //   cellStyle: { height: "100%" },
+    // },
     {
       field: "contractName",
       headerName: "Contract Name",
@@ -424,8 +447,8 @@ const Page = () => {
         <AccessWrapper pageName="contracts" featureName="Contracts">
           <div className="container-fluid px-4 bg-light">
             <Breadcrumb className="pt-3">
-              <Breadcrumb.Item aria-label="Contract Home">
-                <Link href="/">Home</Link>
+              <Breadcrumb.Item aria-label="Contract Home" onClick={() => router.push('/')}>
+                Home
               </Breadcrumb.Item>
               <Breadcrumb.Item active>Contracts</Breadcrumb.Item>
             </Breadcrumb>
@@ -619,6 +642,8 @@ const Page = () => {
                     onColumnPivotChanged={onColumnMoved}
                     onColumnPivotModeChanged={onColumnMoved}
                     onFilterChanged={onFilterChanged}
+                    rowSelection={rowSelection}
+                    selectionColumnDef={selectionColumnDef}
                   />
                 )}
                 

@@ -16,17 +16,14 @@ import DocumentList from "@/components/Documents/DocumentList";
 import Header from "@/components/Header";
 import OrgActivityLog from "@/components/Activity/OrgActivityLog";
 import AccessWrapper from "@/components/AccessWrapper";
+import { use } from "react";
 
-const Page = ({
-  params,
-}: {
-  params: { partnerOrgId: string; orgName: string };
-}) => {
+const Page = ({ params }: { params: Promise<{ partnerOrgId: string; orgName: string }> }) => {
   const searchParams = useSearchParams();
   const router = useRouter();
 
   const selectedTab = searchParams.get("tab") || "contracts";
-  const { partnerOrgId } = params;
+  const { partnerOrgId } = use(params);
 
   const { data: partnerOrg } = useGetPartnerOrgDetailsQuery(partnerOrgId);
 
@@ -76,11 +73,11 @@ const Page = ({
           <div className="container-fluid px-4 w-100  bg-light">
             <OrgInfoMobile partnerOrgId={partnerOrgId} />
             <Breadcrumb className="pt-3 d-none d-sm-block">
-              <Breadcrumb.Item>
-                <Link href="/">Home</Link>
+              <Breadcrumb.Item onClick={() => router.push('/')}>
+                Home
               </Breadcrumb.Item>
-              <Breadcrumb.Item>
-                <Link href="/organizations">Partner Organizations</Link>
+              <Breadcrumb.Item onClick={() => router.push('/organizations')}>
+                Partner Organizations
               </Breadcrumb.Item>
               <Breadcrumb.Item active>
                 {partnerOrg?.data.orgName}

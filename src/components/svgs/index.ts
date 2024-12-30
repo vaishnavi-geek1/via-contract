@@ -5,5 +5,4 @@ export { default as TravelBag } from "./tavel-bag.svg";
 export { default as ExpContracts } from "./exp-contracts.svg";
 export { default as Team } from "./team.svg";
 export { default as Org } from "./org.svg";
-export { default as FooterArtwork } from "./footer-artwork.svg";
 export { default as NoAccessSticker } from "./no-access-sticker.svg";

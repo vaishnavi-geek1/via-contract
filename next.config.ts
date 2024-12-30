@@ -24,7 +24,7 @@ module.exports = {
       },
     ],
   },
-  onError: (err, req, res, next) => {
+  onError: ({err, req, res, next}:any) => {
     if (err) {
       console.error("Error:", err);
       res.status(500).send("Internal Server Error " + JSON.stringify(err));
@@ -32,7 +32,7 @@ module.exports = {
       next(err); // Pass the error to the next handler
     }
   },
-  webpack(config) {
+  webpack(config:any) {
     config.module.rules.push({
       test: /\.svg$/,
       use: ["@svgr/webpack"],

@@ -225,11 +225,11 @@ const Page = () => {
         <AccessWrapper pageName="bulk add contracts" featureName="Contracts">
           <div className="container-fluid px-4 bg-light">
             <Breadcrumb className="pt-3">
-              <Breadcrumb.Item>
-                <Link href="/">Home</Link>
+              <Breadcrumb.Item onClick={() => router.push('/')}>
+                Home
               </Breadcrumb.Item>
-              <Breadcrumb.Item>
-                <Link href="/contracts">Contracts</Link>
+              <Breadcrumb.Item onClick={() => router.push('/contracts')}>
+                Contracts
               </Breadcrumb.Item>
               <Breadcrumb.Item active>Bulk Add Contracts</Breadcrumb.Item>
             </Breadcrumb>

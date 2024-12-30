@@ -11,6 +11,7 @@ import AddDocument from "../AddDocument";
 import cookie from "@/lib/cookie";
 import AgGrid from "@/components/common/AgGrid";
 import { AgGridReact } from "ag-grid-react";
+import { RowSelectionOptions } from "ag-grid-community";
 
 const DocumentList = ({ partnerOrgId }: { partnerOrgId: string }) => {
   const {
@@ -156,6 +157,29 @@ const DocumentList = ({ partnerOrgId }: { partnerOrgId: string }) => {
   }
   }, []);
 
+  const rowSelection = useMemo<
+    RowSelectionOptions | "single" | "multiple"
+  >(() => {
+    return {
+      mode: "multiRow",
+      enableClickSelection:true,
+    };
+  }, []);
+  
+  const selectionColumnDef = useMemo(() => {
+    return {
+      sortable: false,
+      resizable: false,
+      minWidth: 55,
+      width: 55,
+      pinned: 'left',
+      lockPinned: true,
+      suppressFiltersToolPanel: true,
+      suppressColumnsToolPanel: true,
+      cellStyle: { height: "100%" }
+    };
+  }, []);
+
   const onFilterChanged = () => {
     onColumnMoved();
     gridRef?.current?.api?.refreshCells();
@@ -223,28 +247,28 @@ const DocumentList = ({ partnerOrgId }: { partnerOrgId: string }) => {
   };
 
   const [columnDefs, setColumnDefs] = useState([
-    {
-      headerCheckboxSelection: true,
-      headerCheckboxSelectionFilteredOnly: true,
-      showDisabledCheckboxes: true,
-      checkboxSelection: (params: any) =>
-          params.data.guid,
-      suppressFiltersToolPanel: true,
-      suppressColumnsToolPanel: true,
-      suppressMovable: true,
-      sortable: false,
-      // suppressFilter: true,
-      filter: null,
-      floatingFilter: false,
-      pinned: 'left',
-      lockPosition: 'left',
-      minWidth: 55,
-      width: 55,
-      resizable: false,
-      // suppressMenu: true,
-      enablePivot: false,
-      cellStyle: { height: "100%" },
-    },
+    // {
+    //   headerCheckboxSelection: true,
+    //   headerCheckboxSelectionFilteredOnly: true,
+    //   showDisabledCheckboxes: true,
+    //   checkboxSelection: (params: any) =>
+    //       params.data.guid,
+    //   suppressFiltersToolPanel: true,
+    //   suppressColumnsToolPanel: true,
+    //   suppressMovable: true,
+    //   sortable: false,
+    //   // suppressFilter: true,
+    //   filter: null,
+    //   floatingFilter: false,
+    //   pinned: 'left',
+    //   lockPosition: 'left',
+    //   minWidth: 55,
+    //   width: 55,
+    //   resizable: false,
+    //   // suppressMenu: true,
+    //   enablePivot: false,
+    //   cellStyle: { height: "100%" },
+    // },
     {
       field: "fileDownload",
       headerName: "File Download",
@@ -436,6 +460,8 @@ const DocumentList = ({ partnerOrgId }: { partnerOrgId: string }) => {
             onColumnPivotChanged={onColumnMoved}
             onColumnPivotModeChanged={onColumnMoved}
             onFilterChanged={onFilterChanged}
+            rowSelection={rowSelection}
+            selectionColumnDef={selectionColumnDef}
           />
         </>
       )}

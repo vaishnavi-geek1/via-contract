@@ -16,6 +16,7 @@ import { dateComparator } from "@/lib/utils/dateComparator";
 import AccessWrapper from "@/components/AccessWrapper";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
+import { RowSelectionOptions } from "ag-grid-community";
 
 const PartnerOrganization = (params: any) => {
   const { orgId, orgName } = params.data;
@@ -62,6 +63,29 @@ const Page = () => {
     }),
     []
   );
+
+  const rowSelection = useMemo<
+    RowSelectionOptions | "single" | "multiple"
+  >(() => {
+    return {
+      mode: "multiRow",
+      enableClickSelection:true,
+    };
+  }, []);
+  
+  const selectionColumnDef = useMemo(() => {
+    return {
+      sortable: false,
+      resizable: false,
+      minWidth: 55,
+      width: 55,
+      pinned: 'left',
+      lockPinned: true,
+      suppressFiltersToolPanel: true,
+      suppressColumnsToolPanel: true,
+      cellStyle: { height: "100%" }
+    };
+  }, []);
 
   const _mapOrgs = (data: any) => {
     let contractTypeSet = new Set();
@@ -110,28 +134,28 @@ const Page = () => {
 
   const [columnDefs, setColumnDefs] = useState([
     { field: "orgId", headerName: "Associated Organization ID", hide: true, filter: 'agMultiColumnFilter' },
-    {
-      headerCheckboxSelection: true,
-      headerCheckboxSelectionFilteredOnly: true,
-      showDisabledCheckboxes: true,
-      checkboxSelection: (params: any) =>
-          params.data.orgId,
-      suppressFiltersToolPanel: true,
-      suppressColumnsToolPanel: true,
-      suppressMovable: true,
-      sortable: false,
-      // suppressFilter: true,
-      filter: null,
-      floatingFilter: false,
-      pinned: 'left',
-      lockPosition: 'left',
-      minWidth: 55,
-      width: 55,
-      resizable: false,
-      // suppressMenu: true,
-      enablePivot: false,
-      cellStyle: { height: "100%" },
-    },
+    // {
+    //   headerCheckboxSelection: true,
+    //   headerCheckboxSelectionFilteredOnly: true,
+    //   showDisabledCheckboxes: true,
+    //   checkboxSelection: (params: any) =>
+    //       params.data.orgId,
+    //   suppressFiltersToolPanel: true,
+    //   suppressColumnsToolPanel: true,
+    //   suppressMovable: true,
+    //   sortable: false,
+    //   // suppressFilter: true,
+    //   filter: null,
+    //   floatingFilter: false,
+    //   pinned: 'left',
+    //   lockPosition: 'left',
+    //   minWidth: 55,
+    //   width: 55,
+    //   resizable: false,
+    //   // suppressMenu: true,
+    //   enablePivot: false,
+    //   cellStyle: { height: "100%" },
+    // },
     {
       field: "orgName",
       headerName: "Partner Organization",
@@ -284,8 +308,8 @@ const Page = () => {
         >
           <div className="container-fluid px-4 w-100 bg-light">
             <Breadcrumb className="pt-3">
-              <Breadcrumb.Item>
-                <Link href="/">Home</Link>
+              <Breadcrumb.Item onClick={() => router.push('/')}>
+                Home
               </Breadcrumb.Item>
               <Breadcrumb.Item active>Partner Organizations</Breadcrumb.Item>
             </Breadcrumb>
@@ -430,6 +454,8 @@ const Page = () => {
                     onColumnPivotChanged={onColumnMoved}
                     onColumnPivotModeChanged={onColumnMoved}
                     onFilterChanged={onFilterChanged}
+                    rowSelection={rowSelection}
+                    selectionColumnDef={selectionColumnDef}
                   />
                 )}
               </div>
