@@ -56,7 +56,7 @@ const BalanceTracker = () => {
                 text: "Students",
                 fontSize: 16,
                 color: "#666",
-                margin: 8,
+                // margin: 8,
               },
               {
                 text: `${balanceTracker?.data?.studentExchangeBalances?.totalStudentBalanceCount.toString()}`,
