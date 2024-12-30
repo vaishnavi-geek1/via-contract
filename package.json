@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "next dev --turbo -p 3000",
+    "dev": "next dev -p 3000",
     "build": "next build",
     "build:staging": "env-cmd -f .env.staging next build",
     "build:prod": "env-cmd -f .env.prod next build",
