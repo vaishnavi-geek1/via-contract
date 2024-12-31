@@ -33,7 +33,7 @@ const AddContractNoteModal = ({
   conNoteId,
   pageType,
 }: PropType) => {
-  const contractCount = contractsIds?.length;
+  const contractCount:any = contractsIds?.length;
 
   const isAddMode = !conNoteId;
 
@@ -84,7 +84,11 @@ const AddContractNoteModal = ({
       } else {
         if (isAddMode) {
           const response = await addNote({ ...content, contractsIds }).unwrap();
-          setApiResponseMsg(response?.message);
+          if(contractCount > 1){
+            setApiResponseMsg(`Note added for ${contractCount} contracts`);
+          }else{
+            setApiResponseMsg(response?.message);
+          }
           toggleShowToast();
           onCancel()
         } else {

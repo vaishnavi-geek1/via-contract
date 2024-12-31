@@ -23,7 +23,7 @@ type PropType = {
 type NoteSchema = z.infer<typeof NoteSchema>;
 
 const AddNote = ({ show, handleClose, partnerOrgIds, orgNoteId }: PropType) => {
-  const partnerOrgCount = partnerOrgIds?.length;
+  const partnerOrgCount:any = partnerOrgIds?.length;
 
   const isAddMode = !orgNoteId;
 
@@ -88,6 +88,11 @@ const AddNote = ({ show, handleClose, partnerOrgIds, orgNoteId }: PropType) => {
             partnerOrgIds,
           }).unwrap();
           setApiResponseMsg(response?.message);
+          if(partnerOrgCount > 1){
+            setApiResponseMsg(`Note added for ${partnerOrgCount} partner organizations`);
+          }else{
+            setApiResponseMsg(response?.message);
+          }
           toggleShowToast();
           reset();
           handleClose();
