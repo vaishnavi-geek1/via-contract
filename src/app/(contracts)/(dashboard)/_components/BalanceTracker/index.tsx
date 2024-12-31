@@ -32,9 +32,9 @@ const BalanceTracker = () => {
                 .outgoingExchangeBalanceCount,
           },
         ],
-        animation: {
-          enabled: true,
-        },
+        // animation: {
+        //   enabled: true,
+        // },
         title: {
           text: "Active Exchange Tracking",
           fontSize: 14,
