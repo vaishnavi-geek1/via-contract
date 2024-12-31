@@ -19,24 +19,47 @@ const ActiveContracts = () => {
       const initialOptions = {
         data: activeContracts?.data.monthlyContractCount.map((item: any) => ({
           month: item.month.slice(0, 3),
-          general: item.generalContractCount,
-          exchange: item.exchangeContractCount,
+          general: item.generalContractCount ? item.generalContractCount : 0,
+          exchange: item.exchangeContractCount ? item.exchangeContractCount : 0,
         })),
-        animation: {
-          enabled: true,
-        },
+        // animation: {
+        //   enabled: true,
+        // },
         series: [
           {
             type: "line",
             xKey: "month",
             yKey: "general",
             yName: "General",
+            marker: {
+              enabled: true, // Enable markers for better visibility
+            },
+            tooltip: {
+              enabled: true,
+              renderer: (params: any) => {
+                // Dynamically display General contracts for the hovered month
+                return {
+                  content: `General contracts in ${params.datum.general}`,
+                };
+              },
+            },
           },
           {
             type: "line",
             xKey: "month",
             yKey: "exchange",
             yName: "Exchange",
+            marker: {
+              enabled: true, // Enable markers for better visibility
+            },
+            tooltip: {
+              enabled: true,
+              renderer: (params:any) => {
+                return {
+                  content: `Exchange contracts in ${params.datum.exchange}`,
+                };
+              },
+            },
           },
         ],
         // axes: [
@@ -50,6 +73,16 @@ const ActiveContracts = () => {
         //     },
         //   },
         // ],
+        axes: [
+          {
+            type: "category",
+            position: "bottom",
+          },
+          {
+            type: "number",
+            position: "left",
+          },
+        ],
         legend: {
           position: "bottom",
           item: {
