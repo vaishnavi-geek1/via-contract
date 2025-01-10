@@ -27,9 +27,10 @@ const ContractsList = ({ partnerOrgId }: { partnerOrgId: string }) => {
   } = useGetAllOrgContractsQuery(partnerOrgId);
   const [deleteContract, { isLoading: isDeleting, isSuccess: isDeleted }] =
     useDeleteContractMutation();
+
+  const [searchTerm, setSearchTerm] = useState("");
   const [filteredResult, setFilteredResult] = useState([]);
 
-  const [contractId, setContractId] = useState<string>();
   const [deleteArgs, setDeleteArgs] = useState({});
 
   const [showDelete, setShowDelete] = useState(false);
@@ -45,67 +46,49 @@ const ContractsList = ({ partnerOrgId }: { partnerOrgId: string }) => {
 
   const searchParams = useSearchParams();
 
-  const type = searchParams.get("type") ? searchParams.get("type") : "all";
+  const type = searchParams.get("type") || "all";
 
-  const status = searchParams.get("status")
-    ? searchParams.get("status")
-    : "all";
+  const status = searchParams.get("status") || "all";
 
   const router = useRouter();
 
   useEffect(() => {
-    if (contracts && status === "all") {
-      return setFilteredResult(
-        contracts?.data?.listOfPartnerOrganizationContracts
-      );
-    } else if (status === "active") {
-      return setFilteredResult(
-        contracts?.data?.listOfPartnerOrganizationContracts.filter(
-          (contract: any) => contract.contractStatusDTO.id === 1
-        )
-      );
-    } else if (status === "expired") {
-      return setFilteredResult(
-        contracts?.data?.listOfPartnerOrganizationContracts.filter(
-          (contract: any) => contract.contractStatusDTO.id === 2
-        )
+    if (!contracts) return;
+
+    let filteredContracts = contracts?.data?.listOfPartnerOrganizationContracts;
+
+    // Apply status filter
+    if (status !== "all") {
+      filteredContracts = filteredContracts.filter((contract: any) => {
+        if (status === "active") return contract.contractStatusDTO.id === 1;
+        if (status === "expired") return contract.contractStatusDTO.id === 2;
+        return true;
+      });
+    }
+
+    // Apply type filter
+    if (type !== "all") {
+      filteredContracts = filteredContracts.filter((contract: any) => {
+        if (type === "general") return contract.contractType.id === 1;
+        if (type === "exchange") return contract.contractType.id === 2;
+        return true;
+      });
+    }
+
+    // Apply search filter
+    if (searchTerm) {
+      filteredContracts = filteredContracts.filter((contract: any) =>
+        contract.contractName.toLowerCase().includes(searchTerm.toLowerCase())
       );
     }
-  }, [contracts, status]);
 
+    setFilteredResult(filteredContracts);
+  }, [contracts, status, type, searchTerm]);
+
+  // Search input handler
   const handleSearchChange = (e: any) => {
-    if (!e.target.value)
-      return setFilteredResult(
-        contracts?.data?.listOfPartnerOrganizationContracts
-      );
-    const result = contracts?.data?.listOfPartnerOrganizationContracts.filter(
-      (contract: any) =>
-        contract.contractName
-          .toLowerCase()
-          .includes(e.target.value.toLowerCase())
-    );
-    setFilteredResult(result);
+    setSearchTerm(e.target.value); // Assuming `searchTerm` is a state variable
   };
-
-  useEffect(() => {
-    if (contracts && type === "all") {
-      return setFilteredResult(
-        contracts?.data?.listOfPartnerOrganizationContracts
-      );
-    } else if (type === "general") {
-      return setFilteredResult(
-        contracts?.data?.listOfPartnerOrganizationContracts.filter(
-          (contract: any) => contract.contractType.id === 1
-        )
-      );
-    } else if (type === "exchange") {
-      return setFilteredResult(
-        contracts?.data?.listOfPartnerOrganizationContracts.filter(
-          (contract: any) => contract.contractType.id === 2
-        )
-      );
-    }
-  }, [contracts, type]);
 
   const handleFilterChange = (e: any) => {
     if (e.target.value === "all") {
@@ -124,22 +107,24 @@ const ContractsList = ({ partnerOrgId }: { partnerOrgId: string }) => {
   };
 
   const handleAddContract = () => {
-    window.open(`/contracts/new-contract?orgId=${partnerOrgId}`)
+    window.open(`/contracts/new-contract?orgId=${partnerOrgId}`);
     //router.push(`/contracts/new-contract?orgId=${partnerOrgId}`);
   };
 
   const renderAddContracts = () => {
-    return <Dropdown.Toggle
-      variant="primary"
-      id="dropdown-toggle"
-      onClick={handleAddContract}
-    >
-      <span className="fw-bold">
-        <span aria-hidden="true" className="bi bi-plus pe-2"></span>
-        Add Contracts
-      </span>
-    </Dropdown.Toggle>
-  }
+    return (
+      <Dropdown.Toggle
+        variant="primary"
+        id="dropdown-toggle"
+        onClick={handleAddContract}
+      >
+        <span className="fw-bold">
+          <span aria-hidden="true" className="bi bi-plus pe-2"></span>
+          Add Contracts
+        </span>
+      </Dropdown.Toggle>
+    );
+  };
 
   return (
     <section className="bg-body p-4 border-start border-end border-bottom rounded-bottom rounded-end shadow">
@@ -154,7 +139,12 @@ const ContractsList = ({ partnerOrgId }: { partnerOrgId: string }) => {
             className={`${styles.contract__type__container} d-none d-sm-block`}
           >
             {/* <Form.Label aria-label="contract-type" htmlFor="contract-type">Contract Type</Form.Label> */}
-            <Form.Select id="contract-type" aria-label="contract-type" defaultValue={"all"} onChange={handleFilterChange}>
+            <Form.Select
+              id="contract-type"
+              aria-label="contract-type"
+              defaultValue={"all"}
+              onChange={handleFilterChange}
+            >
               <option value="all">All</option>
               <option value="general">General</option>
               <option value="exchange">Exchange</option>
@@ -206,12 +196,14 @@ const ContractsList = ({ partnerOrgId }: { partnerOrgId: string }) => {
                 <span>Expired</span>
               </Link>
             </ButtonGroup>
-            <div className="mx-2">
-              {renderAddContracts()}
-            </div>
+            <div className="mx-2">{renderAddContracts()}</div>
           </div>
         </div>
-        <div className={`d-lg-none d-md-none d-sm-block mt-2 mt-xl-0 ${styles.orgAddContract}`}>{renderAddContracts()}</div>
+        <div
+          className={`d-lg-none d-md-none d-sm-block mt-2 mt-xl-0 ${styles.orgAddContract}`}
+        >
+          {renderAddContracts()}
+        </div>
       </div>
       <div>
         {isLoading ? (
@@ -245,11 +237,19 @@ const ContractsList = ({ partnerOrgId }: { partnerOrgId: string }) => {
                           )}
                           {contract.contractStatusDTO.id === 1 ? (
                             <span className={`${styles.status__active} mx-4`}>
-                              <span aria-hidden="true" className="bi bi-circle-fill pe-2"></span>Active
+                              <span
+                                aria-hidden="true"
+                                className="bi bi-circle-fill pe-2"
+                              ></span>
+                              Active
                             </span>
                           ) : (
                             <span className={`${styles.status__expired} mx-4`}>
-                              <span aria-hidden="true" className="bi bi-circle-fill pe-2"></span>Expired
+                              <span
+                                aria-hidden="true"
+                                className="bi bi-circle-fill pe-2"
+                              ></span>
+                              Expired
                             </span>
                           )}
                         </div>
@@ -277,7 +277,9 @@ const ContractsList = ({ partnerOrgId }: { partnerOrgId: string }) => {
                         </div>
                       </div>
                     </div>
-                    <div className={`mx-2 mx-sm-4 d-flex align-items-center gap-4 justify-content-between ${styles.orgViewBtn}`}>
+                    <div
+                      className={`mx-2 mx-sm-4 d-flex align-items-center gap-4 justify-content-between ${styles.orgViewBtn}`}
+                    >
                       {contract.contractType.id === 2 && (
                         <div className="d-flex gap-4">
                           <div>
@@ -301,7 +303,10 @@ const ContractsList = ({ partnerOrgId }: { partnerOrgId: string }) => {
                           className="ms-sm-4 me-3"
                           onClick={() => handleShowDelete(contract.guid)}
                         >
-                          <span aria-hidden="true" className="bi bi-trash-fill"></span>
+                          <span
+                            aria-hidden="true"
+                            className="bi bi-trash-fill"
+                          ></span>
                         </Button>
                         <Link
                           className={styles.view__btn}
