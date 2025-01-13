@@ -3,7 +3,11 @@ name: Build, Push, and Deploy Docker Image
 on:
   push:
     branches:
-      - prod
+      - dev
+
+permissions:
+  id-token: write
+  contents: read
 
 jobs:
   build-and-push:
@@ -13,40 +17,47 @@ jobs:
       - name: Checkout Code
         uses: actions/checkout@v2
 
+      - name: Configure AWS credentials (Build and Push)
+        uses: aws-actions/configure-aws-credentials@v3
+        with:
+          role-to-assume: arn:aws:iam::797624372972:role/docker-pushecr-ecr
+          aws-region: us-west-2
+
       - name: Login to AWS ECR (Build and Push)
         run: |
-          aws ecr get-login-password --region us-west-2 | docker login --username AWS --password-stdin 797624372972.dkr.ecr.us-west-2.amazonaws.com/contract_react_prod
-        env:
-          AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}
-          AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          aws ecr get-login-password --region us-west-2 | docker login --username AWS --password-stdin 797624372972.dkr.ecr.us-west-2.amazonaws.com/contract_react
 
       - name: Build Docker Image
-        run: docker build -t your-image-name -f Dockerfile.production .
+        run: docker build -t your-image-name -f Dockerfile.staging .
 
       - name: Tag Docker Image
-        run: docker tag your-image-name:latest 797624372972.dkr.ecr.us-west-2.amazonaws.com/contract_react_prod:latest
+        run: docker tag your-image-name:latest 797624372972.dkr.ecr.us-west-2.amazonaws.com/contract_react:latest
 
       - name: Push Docker Image to ECR
-        run: docker push 797624372972.dkr.ecr.us-west-2.amazonaws.com/contract_react_prod:latest
+        run: docker push 797624372972.dkr.ecr.us-west-2.amazonaws.com/contract_react:latest
 
   deploy:
     needs: build-and-push
-    runs-on: [self-hosted, prod_react_server]
+    runs-on: [self-hosted, ContractsReact_Server]
     steps:
+
+      - name: Configure AWS credentials (Build and Push)
+        uses: aws-actions/configure-aws-credentials@v3
+        with:
+          role-to-assume: arn:aws:iam::797624372972:role/docker-pushecr-ecr
+          aws-region: us-west-2
+    
       - name: Login to AWS ECR (Deploy)
         run: |
-          aws ecr get-login-password --region us-west-2 | docker login --username AWS --password-stdin 797624372972.dkr.ecr.us-west-2.amazonaws.com/contract_react_prod
-        env:
-          AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}
-          AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          aws ecr get-login-password --region us-west-2 | docker login --username AWS --password-stdin 797624372972.dkr.ecr.us-west-2.amazonaws.com/contract_react
 
       - name: Pull Docker Image from ECR
         run: |
           docker image prune -f
-          docker pull 797624372972.dkr.ecr.us-west-2.amazonaws.com/contract_react_prod:latest
+          docker pull 797624372972.dkr.ecr.us-west-2.amazonaws.com/contract_react:latest
 
       - name: Run Docker Container
         run: |
-          docker stop contract_react || true
-          docker rm contract_react || true
-          docker run -d --name contract_react --restart unless-stopped -p 8081:3000 797624372972.dkr.ecr.us-west-2.amazonaws.com/contract_react_prod:latest
+          docker stop contractsreactjs || true
+          docker rm contractsreactjs || true
+          docker run -d --name contractsreactjs --restart unless-stopped -p 8081:3000 797624372972.dkr.ecr.us-west-2.amazonaws.com/contract_react:latest
