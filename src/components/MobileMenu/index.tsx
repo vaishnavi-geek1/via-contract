@@ -133,7 +133,7 @@ const MobileMenu = () => {
         </div>
         <div className="pt-2 d-flex bg-body justify-content-center">
           <p className={`${styles.copyright__text}`}>
-            Copyright © {currentYear} Project Travel. All rights reserverd.
+            Copyright © {currentYear} Project Travel. All Rights Reserved.
           </p>
         </div>
       </Dropdown.Menu>
