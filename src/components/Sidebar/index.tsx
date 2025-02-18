@@ -155,7 +155,7 @@ const SidebarNav = () => {
                   isOpen ? "d-block" : "d-none"
                 }`}
               >
-                Copyright © {currentYear} Project Travel. All rights reserverd.
+                Copyright © {currentYear} Project Travel. All Rights Reserved.
               </p>
             </div>
           </div>
