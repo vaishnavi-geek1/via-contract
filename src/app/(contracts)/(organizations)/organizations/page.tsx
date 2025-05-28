@@ -1,9 +1,16 @@
 "use client";
 import { nunito } from "@/app/fonts";
 import styles from "./styles.module.css";
-import { Breadcrumb, Dropdown, OverlayTrigger, Tooltip } from "react-bootstrap";
+import {
+  Breadcrumb,
+  Col,
+  Dropdown,
+  OverlayTrigger,
+  Row,
+  Tooltip,
+} from "react-bootstrap";
 import AgGrid from "@/components/common/AgGrid";
-import { useCallback, useMemo, useRef, useState } from "react";
+import { Fragment, useCallback, useMemo, useRef, useState } from "react";
 import Sidebar from "@/components/Sidebar";
 import CreateOrganization from "@/components/Organizations/CreateOrganization";
 import AddNoteModal from "@/components/Notes/AddNote";
@@ -17,10 +24,32 @@ import AccessWrapper from "@/components/AccessWrapper";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { RowSelectionOptions } from "ag-grid-community";
+import { Tag } from "@/types/tag";
+import TagComponent from "@/components/Tags/TagComponent";
 
 const PartnerOrganization = (params: any) => {
   const { orgId, orgName } = params.data;
   return <Link href={`/organizations/${orgId}`}>{orgName}</Link>;
+};
+
+const Tags = (params: any) => {
+  const { tags } = params.data;
+  return (
+    <div className="d-flex flex-wrap gap-2 p-2">
+      {tags?.map((tag: Tag) => {
+        return (
+          <Fragment key={tag.guid}>
+            <TagComponent
+              name={tag.name}
+              emoji={tag.tagEmoji}
+              bgHexCode={tag.tagColor.bgHexCode}
+              fontHexCode={tag.tagColor.fontHexCode}
+            />
+          </Fragment>
+        );
+      })}
+    </div>
+  );
 };
 
 const Page = () => {
@@ -47,7 +76,7 @@ const Page = () => {
   const [rowData, setRowData] = useState([{}]);
 
   const gridRef = useRef<AgGridReact>(null);
-  const localStorageKey="ORGANISATION-LIST"
+  const localStorageKey = "ORGANISATION-LIST";
 
   const defaultColDef = useMemo(
     () => ({
@@ -69,21 +98,21 @@ const Page = () => {
   >(() => {
     return {
       mode: "multiRow",
-      enableClickSelection:true,
+      enableClickSelection: true,
     };
   }, []);
-  
+
   const selectionColumnDef = useMemo(() => {
     return {
       sortable: false,
       resizable: false,
       minWidth: 55,
       width: 55,
-      pinned: 'left',
+      pinned: "left",
       lockPinned: true,
       suppressFiltersToolPanel: true,
       suppressColumnsToolPanel: true,
-      cellStyle: { height: "100%" }
+      cellStyle: { height: "100%" },
     };
   }, []);
 
@@ -115,6 +144,7 @@ const Page = () => {
 
     let state = data?.addressResponseDTO?.state;
     let country = data?.addressResponseDTO?.country;
+    let tags = data?.selectedTagResponseList?.tagResponseDTOList;
     let createdDate = data?.metaDataResponseDTO?.createDate;
 
     let org = {
@@ -126,6 +156,7 @@ const Page = () => {
       activeContracts: data?.numberOfContract,
       state,
       country,
+      tags,
       createdDate,
     };
 
@@ -133,7 +164,12 @@ const Page = () => {
   };
 
   const [columnDefs, setColumnDefs] = useState([
-    { field: "orgId", headerName: "Associated Organization ID", hide: true, filter: 'agMultiColumnFilter' },
+    {
+      field: "orgId",
+      headerName: "Associated Organization ID",
+      hide: true,
+      filter: "agMultiColumnFilter",
+    },
     // {
     //   headerCheckboxSelection: true,
     //   headerCheckboxSelectionFilteredOnly: true,
@@ -164,21 +200,50 @@ const Page = () => {
       // headerCheckboxSelection: true,
       // checkboxSelection: true,
       cellStyle: { textAlign: "start", fontWeight: "700" },
-      filter: 'agMultiColumnFilter'
+      filter: "agMultiColumnFilter",
     },
-    { field: "activeContractTypes", headerName: "Active Contract Types", filter: 'agMultiColumnFilter' },
-    { field: "primaryContact", headerName: "Primary Contact", filter: 'agMultiColumnFilter' },
-    { field: "assignedTo", headerName: "Assigned To", filter: 'agMultiColumnFilter' },
+    {
+      field: "activeContractTypes",
+      headerName: "Active Contract Types",
+      filter: "agMultiColumnFilter",
+    },
+    {
+      field: "primaryContact",
+      headerName: "Primary Contact",
+      filter: "agMultiColumnFilter",
+    },
+    {
+      field: "assignedTo",
+      headerName: "Assigned To",
+      filter: "agMultiColumnFilter",
+    },
     {
       field: "activeContracts",
       headerName: "Active Contracts",
       //filter: "agNumberColumnFilter",
       valueFormatter: (params: any) => params.value || 0,
-      filter: 'agMultiColumnFilter'
+      filter: "agMultiColumnFilter",
     },
 
-    { field: "state", headerName: "Organization State/Region", hide: true, filter: 'agMultiColumnFilter' },
-    { field: "country", headerName: "Organization Country", hide: true, filter: 'agMultiColumnFilter' },
+    {
+      field: "state",
+      headerName: "Organization State/Region",
+      hide: true,
+      filter: "agMultiColumnFilter",
+    },
+    {
+      field: "country",
+      headerName: "Organization Country",
+      hide: true,
+      filter: "agMultiColumnFilter",
+    },
+    {
+      field: "tags",
+      headerName: "Organization Tag(s)",
+      cellRenderer: Tags,
+      hide: true,
+      filter: "agMultiColumnFilter",
+    },
     {
       field: "createdDate",
       headerName: "Created Date",
@@ -188,7 +253,6 @@ const Page = () => {
         comparator: dateComparator,
       },
       comparator: (valueA: string, valueB: string) => {
-
         const dateA = new Date(valueA);
         const dateB = new Date(valueB);
 
@@ -258,8 +322,8 @@ const Page = () => {
     const filterState = gridRef.current?.api?.getFilterModel();
 
     const combinedState = {
-        columnState,
-        filterState,
+      columnState,
+      filterState,
     };
 
     localStorage.setItem(localStorageKey, JSON.stringify(combinedState));
@@ -272,17 +336,17 @@ const Page = () => {
 
       // Apply column state
       if (columnState) {
-          params.api.applyColumnState({
-              state: columnState,
-              applyOrder: true, // Ensures column sequence is applied
-          });
+        params.api.applyColumnState({
+          state: columnState,
+          applyOrder: true, // Ensures column sequence is applied
+        });
       }
 
       // Apply filter state
       if (filterState) {
-          params.api.setFilterModel(filterState);
+        params.api.setFilterModel(filterState);
       }
-  }
+    }
   }, []);
 
   const onFilterChanged = () => {
@@ -308,7 +372,7 @@ const Page = () => {
         >
           <div className="container-fluid px-4 w-100 bg-light">
             <Breadcrumb className="pt-3">
-              <Breadcrumb.Item onClick={() => router.push('/')}>
+              <Breadcrumb.Item onClick={() => router.push("/")}>
                 Home
               </Breadcrumb.Item>
               <Breadcrumb.Item active>Partner Organizations</Breadcrumb.Item>
@@ -369,7 +433,10 @@ const Page = () => {
                             }
                           >
                             <div>
-                              <Dropdown.Item disabled className={`text-dark ${styles.menuItem}`}>
+                              <Dropdown.Item
+                                disabled
+                                className={`text-dark ${styles.menuItem}`}
+                              >
                                 <i className="bi bi-file-text pe-2"></i>Add Note
                               </Dropdown.Item>
                             </div>
