@@ -10,7 +10,7 @@ permissions:
   contents: read
 
 jobs:
-  build-and-push:
+  build:
     runs-on: ubuntu-latest
 
     steps:
@@ -36,8 +36,21 @@ jobs:
       - name: Push Docker Image to ECR
         run: docker push 797624372972.dkr.ecr.us-west-2.amazonaws.com/contract_react:latest
 
+
+  slacknotification_buildfailure:
+     needs: build
+     uses: ProjectTravel/devops-repo/.github/workflows/notify-slack.yml@main
+     if: needs.build.result == 'failure'
+     secrets:
+        WEBHOOK_URL: ${{ secrets.SLACK_INBOUND_WEBHOOK_URL }}
+     with:
+        STATUS: "❌ FAILED"
+        ENVIRONMENT: "contractsreact-staging"
+        COMMITTER: ${{ github.actor }}
+        COMMIT_MSG: ${{ github.event.head_commit.message }}  
+  
   deploy:
-    needs: build-and-push
+    needs: build
     runs-on: [self-hosted, ContractsReact_Server]
     steps:
 
@@ -61,3 +74,28 @@ jobs:
           docker stop contractsreactjs || true
           docker rm contractsreactjs || true
           docker run -d --name contractsreactjs --restart unless-stopped -p 8081:3000 797624372972.dkr.ecr.us-west-2.amazonaws.com/contract_react:latest
+
+
+  slacknotification_deploysuccess:
+     needs: deploy
+     if: needs.deploy.result == 'success'
+     uses: ProjectTravel/devops-repo/.github/workflows/notify-slack.yml@main
+     secrets:
+        WEBHOOK_URL: ${{ secrets.SLACK_INBOUND_WEBHOOK_URL }}
+     with:
+        STATUS: "✅ SUCCEEDED"
+        ENVIRONMENT: "contractsreact-staging"
+        COMMITTER: ${{ github.actor }}
+        COMMIT_MSG: ${{ github.event.head_commit.message }}
+
+  slacknotification_deployfailure:
+     needs: deploy
+     if: needs.deploy.result == 'failure'
+     uses: ProjectTravel/devops-repo/.github/workflows/notify-slack.yml@main
+     secrets:
+        WEBHOOK_URL: ${{ secrets.SLACK_INBOUND_WEBHOOK_URL }}
+     with:
+        STATUS: "❌ FAILED"
+        ENVIRONMENT: "contractsreact-staging"
+        COMMITTER: ${{ github.actor }}
+        COMMIT_MSG: ${{ github.event.head_commit.message }}        
