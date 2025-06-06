@@ -40,7 +40,7 @@ jobs:
   slacknotification_buildfailure:
      needs: build
      uses: ProjectTravel/devops-repo/.github/workflows/notify-slack.yml@main
-     if: needs.build.result == 'failure'
+     if: always() && needs.build.result == 'failure'
      secrets:
         WEBHOOK_URL: ${{ secrets.SLACK_INBOUND_WEBHOOK_URL }}
      with:
@@ -90,7 +90,7 @@ jobs:
 
   slacknotification_deployfailure:
      needs: deploy
-     if: needs.deploy.result == 'failure'
+     if: always() && needs.deploy.result == 'failure'
      uses: ProjectTravel/devops-repo/.github/workflows/notify-slack.yml@main
      secrets:
         WEBHOOK_URL: ${{ secrets.SLACK_INBOUND_WEBHOOK_URL }}
