@@ -1,0 +1,98 @@
+name: Build, Push, and Deploy Docker Image
+
+on:
+  push:
+    branches:
+      - prod
+
+permissions:
+  id-token: write
+  contents: read
+  
+jobs:
+  build-and-push:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v2
+
+      - name: Configure AWS credentials (Build and Push)
+        uses: aws-actions/configure-aws-credentials@v3
+        with:
+          role-to-assume: arn:aws:iam::797624372972:role/docker-pushecr-ecr
+          aws-region: us-west-2
+
+      - name: Login to AWS ECR (Build and Push)
+        run: |
+          aws ecr get-login-password --region us-west-2 | docker login --username AWS --password-stdin 797624372972.dkr.ecr.us-west-2.amazonaws.com/contract_react_prod
+
+      - name: Build Docker Image
+        run: docker build -t your-image-name -f Dockerfile.production .
+
+      - name: Tag Docker Image
+        run: docker tag your-image-name:latest 797624372972.dkr.ecr.us-west-2.amazonaws.com/contract_react_prod:latest
+
+      - name: Push Docker Image to ECR
+        run: docker push 797624372972.dkr.ecr.us-west-2.amazonaws.com/contract_react_prod:latest
+
+  slacknotification_buildfailure:
+     needs: build
+     uses: ProjectTravel/devops-repo/.github/workflows/notify-slack.yml@main
+     if: always() && needs.build.result == 'failure'
+     secrets:
+        WEBHOOK_URL: ${{ secrets.SLACK_INBOUND_WEBHOOK_URL }}
+     with:
+        STATUS: "❌ FAILED"
+        ENVIRONMENT: "contractsreact-prod"
+        COMMITTER: ${{ github.actor }}
+        COMMIT_MSG: ${{ github.event.head_commit.message }} 
+  
+  deploy:
+    needs: build-and-push
+    runs-on: [self-hosted, prod_react_server]
+    steps:
+      - name: Configure AWS credentials (Build and Push)
+        uses: aws-actions/configure-aws-credentials@v3
+        with:
+          role-to-assume: arn:aws:iam::797624372972:role/docker-pushecr-ecr
+          aws-region: us-west-2
+
+      - name: Login to AWS ECR (Build and Push)
+        run: |
+          aws ecr get-login-password --region us-west-2 | docker login --username AWS --password-stdin 797624372972.dkr.ecr.us-west-2.amazonaws.com/contract_react_prod
+
+      - name: Pull Docker Image from ECR
+        run: |
+          docker image prune -f
+          docker pull 797624372972.dkr.ecr.us-west-2.amazonaws.com/contract_react_prod:latest
+
+      - name: Run Docker Container
+        run: |
+          docker stop contract_react || true
+          docker rm contract_react || true
+          docker run -d --name contract_react --restart unless-stopped -p 8081:3000 797624372972.dkr.ecr.us-west-2.amazonaws.com/contract_react_prod:latest
+
+  slacknotification_deploysuccess:
+     needs: deploy
+     if: needs.deploy.result == 'success'
+     uses: ProjectTravel/devops-repo/.github/workflows/notify-slack.yml@main
+     secrets:
+        WEBHOOK_URL: ${{ secrets.SLACK_INBOUND_WEBHOOK_URL }}
+     with:
+        STATUS: "✅ SUCCEEDED"
+        ENVIRONMENT: "contractsreact-prod"
+        COMMITTER: ${{ github.actor }}
+        COMMIT_MSG: ${{ github.event.head_commit.message }}
+
+  slacknotification_deployfailure:
+     needs: deploy
+     if: always() && needs.deploy.result == 'failure'
+     uses: ProjectTravel/devops-repo/.github/workflows/notify-slack.yml@main
+     secrets:
+        WEBHOOK_URL: ${{ secrets.SLACK_INBOUND_WEBHOOK_URL }}
+     with:
+        STATUS: "❌ FAILED"
+        ENVIRONMENT: "contractsreact-prod"
+        COMMITTER: ${{ github.actor }}
+        COMMIT_MSG: ${{ github.event.head_commit.message }}             
