@@ -144,7 +144,7 @@ const Page = () => {
 
     let state = data?.addressResponseDTO?.state;
     let country = data?.addressResponseDTO?.country;
-    let tags = data?.selectedTagResponseList?.tagResponseDTOList;
+    let tags = data?.tags;
     let createdDate = data?.metaDataResponseDTO?.createDate;
 
     let org = {
@@ -241,6 +241,8 @@ const Page = () => {
       field: "tags",
       headerName: "Organization Tag(s)",
       cellRenderer: Tags,
+      valueGetter: (params: any) =>
+        params.data.tags?.map((tag: any) => tag.name).join(", "),
       hide: true,
       filter: "agMultiColumnFilter",
     },
@@ -283,6 +285,7 @@ const Page = () => {
         "activeContracts",
         "state",
         "country",
+        "tags",
         "createdDate",
       ],
       fileName: "organizations.csv",
@@ -305,6 +308,7 @@ const Page = () => {
         "activeContracts",
         "state",
         "country",
+        "tags",
         "createdDate",
       ],
       fileName: "organizations.xlsx",
