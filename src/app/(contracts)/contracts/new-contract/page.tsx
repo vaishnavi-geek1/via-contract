@@ -466,7 +466,10 @@ const Page = () => {
                   content="Set the start date from which the contract becomes active."
                 />
               </Form.Label>
-              <div className={`${styles.contractDropdown}`} onClick={(e) => e.stopPropagation()}>
+              <div
+                className={`${styles.contractDropdown}`}
+                onClick={(e) => e.stopPropagation()}
+              >
                 <DatePicker
                   id="effectiveDate"
                   selected={effectiveDate}
@@ -538,7 +541,7 @@ const Page = () => {
                   }
                   options={AssigneeList}
                   onChange={(e: any) => field.onChange(e.value)}
-                  theme={(theme) => ({
+                  theme={(theme: any) => ({
                     ...theme,
                     colors: {
                       ...theme.colors,
@@ -585,7 +588,7 @@ const Page = () => {
                       }
                       options={ContractTypeList}
                       onChange={(e: any) => field.onChange(e.label)}
-                      theme={(theme) => ({
+                      theme={(theme: any) => ({
                         ...theme,
                         colors: {
                           ...theme.colors,
@@ -921,10 +924,10 @@ const Page = () => {
         <AccessWrapper pageName="new contract" featureName="Contracts">
           <div className="container-fluid px-4 bg-light">
             <Breadcrumb className="pt-3">
-              <Breadcrumb.Item onClick={() => router.push('/')}>
+              <Breadcrumb.Item onClick={() => router.push("/")}>
                 Home
               </Breadcrumb.Item>
-              <Breadcrumb.Item onClick={() => router.push('/contracts')}>
+              <Breadcrumb.Item onClick={() => router.push("/contracts")}>
                 Contracts
               </Breadcrumb.Item>
               <Breadcrumb.Item active>New Contract</Breadcrumb.Item>
