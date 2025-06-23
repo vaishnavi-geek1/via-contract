@@ -18,7 +18,7 @@
     "@hookform/resolvers": "^3.3.2",
     "@reduxjs/toolkit": "^1.9.7",
     "@types/react-dropzone": "^5.1.0",
-    "ag-charts-react": "^10.1.0",
+    "ag-charts-react": "^11.0.3",
     "ag-grid-community": "^33.0.3",
     "ag-grid-enterprise": "^33.0.3",
     "ag-grid-react": "^33.0.3",
