@@ -98,7 +98,7 @@ const Page = () => {
   >(() => {
     return {
       mode: "multiRow",
-      enableClickSelection: true,
+      selectAll: "filtered",
     };
   }, []);
 
