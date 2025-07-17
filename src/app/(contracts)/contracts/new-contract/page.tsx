@@ -322,7 +322,7 @@ const Page = () => {
           toggleShowToast();
         } catch (error: any) {
           console.log("error", error);
-          if (error?.data?.error[0]?.message === "Access is denied") {
+          if (error?.data?.error[0]?.message) {
             setApiResponseMsg(error?.data?.error[0]?.message);
           }
           toggleShowToast();
