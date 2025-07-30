@@ -29,13 +29,13 @@ const GlobalProvider = ({ children }: { children: React.ReactNode }) => {
     }
   }
   return (
-    <ForceLogoutProvider>
-      <ForceLogoutModal />
-      <Provider store={store}>
-        <AgGridKey />
-        <SidebarContextProvider>{children}</SidebarContextProvider>
-      </Provider>
-    </ForceLogoutProvider>
+    // <ForceLogoutProvider>
+    // <ForceLogoutModal />
+    <Provider store={store}>
+      <AgGridKey />
+      <SidebarContextProvider>{children}</SidebarContextProvider>
+    </Provider>
+    // </ForceLogoutProvider>
   );
 };
 
