@@ -39,6 +39,12 @@ type PropType = {
   conIds?: any;
 };
 
+type ContactOption = {
+  label: string;
+  value: string;
+  isDisabled?: boolean;
+};
+
 type ContractSchema = z.infer<typeof ContractSchema>;
 
 const Page = () => {
@@ -97,6 +103,36 @@ const Page = () => {
     label: contractsType.name,
     value: contractsType.id,
   }));
+
+  const orgOptions = orgs?.data?.map((item: any) => ({
+    label: item.orgName,
+    value: item.orgName,
+  })) || [];
+
+  const orgSelectOptions = [
+    {
+      label: "Select Associated Organization",
+      value: "",
+      isDisabled: true,
+    },
+    ...orgOptions,
+    {
+      label: "+ Create a New Organization",
+      value: "create_new",
+    },
+  ];
+
+  const contactOptions: ContactOption[] = [
+    {
+      label: "Select Primary Contact",
+      value: "",
+      isDisabled: true,
+    },
+    ...primaryContacts?.map((item: any) => ({
+      label: `${item.firstName} ${item.lastName}`,
+      value: item.guid,
+    })) ?? [],
+  ];
 
   useEffect(() => {
     if (window?.innerWidth < 640) {
@@ -788,7 +824,7 @@ const Page = () => {
                 />
               </Form.Label>
               <div className={`${styles.input__view}`}>
-                <Form.Select
+                {/* <Form.Select
                   id="partner-org"
                   aria-label="partner-org"
                   onChange={(e) => onChangeAssociate(e)}
@@ -808,7 +844,54 @@ const Page = () => {
                   <option className={`${styles.createlink}`}>
                     + Create a New Organization
                   </option>
-                </Form.Select>
+                </Form.Select> */}
+                  <Select
+                  inputId="partner-org"
+                  value={
+                    orgOptions.find((opt:any) => opt.value === associateValue) ?? null
+                  }
+                  onChange={(selected) => {
+                    const value = selected?.value;
+                    if (value === "create_new") {
+                      setShowCreateOrg(true);
+                      setContact("");
+                      setAssociateValue("");
+                      setContactId(null);
+                    } else {
+                      const match = orgs?.data?.find(
+                        (item: any) => item?.orgName === value
+                      );
+                      setAssociateValue(value);
+                      setContactId(match?.guid ?? null);
+                    }
+                  }}
+                  options={orgSelectOptions}
+                  placeholder="Select Associated Organization"
+                  classNamePrefix="react-select"
+                  isClearable
+                  theme={(theme) => ({
+                    ...theme,
+                    colors: {
+                      ...theme.colors,
+                      primary25: "#DEE2E6",
+                      primary: "#446372",
+                    },
+                  })}
+                  styles={{
+                    menu: (base) => ({ ...base, zIndex: 3 }),
+                    option: (provided, state) => ({
+                      ...provided,
+                      backgroundColor: state.isSelected
+                        ? "#446372"
+                        : state.isFocused
+                        ? "#DEE2E6"
+                        : undefined,
+                      color: state.data.isDisabled ? "#6c757d" : state.isSelected ? "#fff" : "#000",
+                      fontStyle: state.data.isDisabled ? "italic" : "normal",
+                      cursor: state.data.isDisabled ? "not-allowed" : "pointer",
+                    }),
+                  }}
+                />
               </div>
               {(!associateValue || associateValue === null) && (
                 <Form.Text aria-live="assertive" className="text-danger">
@@ -827,7 +910,7 @@ const Page = () => {
                 />
               </Form.Label>
               <div className={`${styles.input__view}`}>
-                <Form.Select
+                {/* <Form.Select
                   id="primary-contact"
                   aria-label="primary-contact"
                   value={contact}
@@ -843,7 +926,35 @@ const Page = () => {
                       </option>
                     );
                   })}
-                </Form.Select>
+                </Form.Select> */}
+                <Select
+                  inputId="primary-contact"
+                  value={
+                    contact
+                      ? contactOptions.find((opt) => opt.value === contact) ?? null
+                      : null
+                  }
+                  onChange={(selected) => {
+                    setContact(selected?.value ?? "");
+                  }}
+                  options={contactOptions}
+                  placeholder="Select Primary Contact"
+                  classNamePrefix="react-select"
+                  styles={{
+                    menu: (base) => ({ ...base, zIndex: 3 }),
+                    option: (provided, state) => ({
+                      ...provided,
+                      backgroundColor: state.isSelected
+                        ? "#446372"
+                        : state.isFocused
+                        ? "#DEE2E6"
+                        : undefined,
+                      color: state.data.isDisabled ? "#6c757d" : state.isSelected ? "#fff" : "#000",
+                      fontStyle: state.data.isDisabled ? "italic" : "normal",
+                      cursor: state.data.isDisabled ? "not-allowed" : "pointer",
+                    }),
+                  }}
+                />
                 {(!contact || contact === null) && (
                   <Form.Text aria-live="assertive" className="text-danger">
                     {contactValueError}

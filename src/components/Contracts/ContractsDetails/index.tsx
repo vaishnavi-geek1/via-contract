@@ -22,6 +22,12 @@ import "react-datepicker/dist/react-datepicker.css";
 import { open_sans } from "@/app/fonts";
 import moment from "moment";
 
+type OptionType = {
+  label: string;
+  value: string;
+  isDisabled?: boolean;
+};
+
 const ContractsDetails = ({ contractId }: { contractId: string }) => {
   const datePickerRef = useRef<any>(null);
   const uniqueId = useId();
@@ -72,6 +78,35 @@ const ContractsDetails = ({ contractId }: { contractId: string }) => {
       label: `${status.name}`,
     })
   );
+
+  const orgSelectOptions: OptionType[] = [
+    {
+      label: "Select Associated Organization",
+      value: "",
+      isDisabled: true,
+    },
+    ...(orgs?.data?.map((item: any) => ({
+      label: item.orgName,
+      value: item.guid,
+    })) ?? []),
+    {
+      label: "+ Create a New Organization",
+      value: "create_new",
+    },
+  ];
+
+  const contactOptions: OptionType[] = [
+    {
+      label: "Select Primary Contact",
+      value: "__placeholder__",
+      isDisabled: true,
+    },
+    ...(primaryContacts?.map((item: any) => ({
+      label: `${item.firstName} ${item.lastName}`,
+      value: item.guid,
+    })) ?? []),
+  ];
+  
 
   useEffect(() => {
     if (window?.innerWidth < 640) {
@@ -566,22 +601,56 @@ const ContractsDetails = ({ contractId }: { contractId: string }) => {
                     content="Enter the contract partner organization"
                   />
                 </Form.Label>
-                <Form.Select
-                  onChange={(e) => onChangeAssociate(e)}
-                  value={associateValue}
-                  id={`associated-partner-organization ${uniqueId}`}
-                >
-                  <option value="" selected disabled>
-                    Select Associated Organization
-                  </option>
-                  {orgs?.data?.map((item: any, i: any) => {
-                    return (
-                      <option key={i} value={item.guid}>
-                        {item?.orgName}
-                      </option>
-                    );
-                  })}
-                </Form.Select>
+                <Select
+                  inputId={`associated-partner-organization ${uniqueId}`}
+                  value={
+                    orgs?.data
+                      ?.map((item: any) => ({
+                        label: item.orgName,
+                        value: item.guid,
+                      }))
+                      ?.find((opt: any) => opt.value === associateValue) ?? null
+                  }
+                  onChange={(selected) => {
+                    if (!selected) return;
+                    const guid = selected.value;
+                    const match = orgs?.data?.find((item: any) => item?.guid === guid);
+                    setAssociateValue(guid);
+                    setContactId(match?.guid ?? null);
+                    setContact("");
+                  }}
+                  options={[
+                    {
+                      label: "Select Associated Organization",
+                      value: "",
+                      isDisabled: true,
+                    },
+                    ...(orgs?.data?.map((item: any) => ({
+                      label: item.orgName,
+                      value: item.guid,
+                    })) ?? []),
+                  ]}
+                  placeholder="Select Associated Organization"
+                  classNamePrefix="react-select"
+                  styles={{
+                    menu: (base) => ({ ...base, zIndex: 3 }),
+                    option: (provided, state) => ({
+                      ...provided,
+                      backgroundColor: state.isSelected
+                        ? "#446372"
+                        : state.isFocused
+                        ? "#DEE2E6"
+                        : undefined,
+                      color: state?.data?.isDisabled
+                        ? "#6c757d"
+                        : state.isSelected
+                        ? "#fff"
+                        : "#000",
+                      fontStyle: state?.data?.isDisabled ? "italic" : "normal",
+                      cursor: state?.data?.isDisabled ? "not-allowed" : "pointer",
+                    }),
+                  }}
+                />
               </Form.Group>
             </Col>
             <Col md={6}>
@@ -598,7 +667,7 @@ const ContractsDetails = ({ contractId }: { contractId: string }) => {
                     content="Primary contact for this organization."
                   />
                 </div>
-                <Form.Select
+                {/* <Form.Select
                   value={contact}
                   onChange={(e) => onChangeContact(e)}
                   id={`primaryContact ${uniqueId}`}
@@ -613,7 +682,40 @@ const ContractsDetails = ({ contractId }: { contractId: string }) => {
                       </option>
                     );
                   })}
-                </Form.Select>
+                </Form.Select> */}
+                <Select<OptionType>
+  inputId={`primaryContact ${uniqueId}`}
+  options={contactOptions}
+  value={contactOptions.find(opt => opt.value === contact) ?? null}
+  onChange={(selected) => {
+    if (selected?.value === "__placeholder__") return;
+    setContact(selected?.value ?? null);
+    setPrimaryContactError("");
+  }}
+  placeholder="Select Primary Contact"
+  classNamePrefix="react-select"
+  styles={{
+    menu: (base) => ({ ...base, zIndex: 3 }),
+    option: (provided, state) => ({
+      ...provided,
+      backgroundColor: state.isSelected
+        ? "#446372"
+        : state.isFocused
+        ? "#DEE2E6"
+        : undefined,
+      color: (state.data as OptionType)?.isDisabled
+        ? "#6c757d"
+        : state.isSelected
+        ? "#fff"
+        : "#000",
+      fontStyle: (state.data as OptionType)?.isDisabled ? "italic" : "normal",
+      cursor: (state.data as OptionType)?.isDisabled ? "not-allowed" : "pointer",
+    }),
+  }}
+/>
+
+
+
                 <Form.Text aria-live="assertive" className="text-danger">
                   {primaryContactError}
                 </Form.Text>
