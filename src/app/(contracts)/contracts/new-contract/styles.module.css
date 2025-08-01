@@ -97,6 +97,26 @@
     margin-top: 12px;
 }
 
+.input__view select {
+  background-color: #e8f0fe; /* light blue background */
+  color: #1a1a1a; /* text color */
+  border: 1px solid #4b9cd3; /* border color */
+}
+
+.input__view select option {
+  background-color: white !important;
+  color: #1a1a1a;
+}
+
+.input__view select option:checked {
+  background-color: red !important;
+  color: white;
+}
+
+.input__view select option:hover {
+  background-color: #d0e6f6 !important;
+} 
+
 .balanceImg{
     height: 50px !important;
     position: relative !important;
