@@ -1,11 +1,28 @@
 import { nunito } from "@/app/fonts";
 import { useForceLogout } from "@/context/ForceLogoutContext";
+import cookie from "@/lib/cookie";
+import { useRouter } from "next/navigation";
 import React from "react";
 import { Button, Modal } from "react-bootstrap";
+import { useCookies } from "react-cookie";
+
+const { subdomain } = cookie;
 
 const ForceLogoutModal = () => {
-  const { showModal, setShowModal, countdown, stayLoggedIn, logout } =
-    useForceLogout();
+  const { showModal, setShowModal, countdown, stayLoggedIn } = useForceLogout();
+
+  const [cookies, setCookie, removeCookie] = useCookies(["jwt-token"]);
+
+  const router = useRouter();
+
+  const onLogout = () => {
+    removeCookie("jwt-token", {
+      path: "/",
+    });
+    localStorage.clear();
+
+    router.push(`https://${subdomain}.${process.env.NEXT_PUBLIC_LOGOUT_URL}`);
+  };
 
   const minutes = String(Math.floor(countdown / 60)).padStart(2, "0");
   const seconds = String(countdown % 60).padStart(2, "0");
@@ -31,7 +48,7 @@ const ForceLogoutModal = () => {
       </Modal.Body>
       <Modal.Footer>
         <div className="d-flex gap-4 justify-content-end px-2 py-2">
-          <Button variant="outline-primary" onClick={logout}>
+          <Button variant="outline-primary" onClick={onLogout}>
             <span>Log out</span>
           </Button>
           <Button onClick={stayLoggedIn}>

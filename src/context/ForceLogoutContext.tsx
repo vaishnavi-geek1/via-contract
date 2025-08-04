@@ -20,7 +20,6 @@ type ForceLogoutContextType = {
   setShowModal: (val: boolean) => void;
   countdown: number;
   stayLoggedIn: () => Promise<void>;
-  logout: () => void;
 };
 
 const ForceLogoutContext = createContext<ForceLogoutContextType | undefined>(
@@ -32,9 +31,6 @@ export const ForceLogoutProvider = ({
 }: {
   children: React.ReactNode;
 }) => {
-  // Time intervals (in seconds) to poll for session updates
-  const POLL_INTERVALS = [5, 10, 20, 30, 65, 80, 120, 160, 200, 240];
-
   const [showModal, setShowModal] = useState(false);
   const [countdown, setCountdown] = useState(60);
   const [cookies, setCookie, removeCookie] = useCookies([
@@ -59,63 +55,55 @@ export const ForceLogoutProvider = ({
         sameSite: "lax",
         domain: baseDomain,
       });
-      removeCookie("token", {
-        path: "/",
-        sameSite: "lax",
-        domain: baseDomain,
-      });
-      removeCookie("expires_at", {
-        path: "/",
-        sameSite: "lax",
-        domain: baseDomain,
-      });
+      localStorage.clear();
       setCookie("is_session_expired", "1", {
         path: "/",
         sameSite: "lax",
         domain: baseDomain,
       });
 
-      localStorage.clear();
       router.push(`https://${subdomain}.${process.env.NEXT_PUBLIC_LOGOUT_URL}`);
     } catch (err) {
       console.error("Logout failed:", err);
     }
-  }, [removeCookie, router]);
+  }, [removeCookie, setCookie, router]);
 
   // Update token and expiration cookies
-  const updateTokenCookies = (token: string, newExpiresAt: string) => {
-    const hostname = window.location.hostname;
+  const updateTokenCookies = useCallback(
+    (token: string, newExpiresAt: string) => {
+      const hostname = window.location.hostname;
+      const baseDomain = getBaseDomainFromHost(hostname);
+      const updatedToken = {
+        ...tokenCookie,
+        "X-User-Token": token,
+      };
 
-    const baseDomain = getBaseDomainFromHost(hostname);
-    const updatedToken = {
-      ...tokenCookie,
-      "X-User-Token": token,
-    };
+      setCookie("token", updatedToken, {
+        path: "/",
+        sameSite: "lax",
+        domain: baseDomain,
+      });
 
-    setCookie("token", updatedToken, {
-      path: "/",
-      sameSite: "lax",
-      domain: baseDomain,
-    });
+      setCookie("expires_at", newExpiresAt, {
+        path: "/",
+        sameSite: "lax",
+        domain: baseDomain,
+      });
 
-    setCookie("expires_at", newExpiresAt, {
-      path: "/",
-      sameSite: "lax",
-      domain: baseDomain,
-    });
+      const expirationMoment = moment(newExpiresAt);
+      if (expirationMoment.isValid()) {
+        const remainingSeconds = expirationMoment.diff(moment(), "seconds");
 
-    const expirationMoment = moment(newExpiresAt);
-    if (expirationMoment.isValid()) {
-      const remainingSeconds = expirationMoment.diff(moment(), "seconds");
-
-      if (remainingSeconds <= 60 && remainingSeconds > 0) {
-        setShowModal(true);
-        setCountdown(remainingSeconds);
-      } else {
-        setShowModal(false);
+        if (remainingSeconds <= 60 && remainingSeconds > 0) {
+          setShowModal(true);
+          setCountdown(remainingSeconds);
+        } else {
+          setShowModal(false);
+        }
       }
-    }
-  };
+    },
+    [tokenCookie, setCookie]
+  );
 
   // Poll user info and refresh token if available
   const pollUserInfo = useCallback(async () => {
@@ -148,6 +136,9 @@ export const ForceLogoutProvider = ({
 
   // Check session every second: poll or show modal
   const checkSession = useCallback(() => {
+    // Time intervals (in seconds) to poll for session updates
+    const POLL_INTERVALS = [5, 10, 20, 30, 65, 80, 120, 160, 200, 240];
+
     const expiration = cookies.expires_at;
     if (!expiration) return;
 
@@ -172,7 +163,7 @@ export const ForceLogoutProvider = ({
     if (diffSeconds <= 0) {
       logout();
     }
-  }, [cookies.expires_at, pollUserInfo, logout, POLL_INTERVALS]);
+  }, [cookies.expires_at, pollUserInfo, logout]);
 
   // Start global 1-second interval to monitor session
   useEffect(() => {
@@ -232,7 +223,7 @@ export const ForceLogoutProvider = ({
 
   return (
     <ForceLogoutContext.Provider
-      value={{ showModal, setShowModal, countdown, stayLoggedIn, logout }}
+      value={{ showModal, setShowModal, countdown, stayLoggedIn }}
     >
       {children}
     </ForceLogoutContext.Provider>
