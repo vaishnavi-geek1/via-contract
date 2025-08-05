@@ -9,7 +9,8 @@ import {
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useEffect, useState } from "react";
 import { Button, Form, Offcanvas, Spinner } from "react-bootstrap";
-import { SubmitHandler, set, useForm } from "react-hook-form";
+import { Controller, SubmitHandler, set, useForm } from "react-hook-form";
+import Select from "react-select";
 import { z } from "zod";
 
 type PropType = {
@@ -65,6 +66,7 @@ const AddContact = ({
     reset,
   } = useForm<ContactSchema>({
     values: {
+      title: !isAddMode ? contact?.data.title : "",
       firstName: !isAddMode ? contact?.data.firstName : "",
       lastName: !isAddMode ? contact?.data.lastName : "",
       email: !isAddMode ? contact?.data.email : "",
@@ -135,6 +137,64 @@ const AddContact = ({
             </div>
           ) : (
             <Form>
+              <Form.Group className="mb-3">
+                <div className="d-flex">
+                  <Form.Label htmlFor="title">
+                    Title
+                  </Form.Label>
+                  <TooltipOverlay
+                    content="Specify the title of the primary contact."
+                  />
+                </div>
+                <Controller
+                  control={control}
+                  name="title"
+                  render={({ field }) => (
+                    <Select
+                      inputId="title"
+                      id="title"
+                      aria-label="Select Title"
+                      ref={field.ref}
+                      placeholder={
+                        <div className="select-placeholder-text">
+                          Enter Title
+                        </div>
+                      }
+                      options={[
+                        { value: "Dr.", label: "Dr." },
+                        { value: "Mr.", label: "Mr." },
+                        { value: "Ms.", label: "Ms." },
+                        { value: "Miss.", label: "Miss." },
+                        { value: "Mrs.", label: "Mrs." },
+                        { value: "Mx.", label: "Mx." },
+                        { value: "Professor", label: "Professor" }
+                      ]}
+                      onChange={(e) => field.onChange(e?.value || "")}
+                      value={[
+                        { value: "Dr.", label: "Dr." },
+                        { value: "Mr.", label: "Mr." },
+                        { value: "Ms.", label: "Ms." },
+                        { value: "Miss.", label: "Miss." },
+                        { value: "Mrs.", label: "Mrs." },
+                        { value: "Mx.", label: "Mx." },
+                        { value: "Professor", label: "Professor" }
+                      ].find(option => option.value === field.value) || null}
+                      isClearable={true}
+                      theme={(theme) => ({
+                        ...theme,
+                        colors: {
+                          ...theme.colors,
+                          primary25: "#DEE2E6",
+                          primary: "#446372",
+                        },
+                      })}
+                    />
+                  )}
+                />
+                <Form.Text aria-live="assertive" className="text-danger">
+                  {errors.title?.message}
+                </Form.Text>
+              </Form.Group>
               <Form.Group className="mb-3">
                 <div className="d-flex">
                   <Form.Label htmlFor="firstName" className="required-field">
