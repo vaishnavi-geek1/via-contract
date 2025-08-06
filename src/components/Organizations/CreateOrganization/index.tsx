@@ -15,6 +15,7 @@ import { useState } from "react";
 import ToastNotification from "@/components/common/ToastNotification";
 import Select from "react-select";
 import TagsMultiSelect from "@/components/Tags/TagsMultiSelect";
+import styles from "./styles.module.css";
 
 type PropType = {
   show: boolean;
@@ -61,7 +62,11 @@ const CreateOrganization = ({ show, handleClose }: PropType) => {
     setFocus
   } = useForm<OrganizationSchema>({
     resolver: zodResolver(OrganizationSchema),
+    defaultValues: {
+      sameAsPhysical: true, // checkbox checked by default
+    },
   });
+  const sameAsPhysical = watch("sameAsPhysical");
 
   const onSubmit: SubmitHandler<OrganizationSchema> = async (data) => {
     try {
@@ -182,6 +187,22 @@ const CreateOrganization = ({ show, handleClose }: PropType) => {
                 {errors.website?.message}
               </Form.Text>
             </Form.Group>
+              <Form.Group className="mb-3">
+              <div className="d-flex">
+                <Form.Label htmlFor="otherurl">Other URL</Form.Label>
+                <TooltipOverlay content="Provide the url." />
+              </div>
+              <Form.Control
+                id="otherurl"
+                className="mb-1"
+                placeholder="Enter Other URL"
+                {...register("otherUrl")}
+                maxLength={50}
+              />
+              <Form.Text aria-live="assertive" className="text-danger">
+                {errors?.otherUrl?.message}
+              </Form.Text>
+            </Form.Group>
             <FormDivider label="Organization Information" />
             <Form.Group className="mb-3">
               <div className="d-flex">
@@ -197,11 +218,11 @@ const CreateOrganization = ({ show, handleClose }: PropType) => {
             </Form.Group>
             <Form.Group className="mb-3">
               <div className="d-flex">
-                <Form.Label htmlFor="address1">Address 1</Form.Label>
-                <TooltipOverlay content="Input the primary street address of the organization" />
+                <Form.Label htmlFor="physicaladdress1">Physical Address 1</Form.Label>
+                <TooltipOverlay content="Input the primary street address 1 of the organization" />
               </div>
               <Form.Control
-                id="address1"
+                id="physicaladdress1"
                 className="mb-1"
                 placeholder="Enter Address 1"
                 {...register("addressDTO.address1")}
@@ -212,9 +233,12 @@ const CreateOrganization = ({ show, handleClose }: PropType) => {
               </Form.Text>
             </Form.Group>
             <Form.Group className="mb-3">
-              <Form.Label htmlFor="address2">Address 2</Form.Label>
+              <div className="d-flex">
+                <Form.Label htmlFor="physicaladdress2">Physical Address 2</Form.Label>
+                <TooltipOverlay content="Input the primary street address 2 of the organization" />
+              </div>
               <Form.Control
-                id="address2"
+                id="physicaladdress2"
                 placeholder="Enter Address 2"
                 {...register("addressDTO.address2")}
                 maxLength={100}
@@ -225,11 +249,11 @@ const CreateOrganization = ({ show, handleClose }: PropType) => {
             </Form.Group>
             <Form.Group className="mb-3">
               <div className="d-flex">
-                <Form.Label htmlFor="city">City</Form.Label>
+                <Form.Label htmlFor="physicaladdresscity">Physical Address City</Form.Label>
                 <TooltipOverlay content="Specify the city where the organization is located." />
               </div>
               <Form.Control
-                id="city"
+                id="physicaladdresscity"
                 className="mb-1"
                 placeholder="Enter City"
                 {...register("addressDTO.city")}
@@ -241,11 +265,11 @@ const CreateOrganization = ({ show, handleClose }: PropType) => {
             </Form.Group>
             <Form.Group className="mb-3">
               <div className="d-flex">
-                <Form.Label htmlFor="state">State/Region</Form.Label>
+                <Form.Label htmlFor="state/region">Physical Address State/Region</Form.Label>
                 <TooltipOverlay content="Indicate the state or region for the organization's address." />
               </div>
               <Form.Control
-                id="state"
+                id="state/region"
                 className="mb-1"
                 placeholder="Enter State/Region"
                 {...register("addressDTO.state")}
@@ -257,11 +281,11 @@ const CreateOrganization = ({ show, handleClose }: PropType) => {
             </Form.Group>
             <Form.Group className="mb-3">
               <div className="d-flex">
-                <Form.Label htmlFor="country">Country</Form.Label>
+                <Form.Label htmlFor="physicaladdresscountry">Physical Address Country</Form.Label>
                 <TooltipOverlay content="Select the country where the organization is based." />
               </div>
               <Form.Control
-                id="country"
+                id="physicaladdresscountry"
                 className="mb-1"
                 placeholder="Enter Country"
                 {...register("addressDTO.country")}
@@ -271,8 +295,114 @@ const CreateOrganization = ({ show, handleClose }: PropType) => {
                 {errors.addressDTO?.country?.message}
               </Form.Text>
             </Form.Group>
-            <FormDivider label="Primary Contact" />
             <Form.Group className="mb-3">
+              <div className="d-flex">
+                <Form.Label htmlFor="physicaladdresspostalcode">Physical Address Zip/Postal Code</Form.Label>
+                <TooltipOverlay content="Select the physical address zip code where the organization is based." />
+              </div>
+              <Form.Control
+                id="physicaladdresspostalcode"
+                className="mb-1"
+                placeholder="Enter Zip/Postal Code"
+                {...register("addressDTO.postalCode")}
+                maxLength={50}
+              />
+              <Form.Text aria-live="assertive" className="text-danger">
+                {errors.addressDTO?.postalCode?.message}
+              </Form.Text>
+            </Form.Group>
+            <Form.Group className={`mb-3 d-flex align-items-center ${styles.customCheckbox}`}>
+              <Form.Check 
+                type="checkbox"
+                id="sameAsPhysical"
+                label="Mailing is the same as Physical Address"
+                {...register("sameAsPhysical")}
+              />
+            </Form.Group>
+
+            {!sameAsPhysical && (
+              <>
+                <Form.Group className="mb-3">
+                  <div className="d-flex">
+                    <Form.Label htmlFor="mailingAddress1">Mailing Address 1</Form.Label>
+                    <TooltipOverlay content="Input the primary street address 1 of the mailing address." />
+                  </div>
+                  <Form.Control
+                    id="mailingAddress1"
+                    placeholder="Enter Mailing Address 1"
+                    {...register("mailingAddressDTO.address1")}
+                    maxLength={100}
+                  />
+                </Form.Group>
+
+                <Form.Group className="mb-3">
+                  <div className="d-flex">
+                    <Form.Label htmlFor="mailingAddress2">Mailing Address 2</Form.Label>
+                    <TooltipOverlay content="Input the primary street address 2 of the mailing address." />
+                  </div>
+                  <Form.Control
+                    id="mailingAddress2"
+                    placeholder="Enter Mailing Address 2"
+                    {...register("mailingAddressDTO.address2")}
+                    maxLength={100}
+                  />
+                </Form.Group>
+
+                <Form.Group className="mb-3">
+                  <div className="d-flex">
+                    <Form.Label htmlFor="mailingCity">Mailing Address City</Form.Label>
+                    <TooltipOverlay content="Specify the city for the mailing address." />
+                  </div>
+                  <Form.Control
+                    id="mailingCity"
+                    placeholder="Enter Mailing City"
+                    {...register("mailingAddressDTO.city")}
+                    maxLength={50}
+                  />
+                </Form.Group>
+
+                <Form.Group className="mb-3">
+                  <div className="d-flex">
+                    <Form.Label htmlFor="mailingState">Mailing Address State/Region</Form.Label>
+                    <TooltipOverlay content="Indicate the state or region for the mailing address." />
+                  </div>
+                  <Form.Control
+                    id="mailingState"
+                    placeholder="Enter Mailing State/Region"
+                    {...register("mailingAddressDTO.state")}
+                    maxLength={50}
+                  />
+                </Form.Group>
+
+                <Form.Group className="mb-3">
+                  <div className="d-flex">
+                    <Form.Label htmlFor="mailingCountry">Mailing Address Country</Form.Label>
+                    <TooltipOverlay content="Enter the country for the mailing address." />
+                  </div>
+                  <Form.Control
+                    id="mailingCountry"
+                    placeholder="Enter Mailing Country"
+                    {...register("mailingAddressDTO.country")}
+                    maxLength={50}
+                  />
+                </Form.Group>
+
+                <Form.Group className="mb-3">
+                  <div className="d-flex">
+                    <Form.Label htmlFor="mailingPostalCode">Mailing Zip/Postal Code</Form.Label>
+                    <TooltipOverlay content="Specify the zip or postal code for the mailing address." />
+                  </div>
+                  <Form.Control
+                    id="mailingPostalCode"
+                    placeholder="Enter Mailing Zip/Postal Code"
+                    {...register("mailingAddressDTO.postalCode")}
+                    maxLength={20}
+                  />
+                </Form.Group>
+              </>
+            )}
+
+            {/* <Form.Group className="mb-3">
               <div className="d-flex">
                 <Form.Label htmlFor="first-name" className="required-field">
                   First Name
@@ -373,7 +503,8 @@ const CreateOrganization = ({ show, handleClose }: PropType) => {
               <Form.Text aria-live="assertive" className="text-danger">
                 {errors.internalNote?.content?.message}
               </Form.Text>
-            </Form.Group>
+            </Form.Group> */}
+
             <div className="d-flex align-items-center gap-3 justify-content-end">
               <Button variant="outline-primary" onClick={onCancel}>
                 Cancel

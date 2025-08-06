@@ -17,6 +17,8 @@ export const OrganizationSchema = z.object({
       "Invalid URL"
     )
     .or(z.literal("")),
+  otherUrl: z.string().optional(),
+  sameAsPhysical: z.boolean().optional(),
   primaryContactDTO: z.object({
     firstName: z.string().min(1, "First Name must be entered"),
     lastName: z.string().min(1, "Last Name must be entered"),
@@ -27,12 +29,21 @@ export const OrganizationSchema = z.object({
     contactNumber: z.string(),
     jobTitle: z.string(),
   }),
+  mailingAddressDTO: z.object({
+    address1: z.string().optional(),
+    address2: z.string().optional(),
+    city: z.string().optional(),
+    state: z.string().optional(),
+    country: z.string().optional(),
+    postalCode: z.string().optional(),
+  }).optional(),
   addressDTO: z.object({
     address1: z.string().max(100),
     address2: z.string().max(100),
     city: z.string().max(50),
     state: z.string().max(50),
     country: z.string().max(50),
+    postalCode: z.string()
   }),
   tags: z
     .object({
