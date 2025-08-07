@@ -77,6 +77,14 @@ const ContactList = ({ partnerOrgId }: { partnerOrgId: string }) => {
 
   const [columnDefs] = useState([
     {
+      field: "title",
+      headerName: "Title",
+      hide: true, // This makes the column unchecked/hidden by default
+      sortable: true,
+      floatingFilter: true,
+      filter: 'agMultiColumnFilter'
+    },
+    {
       field: "firstName",
       headerName: "First Name",
       sortable: true,
@@ -160,6 +168,7 @@ const ContactList = ({ partnerOrgId }: { partnerOrgId: string }) => {
   }
   }, []);
 
+
   const onFilterChanged = () => {
     onColumnMoved();
     gridRef?.current?.api?.refreshCells();
@@ -167,7 +176,7 @@ const ContactList = ({ partnerOrgId }: { partnerOrgId: string }) => {
 
   const onCSVExport = useCallback(() => {
     const params = {
-      columnKeys: ["firstName", "lastName", "email", "jobTitle", "department"],
+      columnKeys: ["title","firstName", "lastName", "email", "jobTitle", "department"],
       fileName: "contacts.csv",
     };
     gridRef.current!.api.exportDataAsCsv(params);
@@ -175,7 +184,7 @@ const ContactList = ({ partnerOrgId }: { partnerOrgId: string }) => {
 
   const onExcelExport = useCallback(() => {
     const params = {
-      columnKeys: ["firstName", "lastName", "email", "jobTitle", "department"],
+      columnKeys: ["title","firstName", "lastName", "email", "jobTitle", "department"],
       fileName: "contacts.xlsx",
       sheetName: "contacts",
     };
