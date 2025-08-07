@@ -940,6 +940,14 @@ const Page = () => {
                   options={contactOptions}
                   placeholder="Select Primary Contact"
                   classNamePrefix="react-select"
+                  theme={(theme) => ({
+                    ...theme,
+                    colors: {
+                      ...theme.colors,
+                      primary25: "#DEE2E6",
+                      primary: "#446372",
+                    },
+                  })}
                   styles={{
                     menu: (base) => ({ ...base, zIndex: 3 }),
                     option: (provided, state) => ({
