@@ -142,9 +142,6 @@ const AddContact = ({
                   <Form.Label htmlFor="title">
                     Title
                   </Form.Label>
-                  <TooltipOverlay
-                    content="Specify the title of the primary contact."
-                  />
                 </div>
                 <Controller
                   control={control}

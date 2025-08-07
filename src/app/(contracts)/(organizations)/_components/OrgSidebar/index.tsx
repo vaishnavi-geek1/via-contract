@@ -97,6 +97,10 @@ const OrgSidebar = ({ partnerOrgId }: PropType) => {
                         <span>
                           {
                             partnerOrg?.data?.selectedPrimaryContactResponse
+                              ?.title
+                          }{" "}
+                          {
+                            partnerOrg?.data?.selectedPrimaryContactResponse
                               ?.firstName
                           }{" "}
                           {
