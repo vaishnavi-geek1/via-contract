@@ -125,10 +125,11 @@ const Page = () => {
     );
     let activeContractTypes = Array.from(contractTypeSet).join(", ");
     let primaryContact =
-      data?.primaryContactResponse?.firstName &&
-      data?.primaryContactResponse?.firstName +
-        " " +
-        data?.primaryContactResponse?.lastName;
+    (data?.primaryContactResponse?.title ?? "") +
+    " " +
+    (data?.primaryContactResponse?.firstName ?? "") +
+    " " +
+    (data?.primaryContactResponse?.lastName ?? "");
     let assignedToName =
       data?.assigneeResponseDTO &&
       data?.assigneeResponseDTO?.firstName +

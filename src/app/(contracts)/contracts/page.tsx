@@ -103,9 +103,11 @@ const Page = () => {
     let contractName = data?.contractName;
     let contractType = data?.contractType?.name;
     let primaryContact =
-      data?.primaryContactResponse?.firstName +
-      " " +
-      data?.primaryContactResponse?.lastName;
+    (data?.primaryContactResponse?.title ?? "") +
+    " " +
+    (data?.primaryContactResponse?.firstName ?? "") +
+    " " +
+    (data?.primaryContactResponse?.lastName ?? "");
     let assignedTo =
       data?.assignedTo?.firstName?.length > 1
         ? `${data?.assignedTo?.email} (${

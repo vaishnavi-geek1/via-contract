@@ -632,6 +632,14 @@ const ContractsDetails = ({ contractId }: { contractId: string }) => {
                   ]}
                   placeholder="Select Associated Organization"
                   classNamePrefix="react-select"
+                  theme={(theme) => ({
+                    ...theme,
+                    colors: {
+                      ...theme.colors,
+                      primary25: "#DEE2E6",
+                      primary: "#446372",
+                    },
+                  })}
                   styles={{
                     menu: (base) => ({ ...base, zIndex: 3 }),
                     option: (provided, state) => ({
@@ -684,38 +692,43 @@ const ContractsDetails = ({ contractId }: { contractId: string }) => {
                   })}
                 </Form.Select> */}
                 <Select<OptionType>
-  inputId={`primaryContact ${uniqueId}`}
-  options={contactOptions}
-  value={contactOptions.find(opt => opt.value === contact) ?? null}
-  onChange={(selected) => {
-    if (selected?.value === "__placeholder__") return;
-    setContact(selected?.value ?? null);
-    setPrimaryContactError("");
-  }}
-  placeholder="Select Primary Contact"
-  classNamePrefix="react-select"
-  styles={{
-    menu: (base) => ({ ...base, zIndex: 3 }),
-    option: (provided, state) => ({
-      ...provided,
-      backgroundColor: state.isSelected
-        ? "#446372"
-        : state.isFocused
-        ? "#DEE2E6"
-        : undefined,
-      color: (state.data as OptionType)?.isDisabled
-        ? "#6c757d"
-        : state.isSelected
-        ? "#fff"
-        : "#000",
-      fontStyle: (state.data as OptionType)?.isDisabled ? "italic" : "normal",
-      cursor: (state.data as OptionType)?.isDisabled ? "not-allowed" : "pointer",
-    }),
-  }}
-/>
-
-
-
+                  inputId={`primaryContact ${uniqueId}`}
+                  options={contactOptions}
+                  value={contactOptions.find(opt => opt.value === contact) ?? null}
+                  onChange={(selected) => {
+                    if (selected?.value === "__placeholder__") return;
+                    setContact(selected?.value ?? null);
+                    setPrimaryContactError("");
+                  }}
+                  placeholder="Select Primary Contact"
+                  classNamePrefix="react-select"
+                  theme={(theme) => ({
+                    ...theme,
+                    colors: {
+                      ...theme.colors,
+                      primary25: "#DEE2E6",
+                      primary: "#446372",
+                    },
+                  })}
+                  styles={{
+                    menu: (base) => ({ ...base, zIndex: 3 }),
+                    option: (provided, state) => ({
+                      ...provided,
+                      backgroundColor: state.isSelected
+                        ? "#446372"
+                        : state.isFocused
+                        ? "#DEE2E6"
+                        : undefined,
+                      color: (state.data as OptionType)?.isDisabled
+                        ? "#6c757d"
+                        : state.isSelected
+                        ? "#fff"
+                        : "#000",
+                      fontStyle: (state.data as OptionType)?.isDisabled ? "italic" : "normal",
+                      cursor: (state.data as OptionType)?.isDisabled ? "not-allowed" : "pointer",
+                    }),
+                  }}
+                />
                 <Form.Text aria-live="assertive" className="text-danger">
                   {primaryContactError}
                 </Form.Text>

@@ -68,6 +68,10 @@ const OrgInfoMobile = ({ partnerOrgId }: { partnerOrgId: string }) => {
                   <div className={`${styles.contact__name} ${styles.text__wrap} d-flex flex-column`}>
                     <span>
                       {
+                        partnerOrg?.data?.selectedPrimaryContactResponse
+                          ?.title
+                      }{" "}
+                      {
                         partnerOrg?.data.selectedPrimaryContactResponse
                           .firstName
                       }{" "}
