@@ -259,7 +259,7 @@ const Page = () => {
     },
     {
       field: "country",
-      headerName: "Organization Country",
+      headerName: "Physical Country",
       cellStyle: { textAlign: "start" },
       headerClass: "contractHead",
       hide: true,

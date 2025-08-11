@@ -63,10 +63,12 @@ const CreateOrganization = ({ show, handleClose }: PropType) => {
   } = useForm<OrganizationSchema>({
     resolver: zodResolver(OrganizationSchema),
     defaultValues: {
-      sameAsPhysical: true, // checkbox checked by default
+      addressDTO:{
+        isMailingAddressSame: true, // checkbox checked by default
+      }
     },
   });
-  const sameAsPhysical = watch("sameAsPhysical");
+  const sameAsPhysical = watch("addressDTO.isMailingAddressSame");
 
   const onSubmit: SubmitHandler<OrganizationSchema> = async (data) => {
     try {
@@ -76,8 +78,8 @@ const CreateOrganization = ({ show, handleClose }: PropType) => {
         });
         setFocus("orgName")
       } else {
-        const tags = getValues("tags");
-        data.tags = tags;
+        // const tags = getValues("tags");
+        // data.tags = tags;
         const response = await addOrg(data).unwrap();
         setApiResponseMsg(response?.message);
         toggleShowToast();
@@ -174,7 +176,7 @@ const CreateOrganization = ({ show, handleClose }: PropType) => {
             <Form.Group className="mb-3">
               <div className="d-flex">
                 <Form.Label htmlFor="website">Website URL</Form.Label>
-                <TooltipOverlay content="Provide the official website link of the organization." />
+                <TooltipOverlay content="Enter a primary website URL" />
               </div>
               <Form.Control
                 id="website"
@@ -187,10 +189,10 @@ const CreateOrganization = ({ show, handleClose }: PropType) => {
                 {errors.website?.message}
               </Form.Text>
             </Form.Group>
-              <Form.Group className="mb-3">
+            <Form.Group className="mb-3">
               <div className="d-flex">
                 <Form.Label htmlFor="otherurl">Other URL</Form.Label>
-                <TooltipOverlay content="Provide the url." />
+                <TooltipOverlay content="Enter an additional website URL" />
               </div>
               <Form.Control
                 id="otherurl"
@@ -214,6 +216,7 @@ const CreateOrganization = ({ show, handleClose }: PropType) => {
                 aria-label="Enter Phone Number"
                 placeholder="+1 (888) 666-6666"
                 maxLength={20}
+                {...register("phoneNumber")}
               />
             </Form.Group>
             <Form.Group className="mb-3">
@@ -225,11 +228,11 @@ const CreateOrganization = ({ show, handleClose }: PropType) => {
                 id="physicaladdress1"
                 className="mb-1"
                 placeholder="Enter Address 1"
-                {...register("addressDTO.address1")}
+                {...register("addressDTO.physicalAddress1")}
                 maxLength={100}
               />
               <Form.Text aria-live="assertive" className="text-danger">
-                {errors.addressDTO?.address1?.message}
+                {errors.addressDTO?.physicalAddress1?.message}
               </Form.Text>
             </Form.Group>
             <Form.Group className="mb-3">
@@ -240,11 +243,11 @@ const CreateOrganization = ({ show, handleClose }: PropType) => {
               <Form.Control
                 id="physicaladdress2"
                 placeholder="Enter Address 2"
-                {...register("addressDTO.address2")}
+                {...register("addressDTO.physicalAddress2")}
                 maxLength={100}
               />
               <Form.Text aria-live="assertive" className="text-danger">
-                {errors.addressDTO?.address2?.message}
+                {errors.addressDTO?.physicalAddress2?.message}
               </Form.Text>
             </Form.Group>
             <Form.Group className="mb-3">
@@ -256,11 +259,11 @@ const CreateOrganization = ({ show, handleClose }: PropType) => {
                 id="physicaladdresscity"
                 className="mb-1"
                 placeholder="Enter City"
-                {...register("addressDTO.city")}
+                {...register("addressDTO.physicalAddressCity")}
                 maxLength={50}
               />
               <Form.Text aria-live="assertive" className="text-danger">
-                {errors.addressDTO?.city?.message}
+                {errors.addressDTO?.physicalAddressCity?.message}
               </Form.Text>
             </Form.Group>
             <Form.Group className="mb-3">
@@ -272,11 +275,11 @@ const CreateOrganization = ({ show, handleClose }: PropType) => {
                 id="state/region"
                 className="mb-1"
                 placeholder="Enter State/Region"
-                {...register("addressDTO.state")}
+                {...register("addressDTO.physicalAddressState")}
                 maxLength={50}
               />
               <Form.Text aria-live="assertive" className="text-danger">
-                {errors.addressDTO?.state?.message}
+                {errors.addressDTO?.physicalAddressState?.message}
               </Form.Text>
             </Form.Group>
             <Form.Group className="mb-3">
@@ -288,11 +291,11 @@ const CreateOrganization = ({ show, handleClose }: PropType) => {
                 id="physicaladdresscountry"
                 className="mb-1"
                 placeholder="Enter Country"
-                {...register("addressDTO.country")}
+                {...register("addressDTO.physicalAddressCountry")}
                 maxLength={50}
               />
               <Form.Text aria-live="assertive" className="text-danger">
-                {errors.addressDTO?.country?.message}
+                {errors.addressDTO?.physicalAddressCountry?.message}
               </Form.Text>
             </Form.Group>
             <Form.Group className="mb-3">
@@ -304,11 +307,11 @@ const CreateOrganization = ({ show, handleClose }: PropType) => {
                 id="physicaladdresspostalcode"
                 className="mb-1"
                 placeholder="Enter Zip/Postal Code"
-                {...register("addressDTO.postalCode")}
+                {...register("addressDTO.physicalAddressPostalCode")}
                 maxLength={50}
               />
               <Form.Text aria-live="assertive" className="text-danger">
-                {errors.addressDTO?.postalCode?.message}
+                {errors.addressDTO?.physicalAddressPostalCode?.message}
               </Form.Text>
             </Form.Group>
             <Form.Group className={`mb-3 d-flex align-items-center ${styles.customCheckbox}`}>
@@ -316,7 +319,7 @@ const CreateOrganization = ({ show, handleClose }: PropType) => {
                 type="checkbox"
                 id="sameAsPhysical"
                 label="Mailing is the same as Physical Address"
-                {...register("sameAsPhysical")}
+                {...register("addressDTO.isMailingAddressSame")}
               />
             </Form.Group>
 
@@ -330,7 +333,7 @@ const CreateOrganization = ({ show, handleClose }: PropType) => {
                   <Form.Control
                     id="mailingAddress1"
                     placeholder="Enter Mailing Address 1"
-                    {...register("mailingAddressDTO.address1")}
+                    {...register("addressDTO.mailingAddress1")}
                     maxLength={100}
                   />
                 </Form.Group>
@@ -343,7 +346,7 @@ const CreateOrganization = ({ show, handleClose }: PropType) => {
                   <Form.Control
                     id="mailingAddress2"
                     placeholder="Enter Mailing Address 2"
-                    {...register("mailingAddressDTO.address2")}
+                    {...register("addressDTO.mailingAddress2")}
                     maxLength={100}
                   />
                 </Form.Group>
@@ -356,7 +359,7 @@ const CreateOrganization = ({ show, handleClose }: PropType) => {
                   <Form.Control
                     id="mailingCity"
                     placeholder="Enter Mailing City"
-                    {...register("mailingAddressDTO.city")}
+                    {...register("addressDTO.mailingAddressCity")}
                     maxLength={50}
                   />
                 </Form.Group>
@@ -369,7 +372,7 @@ const CreateOrganization = ({ show, handleClose }: PropType) => {
                   <Form.Control
                     id="mailingState"
                     placeholder="Enter Mailing State/Region"
-                    {...register("mailingAddressDTO.state")}
+                    {...register("addressDTO.mailingAddressState")}
                     maxLength={50}
                   />
                 </Form.Group>
@@ -382,7 +385,7 @@ const CreateOrganization = ({ show, handleClose }: PropType) => {
                   <Form.Control
                     id="mailingCountry"
                     placeholder="Enter Mailing Country"
-                    {...register("mailingAddressDTO.country")}
+                    {...register("addressDTO.mailingAddressState")}
                     maxLength={50}
                   />
                 </Form.Group>
@@ -395,115 +398,12 @@ const CreateOrganization = ({ show, handleClose }: PropType) => {
                   <Form.Control
                     id="mailingPostalCode"
                     placeholder="Enter Mailing Zip/Postal Code"
-                    {...register("mailingAddressDTO.postalCode")}
+                    {...register("addressDTO.mailingAddressPostalCode")}
                     maxLength={20}
                   />
                 </Form.Group>
               </>
             )}
-
-            {/* <Form.Group className="mb-3">
-              <div className="d-flex">
-                <Form.Label htmlFor="first-name" className="required-field">
-                  First Name
-                </Form.Label>
-              </div>
-              <Form.Control
-                id="first-name"
-                className="mb-1"
-                placeholder="Enter First Name"
-                {...register("primaryContactDTO.firstName")}
-                maxLength={50}
-              />
-              <Form.Text aria-live="assertive" className="text-danger">
-                {errors.primaryContactDTO?.firstName?.message}
-              </Form.Text>
-            </Form.Group>
-            <Form.Group className="mb-3">
-              <Form.Label htmlFor="last-name" className="required-field">
-                Last Name
-              </Form.Label>
-              <Form.Control
-                id="last-name"
-                className="mb-1"
-                placeholder="Enter Last Name"
-                {...register("primaryContactDTO.lastName")}
-                maxLength={50}
-              />
-              <Form.Text aria-live="assertive" className="text-danger">
-                {errors.primaryContactDTO?.lastName?.message}
-              </Form.Text>
-            </Form.Group>
-            <Form.Group className="mb-3">
-              <Form.Label htmlFor="email" className="required-field">
-                Email
-              </Form.Label>
-              <Form.Control
-                id="email"
-                className="mb-1"
-                placeholder="Enter Email Address"
-                {...register("primaryContactDTO.email")}
-                maxLength={100}
-              />
-              <Form.Text aria-live="assertive" className="text-danger">
-                {errors.primaryContactDTO?.email?.message}
-              </Form.Text>
-            </Form.Group>
-            <Form.Group className="mb-3">
-              <Form.Label htmlFor="phone">Phone</Form.Label>
-              <Form.Control
-                id="phone"
-                className="mb-1"
-                placeholder="Enter Phone Number"
-                {...register("primaryContactDTO.contactNumber")}
-                maxLength={20}
-              />
-              <Form.Text aria-live="assertive" className="text-danger">
-                {errors.primaryContactDTO?.contactNumber?.message}
-              </Form.Text>
-            </Form.Group>
-            <Form.Group className="mb-3">
-              <Form.Label htmlFor="job-title">Job Title</Form.Label>
-              <Form.Control
-                id="job-title"
-                placeholder="Enter Job Title"
-                {...register("primaryContactDTO.jobTitle")}
-                maxLength={50}
-              />
-            </Form.Group>
-            <FormDivider label="Additional Information" />
-            <Form.Group className="mb-3">
-              <div className="d-flex">
-                <Form.Label htmlFor="tags">Organization Tags</Form.Label>
-                <TooltipOverlay content="Categorize the organization for internal sorting and reference." />
-              </div>
-              <TagsMultiSelect
-                inputId="tags"
-                name="tags"
-                control={control}
-                isLoading={isLoading}
-              />
-              <Form.Text aria-live="assertive" className="text-danger">
-                {errors.tags?.message}
-              </Form.Text>
-            </Form.Group>
-            <Form.Group className="mb-3">
-              <div className="d-flex">
-                <Form.Label htmlFor="internal-note">Internal Note</Form.Label>
-                <TooltipOverlay content="Add any relevant notes for internal use about the organization." />
-              </div>
-              <Form.Control
-                id="internal-note"
-                className="mb-1"
-                as="textarea"
-                rows={4}
-                placeholder="Enter Internal Note"
-                {...register("internalNote.content")}
-              />
-              <Form.Text aria-live="assertive" className="text-danger">
-                {errors.internalNote?.content?.message}
-              </Form.Text>
-            </Form.Group> */}
 
             <div className="d-flex align-items-center gap-3 justify-content-end">
               <Button variant="outline-primary" onClick={onCancel}>

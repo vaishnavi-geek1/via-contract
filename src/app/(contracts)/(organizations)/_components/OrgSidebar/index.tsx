@@ -25,6 +25,7 @@ const OrgSidebar = ({ partnerOrgId }: PropType) => {
   const handleShowManageTags = (val: boolean) => {
     setShowManageTags(val);
   };
+
   const handleCloseManageTags = () => setShowManageTags(false);
   return (
     <aside className={`${styles.sidebar} d-none d-lg-block mb-4 h-100`}>
@@ -81,6 +82,28 @@ const OrgSidebar = ({ partnerOrgId }: PropType) => {
                     </span>
                   </div>
                 )}
+
+                {partnerOrg?.data.otherUrl && (
+                  <div className="d-flex flex-column mb-3">
+                    <span className={`${nunito.className} ${styles.label}`}>
+                      Other URL
+                    </span>
+                    <span>
+                      <span
+                        aria-hidden="true"
+                        className="bi bi-link pe-2"
+                      ></span>
+                      <Link target="_blank" href={`${partnerOrg?.data.otherUrl}`}>
+                        {partnerOrg?.data.otherUrl}
+                      </Link>
+                      <span
+                        aria-hidden="true"
+                        className="bi bi-box-arrow-up-right ps-2"
+                      ></span>
+                    </span>
+                  </div>
+                )}
+
                 {partnerOrg?.data.selectedPrimaryContactResponse.guid ? (
                   <div>
                     <span className={`${nunito.className} ${styles.label}`}>
@@ -202,22 +225,47 @@ const OrgSidebar = ({ partnerOrgId }: PropType) => {
             </Button>
           </div>
           {partnerOrg?.data.addressResponseDTO && (
-            <div className={styles.text__wrap}>
+            <div className={`${styles.text__wrap} mb-2`}>
               <span className={`${nunito.className} ${styles.label}`}>
-                Address
+                Physical Address
               </span>
               <div className="d-flex flex-column">
-                {partnerOrg?.data.addressResponseDTO.address1 ||
-                partnerOrg?.data.addressResponseDTO.address2 ||
-                partnerOrg?.data.addressResponseDTO.city ||
-                partnerOrg?.data.addressResponseDTO.state ||
-                partnerOrg?.data.addressResponseDTO.country ? (
+                {partnerOrg?.data.addressResponseDTO.physicalAddress1 ||
+                partnerOrg?.data.addressResponseDTO.physicalAddress2 ||
+                partnerOrg?.data.addressResponseDTO.physicalAddressCity ||
+                partnerOrg?.data.addressResponseDTO.physicalAddressState ||
+                partnerOrg?.data.addressResponseDTO.physicalAddressCountry ? (
                   <>
-                    <span>{partnerOrg?.data.addressResponseDTO.address1}</span>
-                    <span>{partnerOrg?.data.addressResponseDTO.address2}</span>
-                    <span>{partnerOrg?.data.addressResponseDTO.city}</span>
-                    <span>{partnerOrg?.data.addressResponseDTO.state}</span>
-                    <span>{partnerOrg?.data.addressResponseDTO.country}</span>
+                    <span>{partnerOrg?.data.addressResponseDTO.physicalAddress1}</span>
+                    <span>{partnerOrg?.data.addressResponseDTO.physicalAddress2}</span>
+                    <span>{partnerOrg?.data.addressResponseDTO.physicalAddressCity}</span>
+                    <span>{partnerOrg?.data.addressResponseDTO.physicalAddressState}</span>
+                    <span>{partnerOrg?.data.addressResponseDTO.physicalAddressCountry}</span>
+                  </>
+                ) : (
+                  `NA`
+                )}
+              </div>
+            </div>
+          )}
+
+          {partnerOrg?.data.addressResponseDTO && (
+            <div className={`${styles.text__wrap} mb-2`}>
+              <span className={`${nunito.className} ${styles.label}`}>
+                Mailing Address
+              </span>
+              <div className="d-flex flex-column">
+                {partnerOrg?.data.addressResponseDTO.mailingAddress1 ||
+                partnerOrg?.data.addressResponseDTO.mailingAddress2 ||
+                partnerOrg?.data.addressResponseDTO.mailingAddressCity ||
+                partnerOrg?.data.addressResponseDTO.mailingAddressState ||
+                partnerOrg?.data.addressResponseDTO.mailingAddressCountry ? (
+                  <>
+                    <span>{partnerOrg?.data.addressResponseDTO.mailingAddress1}</span>
+                    <span>{partnerOrg?.data.addressResponseDTO.mailingAddress2}</span>
+                    <span>{partnerOrg?.data.addressResponseDTO.mailingAddressCity}</span>
+                    <span>{partnerOrg?.data.addressResponseDTO.mailingAddressState}</span>
+                    <span>{partnerOrg?.data.addressResponseDTO.mailingAddressCountry}</span>
                   </>
                 ) : (
                   `NA`
