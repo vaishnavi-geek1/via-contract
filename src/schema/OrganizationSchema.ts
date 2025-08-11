@@ -17,38 +17,29 @@ export const OrganizationSchema = z.object({
       "Invalid URL"
     )
     .or(z.literal("")),
-  otherUrl: z.string().optional(),
-  primaryContactDTO: z
-  .object({
-    firstName: z.string().optional(),
-    lastName: z.string().optional(),
-    email: z.string().optional(),
-    contactNumber: z.string().optional(),
-    jobTitle: z.string().optional(),
-  })
-  .optional(),
-  addressDTO: z.object({
-    physicalAddress1: z.string().max(100),
-    physicalAddress2: z.string().max(100),
-    physicalAddressCity: z.string().max(50),
-    physicalAddressState: z.string().max(50),
-    physicalAddressCountry: z.string().max(50),
-    physicalAddressPostalCode: z.string(),
-    mailingAddress1: z.string().max(100),
-    mailingAddress2: z.string().max(100),
-    mailingAddressCity: z.string().max(100),
-    mailingAddressState: z.string().max(100),
-    mailingAddressCountry: z.string().max(100),
-    mailingAddressPostalCode: z.string(),
-    isMailingAddressSame: z.boolean().optional(),
+  primaryContactDTO: z.object({
+    firstName: z.string().min(1, "First Name must be entered"),
+    lastName: z.string().min(1, "Last Name must be entered"),
+    email: z
+      .string()
+      .min(1, "Email must be entered")
+      .email("Invalid email address"),
+    contactNumber: z.string(),
+    jobTitle: z.string(),
   }),
-  phoneNumber: z.string().optional(),
-  // tags: z
-  //   .object({
-  //     guid: z.array(z.string()),
-  //   })
-  //   .optional(),
-  // internalNote: z.object({
-  //   content: z.string().optional(),
-  // }),
+  addressDTO: z.object({
+    address1: z.string().max(100),
+    address2: z.string().max(100),
+    city: z.string().max(50),
+    state: z.string().max(50),
+    country: z.string().max(50),
+  }),
+  tags: z
+    .object({
+      guid: z.array(z.string()),
+    })
+    .optional(),
+  internalNote: z.object({
+    content: z.string().optional(),
+  }),
 });

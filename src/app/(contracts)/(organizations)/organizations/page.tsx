@@ -228,13 +228,13 @@ const Page = () => {
 
     {
       field: "state",
-      headerName: "Physical State/Region",
+      headerName: "Organization State/Region",
       hide: true,
       filter: "agMultiColumnFilter",
     },
     {
       field: "country",
-      headerName: "Physical Country",
+      headerName: "Organization Country",
       hide: true,
       filter: "agMultiColumnFilter",
     },
