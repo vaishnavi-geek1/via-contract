@@ -16,7 +16,7 @@ const ExpiringContracts = () => {
     isLoading,
     isError,
   } = useGetExpiringContractsQuery([]);
-  const localStorageKey="EXPIRING-CONTRACT-LIST-VIEW"
+  const localStorageKey = "EXPIRING-CONTRACT-LIST-VIEW";
 
   const gridRef = useRef<AgGridReact>(null);
 
@@ -81,8 +81,8 @@ const ExpiringContracts = () => {
     const filterState = gridRef.current?.api?.getFilterModel();
 
     const combinedState = {
-        columnState,
-        filterState,
+      columnState,
+      filterState,
     };
 
     localStorage.setItem(localStorageKey, JSON.stringify(combinedState));
@@ -95,17 +95,17 @@ const ExpiringContracts = () => {
 
       // Apply column state
       if (columnState) {
-          params.api.applyColumnState({
-              state: columnState,
-              applyOrder: true, // Ensures column sequence is applied
-          });
+        params.api.applyColumnState({
+          state: columnState,
+          applyOrder: true, // Ensures column sequence is applied
+        });
       }
 
       // Apply filter state
       if (filterState) {
-          params.api.setFilterModel(filterState);
+        params.api.setFilterModel(filterState);
       }
-  }
+    }
   }, []);
 
   const onFilterChanged = () => {
@@ -129,24 +129,22 @@ const ExpiringContracts = () => {
   }, [expiringContracts]);
 
   const onCSVExport = useCallback(() => {
+    const gridApi = gridRef.current!.api;
     const params = {
-      fileName: "expiring-contracts.csv",
-      processCellCallback: (params: any) => {
-        return params.value;
-      },
+      fileName: "expiring-contracts",
+      processCellCallback: ({ value }: { value: any }) => value ?? "",
     };
-    gridRef.current!.api.exportDataAsCsv(params);
+    gridApi.exportDataAsCsv(params);
   }, []);
 
   const onExcelExport = useCallback(() => {
+    const gridApi = gridRef.current!.api;
     const params = {
-      fileName: "expiring-contracts.xlsx",
+      fileName: "expiring-contracts",
       sheetName: "expiring-contracts",
-      processCellCallback: (params: any) => {
-        return params.value;
-      },
+      processCellCallback: ({ value }: { value: any }) => value ?? "",
     };
-    gridRef.current!.api.exportDataAsExcel(params);
+    gridApi.exportDataAsExcel(params);
   }, []);
 
   return (

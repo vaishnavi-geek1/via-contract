@@ -17,10 +17,22 @@ const Actions = (params: any) => {
   const { contactId, handleShowAddContact, handleShowDelete } = params.value;
   return (
     <>
-      <Button id={`action-edit`} aria-label="Edit" className="py-0" variant="link" onClick={() => handleShowAddContact(contactId)}>
+      <Button
+        id={`action-edit`}
+        aria-label="Edit"
+        className="py-0"
+        variant="link"
+        onClick={() => handleShowAddContact(contactId)}
+      >
         <span aria-hidden="true" className="bi bi-pencil-fill text-dark"></span>
       </Button>
-      <Button id={`action-delete`} aria-label="Delete" className="py-0" variant="link" onClick={() => handleShowDelete(contactId)}>
+      <Button
+        id={`action-delete`}
+        aria-label="Delete"
+        className="py-0"
+        variant="link"
+        onClick={() => handleShowDelete(contactId)}
+      >
         <span aria-hidden="true" className="bi bi-trash-fill"></span>
       </Button>
     </>
@@ -59,7 +71,7 @@ const ContactList = ({ partnerOrgId }: { partnerOrgId: string }) => {
   };
 
   const gridRef = useRef<AgGridReact>(null);
-  const localStorageKey="CONTACT-LIST"
+  const localStorageKey = "CONTACT-LIST";
 
   const defaultColDef = useMemo(
     () => ({
@@ -82,42 +94,42 @@ const ContactList = ({ partnerOrgId }: { partnerOrgId: string }) => {
       hide: true, // This makes the column unchecked/hidden by default
       sortable: true,
       floatingFilter: true,
-      filter: 'agMultiColumnFilter'
+      filter: "agMultiColumnFilter",
     },
     {
       field: "firstName",
       headerName: "First Name",
       sortable: true,
       floatingFilter: true,
-      filter: 'agMultiColumnFilter',
+      filter: "agMultiColumnFilter",
     },
     {
       field: "lastName",
       headerName: "Last Name",
       sortable: true,
       floatingFilter: true,
-      filter: 'agMultiColumnFilter',
+      filter: "agMultiColumnFilter",
     },
     {
       field: "email",
       headerName: "Email",
       sortable: true,
       floatingFilter: true,
-      filter: 'agMultiColumnFilter',
+      filter: "agMultiColumnFilter",
     },
     {
       field: "jobTitle",
       headerName: "Job Title",
       sortable: true,
       floatingFilter: true,
-      filter: 'agMultiColumnFilter',
+      filter: "agMultiColumnFilter",
     },
     {
       field: "department",
       headerName: "Department",
       sortable: true,
       floatingFilter: true,
-      filter: 'agMultiColumnFilter',
+      filter: "agMultiColumnFilter",
     },
     {
       field: "actions",
@@ -141,8 +153,8 @@ const ContactList = ({ partnerOrgId }: { partnerOrgId: string }) => {
     const filterState = gridRef.current?.api?.getFilterModel();
 
     const combinedState = {
-        columnState,
-        filterState,
+      columnState,
+      filterState,
     };
 
     localStorage.setItem(localStorageKey, JSON.stringify(combinedState));
@@ -155,19 +167,18 @@ const ContactList = ({ partnerOrgId }: { partnerOrgId: string }) => {
 
       // Apply column state
       if (columnState) {
-          params.api.applyColumnState({
-              state: columnState,
-              applyOrder: true, // Ensures column sequence is applied
-          });
+        params.api.applyColumnState({
+          state: columnState,
+          applyOrder: true, // Ensures column sequence is applied
+        });
       }
 
       // Apply filter state
       if (filterState) {
-          params.api.setFilterModel(filterState);
+        params.api.setFilterModel(filterState);
       }
-  }
+    }
   }, []);
-
 
   const onFilterChanged = () => {
     onColumnMoved();
@@ -175,47 +186,65 @@ const ContactList = ({ partnerOrgId }: { partnerOrgId: string }) => {
   };
 
   const onCSVExport = useCallback(() => {
+    const gridApi = gridRef.current!.api;
+
+    const visibleColumnKeys = gridApi
+      .getAllDisplayedColumns()
+      .map((col) => col.getColId())
+      .filter((colId) => colId !== "actions");
+
     const params = {
-      columnKeys: ["title","firstName", "lastName", "email", "jobTitle", "department"],
-      fileName: "contacts.csv",
+      columnKeys: visibleColumnKeys,
+      fileName: "contacts",
+      processCellCallback: ({ value }: { value: any }) => value ?? "",
     };
-    gridRef.current!.api.exportDataAsCsv(params);
+    gridApi.exportDataAsCsv(params);
   }, []);
 
   const onExcelExport = useCallback(() => {
+    const gridApi = gridRef.current!.api;
+
+    const visibleColumnKeys = gridApi
+      .getAllDisplayedColumns()
+      .map((col) => col.getColId())
+      .filter((colId) => colId !== "actions");
+
     const params = {
-      columnKeys: ["title","firstName", "lastName", "email", "jobTitle", "department"],
-      fileName: "contacts.xlsx",
+      columnKeys: visibleColumnKeys,
+      fileName: "contacts",
       sheetName: "contacts",
+      processCellCallback: ({ value }: { value: any }) => value ?? "",
     };
-    gridRef.current!.api.exportDataAsExcel(params);
+    gridApi.exportDataAsExcel(params);
   }, []);
 
   const onCellKeyDown = useCallback((params: any) => {
     if (params.event.key === "Tab" && params.colDef.field === "actions") {
-      const buttons = params.eventPath[0].querySelectorAll("button[id^='action']");
+      const buttons = params.eventPath[0].querySelectorAll(
+        "button[id^='action']"
+      );
       if (buttons.length > 0) {
-        buttons[0].classList.add('focus-ring');
+        buttons[0].classList.add("focus-ring");
         buttons[0].tabIndex = 1;
         buttons[0].focus();
-        buttons[0].addEventListener('keydown', (event: KeyboardEvent) => {
-          if (event.key === 'ArrowRight') {
+        buttons[0].addEventListener("keydown", (event: KeyboardEvent) => {
+          if (event.key === "ArrowRight") {
             if (buttons[1]) {
-              buttons[1].classList.add('focus-ring');
+              buttons[1].classList.add("focus-ring");
               buttons[1].tabIndex = 1;
               buttons[1].focus();
-            } else if (buttons[0]){
-              buttons[0].classList.add('focus-ring');
+            } else if (buttons[0]) {
+              buttons[0].classList.add("focus-ring");
               buttons[0].tabIndex = 1;
               buttons[0].focus();
             }
-          } else if (event.key === 'ArrowLeft') {
+          } else if (event.key === "ArrowLeft") {
             if (buttons[1]) {
-              buttons[1].classList.add('focus-ring');
+              buttons[1].classList.add("focus-ring");
               buttons[1].tabIndex = 1;
               buttons[1].focus();
-            }else if (buttons[0]){
-              buttons[0].classList.add('focus-ring');
+            } else if (buttons[0]) {
+              buttons[0].classList.add("focus-ring");
               buttons[0].tabIndex = 1;
               buttons[0].focus();
             }

@@ -9,7 +9,6 @@ import { useGetConActivitiesQuery } from "@/store/features/api/apiSlice";
 import { dateComparator } from "@/lib/utils/dateComparator";
 import { Button } from "react-bootstrap";
 import HistoryOffcanvas from "./HistoryOffcanvas";
-import useExportData from "@/lib/utils/csv_excelExport";
 
 const EmptyCell = () => {
   return <></>;
@@ -37,7 +36,6 @@ const Actions = (params: any) => {
 };
 
 const ConActivityLog = ({ contractId }: { contractId: string }) => {
-  const exportData = useExportData();
   const {
     data: activity,
     isLoading,
@@ -48,7 +46,7 @@ const ConActivityLog = ({ contractId }: { contractId: string }) => {
   const [itemName, setItemName] = useState("");
   const [url, setUrl] = useState("");
   const [showHistoryOffcanvas, setShowHistoryOffcanvas] = useState(false);
-  const localStorageKey="CON-ACTIVITY-LOG"
+  const localStorageKey = "CON-ACTIVITY-LOG";
 
   const gridRef = useRef<AgGridReact>(null);
 
@@ -83,11 +81,15 @@ const ConActivityLog = ({ contractId }: { contractId: string }) => {
           return { color: "#8B1313", fontWeight: "700" };
         }
       },
-      filter: 'agMultiColumnFilter'
+      filter: "agMultiColumnFilter",
     },
-    { field: "area", headerName: "Area",filter: 'agMultiColumnFilter' },
+    { field: "area", headerName: "Area", filter: "agMultiColumnFilter" },
     // { field: "description", headerName: "Description" },
-    { field: "userId", headerName: "Administrator",filter: 'agMultiColumnFilter' },
+    {
+      field: "userId",
+      headerName: "Administrator",
+      filter: "agMultiColumnFilter",
+    },
     {
       field: "createDate",
       headerName: "Date",
@@ -106,15 +108,13 @@ const ConActivityLog = ({ contractId }: { contractId: string }) => {
           return { component: Actions };
         }
       },
-      valueGetter: (params: any) => (
-        {
-          url: params?.data?.url,
-          itemName: params?.data?.itemName,
-          setUrl: setUrl,
-          setItemName: setItemName,
-          handleShowHistoryOffcanvas: () => setShowHistoryOffcanvas(true),
-        }
-      ),
+      valueGetter: (params: any) => ({
+        url: params?.data?.url,
+        itemName: params?.data?.itemName,
+        setUrl: setUrl,
+        setItemName: setItemName,
+        handleShowHistoryOffcanvas: () => setShowHistoryOffcanvas(true),
+      }),
       sortable: false,
       filter: false,
     },
@@ -161,8 +161,8 @@ const ConActivityLog = ({ contractId }: { contractId: string }) => {
     const filterState = gridRef.current?.api?.getFilterModel();
 
     const combinedState = {
-        columnState,
-        filterState,
+      columnState,
+      filterState,
     };
 
     localStorage.setItem(localStorageKey, JSON.stringify(combinedState));
@@ -175,17 +175,17 @@ const ConActivityLog = ({ contractId }: { contractId: string }) => {
 
       // Apply column state
       if (columnState) {
-          params.api.applyColumnState({
-              state: columnState,
-              applyOrder: true, // Ensures column sequence is applied
-          });
+        params.api.applyColumnState({
+          state: columnState,
+          applyOrder: true, // Ensures column sequence is applied
+        });
       }
 
       // Apply filter state
       if (filterState) {
-          params.api.setFilterModel(filterState);
+        params.api.setFilterModel(filterState);
       }
-  }
+    }
   }, []);
 
   const onFilterChanged = () => {
@@ -200,12 +200,37 @@ const ConActivityLog = ({ contractId }: { contractId: string }) => {
   }, [activity]);
 
   const onCSVExport = useCallback(() => {
-    exportData("activity-log.csv", "csv", columnDefs, gridRef);
-  }, [exportData, columnDefs, gridRef]);
+    const gridApi = gridRef.current!.api;
+
+    const visibleColumnKeys = gridApi
+      .getAllDisplayedColumns()
+      .map((col) => col.getColId())
+      .filter((colId) => colId !== "actions");
+
+    const params = {
+      columnKeys: visibleColumnKeys,
+      fileName: "activity-log",
+      processCellCallback: ({ value }: { value: any }) => value ?? "",
+    };
+    gridApi.exportDataAsCsv(params);
+  }, []);
 
   const onExcelExport = useCallback(() => {
-    exportData("activity-log.xlsx", "excel", columnDefs, gridRef,"activity-log");
-  }, [exportData, columnDefs, gridRef]);
+    const gridApi = gridRef.current!.api;
+
+    const visibleColumnKeys = gridApi
+      .getAllDisplayedColumns()
+      .map((col) => col.getColId())
+      .filter((colId) => colId !== "actions");
+
+    const params = {
+      columnKeys: visibleColumnKeys,
+      fileName: "activity-log",
+      sheetName: "activity-log",
+      processCellCallback: ({ value }: { value: any }) => value ?? "",
+    };
+    gridApi.exportDataAsExcel(params);
+  }, []);
 
   // const onCSVExport = useCallback(() => {
   //   const filteredColumnDefs = columnDefs.filter(

@@ -125,11 +125,11 @@ const Page = () => {
     );
     let activeContractTypes = Array.from(contractTypeSet).join(", ");
     let primaryContact =
-    (data?.primaryContactResponse?.title ?? "") +
-    " " +
-    (data?.primaryContactResponse?.firstName ?? "") +
-    " " +
-    (data?.primaryContactResponse?.lastName ?? "");
+      (data?.primaryContactResponse?.title ?? "") +
+      " " +
+      (data?.primaryContactResponse?.firstName ?? "") +
+      " " +
+      (data?.primaryContactResponse?.lastName ?? "");
     let assignedToName =
       data?.assigneeResponseDTO &&
       data?.assigneeResponseDTO?.firstName +
@@ -276,50 +276,24 @@ const Page = () => {
   };
 
   const onCSVExport = useCallback(() => {
+    const gridApi = gridRef.current!.api;
+
     const params = {
-      columnKeys: [
-        "orgId",
-        "orgName",
-        "activeContractTypes",
-        "primaryContact",
-        "assignedTo",
-        "activeContracts",
-        "state",
-        "country",
-        "tags",
-        "createdDate",
-      ],
-      fileName: "organizations.csv",
-      processCellCallback: (params: any) => {
-        const { value } = params;
-        return value === undefined || null ? "" : value;
-      },
+      fileName: "organizations",
+      processCellCallback: ({ value }: { value: any }) => value ?? "",
     };
-    gridRef.current!.api.exportDataAsCsv(params);
+    gridApi.exportDataAsCsv(params);
   }, []);
 
   const onExcelExport = useCallback(() => {
+    const gridApi = gridRef.current!.api;
+
     const params = {
-      columnKeys: [
-        "orgId",
-        "orgName",
-        "activeContractTypes",
-        "primaryContact",
-        "assignedTo",
-        "activeContracts",
-        "state",
-        "country",
-        "tags",
-        "createdDate",
-      ],
-      fileName: "organizations.xlsx",
+      fileName: "organizations",
       sheetName: "organizations",
-      processCellCallback: (params: any) => {
-        const { value } = params;
-        return value === undefined || null ? "" : value;
-      },
+      processCellCallback: ({ value }: { value: any }) => value ?? "",
     };
-    gridRef.current!.api.exportDataAsExcel(params);
+    gridApi.exportDataAsExcel(params);
   }, []);
 
   const onColumnMoved = useCallback(() => {

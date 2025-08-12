@@ -2,12 +2,7 @@
 
 import { nunito } from "@/app/fonts";
 import styles from "./styles.module.css";
-import {
-  Dropdown,
-  Breadcrumb,
-  OverlayTrigger,
-  Tooltip,
-} from "react-bootstrap";
+import { Dropdown, Breadcrumb, OverlayTrigger, Tooltip } from "react-bootstrap";
 import AgGrid from "@/components/common/AgGrid";
 import { useCallback, useMemo, useRef, useState } from "react";
 import Link from "next/link";
@@ -54,7 +49,7 @@ const Page = () => {
   const [searchText, setSearchText] = useState("");
   const [rowData, setRowData] = useState([{}]);
   const gridRef = useRef<AgGridReact>(null);
-  const localStorageKey="CONTRACT-LIST-VIEW"
+  const localStorageKey = "CONTRACT-LIST-VIEW";
 
   const contractName = (params: any) => {
     const { contractName, guid } = params.data;
@@ -77,13 +72,13 @@ const Page = () => {
   );
 
   const rowSelection = useMemo<
-  RowSelectionOptions | "single" | "multiple"
->(() => {
-  return {
-    mode: "multiRow",
-    selectAll: "filtered",
-  };
-}, []);
+    RowSelectionOptions | "single" | "multiple"
+  >(() => {
+    return {
+      mode: "multiRow",
+      selectAll: "filtered",
+    };
+  }, []);
 
   const selectionColumnDef = useMemo(() => {
     return {
@@ -91,11 +86,11 @@ const Page = () => {
       resizable: false,
       minWidth: 55,
       width: 55,
-      pinned: 'left',
+      pinned: "left",
       lockPinned: true,
       suppressFiltersToolPanel: true,
       suppressColumnsToolPanel: true,
-      cellStyle: { height: "100%" }
+      cellStyle: { height: "100%" },
     };
   }, []);
 
@@ -103,11 +98,11 @@ const Page = () => {
     let contractName = data?.contractName;
     let contractType = data?.contractType?.name;
     let primaryContact =
-    (data?.primaryContactResponse?.title ?? "") +
-    " " +
-    (data?.primaryContactResponse?.firstName ?? "") +
-    " " +
-    (data?.primaryContactResponse?.lastName ?? "");
+      (data?.primaryContactResponse?.title ?? "") +
+      " " +
+      (data?.primaryContactResponse?.firstName ?? "") +
+      " " +
+      (data?.primaryContactResponse?.lastName ?? "");
     let assignedTo =
       data?.assignedTo?.firstName?.length > 1
         ? `${data?.assignedTo?.email} (${
@@ -186,7 +181,7 @@ const Page = () => {
       // checkboxSelection: true,
       // cellStyle: { textAlign: "start", fontWeight: "700" },
       headerClass: "contractHead",
-      filter: 'agMultiColumnFilter',
+      filter: "agMultiColumnFilter",
       getQuickFilterText: (params: any) => params.data?.contractName,
     },
     {
@@ -194,25 +189,25 @@ const Page = () => {
       headerName: "Partner Organization",
       headerClass: "contractHead",
       cellStyle: { textAlign: "start" },
-      filter: 'agMultiColumnFilter',
+      filter: "agMultiColumnFilter",
     },
     {
       field: "contractType",
       headerName: "Contract Type",
       headerClass: "contractHead",
-      filter: 'agMultiColumnFilter',
+      filter: "agMultiColumnFilter",
     },
     {
       field: "primaryContact",
       headerName: "Primary Contact",
       headerClass: "contractHead",
-      filter: 'agMultiColumnFilter',
+      filter: "agMultiColumnFilter",
     },
     {
       field: "assignedTo",
       headerName: "Assigned To",
       headerClass: "contractHead",
-      filter: 'agMultiColumnFilter',
+      filter: "agMultiColumnFilter",
       wrapText: true,
     },
     {
@@ -220,7 +215,7 @@ const Page = () => {
       headerName: "Contract Status",
       cellRenderer: StatusName,
       headerClass: "contractHead",
-      filter: 'agMultiColumnFilter',
+      filter: "agMultiColumnFilter",
     },
 
     {
@@ -263,7 +258,7 @@ const Page = () => {
       cellStyle: { textAlign: "start" },
       headerClass: "contractHead",
       hide: true,
-      filter: 'agMultiColumnFilter',
+      filter: "agMultiColumnFilter",
     },
     {
       field: "incomingBalance",
@@ -286,7 +281,7 @@ const Page = () => {
       headerName: "Incoming Total",
       cellStyle: { textAlign: "start" },
       headerClass: "contractHead",
-      filter: 'agMultiColumnFilter',
+      filter: "agMultiColumnFilter",
       hide: true,
     },
     {
@@ -294,7 +289,7 @@ const Page = () => {
       headerName: "Outgoing Total",
       cellStyle: { textAlign: "start" },
       headerClass: "contractHead",
-      filter: 'agMultiColumnFilter',
+      filter: "agMultiColumnFilter",
       hide: true,
     },
     {
@@ -314,8 +309,8 @@ const Page = () => {
     const filterState = gridRef.current?.api?.getFilterModel();
 
     const combinedState = {
-        columnState,
-        filterState,
+      columnState,
+      filterState,
     };
 
     localStorage.setItem(localStorageKey, JSON.stringify(combinedState));
@@ -328,17 +323,17 @@ const Page = () => {
 
       // Apply column state
       if (columnState) {
-          params.api.applyColumnState({
-              state: columnState,
-              applyOrder: true, // Ensures column sequence is applied
-          });
+        params.api.applyColumnState({
+          state: columnState,
+          applyOrder: true, // Ensures column sequence is applied
+        });
       }
 
       // Apply filter state
       if (filterState) {
-          params.api.setFilterModel(filterState);
+        params.api.setFilterModel(filterState);
       }
-  }
+    }
   }, []);
 
   const handleAddContract = (params: any) => {
@@ -361,31 +356,13 @@ const Page = () => {
   };
 
   const onCSVExport = useCallback(() => {
+    const gridApi = gridRef.current!.api;
+
     const params = {
-      columnKeys: [
-        "guid",
-        "contractName",
-        "partnerOrganization",
-        "contractType",
-        "primaryContact",
-        "assignedTo",
-        "status",
-        "effectiveDate",
-        "expiryDate",
-        "country",
-        "incomingBalance",
-        "outgoingBalance",
-        "incomingTotal",
-        "outgoingTotal",
-        "createdDate",
-      ],
-      fileName: "contracts.csv",
-      processCellCallback: (params: any) => {
-        const { value } = params;
-        return value === undefined || null ? "" : value;
-      },
+      fileName: "contracts",
+      processCellCallback: ({ value }: { value: any }) => value ?? "",
     };
-    gridRef.current!.api.exportDataAsCsv(params);
+    gridApi.exportDataAsCsv(params);
   }, []);
 
   const onFilterChanged = () => {
@@ -402,32 +379,14 @@ const Page = () => {
   }, [conInsights, contracts?.data?.contractsList]);
 
   const onExcelExport = useCallback(() => {
+    const gridApi = gridRef.current!.api;
+
     const params = {
-      columnKeys: [
-        "guid",
-        "contractName",
-        "partnerOrganization",
-        "contractType",
-        "primaryContact",
-        "assignedTo",
-        "status",
-        "effectiveDate",
-        "expiryDate",
-        "country",
-        "incomingBalance",
-        "outgoingBalance",
-        "incomingTotal",
-        "outgoingTotal",
-        "createdDate",
-      ],
-      fileName: "contracts.xlsx",
+      fileName: "contracts",
       sheetName: "contracts",
-      processCellCallback: (params: any) => {
-        const { value } = params;
-        return value === undefined || null ? "" : value;
-      },
+      processCellCallback: ({ value }: { value: any }) => value ?? "",
     };
-    gridRef.current!.api.exportDataAsExcel(params);
+    gridApi.exportDataAsExcel(params);
   }, []);
 
   const onCellKeyDown = useCallback((params: any) => {
@@ -449,7 +408,10 @@ const Page = () => {
         <AccessWrapper pageName="contracts" featureName="Contracts">
           <div className="container-fluid px-4 bg-light">
             <Breadcrumb className="pt-3">
-              <Breadcrumb.Item aria-label="Contract Home" onClick={() => router.push('/')}>
+              <Breadcrumb.Item
+                aria-label="Contract Home"
+                onClick={() => router.push("/")}
+              >
                 Home
               </Breadcrumb.Item>
               <Breadcrumb.Item active>Contracts</Breadcrumb.Item>
@@ -648,14 +610,13 @@ const Page = () => {
                     selectionColumnDef={selectionColumnDef}
                   />
                 )}
-                
-                  <AddContractNoteModal
-                    show={showAddNoteModal}
-                    handleClose={handleCloseAddNoteModal}
-                    contractsIds={contractsIds}
-                    pageType="contracts"
-                  />
-                
+
+                <AddContractNoteModal
+                  show={showAddNoteModal}
+                  handleClose={handleCloseAddNoteModal}
+                  contractsIds={contractsIds}
+                  pageType="contracts"
+                />
               </div>
             </div>
           </div>

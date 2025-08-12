@@ -1,13 +1,12 @@
 import Search from "@/components/common/Forms/Search";
-import {
-  Button,
-  Dropdown,
-  Form,
-} from "react-bootstrap";
+import { Button, Dropdown, Form } from "react-bootstrap";
 import styles from "./styles.module.css";
-import { useState ,useMemo, useRef, useCallback} from "react";
+import { useState, useMemo, useRef, useCallback } from "react";
 import AgGrid from "../common/AgGrid";
-import { useDeleteStudentMutation, useGetStudentsQuery } from "@/store/features/api/apiSlice";
+import {
+  useDeleteStudentMutation,
+  useGetStudentsQuery,
+} from "@/store/features/api/apiSlice";
 import AddStudent from "../Students/AddStudent";
 import { AgGridReact } from "ag-grid-react";
 import ConfirmDeletion from "../common/ConfirmDeletion";
@@ -18,10 +17,18 @@ const Actions = (params: any) => {
   const { studentId, handleShowStudentSec, handleShowDelete } = params.value;
   return (
     <>
-      <Button className={`${styles.icons} px-0`} variant="" onClick={() => handleShowStudentSec(studentId)}>
+      <Button
+        className={`${styles.icons} px-0`}
+        variant=""
+        onClick={() => handleShowStudentSec(studentId)}
+      >
         <span aria-hidden="true" className="bi bi-pencil-fill"></span>
       </Button>
-      <Button className={`${styles.icons}`} variant="" onClick={() => handleShowDelete(studentId)}>
+      <Button
+        className={`${styles.icons}`}
+        variant=""
+        onClick={() => handleShowDelete(studentId)}
+      >
         <span aria-hidden="true" className="bi bi-trash-fill"></span>
       </Button>
     </>
@@ -37,8 +44,12 @@ const ExchangeBalance = ({ contractId }: { contractId: string }) => {
   const [rowData, setRowData] = useState([{}]);
   const [searchText, setSearchText] = useState("");
   const gridRef = useRef<AgGridReact>(null);
-  const { data: studentsData, isLoading, isError } = useGetStudentsQuery(contractId);
-  const localStorageKey="STUDENT-LIST"
+  const {
+    data: studentsData,
+    isLoading,
+    isError,
+  } = useGetStudentsQuery(contractId);
+  const localStorageKey = "STUDENT-LIST";
 
   const [
     deleteStudent,
@@ -47,21 +58,18 @@ const ExchangeBalance = ({ contractId }: { contractId: string }) => {
   const [deleteArgs, setDeleteArgs] = useState({});
   const _mapOrgs = (data: any) => {
     let studentName =
-      data?.studentInfo?.firstName +
-      " " +
-      data?.studentInfo?.lastName;
-    let studentId =
-      data?.studentInfo?.studentId;
+      data?.studentInfo?.firstName + " " + data?.studentInfo?.lastName;
+    let studentId = data?.studentInfo?.studentId;
     let primaryMajor = data?.studentInfo?.primaryMajor;
     let primaryMinor = data?.studentInfo?.primaryMinor;
     let gpa = data?.studentInfo?.gpa;
     let homeCampus = data?.studentInfo?.homeCampus;
     let email = data?.studentInfo?.email;
     let date = data?.metaData?.createDate;
-    let addedBy = data?.studentEntrySource?.sourceName
-    let balanceType = data?.balanceType?.name
-    let balanceValue = data?.balanceValue?.value
-    let guid = data?.guid
+    let addedBy = data?.studentEntrySource?.sourceName;
+    let balanceType = data?.balanceType?.name;
+    let balanceValue = data?.balanceValue?.value;
+    let guid = data?.guid;
     let exchange = {
       studentName,
       studentId,
@@ -74,7 +82,7 @@ const ExchangeBalance = ({ contractId }: { contractId: string }) => {
       balanceValue,
       date,
       addedBy,
-      guid
+      guid,
     };
 
     return exchange;
@@ -84,71 +92,108 @@ const ExchangeBalance = ({ contractId }: { contractId: string }) => {
     {
       field: "studentName",
       headerName: "Student Name",
-      cellRenderer: 'First Last',
+      cellRenderer: "First Last",
       cellStyle: { textAlign: "start" },
       floatingFilter: true,
       headerClass: "contractHead",
-      filter: 'agMultiColumnFilter'
+      filter: "agMultiColumnFilter",
     },
-    { 
-      field: "studentId", 
+    {
+      field: "studentId",
       headerName: "Student ID",
       cellStyle: { textAlign: "start" },
       floatingFilter: true,
       hide: true,
       headerClass: "contractHead",
-      filter: 'agMultiColumnFilter'
+      filter: "agMultiColumnFilter",
     },
-    { 
-      field: "guid", 
+    {
+      field: "guid",
       headerName: "Contract ID",
       cellStyle: { textAlign: "start" },
       floatingFilter: true,
       hide: true,
       headerClass: "contractHead",
-      filter: 'agMultiColumnFilter'
+      filter: "agMultiColumnFilter",
     },
-    { 
-      field: "primaryMajor", 
+    {
+      field: "primaryMajor",
       headerName: "Primary Major",
       cellStyle: { textAlign: "start" },
       floatingFilter: true,
       hide: true,
       headerClass: "contractHead",
-      filter: 'agMultiColumnFilter'
+      filter: "agMultiColumnFilter",
     },
-    { 
-      field: "primaryMinor", 
+    {
+      field: "primaryMinor",
       headerName: "Primary Minor",
       cellStyle: { textAlign: "start" },
       floatingFilter: true,
       hide: true,
       headerClass: "contractHead",
-      filter: 'agMultiColumnFilter'
+      filter: "agMultiColumnFilter",
     },
-    { 
-      field: "gpa", 
+    {
+      field: "gpa",
       headerName: "GPA",
       cellStyle: { textAlign: "start" },
       floatingFilter: true,
       hide: true,
       headerClass: "contractHead",
-      filter: 'agMultiColumnFilter'
+      filter: "agMultiColumnFilter",
     },
-    { 
-      field: "homeCampus", 
+    {
+      field: "homeCampus",
       headerName: "Home Campus",
       cellStyle: { textAlign: "start" },
       floatingFilter: true,
       hide: true,
       headerClass: "contractHead",
-      filter: 'agMultiColumnFilter'
+      filter: "agMultiColumnFilter",
     },
-    { field: "email", headerName: "Email",cellStyle: { textAlign: "start" },floatingFilter: true, headerClass: "contractHead",filter: 'agMultiColumnFilter'},
-    { field: "balanceType", headerName: "Balance Type" ,cellStyle: { textAlign: "start"},floatingFilter: true, headerClass: "contractHead",filter: 'agMultiColumnFilter'},
-    { field: "balanceValue", headerName: "Balance Value" ,cellStyle: { textAlign: "start"},floatingFilter: true, headerClass: "contractHead",filter: 'agMultiColumnFilter'},
-    { field: "date", headerName: "Date Added",cellStyle: { textAlign: "start" },floatingFilter: true, headerClass: "contractHead",cellRenderer: 'test',filter: 'agMultiColumnFilter'},
-    { field: "addedBy", headerName: "Added By",cellStyle: { textAlign: "start" },floatingFilter: true, headerClass: "contractHead",cellRenderer: 'test1',filter: 'agMultiColumnFilter'},
+    {
+      field: "email",
+      headerName: "Email",
+      cellStyle: { textAlign: "start" },
+      floatingFilter: true,
+      headerClass: "contractHead",
+      filter: "agMultiColumnFilter",
+    },
+    {
+      field: "balanceType",
+      headerName: "Balance Type",
+      cellStyle: { textAlign: "start" },
+      floatingFilter: true,
+      headerClass: "contractHead",
+      filter: "agMultiColumnFilter",
+    },
+    {
+      field: "balanceValue",
+      headerName: "Balance Value",
+      cellStyle: { textAlign: "start" },
+      floatingFilter: true,
+      headerClass: "contractHead",
+      filter: "agMultiColumnFilter",
+    },
+    {
+      field: "date",
+      headerName: "Date Added",
+      cellStyle: { textAlign: "start" },
+      floatingFilter: true,
+      headerClass: "contractHead",
+      cellRenderer: "test",
+      filter: "agMultiColumnFilter",
+    },
+    {
+      field: "addedBy",
+      headerName: "Added By",
+      cellStyle: { textAlign: "start" },
+      floatingFilter: true,
+      headerClass: "contractHead",
+      cellRenderer: "test1",
+      filter: "agMultiColumnFilter",
+    },
     {
       field: "actions",
       headerName: "Actions",
@@ -167,8 +212,8 @@ const ExchangeBalance = ({ contractId }: { contractId: string }) => {
     const filterState = gridRef.current?.api?.getFilterModel();
 
     const combinedState = {
-        columnState,
-        filterState,
+      columnState,
+      filterState,
     };
 
     localStorage.setItem(localStorageKey, JSON.stringify(combinedState));
@@ -181,17 +226,17 @@ const ExchangeBalance = ({ contractId }: { contractId: string }) => {
 
       // Apply column state
       if (columnState) {
-          params.api.applyColumnState({
-              state: columnState,
-              applyOrder: true, // Ensures column sequence is applied
-          });
+        params.api.applyColumnState({
+          state: columnState,
+          applyOrder: true, // Ensures column sequence is applied
+        });
       }
 
       // Apply filter state
       if (filterState) {
-          params.api.setFilterModel(filterState);
+        params.api.setFilterModel(filterState);
       }
-  }
+    }
   }, []);
 
   const onFilterChanged = () => {
@@ -201,7 +246,11 @@ const ExchangeBalance = ({ contractId }: { contractId: string }) => {
 
   useMemo(() => {
     if (studentsData?.data) {
-      setRowData(studentsData?.data?.exchangeStudentList.map((data: any) => _mapOrgs(data)));
+      setRowData(
+        studentsData?.data?.exchangeStudentList.map((data: any) =>
+          _mapOrgs(data)
+        )
+      );
     }
   }, [studentsData?.data]);
 
@@ -214,49 +263,65 @@ const ExchangeBalance = ({ contractId }: { contractId: string }) => {
       minWidth: 200,
       autoHeight: true,
       cellStyle: { textAlign: "center" },
-      resizable: true
+      resizable: true,
     }),
     []
   );
-  
+
   const handleSearchChange = (e: any) => {
     setSearchText(e.target.value);
   };
 
   const handleShowStudentSec = (id: string | null) => {
-    setStudentId(id)
+    setStudentId(id);
     setAddStudent(true);
-  }
+  };
 
   const handleCloseStudentSec = () => {
-    setStudentId(null)
+    setStudentId(null);
     setAddStudent(false);
-  }
+  };
 
   const handleShowDelete = (studentId: string) => {
-    setStudentId(studentId)
+    setStudentId(studentId);
     const data = {
-      guid: [studentId]
-    }
+      guid: [studentId],
+    };
     setDeleteArgs({ contractId, data });
     setShowDelete(true);
   };
 
   const onCSVExport = useCallback(() => {
+    const gridApi = gridRef.current!.api;
+
+    const visibleColumnKeys = gridApi
+      .getAllDisplayedColumns()
+      .map((col) => col.getColId())
+      .filter((colId) => colId !== "actions");
+
     const params = {
-      fileName: "students.csv",
-      columnKeys: ["studentName", "studentId", "guid", "primaryMajor", "primaryMinor", "gpa", "homeCampus", "email", "balanceType", "balanceValue", "date","addedBy"],
+      columnKeys: visibleColumnKeys,
+      fileName: "students",
+      processCellCallback: ({ value }: { value: any }) => value ?? "",
     };
-    gridRef.current!.api.exportDataAsCsv(params);
+    gridApi.exportDataAsCsv(params);
   }, []);
 
   const onExcelExport = useCallback(() => {
+    const gridApi = gridRef.current!.api;
+
+    const visibleColumnKeys = gridApi
+      .getAllDisplayedColumns()
+      .map((col) => col.getColId())
+      .filter((colId) => colId !== "actions");
+
     const params = {
-      fileName: `students.xlsx`,
-      sheetName: 'students.xlsx',
-      columnKeys: ["studentName", "studentId", "guid", "primaryMajor", "primaryMinor", "gpa", "homeCampus", "email", "balanceType", "balanceValue", "date","addedBy"],
+      columnKeys: visibleColumnKeys,
+      fileName: `students`,
+      sheetName: "students",
+      processCellCallback: ({ value }: { value: any }) => value ?? "",
     };
-    gridRef.current!.api.exportDataAsExcel(params);
+    gridApi.exportDataAsExcel(params);
   }, []);
 
   const handleBulkAddStudents = () => {
@@ -273,47 +338,51 @@ const ExchangeBalance = ({ contractId }: { contractId: string }) => {
           />
         </div>
         <div className="d-xl-flex d-lg-flex align-items-center justify-content-between">
-            <ExportGridButton
-              onCSVExport={onCSVExport}
-              onExcelExport={onExcelExport}
-            />
-            <AddStudent
-              show={showAddStudent}
-              handleClose={handleCloseStudentSec}
-              contractId={contractId}
-              studentId={studentId!}
-            />
-              <div className="mx-2">
-                <Dropdown>
-                  <Dropdown.Toggle variant="primary" id="dropdown-toggle">
-                    <span className="fw-bold">
-                      <span aria-hidden="true" className="bi bi-plus pe-2"></span>
-                        Add Student
-                    </span>
-                  </Dropdown.Toggle>
-                  <Dropdown.Menu className="w-100">
-                    <Dropdown.Item className={`text-dark ${styles.menuItem}`} onClick={() => handleShowStudentSec(null)}>
-                      <span>Add Student</span>
-                    </Dropdown.Item>
-                    <Dropdown.Item className={`text-dark ${styles.menuItem}`} onClick={handleBulkAddStudents}><span>Bulk Add</span></Dropdown.Item>
-                  </Dropdown.Menu>
-                </Dropdown>
-              </div>
+          <ExportGridButton
+            onCSVExport={onCSVExport}
+            onExcelExport={onExcelExport}
+          />
+          <AddStudent
+            show={showAddStudent}
+            handleClose={handleCloseStudentSec}
+            contractId={contractId}
+            studentId={studentId!}
+          />
+          <div className="mx-2">
+            <Dropdown>
+              <Dropdown.Toggle variant="primary" id="dropdown-toggle">
+                <span className="fw-bold">
+                  <span aria-hidden="true" className="bi bi-plus pe-2"></span>
+                  Add Student
+                </span>
+              </Dropdown.Toggle>
+              <Dropdown.Menu className="w-100">
+                <Dropdown.Item
+                  className={`text-dark ${styles.menuItem}`}
+                  onClick={() => handleShowStudentSec(null)}
+                >
+                  <span>Add Student</span>
+                </Dropdown.Item>
+                <Dropdown.Item
+                  className={`text-dark ${styles.menuItem}`}
+                  onClick={handleBulkAddStudents}
+                >
+                  <span>Bulk Add</span>
+                </Dropdown.Item>
+              </Dropdown.Menu>
+            </Dropdown>
           </div>
+        </div>
       </div>
       <div>
         {isLoading ? (
-          <div className={styles.fetch__message}>
-            Loading. Please wait...
-          </div>
+          <div className={styles.fetch__message}>Loading. Please wait...</div>
         ) : isError ? (
           <div className={styles.fetch__message}>
             Error fetching students. Please try again later.
           </div>
         ) : studentsData?.data.length === 0 ? (
-          <div className={styles.fetch__message}>
-            No Students found.
-          </div>
+          <div className={styles.fetch__message}>No Students found.</div>
         ) : (
           <AgGrid
             gridRef={gridRef}
@@ -336,7 +405,7 @@ const ExchangeBalance = ({ contractId }: { contractId: string }) => {
             onFilterChanged={onFilterChanged}
           />
         )}
-        </div>
+      </div>
       <ConfirmDeletion
         show={showDelete}
         handleClose={handleCloseDelete}
