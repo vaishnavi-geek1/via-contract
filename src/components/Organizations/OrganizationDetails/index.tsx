@@ -18,6 +18,8 @@ import TagsMultiSelect from "@/components/Tags/TagsMultiSelect";
 import { Tag } from "@/types/tag";
 import { UpdateOrgSchema } from "@/schema/UpdateOrgSchema";
 import { PartnerOrg } from "../../../types/document";
+import styles from "./styles.module.css";
+import { open_sans } from "@/app/fonts";
 
 type UpdateOrgSchema = z.infer<typeof UpdateOrgSchema>;
 
@@ -97,17 +99,25 @@ const OrganizationDetails = ({ partnerOrgId }: { partnerOrgId: string }) => {
     setError,
   } = useForm<UpdateOrgSchema>({
     values: {
-      guid: partnerOrg?.data?.guid,
+      guid: partnerOrg?.data?.guid || "",
       orgName: partnerOrg?.data.orgName,
-      assignedTo: partnerOrg?.data?.assignedTo?.guid && AssignedTo,
-      website: partnerOrg?.data.website,
+      assignedTo: partnerOrg?.data?.assignedTo?.guid && AssignedTo ,
+      website: partnerOrg?.data.website || "",
+      otherUrl: partnerOrg?.data?.otherUrl || "",
       address: {
-        guid: partnerOrg?.data?.addressResponseDTO?.guid,
-        address1: partnerOrg?.data.addressResponseDTO.address1,
-        address2: partnerOrg?.data.addressResponseDTO.address2,
-        city: partnerOrg?.data.addressResponseDTO.city,
-        state: partnerOrg?.data.addressResponseDTO.state,
-        country: partnerOrg?.data.addressResponseDTO.country,
+        guid: partnerOrg?.data?.addressResponseDTO?.guid || "",
+        physicalAddress1: partnerOrg?.data.addressResponseDTO.physicalAddress1 || "",
+        physicalAddress2: partnerOrg?.data.addressResponseDTO.physicalAddress2 || "",
+        physicalAddressCity: partnerOrg?.data.addressResponseDTO.physicalAddressCity || "",
+        physicalAddressState: partnerOrg?.data.addressResponseDTO.physicalAddressState || "",
+        physicalAddressCountry: partnerOrg?.data.addressResponseDTO.physicalAddressCountry || "",
+        physicalAddressPostalCode: partnerOrg?.data.addressResponseDTO.physicalAddressPostalCode || "",
+        mailingAddress1: partnerOrg?.data.addressResponseDTO.mailingAddress1 || "",
+        mailingAddress2: partnerOrg?.data.addressResponseDTO.mailingAddress2 || "",
+        mailingAddressCity: partnerOrg?.data.addressResponseDTO.mailingAddressCity || "",
+        mailingAddressState: partnerOrg?.data.addressResponseDTO.mailingAddressState || "",
+        mailingAddressCountry: partnerOrg?.data.addressResponseDTO.mailingAddressCountry || "",
+        mailingAddressPostalCode: partnerOrg?.data.addressResponseDTO.mailingAddressPostalCode || ""
       },
       tagRequestDTOS: { guid: selectedTags?.map((tag: any) => tag.value) },
       primaryContact:
@@ -137,17 +147,26 @@ const OrganizationDetails = ({ partnerOrgId }: { partnerOrgId: string }) => {
         guid: partnerOrgId,
         orgName: data.orgName,
         website: data.website,
+        otherUrl: data.otherUrl,
         primaryContact: {
           guid: data?.primaryContact?.value,
         },
         tagRequestDTOS: data.tagRequestDTOS,
         address: {
-          guid: partnerOrg?.data?.addressResponseDTO?.guid,
-          address1: data.address.address1,
-          address2: data.address.address2,
-          city: data.address.city,
-          state: data.address.state,
-          country: data.address.country,
+          guid: partnerOrg?.data?.addressResponseDTO?.guid || "",
+          physicalAddress1: data.address?.physicalAddress1 || "",
+          physicalAddress2: data.address?.physicalAddress2 || "",
+          physicalAddressCity: data.address?.physicalAddressCity || "",
+          physicalAddressState: data.address?.physicalAddressState || "",
+          physicalAddressCountry: data.address?.physicalAddressCountry || "",
+          physicalAddressPostalCode: data.address?.physicalAddressPostalCode || "",
+          mailingAddress1: data.address?.mailingAddress1 || "",
+          mailingAddress2: data.address?.mailingAddress2 || "",
+          mailingAddressCity: data.address?.mailingAddressCity || "",
+          mailingAddressState: data.address?.mailingAddressState || "",
+          mailingAddressCountry: data.address?.mailingAddressCountry || "",
+          mailingAddressPostalCode: data.address?.mailingAddressPostalCode || "",
+          isMailingAddressSame: Boolean(data.address?.isMailingAddressSame),
         },
         assignedTo: data?.assignedTo?.value,
       };
@@ -259,183 +278,322 @@ const OrganizationDetails = ({ partnerOrgId }: { partnerOrgId: string }) => {
                 </Form.Text>
               </Form.Group>
             </Col>
-            <Col md>
+             <Col md>
               <Form.Group className="mb-4 mx-4">
                 <div className="d-flex">
-                  <Form.Label htmlFor="address1-detail">Address 1</Form.Label>
+                  <Form.Label htmlFor="other-detail">Other URL</Form.Label>
                   <TooltipOverlay
                     placement="top"
-                    content="Input the primary street address of the organization"
+                    content="Provide the official other link of the organization."
                   />
                 </div>
                 <Form.Control
-                  id="address1-detail"
+                  id="other-detail"
                   className="mb-1"
-                  placeholder="Enter Address 1"
-                  {...register("address.address1")}
-                  maxLength={100}
+                  placeholder="Enter Other URL"
+                  {...register("otherUrl")}
+                  maxLength={255}
                 />
                 <Form.Text aria-live="assertive" className="text-danger">
-                  {errors.address?.address1?.message}
-                </Form.Text>
-              </Form.Group>
-            </Col>
-          </Row>
-          <Row>
-            <Col md>
-              <Form.Group className="mb-4 mx-4">
-                <Form.Label htmlFor="address2-detail">Address 2</Form.Label>
-                <Form.Control
-                  id="address2-detail"
-                  placeholder="Enter Address 2"
-                  {...register("address.address2")}
-                  maxLength={100}
-                />
-                <Form.Text aria-live="assertive" className="text-danger">
-                  {errors.address?.address2?.message}
-                </Form.Text>
-              </Form.Group>
-            </Col>
-            <Col md>
-              <Form.Group className="mb-4 mx-4">
-                <div className="d-flex">
-                  <Form.Label htmlFor="city-detail">City</Form.Label>
-                  <TooltipOverlay
-                    placement="top"
-                    content="Specify the city where the organization is located."
-                  />
-                </div>
-                <Form.Control
-                  id="city-detail"
-                  className="mb-1"
-                  placeholder="Enter City"
-                  {...register("address.city")}
-                  maxLength={50}
-                />
-                <Form.Text aria-live="assertive" className="text-danger">
-                  {errors.address?.city?.message}
-                </Form.Text>
-              </Form.Group>
-            </Col>
-          </Row>
-          <Row>
-            <Col md>
-              <Form.Group className="mb-4 mx-4">
-                <div className="d-flex">
-                  <Form.Label htmlFor="state-detail">State/Region</Form.Label>
-                  <TooltipOverlay
-                    placement="top"
-                    content="Indicate the state or region for the organization's address."
-                  />
-                </div>
-                <Form.Control
-                  id="state-detail"
-                  className="mb-1"
-                  placeholder="Enter State/Region"
-                  {...register("address.state")}
-                  maxLength={50}
-                />
-                <Form.Text aria-live="assertive" className="text-danger">
-                  {errors.address?.state?.message}
-                </Form.Text>
-              </Form.Group>
-            </Col>
-            <Col md>
-              <Form.Group className="mb-4 mx-4">
-                <div className="d-flex">
-                  <Form.Label htmlFor="country-detail">Country</Form.Label>
-                  <TooltipOverlay
-                    placement="top"
-                    content="Select the country where the organization is based."
-                  />
-                </div>
-                <Form.Control
-                  id="country-detail"
-                  className="mb-1"
-                  placeholder="Enter Country"
-                  {...register("address.country")}
-                  maxLength={50}
-                />
-                <Form.Text aria-live="assertive" className="text-danger">
-                  {errors.address?.country?.message}
-                </Form.Text>
-              </Form.Group>
-            </Col>
-          </Row>
-          <Row>
-            <Col md={6}>
-              <Form.Group className="mb-4 mx-4">
-                <div className="d-flex">
-                  <Form.Label htmlFor="tags-detail">
-                    Organization Tags
-                  </Form.Label>
-                  <TooltipOverlay
-                    placement="top"
-                    content="Categorize the organization for internal sorting and reference."
-                  />
-                </div>
-                <TagsMultiSelect
-                  name="tagRequestDTOS"
-                  control={control}
-                  isLoading={isLoading}
-                />
-                <Form.Text aria-live="assertive" className="text-danger">
-                  {errors.tagRequestDTOS?.message}
+                  {errors.otherUrl?.message}
                 </Form.Text>
               </Form.Group>
             </Col>
           </Row>
           <hr className="mx-3" />
+          <div>
+            <p className={`${styles.head} ${open_sans.className}`}>Physical Address</p>
+            <Row>
+              <Col md>
+                <Form.Group className="mb-4 mx-4">
+                  <div className="d-flex">
+                    <Form.Label htmlFor="address1-detail">Physical Address 1</Form.Label>
+                    <TooltipOverlay
+                      placement="top"
+                      content="Input the primary street address of the organization"
+                    />
+                  </div>
+                  <Form.Control
+                    id="address1-detail"
+                    className="mb-1"
+                    placeholder="Enter Address 1"
+                    {...register("address.physicalAddress1")}
+                    maxLength={100}
+                  />
+                  <Form.Text aria-live="assertive" className="text-danger">
+                    {errors.address?.physicalAddress1?.message}
+                  </Form.Text>
+                </Form.Group>
+              </Col>
+              <Col md>
+                <Form.Group className="mb-4 mx-4">
+                  <Form.Label htmlFor="address2-detail">Physical Address 2</Form.Label>
+                  <Form.Control
+                    id="address2-detail"
+                    placeholder="Enter Address 2"
+                    {...register("address.physicalAddress2")}
+                    maxLength={100}
+                  />
+                  <Form.Text aria-live="assertive" className="text-danger">
+                    {errors.address?.physicalAddress2?.message}
+                  </Form.Text>
+                </Form.Group>
+              </Col>
+          </Row>
           <Row>
-            <Col md={6}>
+            <Col md>
               <Form.Group className="mb-4 mx-4">
                 <div className="d-flex">
-                  <Form.Label
-                    htmlFor="primary-contact-detail"
-                    className="required-field"
-                  >
-                    Primary Contact
-                  </Form.Label>
-                  <TooltipOverlay
-                    placement="top"
-                    content="Primary contact for this organization."
-                  />
+                  <Form.Label htmlFor="city-detail">Physical Address City</Form.Label>
                 </div>
-                <Controller
-                  name="primaryContact"
-                  control={control}
-                  render={({ field: { onChange, value, ref } }: any) => (
-                    <Select
-                      id="primary-contact-detail"
-                      placeholder={
-                        <div className="select-placeholder-text">
-                          Type to select primary contact
-                        </div>
-                      }
-                      options={ContactList}
-                      isLoading={isContactLoading}
-                      value={value ? value : ""}
-                      onChange={onChange}
-                      theme={(theme) => ({
-                        ...theme,
-                        colors: {
-                          ...theme.colors,
-                          primary25: "#DEE2E6",
-                          primary: "#446372",
-                        },
-                      })}
-                    />
-                  )}
+                <Form.Control
+                  id="city-detail"
+                  className="mb-1"
+                  placeholder="Enter City"
+                  {...register("address.physicalAddressCity")}
+                  maxLength={50}
                 />
-
-                {errors.primaryContact && (
-                  <Form.Text aria-live="assertive" className="text-danger">
-                    Primary contact must be selected
-                  </Form.Text>
-                )}
+                <Form.Text aria-live="assertive" className="text-danger">
+                  {errors.address?.physicalAddressCity?.message}
+                </Form.Text>
+              </Form.Group>
+            </Col>
+            <Col md>
+              <Form.Group className="mb-4 mx-4">
+                <div className="d-flex">
+                  <Form.Label htmlFor="state-detail">Physical Address State/Region</Form.Label>
+                </div>
+                <Form.Control
+                  id="state-detail"
+                  className="mb-1"
+                  placeholder="Enter State/Region"
+                  {...register("address.physicalAddressState")}
+                  maxLength={50}
+                />
+                <Form.Text aria-live="assertive" className="text-danger">
+                  {errors.address?.physicalAddressState?.message}
+                </Form.Text>
               </Form.Group>
             </Col>
           </Row>
+          <Row>
+            <Col md>
+              <Form.Group className="mb-4 mx-4">
+                <div className="d-flex">
+                  <Form.Label htmlFor="country-detail">Physical Address Country</Form.Label>
+                </div>
+                <Form.Control
+                  id="country-detail"
+                  className="mb-1"
+                  placeholder="Enter Country"
+                  {...register("address.physicalAddressCountry")}
+                  maxLength={50}
+                />
+                <Form.Text aria-live="assertive" className="text-danger">
+                  {errors.address?.physicalAddressCountry?.message}
+                </Form.Text>
+              </Form.Group>
+            </Col>
+            <Col md>
+              <Form.Group className="mb-4 mx-4">
+                <div className="d-flex">
+                  <Form.Label htmlFor="zip-detail">Physical Address Zip/Postal Code</Form.Label>
+                </div>
+                <Form.Control
+                  id="zip-detail"
+                  className="mb-1"
+                  placeholder="Enter Zip/Postal Code"
+                  {...register("address.physicalAddressPostalCode")}
+                  maxLength={50}
+                />
+                <Form.Text aria-live="assertive" className="text-danger">
+                  {errors.address?.physicalAddressPostalCode?.message}
+                </Form.Text>
+              </Form.Group>
+            </Col>
+          </Row>
+          </div>
+          <hr className="mx-3" />
+          <div>
+            <p className={`${styles.head} ${open_sans.className}`}>Mailing Address</p>
+            <Row>
+              <Col md>
+                <Form.Group className="mb-4 mx-4">
+                  <div className="d-flex">
+                    <Form.Label htmlFor="address1-detail">Mailing Address 1</Form.Label>
+                    <TooltipOverlay
+                      placement="top"
+                      content="Input the primary street address of the organization"
+                    />
+                  </div>
+                  <Form.Control
+                    id="address1-detail"
+                    className="mb-1"
+                    placeholder="Enter Address 1"
+                    {...register("address.mailingAddress1")}
+                    maxLength={100}
+                  />
+                  <Form.Text aria-live="assertive" className="text-danger">
+                    {errors.address?.mailingAddress1?.message}
+                  </Form.Text>
+                </Form.Group>
+              </Col>
+              <Col md>
+                <Form.Group className="mb-4 mx-4">
+                  <Form.Label htmlFor="address2-detail">Mailing Address 2</Form.Label>
+                  <Form.Control
+                    id="address2-detail"
+                    placeholder="Enter Address 2"
+                    {...register("address.mailingAddress2")}
+                    maxLength={100}
+                  />
+                  <Form.Text aria-live="assertive" className="text-danger">
+                    {errors.address?.mailingAddress2?.message}
+                  </Form.Text>
+                </Form.Group>
+              </Col>
+            </Row>
+            <Row>
+              <Col md>
+                <Form.Group className="mb-4 mx-4">
+                  <div className="d-flex">
+                    <Form.Label htmlFor="city-detail">Mailing Address City</Form.Label>
+                  </div>
+                  <Form.Control
+                    id="city-detail"
+                    className="mb-1"
+                    placeholder="Enter City"
+                    {...register("address.mailingAddressCity")}
+                    maxLength={50}
+                  />
+                  <Form.Text aria-live="assertive" className="text-danger">
+                    {errors.address?.mailingAddressCity?.message}
+                  </Form.Text>
+                </Form.Group>
+              </Col>
+              <Col md>
+                <Form.Group className="mb-4 mx-4">
+                  <div className="d-flex">
+                    <Form.Label htmlFor="state-detail">Mailing Address State/Region</Form.Label>
+                  </div>
+                  <Form.Control
+                    id="state-detail"
+                    className="mb-1"
+                    placeholder="Enter State/Region"
+                    {...register("address.mailingAddressState")}
+                    maxLength={50}
+                  />
+                  <Form.Text aria-live="assertive" className="text-danger">
+                    {errors.address?.mailingAddressState?.message}
+                  </Form.Text>
+                </Form.Group>
+              </Col>
+            </Row>
+            <Row>
+              <Col md>
+                <Form.Group className="mb-4 mx-4">
+                  <div className="d-flex">
+                    <Form.Label htmlFor="country-detail">Mailing Address Country</Form.Label>
+                  </div>
+                  <Form.Control
+                    id="country-detail"
+                    className="mb-1"
+                    placeholder="Enter Country"
+                    {...register("address.mailingAddressCountry")}
+                    maxLength={50}
+                  />
+                  <Form.Text aria-live="assertive" className="text-danger">
+                    {errors.address?.mailingAddressCountry?.message}
+                  </Form.Text>
+                </Form.Group>
+              </Col>
+              <Col md>
+                <Form.Group className="mb-4 mx-4">
+                  <div className="d-flex">
+                    <Form.Label htmlFor="zip-detail">Mailing Address Zip/Postal Code</Form.Label>
+                  </div>
+                  <Form.Control
+                    id="zip-detail"
+                    className="mb-1"
+                    placeholder="Enter Zip/Postal Code"
+                    {...register("address.mailingAddressPostalCode")}
+                    maxLength={50}
+                  />
+                  <Form.Text aria-live="assertive" className="text-danger">
+                    {errors.address?.mailingAddressPostalCode?.message}
+                  </Form.Text>
+                </Form.Group>
+              </Col>
+            </Row>
+          </div>
+          <hr className="mx-3" />
+          <div>
+            <p className={`${styles.head} ${open_sans.className}`}>Settings</p>
+            <Row>
+              <Col md={6}>
+                <Form.Group className="mb-4 mx-4">
+                  <div className="d-flex">
+                    <Form.Label htmlFor="tags-detail">
+                      Organization Tags
+                    </Form.Label>
+                    <TooltipOverlay
+                      placement="top"
+                      content="Categorize the organization for internal sorting and reference."
+                    />
+                  </div>
+                  <TagsMultiSelect
+                    name="tagRequestDTOS"
+                    control={control}
+                    isLoading={isLoading}
+                  />
+                  <Form.Text aria-live="assertive" className="text-danger">
+                    {errors.tagRequestDTOS?.message}
+                  </Form.Text>
+                </Form.Group>
+              </Col>
+              <Col md={6}>
+                <Form.Group className="mb-4 mx-4">
+                  <div className="d-flex">
+                    <Form.Label
+                      htmlFor="primary-contact-detail"
+                    >
+                      Primary Contact
+                    </Form.Label>
+                    <TooltipOverlay
+                      placement="top"
+                      content="Primary contact for this organization."
+                    />
+                  </div>
+                  <Controller
+                    name="primaryContact"
+                    control={control}
+                    render={({ field: { onChange, value, ref } }: any) => (
+                      <Select
+                        id="primary-contact-detail"
+                        placeholder={
+                          <div className="select-placeholder-text">
+                            Type to select primary contact
+                          </div>
+                        }
+                        options={ContactList}
+                        isLoading={isContactLoading}
+                        value={value ? value : ""}
+                        onChange={onChange}
+                        theme={(theme) => ({
+                          ...theme,
+                          colors: {
+                            ...theme.colors,
+                            primary25: "#DEE2E6",
+                            primary: "#446372",
+                          },
+                        })}
+                      />
+                    )}
+                  />
+                </Form.Group>
+              </Col>
+            </Row>
+          </div>
         </Container>
       </Form>
       <div className="d-flex align-items-center justify-content-between">
