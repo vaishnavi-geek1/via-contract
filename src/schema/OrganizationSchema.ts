@@ -27,21 +27,23 @@ export const OrganizationSchema = z.object({
     jobTitle: z.string().optional(),
   })
   .optional(),
-  addressDTO: z.object({
-    physicalAddress1: z.string().max(100),
-    physicalAddress2: z.string().max(100),
-    physicalAddressCity: z.string().max(50),
-    physicalAddressState: z.string().max(50),
-    physicalAddressCountry: z.string().max(50),
-    physicalAddressPostalCode: z.string(),
-    mailingAddress1: z.string().max(100),
-    mailingAddress2: z.string().max(100),
-    mailingAddressCity: z.string().max(100),
-    mailingAddressState: z.string().max(100),
-    mailingAddressCountry: z.string().max(100),
-    mailingAddressPostalCode: z.string(),
-    isMailingAddressSame: z.boolean().optional(),
-  }),
+  addressDTO: z
+    .object({
+      physicalAddress1: z.string().max(100).optional(),
+      physicalAddress2: z.string().max(100).optional(),
+      physicalAddressCity: z.string().max(50).optional(),
+      physicalAddressState: z.string().max(50).optional(),
+      physicalAddressCountry: z.string().max(50).optional(),
+      physicalAddressPostalCode: z.string().optional(),
+      mailingAddress1: z.string().max(100).optional(),
+      mailingAddress2: z.string().max(100).optional(),
+      mailingAddressCity: z.string().max(100).optional(),
+      mailingAddressState: z.string().max(100).optional(),
+      mailingAddressCountry: z.string().max(100).optional(),
+      mailingAddressPostalCode: z.string().optional(),
+      isMailingAddressSame: z.boolean().optional(),
+    })
+    .optional(),
   phoneNumber: z.string().optional(),
   // tags: z
   //   .object({
