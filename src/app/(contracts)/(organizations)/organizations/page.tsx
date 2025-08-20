@@ -143,8 +143,8 @@ const Page = () => {
         ? `${data?.assigneeResponseDTO?.email}`
         : "";
 
-    let state = data?.addressResponseDTO?.state;
-    let country = data?.addressResponseDTO?.country;
+    let state = data?.addressResponseDTO?.physicalAddressState;
+    let country = data?.addressResponseDTO?.physicalAddressCountry;
     let tags = data?.tags;
     let createdDate = data?.metaDataResponseDTO?.createDate;
 
