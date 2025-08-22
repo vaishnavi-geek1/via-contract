@@ -26,27 +26,45 @@ otherUrl: z
     { message: "Invalid other URL" }
   )
   .optional(),
-  primaryContact: z
-    .object({ value: z.string().optional().or(z.literal("")) })
-    .optional(),
-  tagRequestDTOS: z.object({
-    guid: z.array(z.string()),
-  }),
-  address: z.object({
-    guid: z.string(),
-    physicalAddress1: z.string().max(100),
-    physicalAddress2: z.string().max(100),
-    physicalAddressCity: z.string().max(50),
-    physicalAddressState: z.string().max(50),
-    physicalAddressCountry: z.string().max(50),
-    physicalAddressPostalCode: z.string(),
-    mailingAddress1: z.string().max(100),
-    mailingAddress2: z.string().max(100),
-    mailingAddressCity: z.string().max(100),
-    mailingAddressState: z.string().max(100),
-    mailingAddressCountry: z.string().max(100),
-    mailingAddressPostalCode:  z.string(),
+  // primaryContact: z
+  //   .object({ value: z.string().optional().or(z.literal("")) })
+  //   .optional(),
+primaryContact: z
+  .object({
+    value: z.string().optional().or(z.literal("")),
+    label: z.string().optional(),
+  })
+  .nullable() 
+  .optional(),
+  // tagRequestDTOS: z.object({
+  //   guid: z.array(z.string()),
+  // }),
+  tagRequestDTOS: z
+  .object({
+    guid: z.array(z.string()).optional(),
+  })
+  .optional(),
+ address: z
+  .object({
+    guid: z.string().optional(),
+    physicalAddress1: z.string().max(100).optional(),
+    physicalAddress2: z.string().max(100).optional(),
+    physicalAddressCity: z.string().max(50).optional(),
+    physicalAddressState: z.string().max(50).optional(),
+    physicalAddressCountry: z.string().max(50).optional(),
+    physicalAddressPostalCode: z.string().optional(),
+    mailingAddress1: z.string().max(100).optional(),
+    mailingAddress2: z.string().max(100).optional(),
+    mailingAddressCity: z.string().max(100).optional(),
+    mailingAddressState: z.string().max(100).optional(),
+    mailingAddressCountry: z.string().max(100).optional(),
+    mailingAddressPostalCode: z.string().optional(),
     isMailingAddressSame: z.boolean().optional(),
-  }),
-  assignedTo: z.object({ value: z.string().optional() }).optional(),
+  })
+  .optional(),
+  //assignedTo: z.object({ value: z.string().optional() }).optional(),
+  assignedTo: z
+  .object({ value: z.string().optional() })
+  .nullable()
+  .optional(),
 });

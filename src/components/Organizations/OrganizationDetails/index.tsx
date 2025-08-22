@@ -99,25 +99,25 @@ const OrganizationDetails = ({ partnerOrgId }: { partnerOrgId: string }) => {
     setError,
   } = useForm<UpdateOrgSchema>({
     values: {
-      guid: partnerOrg?.data?.guid || "",
+      guid: partnerOrg?.data?.guid ?? "",
       orgName: partnerOrg?.data.orgName,
       assignedTo: partnerOrg?.data?.assignedTo?.guid && AssignedTo ,
-      website: partnerOrg?.data.website || "",
-      otherUrl: partnerOrg?.data?.otherUrl || "",
+      website: partnerOrg?.data.website ?? "",
+      otherUrl: partnerOrg?.data?.otherUrl ?? "",
       address: {
-        guid: partnerOrg?.data?.addressResponseDTO?.guid || "",
-        physicalAddress1: partnerOrg?.data.addressResponseDTO.physicalAddress1 || "",
-        physicalAddress2: partnerOrg?.data.addressResponseDTO.physicalAddress2 || "",
-        physicalAddressCity: partnerOrg?.data.addressResponseDTO.physicalAddressCity || "",
-        physicalAddressState: partnerOrg?.data.addressResponseDTO.physicalAddressState || "",
-        physicalAddressCountry: partnerOrg?.data.addressResponseDTO.physicalAddressCountry || "",
-        physicalAddressPostalCode: partnerOrg?.data.addressResponseDTO.physicalAddressPostalCode || "",
-        mailingAddress1: partnerOrg?.data.addressResponseDTO.mailingAddress1 || "",
-        mailingAddress2: partnerOrg?.data.addressResponseDTO.mailingAddress2 || "",
-        mailingAddressCity: partnerOrg?.data.addressResponseDTO.mailingAddressCity || "",
-        mailingAddressState: partnerOrg?.data.addressResponseDTO.mailingAddressState || "",
-        mailingAddressCountry: partnerOrg?.data.addressResponseDTO.mailingAddressCountry || "",
-        mailingAddressPostalCode: partnerOrg?.data.addressResponseDTO.mailingAddressPostalCode || ""
+        guid: partnerOrg?.data?.addressResponseDTO?.guid ?? "",
+        physicalAddress1: partnerOrg?.data.addressResponseDTO.physicalAddress1 ?? "",
+        physicalAddress2: partnerOrg?.data.addressResponseDTO.physicalAddress2 ?? "",
+        physicalAddressCity: partnerOrg?.data.addressResponseDTO.physicalAddressCity ?? "",
+        physicalAddressState: partnerOrg?.data.addressResponseDTO.physicalAddressState ?? "",
+        physicalAddressCountry: partnerOrg?.data.addressResponseDTO.physicalAddressCountry ?? "",
+        physicalAddressPostalCode: partnerOrg?.data.addressResponseDTO.physicalAddressPostalCode ?? "",
+        mailingAddress1: partnerOrg?.data.addressResponseDTO.mailingAddress1 ?? "",
+        mailingAddress2: partnerOrg?.data.addressResponseDTO.mailingAddress2 ?? "",
+        mailingAddressCity: partnerOrg?.data.addressResponseDTO.mailingAddressCity ?? "",
+        mailingAddressState: partnerOrg?.data.addressResponseDTO.mailingAddressState ?? "",
+        mailingAddressCountry: partnerOrg?.data.addressResponseDTO.mailingAddressCountry ?? "",
+        mailingAddressPostalCode: partnerOrg?.data.addressResponseDTO.mailingAddressPostalCode ?? ""
       },
       tagRequestDTOS: { guid: selectedTags?.map((tag: any) => tag.value) },
       primaryContact:
@@ -143,29 +143,29 @@ const OrganizationDetails = ({ partnerOrgId }: { partnerOrgId: string }) => {
       });
       setFocus("orgName")
     } else {
-      const partnerOrgData = {
+      const partnerOrgData:any = {
         guid: partnerOrgId,
         orgName: data.orgName,
         website: data.website,
         otherUrl: data.otherUrl,
-        primaryContact: {
-          guid: data?.primaryContact?.value,
-        },
+       primaryContact: data?.primaryContact?.value
+        ? { guid: data.primaryContact.value }
+        : null,
         tagRequestDTOS: data.tagRequestDTOS,
         address: {
-          guid: partnerOrg?.data?.addressResponseDTO?.guid || "",
-          physicalAddress1: data.address?.physicalAddress1 || "",
-          physicalAddress2: data.address?.physicalAddress2 || "",
-          physicalAddressCity: data.address?.physicalAddressCity || "",
-          physicalAddressState: data.address?.physicalAddressState || "",
-          physicalAddressCountry: data.address?.physicalAddressCountry || "",
-          physicalAddressPostalCode: data.address?.physicalAddressPostalCode || "",
-          mailingAddress1: data.address?.mailingAddress1 || "",
-          mailingAddress2: data.address?.mailingAddress2 || "",
-          mailingAddressCity: data.address?.mailingAddressCity || "",
-          mailingAddressState: data.address?.mailingAddressState || "",
-          mailingAddressCountry: data.address?.mailingAddressCountry || "",
-          mailingAddressPostalCode: data.address?.mailingAddressPostalCode || "",
+          guid: partnerOrg?.data?.addressResponseDTO?.guid ?? "",
+          physicalAddress1: data.address?.physicalAddress1 ?? "",
+          physicalAddress2: data.address?.physicalAddress2 ?? "",
+          physicalAddressCity: data.address?.physicalAddressCity ?? "",
+          physicalAddressState: data.address?.physicalAddressState ?? "",
+          physicalAddressCountry: data.address?.physicalAddressCountry ?? "",
+          physicalAddressPostalCode: data.address?.physicalAddressPostalCode ?? "",
+          mailingAddress1: data.address?.mailingAddress1 ?? "",
+          mailingAddress2: data.address?.mailingAddress2 ?? "",
+          mailingAddressCity: data.address?.mailingAddressCity ?? "",
+          mailingAddressState: data.address?.mailingAddressState ?? "",
+          mailingAddressCountry: data.address?.mailingAddressCountry ?? "",
+          mailingAddressPostalCode: data.address?.mailingAddressPostalCode ?? "",
           isMailingAddressSame: Boolean(data.address?.isMailingAddressSame),
         },
         assignedTo: data?.assignedTo?.value,
